@@ -13143,7 +13143,7 @@ export interface StartLiveNotificationRequest {
   deep_link?: string | undefined;
   /** The device token identifying the device to start the activity on. */
   device_id?: string | undefined;
-  /** A unix timestamp (in seconds) for when the activity should expire. Must be no more than 6 hours in the future--values outside the range between now and that 6-hour maximum are rejected with a `400`. If you omit it (or pass `0`), the activity expires 6 hours after it starts. */
+  /** A unix timestamp (in seconds) for when the activity should expire. Must be no more than 8 hours in the future--values outside the range between now and that 8-hour maximum are rejected with a `400`. If you omit it (or pass `0`), the activity expires 8 hours after it starts. */
   expiration?: number | undefined;
   /** The device platform. */
   platform?: StartLiveNotificationRequestPlatform | (string & {}) | undefined;
