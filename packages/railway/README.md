@@ -133,6 +133,13 @@ never produce a GraphQL body are `GraphQLTransportError`. Queries retry
 retryable errors up to 5 times; mutations never retry. The declarations
 live in [`patches/graphql/`](patches/graphql/README.md).
 
+## Sandbox WebSockets
+
+`@distilled.cloud/railway/Sandbox` exposes Effect-native `/ws/exec` and
+`/ws/files` clients (`mintShellSession`, `openExecSession`, `execCommand`, and
+`openFilesSession`) backed by ephemeral JWTs from `POST /api/v1/shell-sessions`
+and `Socket.WebSocketConstructor` (`Socket.layerWebSocketConstructorGlobal`).
+
 ## Generate
 
 ```sh
