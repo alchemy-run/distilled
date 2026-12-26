@@ -664,6 +664,8 @@ export interface CreateFunctionBlobRequest {
   contentLength?: string | undefined;
   /** Only for FunctionBlobCreate, which stores the blob under the caller's workspace and this function. */
   functionId?: string | undefined;
+  partSha256sBase64?: StringList | undefined;
+  partLength?: string | undefined;
 }
 export interface MultiPartUpload {
   /** split upload based on this part length - all except the last part must have this length */
@@ -3426,6 +3428,8 @@ function __c42(j: number): any {
           contentSha256Base64: S.optional(S.String),
           contentLength: S.optional(S.String),
           functionId: S.optional(S.String),
+          partSha256sBase64: S.optional(__S(992, __c31, 0)),
+          partLength: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",

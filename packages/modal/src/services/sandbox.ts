@@ -736,7 +736,7 @@ export interface SxSandboxInfo {
   timeoutSecs: number;
   /** True once current_sandbox_id's session is stopping or has finished and should not be sent new work. Legacy: newer clients use response outcomes and session generations instead. */
   currentSessionExpired: boolean;
-  /** The tags the SX Sandbox was created with. */
+  /** The tags the SX Sandbox was created with. Legacy: newer clients call SxSandboxTagsGet instead. Only SxSandboxGet returns them; empty in every other response. */
   tags: SandboxTagList;
   createdAt?: string | undefined;
   /** Empty if the SX Sandbox has no name. */
