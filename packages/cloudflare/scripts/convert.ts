@@ -273,16 +273,21 @@ const mergeEnumUnions = (spec: any): number => {
 
 /**
  * `properties` beside a `oneOf` / `anyOf` whose arms only list `required`
- * ones (`oneOf: [{ required: ["gre"] }, { required: ["ipsec"] }]`) is one
- * object: the arms say which properties must be set, not other shapes. The
- * shared converter would read a union of empty objects.
+ * ones (`oneOf: [{ required: ["gre"] }, { required: ["ipsec"] }]`), or ones
+ * that must be absent (`{ not: { required: ["subject"] } }`), is one object:
+ * the arms say which properties must be set, not other shapes. The shared
+ * converter would read a union of empty objects.
  */
 const dropRequiredOnlyUnions = (spec: any): number => {
   let dropped = 0;
   const requiredOnly = (arm: any): boolean => {
     if (!arm || typeof arm !== "object" || arm.$ref) return false;
     const keys = Object.keys(arm).filter(
-      (k) => k !== "required" && k !== "type" && k !== "description",
+      (k) =>
+        k !== "required" &&
+        k !== "type" &&
+        k !== "description" &&
+        !(k === "not" && requiredOnly(arm.not)),
     );
     return keys.length === 0 && (arm.type === undefined || arm.type === "object");
   };
