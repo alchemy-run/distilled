@@ -25,9 +25,9 @@ const TELEMETRY = {
 } as const;
 
 export interface CreateExtensionSecretRequest {
-  /** The ID of the extension to apply the shared secret to. */
+  /** The ID of the extension to apply the shared secret to. Must match the client ID in the Client-Id header. */
   extension_id: string;
-  /** The amount of time, in seconds, to delay activating the secret. The delay should provide enough time for instances of the extension to gracefully switch over to the new secret. The minimum delay is 300 seconds (5 minutes). The default is 300 seconds. */
+  /** The amount of time, in seconds, to delay activating the secret. The delay should provide enough time for instances of the extension to gracefully switch over to the new secret. The minimum delay is 300 seconds (5 minutes), and there is no maximum. The default is 300 seconds. */
   delay?: number | undefined;
 }
 export interface CreateExtensionSecretResponseDataItemSecretsItem {
@@ -38,38 +38,38 @@ export interface CreateExtensionSecretResponseDataItemSecretsItem {
   /** The UTC date and time (in RFC3339 format) that you must stop using this secret to decode a JWT. */
   expires_at?: string | undefined;
 }
-/** The list of secrets. */
+/** The list of secrets that haven't expired, ordered from oldest to newest. */
 export type CreateExtensionSecretResponseDataItemSecretsList =
   Array<CreateExtensionSecretResponseDataItemSecretsItem>;
 export interface CreateExtensionSecretResponseDataItem {
-  /** The version number that identifies this definition of the secret's data. */
+  /** The version number that identifies this definition of the secret's data. This is currently 1. */
   format_version?: number | undefined;
-  /** The list of secrets. */
+  /** The list of secrets that haven't expired, ordered from oldest to newest. */
   secrets?: CreateExtensionSecretResponseDataItemSecretsList | undefined;
 }
-/** A list that contains the newly added secrets. */
+/** A list that contains one object with all of the extension's current secrets: your existing secrets, with their updated expiration times, followed by the new secret. */
 export type CreateExtensionSecretResponseDataList = Array<CreateExtensionSecretResponseDataItem>;
 export interface CreateExtensionSecretResponse {
-  /** A list that contains the newly added secrets. */
+  /** A list that contains one object with all of the extension's current secrets: your existing secrets, with their updated expiration times, followed by the new secret. */
   data?: CreateExtensionSecretResponseDataList | undefined;
 }
 export interface GetExtensionBitsProductsRequest {
-  /** A Boolean value that determines whether to include disabled or expired Bits products in the response. The default is **false**. */
+  /** A Boolean value that determines whether to include expired Bits products in the response. Expired products are products whose expiration date is in the past; the Extensions console shows them as Deprecated. The default is **false**. */
   should_include_all?: boolean | undefined;
 }
-/** An object that contains the product's cost information. Is **null** if the product doesn't have a cost. */
+/** An object that contains information about how many Bits are required to activate a Bits product. Is **null** if the product doesn't have a required amount. */
 export interface GetExtensionBitsProductsResponseDataItemCost {
-  /** The product's price. */
+  /** The amount of Bits required to activate a Bits product. */
   amount?: number | undefined;
-  /** The type of currency. Possible values: - `bits` */
+  /** The type associated with the amount. This will always be "bits". Possible values: - `bits` */
   type?: string | undefined;
 }
 export interface GetExtensionBitsProductsResponseDataItem {
   /** The product's SKU. The SKU is unique across an extension's products. */
   sku?: string | undefined;
-  /** An object that contains the product's cost information. Is **null** if the product doesn't have a cost. */
+  /** An object that contains information about how many Bits are required to activate a Bits product. Is **null** if the product doesn't have a required amount. */
   cost?: GetExtensionBitsProductsResponseDataItemCost | null | undefined;
-  /** A Boolean value that indicates whether the product is in development. If **true**, the product is not available for public use. */
+  /** A Boolean value that indicates whether the product is in development. If **true**, the product is not available for public use. This endpoint returns products that are in development regardless of *should_include_all*. The [getProducts](https://dev.twitch.tv/docs/extensions/reference-js-sdk.md#getproducts) helper function doesn't return them when the extension version is Released. */
   in_development?: boolean | undefined;
   /** The product's name as displayed in the extension. */
   display_name?: string | undefined;
@@ -78,20 +78,20 @@ export interface GetExtensionBitsProductsResponseDataItem {
   /** A Boolean value that determines whether Bits product purchase events are broadcast to all instances of an extension on a channel. The events are broadcast via the 'onTransactionComplete' helper callback. Is **true** if the event is broadcast to all instances. */
   is_broadcast?: boolean | undefined;
 }
-/** A list of Bits products that the extension created. The list is in ascending SKU order. The list is empty if the extension hasn't created any products or they're all expired or disabled. */
+/** A list of Bits products that the extension created. The list is in ascending SKU order. The list is empty if the extension hasn't created any products or they're all expired. */
 export type GetExtensionBitsProductsResponseDataList =
   Array<GetExtensionBitsProductsResponseDataItem>;
 export interface GetExtensionBitsProductsResponse {
-  /** A list of Bits products that the extension created. The list is in ascending SKU order. The list is empty if the extension hasn't created any products or they're all expired or disabled. */
+  /** A list of Bits products that the extension created. The list is in ascending SKU order. The list is empty if the extension hasn't created any products or they're all expired. */
   data?: GetExtensionBitsProductsResponseDataList | undefined;
 }
 export type GetExtensionConfigurationSegmentRequestSegmentList = Array<string>;
 export interface GetExtensionConfigurationSegmentRequest {
-  /** The ID of the broadcaster that installed the extension. This parameter is required if you set the *segment* parameter to broadcaster or developer. Do not specify this parameter if you set *segment* to global. */
+  /** The ID of the broadcaster that installed the extension. This parameter is required if you set the *segment* parameter to broadcaster or developer. It's ignored for the global segment, so you can get the global segment and the broadcaster or developer segment in the same request. */
   broadcaster_id?: string | undefined;
-  /** The ID of the extension that contains the configuration segment you want to get. */
+  /** The ID of the extension that contains the configuration segment you want to get. Must match the client ID in the Client-Id header. */
   extension_id: string;
-  /** The type of configuration segment to get. To get more than one segment, include this parameter for each segment, for example, `segment=broadcaster&segment=developer`. If you don't specify a segment, the list in the response is empty. Possible values: - `broadcaster` - `developer` - `global` */
+  /** The type of configuration segment to get. To get more than one segment, include this parameter for each segment, for example, `segment=broadcaster&segment=developer`. If you don't specify a segment, the list in the response is empty. Values are case-sensitive. If you specify the same segment more than once, the response includes it more than once. Possible values: - `broadcaster` - `developer` - `global` */
   segment?: GetExtensionConfigurationSegmentRequestSegmentList | undefined;
 }
 export interface GetExtensionConfigurationSegmentResponseDataItem {
@@ -112,7 +112,7 @@ export interface GetExtensionConfigurationSegmentResponse {
   data?: GetExtensionConfigurationSegmentResponseDataList | undefined;
 }
 export interface GetExtensionLiveChannelsRequest {
-  /** The ID of the extension to get. Returns the list of broadcasters that are live and that have installed or activated this extension. */
+  /** The ID of the extension to get. Returns the list of broadcasters that are live and that have activated this extension. */
   extension_id: string;
   /** The specific maximum number of items per page in the response. The minimum page size is 1 item per page and the maximum is 100 items per page. The default is 20. The actual number returned may be less than this limit. [Read More](https://dev.twitch.tv/docs/api/guide.md#pagination) */
   first?: number | undefined;
@@ -120,33 +120,33 @@ export interface GetExtensionLiveChannelsRequest {
   after?: string | undefined;
 }
 export interface GetExtensionLiveChannelsResponseDataItem {
-  /** The ID of the broadcaster that is streaming live and has installed or activated the extension. */
+  /** The ID of the broadcaster that is streaming live and has activated the extension. */
   broadcaster_id?: string | undefined;
-  /** The broadcaster's display name. */
+  /** The broadcaster's display name. May be an empty string if the broadcaster's information isn't available. */
   broadcaster_name?: string | undefined;
-  /** The name of the category or game being streamed. */
+  /** The name of the category or game being streamed. If `game_id` is an empty string, this name may not match the category's official name. */
   game_name?: string | undefined;
   /** The ID of the category or game being streamed. May be an empty string if the category can't be identified. */
   game_id?: string | undefined;
   /** The title of the broadcaster's stream. May be an empty string if not specified. */
   title?: string | undefined;
 }
-/** The list of broadcasters that are streaming live and that have installed or activated the extension. */
+/** The list of broadcasters that are streaming live and that have activated the extension. */
 export type GetExtensionLiveChannelsResponseDataList =
   Array<GetExtensionLiveChannelsResponseDataItem>;
 export interface GetExtensionLiveChannelsResponse {
-  /** The list of broadcasters that are streaming live and that have installed or activated the extension. */
+  /** The list of broadcasters that are streaming live and that have activated the extension. */
   data: GetExtensionLiveChannelsResponseDataList;
   /** This field contains the cursor used to page through the results. The field is empty if there are no more pages left to page through. Note that this field is a string compared to other endpoints that use a **Pagination** object. [Read More](https://dev.twitch.tv/docs/api/guide.md#pagination) */
   pagination?: string | undefined;
 }
 export interface GetExtensionsRequest {
-  /** The ID of the extension to get. */
+  /** The ID of the extension to get. Must match the client ID in the Client-Id header. */
   extension_id: string;
   /** The version of the extension to get. If not specified, it returns the released version. If the extension doesn't have a released version, you must specify a version; otherwise, the request fails with 404 Not Found. */
   extension_version?: string | undefined;
 }
-/** A dictionary that contains URLs to different sizes of the default icon. The dictionary's key identifies the icon's size (for example, 24x24), and the dictionary's value contains the URL to the icon. */
+/** A dictionary that contains URLs to the extension's images. The key identifies the image's size, and the value contains the image's URL. The possible keys are `24x24` (Taskbar Icon Image), `100x100` (Logo Image), and `300x200` (Discovery Image). A key is included only if that image was uploaded. */
 export type GetExtensionsResponseDataItemIconUrlsMap = { [key: string]: string | undefined };
 /** A list of URLs to screenshots that are shown in the Extensions marketplace. */
 export type GetExtensionsResponseDataItemScreenshotUrlsList = Array<string>;
@@ -161,14 +161,14 @@ export interface GetExtensionsResponseDataItemViewsPanel {
   viewer_url?: string | undefined;
   /** The height, in pixels, of the panel component that the extension is rendered in. */
   height?: number | undefined;
-  /** A Boolean value that determines whether the extension can link to non-Twitch domains. */
+  /** A Boolean value that determines whether the extension can link to non-Twitch domains. Is **true** if `allowlisted_panel_urls` isn't empty. */
   can_link_external_content?: boolean | undefined;
 }
 /** Describes how the extension is rendered if the extension may be activated as a video-overlay extension. */
 export interface GetExtensionsResponseDataItemViewsVideoOverlay {
   /** The HTML file that is shown to viewers on the channel page when the extension is activated on the Video - Overlay slot. */
   viewer_url?: string | undefined;
-  /** A Boolean value that determines whether the extension can link to non-Twitch domains. */
+  /** A Boolean value that determines whether the extension can link to non-Twitch domains. Twitch sets this value; you can't change it. */
   can_link_external_content?: boolean | undefined;
 }
 /** Describes how the extension is rendered if the extension may be activated as a video-component extension. */
@@ -187,7 +187,7 @@ export interface GetExtensionsResponseDataItemViewsComponent {
   autoscale?: boolean | undefined;
   /** The base width, in pixels, of the extension to use when scaling (see `autoscale`). This value is ignored if `autoscale` is **false**. */
   scale_pixels?: number | undefined;
-  /** The height as a percent of the maximum height of a video component extension. Values are between 1% - 100%. */
+  /** The height as a percent of the maximum height of a video component extension, multiplied by 100. Values are between 100 and 10000; for example, 5333 means 53.33%. */
   target_height?: number | undefined;
   /** Deprecated. */
   size?: number | undefined;
@@ -195,21 +195,21 @@ export interface GetExtensionsResponseDataItemViewsComponent {
   zoom?: boolean | undefined;
   /** Deprecated. */
   zoom_pixels?: number | undefined;
-  /** A Boolean value that determines whether the extension can link to non-Twitch domains. */
+  /** A Boolean value that determines whether the extension can link to non-Twitch domains. Twitch sets this value; you can't change it. */
   can_link_external_content?: boolean | undefined;
 }
 /** Describes the view that is shown to broadcasters while they are configuring your extension within the Extension Manager. */
 export interface GetExtensionsResponseDataItemViewsConfig {
   /** The HTML file shown to broadcasters while they are configuring your extension within the Extension Manager. */
   viewer_url?: string | undefined;
-  /** A Boolean value that determines whether the extension can link to non-Twitch domains. */
+  /** A Boolean value that determines whether the extension can link to non-Twitch domains. Is **true** if `allowlisted_config_urls` isn't empty. */
   can_link_external_content?: boolean | undefined;
 }
-/** Describes the view that is shown to broadcasters in the Live module of the dashboard. */
+/** Describes the view that is shown to broadcasters in a pop-out window when they open the extension's Quick Action in the Creator Dashboard. */
 export interface GetExtensionsResponseDataItemViewsLiveConfig {
-  /** The HTML file that is shown to broadcasters in the Live module of the dashboard. It's used for actions that broadcasters take while the extension is active, such as creating a new poll. */
+  /** The HTML file that is shown to broadcasters in a pop-out window when they open the extension's Quick Action in the Creator Dashboard. It's used for actions that broadcasters take while the extension is active, such as creating a new poll. */
   viewer_url?: string | undefined;
-  /** A Boolean value that determines whether the extension can link to non-Twitch domains. */
+  /** A Boolean value that determines whether the extension can link to non-Twitch domains. Is **true** if `allowlisted_config_urls` isn't empty. */
   can_link_external_content?: boolean | undefined;
 }
 /** Describes all views-related information such as how the extension is displayed on mobile devices. The object includes only the views that the extension supports. */
@@ -224,19 +224,19 @@ export interface GetExtensionsResponseDataItemViews {
   component?: GetExtensionsResponseDataItemViewsComponent | undefined;
   /** Describes the view that is shown to broadcasters while they are configuring your extension within the Extension Manager. */
   config?: GetExtensionsResponseDataItemViewsConfig | undefined;
-  /** Describes the view that is shown to broadcasters in the Live module of the dashboard. */
+  /** Describes the view that is shown to broadcasters in a pop-out window when they open the extension's Quick Action in the Creator Dashboard. */
   live_config?: GetExtensionsResponseDataItemViewsLiveConfig | undefined;
 }
-/** Allowlisted configuration URLs for displaying the extension (the allowlist is configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under the **Extensions** -> **Extension** -> **Version** -> **Capabilities**). */
+/** The URLs that the extension's config and live config views may link to. If this list isn't empty, `can_link_external_content` is **true** for those views. */
 export type GetExtensionsResponseDataItemAllowlistedConfigUrlsList = Array<string>;
-/** Allowlisted panel URLs for displaying the extension (the allowlist is configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under the **Extensions** -> **Extension** -> **Version** -> **Capabilities**). */
+/** The URLs that the extension's panel view may link to. If this list isn't empty, `can_link_external_content` is **true** for the panel view. */
 export type GetExtensionsResponseDataItemAllowlistedPanelUrlsList = Array<string>;
 export interface GetExtensionsResponseDataItem {
   /** The name of the user or organization that owns the extension. */
   author_name?: string | undefined;
   /** A Boolean value that determines whether the extension has features that use Bits. Is **true** if the extension has features that use Bits. */
   bits_enabled?: boolean | undefined;
-  /** A Boolean value that determines whether a user can install the extension on their channel. Is **true** if a user can install the extension. Typically, this is set to **false** if the extension is currently in testing mode and requires users to be allowlisted (the allowlist is configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under the **Extensions** -> **Extension** -> **Version** -> **Access**). */
+  /** A Boolean value that determines whether the user in the JWT's `user_id` field can install this version of the extension on their channel. Is **false** if the version is Deprecated, Rejected, or Deleted, or if the version has a Streamer Allowlist (configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under **Extensions** -> **Extension** -> **Version** -> **Access**) that doesn't include the user. */
   can_install?: boolean | undefined;
   /** The location of where the extension's configuration is stored. Possible values: - `hosted`: The Extensions Configuration Service hosts the configuration. - `custom`: The Extension Backend Service (EBS) hosts the configuration. - `none`: The extension doesn't require configuration. */
   configuration_location?: string | undefined;
@@ -246,9 +246,9 @@ export interface GetExtensionsResponseDataItem {
   eula_tos_url?: string | undefined;
   /** A Boolean value that determines whether the extension can communicate with the installed channel's chat. Is **true** if the extension can communicate with the channel's chat room. */
   has_chat_support?: boolean | undefined;
-  /** A URL to the default icon that's displayed in the Extensions directory. */
+  /** A URL to the extension's Logo Image (100x100), which is displayed in the Extensions directory. */
   icon_url?: string | undefined;
-  /** A dictionary that contains URLs to different sizes of the default icon. The dictionary's key identifies the icon's size (for example, 24x24), and the dictionary's value contains the URL to the icon. */
+  /** A dictionary that contains URLs to the extension's images. The key identifies the image's size, and the value contains the image's URL. The possible keys are `24x24` (Taskbar Icon Image), `100x100` (Logo Image), and `300x200` (Discovery Image). A key is included only if that image was uploaded. */
   icon_urls?: GetExtensionsResponseDataItemIconUrlsMap | undefined;
   /** The extension's ID. */
   id?: string | undefined;
@@ -260,7 +260,7 @@ export interface GetExtensionsResponseDataItem {
   request_identity_link?: boolean | undefined;
   /** A list of URLs to screenshots that are shown in the Extensions marketplace. */
   screenshot_urls?: GetExtensionsResponseDataItemScreenshotUrlsList | undefined;
-  /** The extension's state. Possible values: - `Approved` - `Assets Uploaded` - `Deleted` - `Deprecated` - `In Review` - `Pending Action` - `Rejected` - `Released` - `Testing` */
+  /** The extension's state. Possible values: - `Approved`: The version passed review and can be released at any time. - `Assets Uploaded`: Hosted Test. The version's files are uploaded and served from the Twitch CDN for testing. - `Deleted`: The version was deleted. - `Deprecated`: A previously released version that a newer release replaced. - `In Review`: The version was submitted to Twitch and is being reviewed. - `Pending Action`: Review finished, and the version requires revisions before it can be approved. - `Rejected`: Twitch rejected the version. - `Released`: The version is released and available to broadcasters. - `Testing`: Local Test. The version's files are served from its Testing Base URI. */
   state?: string | undefined;
   /** Indicates whether the extension can view the user's subscription level on the channel that the extension is installed on. Possible values: - `none`: The extension can't view the user's subscription level. - `optional`: The extension can view the user's subscription level. */
   subscriptions_support_level?: string | undefined;
@@ -274,45 +274,45 @@ export interface GetExtensionsResponseDataItem {
   viewer_summary?: string | undefined;
   /** Describes all views-related information such as how the extension is displayed on mobile devices. The object includes only the views that the extension supports. */
   views?: GetExtensionsResponseDataItemViews | undefined;
-  /** Allowlisted configuration URLs for displaying the extension (the allowlist is configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under the **Extensions** -> **Extension** -> **Version** -> **Capabilities**). */
+  /** The URLs that the extension's config and live config views may link to. If this list isn't empty, `can_link_external_content` is **true** for those views. */
   allowlisted_config_urls?: GetExtensionsResponseDataItemAllowlistedConfigUrlsList | undefined;
-  /** Allowlisted panel URLs for displaying the extension (the allowlist is configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under the **Extensions** -> **Extension** -> **Version** -> **Capabilities**). */
+  /** The URLs that the extension's panel view may link to. If this list isn't empty, `can_link_external_content` is **true** for the panel view. */
   allowlisted_panel_urls?: GetExtensionsResponseDataItemAllowlistedPanelUrlsList | undefined;
 }
-/** A list that contains the specified extension. */
+/** A list that contains the specified extension. For a version in the Testing (Local Test) state, all URLs in the response point at the version's Testing Base URI instead of the Twitch CDN. */
 export type GetExtensionsResponseDataList = Array<GetExtensionsResponseDataItem>;
 export interface GetExtensionsResponse {
-  /** A list that contains the specified extension. */
+  /** A list that contains the specified extension. For a version in the Testing (Local Test) state, all URLs in the response point at the version's Testing Base URI instead of the Twitch CDN. */
   data?: GetExtensionsResponseDataList | undefined;
 }
 export interface GetExtensionSecretsRequest {
-  /** The ID of the extension whose shared secrets you want to get. */
+  /** The ID of the extension whose shared secrets you want to get. Must match the client ID in the Client-Id header. */
   extension_id: string;
 }
 export type GetExtensionSecretsResponseDataItemSecretsItem =
   CreateExtensionSecretResponseDataItemSecretsItem;
-/** The list of secrets. */
+/** The list of secrets that haven't expired, ordered from oldest to newest. */
 export type GetExtensionSecretsResponseDataItemSecretsList =
   Array<CreateExtensionSecretResponseDataItemSecretsItem>;
 export interface GetExtensionSecretsResponseDataItem {
-  /** The version number that identifies this definition of the secret's data. */
+  /** The version of this response's format. Currently, this is always 1. */
   format_version?: number | undefined;
-  /** The list of secrets. */
+  /** The list of secrets that haven't expired, ordered from oldest to newest. */
   secrets?: GetExtensionSecretsResponseDataItemSecretsList | undefined;
 }
-/** The list of shared secrets that the extension created. */
+/** A list that contains one object with the extension's current shared secrets. */
 export type GetExtensionSecretsResponseDataList = Array<GetExtensionSecretsResponseDataItem>;
 export interface GetExtensionSecretsResponse {
-  /** The list of shared secrets that the extension created. */
+  /** A list that contains one object with the extension's current shared secrets. */
   data?: GetExtensionSecretsResponseDataList | undefined;
 }
 export interface GetReleasedExtensionsRequest {
   /** The ID of the extension to get. */
   extension_id: string;
-  /** The version of the extension to get. If not specified, it returns the released version. */
+  /** The version of the extension to get. If not specified, it returns the released version. If specified, it must be the currently released version; any other version, including one that was released before, returns 401 Unauthorized. */
   extension_version?: string | undefined;
 }
-/** A dictionary that contains URLs to different sizes of the default icon. The dictionary's key identifies the icon's size (for example, 24x24), and the dictionary's value contains the URL to the icon. */
+/** A dictionary that contains URLs to the extension's images. The key identifies the image's size, and the value contains the image's URL. The possible keys are `24x24` (Taskbar Icon Image), `100x100` (Logo Image), and `300x200` (Discovery Image). A key is included only if that image was uploaded. */
 export type GetReleasedExtensionsResponseDataItemIconUrlsMap = {
   [key: string]: string | undefined;
 };
@@ -333,21 +333,21 @@ export type GetReleasedExtensionsResponseDataItemViewsComponent =
 /** Describes the view that is shown to broadcasters while they are configuring your extension within the Extension Manager. */
 export type GetReleasedExtensionsResponseDataItemViewsConfig =
   GetExtensionsResponseDataItemViewsConfig;
-/** Describes the view that is shown to broadcasters in the Live module of the dashboard. */
+/** Describes the view that is shown to broadcasters in a pop-out window when they open the extension's Quick Action in the Creator Dashboard. */
 export type GetReleasedExtensionsResponseDataItemViewsLiveConfig =
   GetExtensionsResponseDataItemViewsLiveConfig;
 /** Describes all views-related information such as how the extension is displayed on mobile devices. The object includes only the views that the extension supports. */
 export type GetReleasedExtensionsResponseDataItemViews = GetExtensionsResponseDataItemViews;
-/** Allowlisted configuration URLs for displaying the extension (the allowlist is configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under the **Extensions** -> **Extension** -> **Version** -> **Capabilities**). */
+/** The URLs that the extension's config and live config views may link to. If this list isn't empty, `can_link_external_content` is **true** for those views. */
 export type GetReleasedExtensionsResponseDataItemAllowlistedConfigUrlsList = Array<string>;
-/** Allowlisted panel URLs for displaying the extension (the allowlist is configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under the **Extensions** -> **Extension** -> **Version** -> **Capabilities**). */
+/** The URLs that the extension's panel view may link to. If this list isn't empty, `can_link_external_content` is **true** for the panel view. */
 export type GetReleasedExtensionsResponseDataItemAllowlistedPanelUrlsList = Array<string>;
 export interface GetReleasedExtensionsResponseDataItem {
   /** The name of the user or organization that owns the extension. */
   author_name?: string | undefined;
   /** A Boolean value that determines whether the extension has features that use Bits. Is **true** if the extension has features that use Bits. */
   bits_enabled?: boolean | undefined;
-  /** A Boolean value that determines whether a user can install the extension on their channel. Is **true** if a user can install the extension. Typically, this is set to **false** if the extension is currently in testing mode and requires users to be allowlisted (the allowlist is configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under the **Extensions** -> **Extension** -> **Version** -> **Access**). */
+  /** A Boolean value that determines whether broadcasters can install the extension without being on an allowlist. Is **false** if the version has a Streamer Allowlist (configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under **Extensions** -> **Extension** -> **Version** -> **Access**). This endpoint doesn't check whether a specific broadcaster is on the allowlist. */
   can_install?: boolean | undefined;
   /** The location of where the extension's configuration is stored. Possible values: - `hosted`: The Extensions Configuration Service hosts the configuration. - `custom`: The Extension Backend Service (EBS) hosts the configuration. - `none`: The extension doesn't require configuration. */
   configuration_location?: string | undefined;
@@ -357,9 +357,9 @@ export interface GetReleasedExtensionsResponseDataItem {
   eula_tos_url?: string | undefined;
   /** A Boolean value that determines whether the extension can communicate with the installed channel's chat. Is **true** if the extension can communicate with the channel's chat room. */
   has_chat_support?: boolean | undefined;
-  /** A URL to the default icon that's displayed in the Extensions directory. */
+  /** A URL to the extension's Logo Image (100x100), which is displayed in the Extensions directory. */
   icon_url?: string | undefined;
-  /** A dictionary that contains URLs to different sizes of the default icon. The dictionary's key identifies the icon's size (for example, 24x24), and the dictionary's value contains the URL to the icon. */
+  /** A dictionary that contains URLs to the extension's images. The key identifies the image's size, and the value contains the image's URL. The possible keys are `24x24` (Taskbar Icon Image), `100x100` (Logo Image), and `300x200` (Discovery Image). A key is included only if that image was uploaded. */
   icon_urls?: GetReleasedExtensionsResponseDataItemIconUrlsMap | undefined;
   /** The extension's ID. */
   id?: string | undefined;
@@ -385,11 +385,11 @@ export interface GetReleasedExtensionsResponseDataItem {
   viewer_summary?: string | undefined;
   /** Describes all views-related information such as how the extension is displayed on mobile devices. The object includes only the views that the extension supports. */
   views?: GetExtensionsResponseDataItemViews | undefined;
-  /** Allowlisted configuration URLs for displaying the extension (the allowlist is configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under the **Extensions** -> **Extension** -> **Version** -> **Capabilities**). */
+  /** The URLs that the extension's config and live config views may link to. If this list isn't empty, `can_link_external_content` is **true** for those views. */
   allowlisted_config_urls?:
     | GetReleasedExtensionsResponseDataItemAllowlistedConfigUrlsList
     | undefined;
-  /** Allowlisted panel URLs for displaying the extension (the allowlist is configured on Twitch's [developer site](https://dev.twitch.tv/console/extensions) under the **Extensions** -> **Extension** -> **Version** -> **Capabilities**). */
+  /** The URLs that the extension's panel view may link to. If this list isn't empty, `can_link_external_content` is **true** for the panel view. */
   allowlisted_panel_urls?:
     | GetReleasedExtensionsResponseDataItemAllowlistedPanelUrlsList
     | undefined;
@@ -411,16 +411,16 @@ export interface SendExtensionChatMessageRequest {
   extension_version: string;
 }
 export interface SendExtensionChatMessageResponse {}
-/** The target of the message. Possible values: - `broadcast` - `global` - `whisper-<user-id>` */
+/** The target of the message. Possible values: - `broadcast`: Sends the message to every viewer of the extension on the channel in _broadcaster_id_. - `global`: Sends the message to every channel where your extension is active. Set *is_global_broadcast* to **true** and the JWT's `channel_id` field to *all*. - `whisper-<opaque_user_id>`: Sends the message to one viewer on the channel in _broadcaster_id_. Use the viewer's opaque user ID, which is the `opaque_user_id` field in their JWT and the `userId` passed to the [onAuthorized](https://dev.twitch.tv/docs/extensions/reference-js-sdk.md#onauthorized) callback. */
 export type SendExtensionPubsubMessageRequestTargetList = Array<string>;
 export interface SendExtensionPubsubMessageRequest {
-  /** The target of the message. Possible values: - `broadcast` - `global` - `whisper-<user-id>` */
+  /** The target of the message. Possible values: - `broadcast`: Sends the message to every viewer of the extension on the channel in _broadcaster_id_. - `global`: Sends the message to every channel where your extension is active. Set *is_global_broadcast* to **true** and the JWT's `channel_id` field to *all*. - `whisper-<opaque_user_id>`: Sends the message to one viewer on the channel in _broadcaster_id_. Use the viewer's opaque user ID, which is the `opaque_user_id` field in their JWT and the `userId` passed to the [onAuthorized](https://dev.twitch.tv/docs/extensions/reference-js-sdk.md#onauthorized) callback. */
   target: SendExtensionPubsubMessageRequestTargetList;
   /** The ID of the broadcaster to send the message to. This field is required if *is_global_broadcast* is **false**. Don't include this field if *is_global_broadcast* is set to **true**. */
   broadcaster_id?: string | undefined;
   /** A Boolean value that determines whether the message should be sent to all channels where your extension is active. Set to **true** if the message should be sent to all channels. The default is **false**. */
   is_global_broadcast?: boolean | undefined;
-  /** The message to send. The message can be a plain-text string or a string-encoded JSON object. The message is limited to a maximum of 5 KB. */
+  /** The message to send. The message can be a plain-text string or a string-encoded JSON object. The message is limited to a maximum of 5 KB. Every message is delivered with the content type `application/json`, even if it's plain text. */
   message: string;
 }
 export interface SendExtensionPubsubMessageResponse {}
@@ -431,51 +431,51 @@ export interface SetExtensionConfigurationSegmentRequest {
   segment: string;
   /** The ID of the broadcaster that installed the extension. Include this field only if the *segment* is set to developer or broadcaster. */
   broadcaster_id?: string | undefined;
-  /** The contents of the segment. This string may be a plain-text string or a string-encoded JSON object. */
+  /** The contents of the segment. This string may be a plain-text string or a string-encoded JSON object. If not specified, the segment's content is set to an empty string. */
   content?: string | undefined;
   /** The version number that identifies this definition of the segment's data. If not specified, the segment is saved with an empty version string. */
   version?: string | undefined;
 }
 export interface SetExtensionConfigurationSegmentResponse {}
 export interface SetExtensionRequiredConfigurationRequest {
-  /** The ID of the broadcaster that installed the extension on their channel. */
+  /** The ID of the broadcaster whose channel the extension will be activated on. The request succeeds even if the broadcaster hasn't installed the extension yet. */
   broadcaster_id: string;
   /** The ID of the extension to update. */
   extension_id: string;
   /** The version of the extension to update. */
   extension_version: string;
-  /** The required_configuration string to use with the extension. */
+  /** The required_configuration string to use with the extension. Must exactly match the **Required Per Channel Configuration** string set for the version in *extension_version*. */
   required_configuration: string;
 }
 export interface SetExtensionRequiredConfigurationResponse {}
-/** An object that contains the product's cost information. */
+/** An object that contains the information about how many Bits are required to activate a product. */
 export interface UpdateExtensionBitsProductRequestCost {
-  /** The product's price. */
+  /** The amount of Bits required to activate a Bits product. The minimum is 1 and the maximum is 10000. */
   amount: number;
-  /** The type of currency. Possible values: - `bits`: The minimum price is 1 and the maximum is 10000. */
+  /** The type associated with the amount. This will always be "bits". Possible values: - `bits` */
   type: string;
 }
 export interface UpdateExtensionBitsProductRequest {
   /** The product's SKU. The SKU must be unique within an extension. The product's SKU cannot be changed. The SKU may contain only alphanumeric characters, dashes (-), underscores (_), and periods (.) and is limited to a maximum of 255 characters. No spaces. */
   sku: string;
-  /** An object that contains the product's cost information. */
+  /** An object that contains the information about how many Bits are required to activate a product. */
   cost: UpdateExtensionBitsProductRequestCost;
   /** The product's name as displayed in the extension. The name must be valid UTF-8 and may contain a maximum of 255 bytes. */
   display_name: string;
   /** A Boolean value that indicates whether the product is in development. Set to **true** if the product is in development and not available for public use. The default is **false**. */
   in_development?: boolean | undefined;
-  /** The date and time, in RFC3339 format, when the product expires. If not set, the product does not expire. To disable the product, set the expiration date to a date in the past. */
+  /** The date and time, in RFC3339 format, when the product expires (becomes marked as _Deprecated_). If not set, the product does not expire, and any expiration the product had is removed. To disable the product, set the expiration date to a date in the past. */
   expiration?: string | undefined;
   /** A Boolean value that determines whether Bits product purchase events are broadcast to all instances of the extension on a channel. The events are broadcast via the 'onTransactionComplete' helper callback. The default is **false**. */
   is_broadcast?: boolean | undefined;
 }
-/** An object that contains the product's cost information. */
+/** An object that contains information about how many Bits are required to activate a Bits product. */
 export type UpdateExtensionBitsProductResponseDataItemCost =
   GetExtensionBitsProductsResponseDataItemCost;
 export interface UpdateExtensionBitsProductResponseDataItem {
   /** The product's SKU. The SKU is unique across an extension's products. */
   sku?: string | undefined;
-  /** An object that contains the product's cost information. */
+  /** An object that contains information about how many Bits are required to activate a Bits product. */
   cost?: GetExtensionBitsProductsResponseDataItemCost | undefined;
   /** A Boolean value that indicates whether the product is in development. If **true**, the product is not available for public use. */
   in_development?: boolean | undefined;
@@ -494,7 +494,7 @@ export interface UpdateExtensionBitsProductResponse {
   data?: UpdateExtensionBitsProductResponseDataList | undefined;
 }
 export type CreateExtensionSecretError = TwitchOpError;
-/** Create Extension Secret Creates a shared secret used to sign and verify JWT tokens. Creating a new secret removes the current secrets from service. Use this function only when you are ready to use the new secret it returns. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference.md#jwt-schema)). Set the `role` field to *external* and the `user_id` field to the ID of the user that owns the extension. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#create-extension-secret */
+/** Create Extension Secret Creates a shared secret used to sign and verify JWT tokens. The new secret becomes active after the delay you specify. Your current secrets keep working until 65 minutes after the new secret's `active_at` time, and then they expire. Use this function only when you are ready to use the new secret it returns. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/backend.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference-jwt.md#jwt-schema)). Set the `role` field to *external* and the `user_id` field to the ID of the user that owns the extension. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#create-extension-secret */
 export const createExtensionSecret: API.OperationMethod<
   CreateExtensionSecretRequest,
   CreateExtensionSecretResponse,
@@ -530,7 +530,7 @@ export const getExtensionBitsProducts: API.OperationMethod<
 }));
 
 export type GetExtensionConfigurationSegmentError = TwitchOpError;
-/** Get Extension Configuration Segment **Rate Limits**: You may make a maximum of 20 requests per minute per combination of extension client ID and broadcaster ID, regardless of which segments you request. Requests that don't specify a broadcaster ID share a single limit per extension client ID. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference.md#jwt-schema)). The `role` field must be set to *external*. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#get-extension-configuration-segment */
+/** Get Extension Configuration Segment Gets one or more configuration segments that your extension stored in the [Extension Configuration Service](https://dev.twitch.tv/docs/extensions/building/configuration.md#extension-configuration-service). **Rate Limits**: You may make a maximum of 20 requests per minute per combination of extension client ID and broadcaster ID, regardless of which segments you request. Requests that don't specify a broadcaster ID share a single limit per extension client ID. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/backend.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference-jwt.md#jwt-schema)). The `role` field must be set to *external*. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#get-extension-configuration-segment */
 export const getExtensionConfigurationSegment: API.OperationMethod<
   GetExtensionConfigurationSegmentRequest,
   GetExtensionConfigurationSegmentResponse,
@@ -548,7 +548,7 @@ export const getExtensionConfigurationSegment: API.OperationMethod<
 }));
 
 export type GetExtensionLiveChannelsError = TwitchOpError;
-/** Get Extension Live Channels Gets a list of broadcasters that are streaming live and have installed or activated the extension. It may take a few minutes for the list to include or remove broadcasters that have recently gone live or stopped broadcasting. If the extension requires configuration through the configuration service, the list includes only broadcasters whose broadcaster and developer configuration segments have the required versions. Authorization: Requires one of the following: - A [user access token](https://dev.twitch.tv/docs/authentication.md#user-access-tokens). - An [app access token](https://dev.twitch.tv/docs/authentication.md#app-access-tokens). Reference: https://dev.twitch.tv/docs/api/reference/extensions/#get-extension-live-channels */
+/** Get Extension Live Channels Gets a list of broadcasters that are streaming live and have activated the released version of the extension. Broadcasters that installed the extension but haven't activated it aren't included. It may take a few minutes for the list to include or remove broadcasters that have recently gone live or stopped broadcasting. If the extension requires configuration through the configuration service, the list includes only broadcasters whose broadcaster and developer configuration segments have the required versions. If the extension uses a custom required configuration (see [Set Extension Required Configuration](#set-extension-required-configuration)), the list includes only broadcasters whose required configuration string matches. Authorization: Requires one of the following: - A [user access token](https://dev.twitch.tv/docs/authentication.md#user-access-tokens). - An [app access token](https://dev.twitch.tv/docs/authentication.md#app-access-tokens). Reference: https://dev.twitch.tv/docs/api/reference/extensions/#get-extension-live-channels */
 export const getExtensionLiveChannels: API.PaginatedOperationMethod<
   GetExtensionLiveChannelsRequest,
   GetExtensionLiveChannelsResponse,
@@ -577,7 +577,7 @@ export const getExtensionLiveChannels: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetExtensionsError = TwitchOpError;
-/** Get Extensions Gets information about an extension. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference.md#jwt-schema)), and the `role` field must be set to *external*. To get a version that isn't released, the user in `user_id` must own the extension or be on the version's testing allowlist. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#get-extensions */
+/** Get Extensions Gets information about your extension: its released version, or the version you specify. Call this endpoint from your Extension Backend Service (EBS). Versions that aren't released are returned only to the extension's owner and, for most states, to users on the version's Testing Account Allowlist. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/backend.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference-jwt.md#jwt-schema)), and the `role` field must be set to *external*. The JWT must be signed with the secret of the extension in the Client-Id header. To get a version that isn't released, the user in `user_id` must own the extension or be on the version's Testing Account Allowlist. The Testing Account Allowlist doesn't apply to Deprecated versions. Rejected versions can't be retrieved, and Deleted versions are returned only to the extension's owner. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#get-extensions */
 export const getExtensions: API.OperationMethod<
   GetExtensionsRequest,
   GetExtensionsResponse,
@@ -595,7 +595,7 @@ export const getExtensions: API.OperationMethod<
 }));
 
 export type GetExtensionSecretsError = TwitchOpError;
-/** Get Extension Secrets Gets an extension's list of shared secrets. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference.md#jwt-schema)). Set the `role` field to *external* and the `user_id` field to the ID of the user that owns the extension. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#get-extension-secrets */
+/** Get Extension Secrets Gets the extension's current shared secrets. Expired secrets aren't included. While a secret rotation is in progress, the list contains more than one secret, ordered from oldest to newest. Sign JWTs with the active secret that has the latest expiration. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/backend.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference-jwt.md#jwt-schema)). Set the `role` field to *external* and the `user_id` field to the ID of the user that owns the extension. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#get-extension-secrets */
 export const getExtensionSecrets: API.OperationMethod<
   GetExtensionSecretsRequest,
   GetExtensionSecretsResponse,
@@ -631,7 +631,7 @@ export const getReleasedExtensions: API.OperationMethod<
 }));
 
 export type SendExtensionChatMessageError = TwitchOpError;
-/** Send Extension Chat Message Sends a message to the specified broadcaster's chat room. The extension's name is used as the username for the message in the chat room. To send a chat message, your extension must enable **Chat Capabilities** (under your extension's **Capabilities** tab). **Rate Limits**: You may send a maximum of 12 messages per minute per combination of broadcaster ID, extension ID, and extension version. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference.md#jwt-schema)). The `role` field must be set to *external* or *broadcaster*, and the `user_id` field must contain the ID of the user that owns the extension or the ID in *broadcaster_id*. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#send-extension-chat-message */
+/** Send Extension Chat Message Sends a message to the specified broadcaster's chat room. The extension's name is used as the username for the message in the chat room. To send a chat message, your extension must enable **Chat Capabilities** (under your extension's **Capabilities** tab). The extension must also be activated on the broadcaster's channel, not just installed, and the broadcaster must not have turned off chat for the extension. **Rate Limits**: You may send a maximum of 12 messages per minute per combination of broadcaster ID, extension ID, and extension version. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT). This can be a JWT created by your Extension Backend Service (EBS), or the broadcaster's JWT that the [onAuthorized](https://dev.twitch.tv/docs/extensions/reference-js-sdk.md#onauthorized) callback receives. For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/backend.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference-jwt.md#jwt-schema)). The `role` field must be set to *external* or *broadcaster*, and the `user_id` field must contain the ID of the user that owns the extension or the ID in *broadcaster_id*. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#send-extension-chat-message */
 export const sendExtensionChatMessage: API.OperationMethod<
   SendExtensionChatMessageRequest,
   SendExtensionChatMessageResponse,
@@ -649,7 +649,7 @@ export const sendExtensionChatMessage: API.OperationMethod<
 }));
 
 export type SendExtensionPubsubMessageError = TwitchOpError;
-/** Send Extension PubSub Message Sends a message to one or more viewers. You can send messages to a specific channel or to all channels where your extension is active. This endpoint uses the same mechanism as the [send](https://dev.twitch.tv/docs/extensions/reference.md#send) JavaScript helper function used to send messages. **Rate Limits**: You may send a maximum of 100 messages per minute per combination of extension client ID and broadcaster ID. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). The signed JWT must include the `role`, `exp`, `channel_id`, and `pubsub_perms` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference.md#jwt-schema)). Your EBS should set the `role` field to *external*. To send the message to a specific channel, set the `channel_id` field in the JWT to the channel's ID and set the `pubsub_perms.send` array to *broadcast*. ~~~json { "exp": 1503343947, "user_id": "27419011", "role": "external", "channel_id": "27419011", "pubsub_perms": { "send":[ "broadcast" ] } } ~~~ To send the message to all channels on which your extension is active, set the `channel_id` field to *all* and set the `pubsub_perms.send` array to *global*. ~~~json { "exp": 1503343947, "user_id": "27419011", "role": "external", "channel_id": "all", "pubsub_perms": { "send":[ "global" ] } } ~~~ Reference: https://dev.twitch.tv/docs/api/reference/extensions/#send-extension-pubsub-message */
+/** Send Extension PubSub Message Sends a message to one or more viewers. You can send messages to a specific channel or to all channels where your extension is active. Your extension's front end receives these messages by calling the [listen](https://dev.twitch.tv/docs/extensions/reference-js-sdk.md#listen) JavaScript helper function. **Rate Limits**: You may send a maximum of 100 messages per minute per combination of extension client ID and broadcaster ID. Messages sent to all channels (*is_global_broadcast* set to **true**) share a single limit per Extension Client ID. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/backend.md#signing-the-jwt). The signed JWT must include the `role`, `exp`, `channel_id`, and `pubsub_perms` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference-jwt.md#jwt-schema)). Your EBS should set the `role` field to *external*. The `pubsub_perms.send` array must allow every target in the *target* field. List each target, use *whisper-** to allow any whisper target, or use *** to allow every target. To send the message to a specific channel, set the `channel_id` field in the JWT to the channel's ID and set the `pubsub_perms.send` array to *broadcast*. ```json { "exp": 1503343947, "user_id": "27419011", "role": "external", "channel_id": "27419011", "pubsub_perms": { "send": [ "broadcast" ] } } ``` To send the message to all channels on which your extension is active, set the `channel_id` field to *all* and set the `pubsub_perms.send` array to *global*. ```json { "exp": 1503343947, "user_id": "27419011", "role": "external", "channel_id": "all", "pubsub_perms": { "send": [ "global" ] } } ``` Reference: https://dev.twitch.tv/docs/api/reference/extensions/#send-extension-pubsub-message */
 export const sendExtensionPubsubMessage: API.OperationMethod<
   SendExtensionPubsubMessageRequest,
   SendExtensionPubsubMessageResponse,
@@ -667,7 +667,7 @@ export const sendExtensionPubsubMessage: API.OperationMethod<
 }));
 
 export type SetExtensionConfigurationSegmentError = TwitchOpError;
-/** Set Extension Configuration Segment Updates an Extension configuration segment. The segment is limited to 5 KB. Extensions that are active on a channel do not receive the updated configuration. **Rate Limits**: You may update the configuration a maximum of 20 times per minute. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference.md#jwt-schema)). Set the `role` field to *external* and the `user_id` field to the ID of the user that owns the extension. To update the broadcaster segment, you may instead set `user_id` to the ID in _broadcaster_id_. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#set-extension-configuration-segment */
+/** Set Extension Configuration Segment Updates an Extension configuration segment. The segment is limited to 5 KB. Extensions that are active on a channel do not receive the updated configuration. Each request replaces the whole segment, including its version. **Rate Limits**: You may update the configuration a maximum of 20 times per minute per combination of extension client ID and broadcaster ID. Requests that don't specify a broadcaster ID share a single limit per extension client ID. Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/backend.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference-jwt.md#jwt-schema)). Set the `role` field to *external* and the `user_id` field to the ID of the user that owns the extension. To update the broadcaster segment, you may instead set `user_id` to the ID in _broadcaster_id_. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#set-extension-configuration-segment */
 export const setExtensionConfigurationSegment: API.OperationMethod<
   SetExtensionConfigurationSegmentRequest,
   SetExtensionConfigurationSegmentResponse,
@@ -685,7 +685,7 @@ export const setExtensionConfigurationSegment: API.OperationMethod<
 }));
 
 export type SetExtensionRequiredConfigurationError = TwitchOpError;
-/** Set Extension Required Configuration Updates the extension's _required_configuration_ string. Use this endpoint if your extension requires the broadcaster to configure the extension before activating it (to require configuration, you must select **Custom/My Own Service** in Extension [Capabilities](https://dev.twitch.tv/docs/extensions/life-cycle.md#capabilities)). For more information, see [Required Configurations](https://dev.twitch.tv/docs/extensions/building.md#required-configurations) and [Setting Required Configuration](https://dev.twitch.tv/docs/extensions/building.md#setting-required-configuration-with-the-configuration-service-optional). Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an EBS. For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference.md#jwt-schema)). Set the `role` field to *external* and the `user_id` field to the ID of the user that owns the extension. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#set-extension-required-configuration */
+/** Set Extension Required Configuration Updates the extension's _required_configuration_ string. Use this endpoint if your extension requires the broadcaster to configure the extension before activating it (to require configuration, you must select **Custom/My Own Service** in Extension [Capabilities](https://dev.twitch.tv/docs/extensions/managing/managing-versions.md#capabilities)). The string you set must exactly match the **Required Per Channel Configuration** string on the **Capabilities** tab for this extension version. Until it does, the broadcaster can't activate the extension. For more information, see [Required Configurations](https://dev.twitch.tv/docs/extensions/building/configuration.md#custommy-own-service). Authorization: Requires one of the following: - A [signed JSON Web Token (JWT)](https://dev.twitch.tv/docs/extensions/building.md#signing-the-jwt). Requires a signed JSON Web Token (JWT) created by an EBS. For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/backend.md#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference-jwt.md#jwt-schema)). Set the `role` field to *external* and the `user_id` field to the ID of the user that owns the extension. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#set-extension-required-configuration */
 export const setExtensionRequiredConfiguration: API.OperationMethod<
   SetExtensionRequiredConfigurationRequest,
   SetExtensionRequiredConfigurationResponse,
@@ -703,7 +703,7 @@ export const setExtensionRequiredConfiguration: API.OperationMethod<
 }));
 
 export type UpdateExtensionBitsProductError = TwitchOpError;
-/** Update Extension Bits Product Adds or updates a Bits product that the extension created. If the SKU doesn't exist, the product is added. You may update all fields except the *sku* field. Authorization: Requires one of the following: - An [app access token](https://dev.twitch.tv/docs/authentication.md#app-access-tokens). The client ID in the app access token must match the extension's client ID. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#update-extension-bits-product */
+/** Update Extension Bits Product Adds or updates a Bits product that the extension created. If the SKU doesn't exist, the product is added. You may update all fields except the *sku* field. Each request replaces the whole product, so include every field each time you update a product. Default behaviors during this reset: *in_development* and *is_broadcast* are set to **false**, and *expiration* is removed, which makes an expired/deprecated product available again. Authorization: Requires one of the following: - An [app access token](https://dev.twitch.tv/docs/authentication.md#app-access-tokens). The client ID in the app access token must match the extension's client ID. Reference: https://dev.twitch.tv/docs/api/reference/extensions/#update-extension-bits-product */
 export const updateExtensionBitsProduct: API.OperationMethod<
   UpdateExtensionBitsProductRequest,
   UpdateExtensionBitsProductResponse,
