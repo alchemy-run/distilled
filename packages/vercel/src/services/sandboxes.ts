@@ -1358,6 +1358,7 @@ export type CreateSandboxesV2RequestNetworkPolicy =
   | CreateSandboxesV2RequestNetworkPolicyCase1;
 /** The runtime environment for the sandbox. Determines the pre-installed language runtimes and tools available. */
 export type CreateSandboxesV2RequestRuntime = "node22" | "node24" | "node26" | "python3.13";
+/** The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta. */
 export type CreateSandboxesV2RequestArchitecture = "amd64" | "arm64";
 /** Resources to define the VM */
 export type CreateSandboxesV2RequestResources = CreateSandboxesByNameForkV2RequestResources;
@@ -1488,6 +1489,7 @@ export interface CreateSandboxesV2Request {
   networkPolicy?: CreateSandboxesV2RequestNetworkPolicy | undefined;
   /** The runtime environment for the sandbox. Determines the pre-installed language runtimes and tools available. */
   runtime?: CreateSandboxesV2RequestRuntime | (string & {}) | undefined;
+  /** The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta. */
   architecture?: CreateSandboxesV2RequestArchitecture | (string & {}) | undefined;
   /** Resources to define the VM */
   resources?: CreateSandboxesByNameForkV2RequestResources | undefined;
@@ -1724,6 +1726,7 @@ export interface CreateSandboxesV3RequestNetworkPolicyCase1 {
 export type CreateSandboxesV3RequestNetworkPolicy =
   | CreateSandboxesV3RequestNetworkPolicyCase0
   | CreateSandboxesV3RequestNetworkPolicyCase1;
+/** The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta. */
 export type CreateSandboxesV3RequestArchitecture = "amd64" | "arm64";
 /** Resources to define the VM */
 export type CreateSandboxesV3RequestResources = CreateSandboxesByNameForkV2RequestResources;
@@ -1824,6 +1827,7 @@ export interface CreateSandboxesV3Request {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   networkPolicy?: CreateSandboxesV3RequestNetworkPolicy | undefined;
+  /** The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta. */
   architecture?: CreateSandboxesV3RequestArchitecture | (string & {}) | undefined;
   /** Resources to define the VM */
   resources?: CreateSandboxesByNameForkV2RequestResources | undefined;
@@ -2060,6 +2064,7 @@ export interface CreateSandboxesV4RequestNetworkPolicyCase1 {
 export type CreateSandboxesV4RequestNetworkPolicy =
   | CreateSandboxesV4RequestNetworkPolicyCase0
   | CreateSandboxesV4RequestNetworkPolicyCase1;
+/** The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta. */
 export type CreateSandboxesV4RequestArchitecture = "amd64" | "arm64";
 /** Resources to define the VM */
 export type CreateSandboxesV4RequestResources = CreateSandboxesByNameForkV2RequestResources;
@@ -2163,6 +2168,7 @@ export interface CreateSandboxesV4Request {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   networkPolicy?: CreateSandboxesV4RequestNetworkPolicy | undefined;
+  /** The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta. */
   architecture?: CreateSandboxesV4RequestArchitecture | (string & {}) | undefined;
   /** Resources to define the VM */
   resources?: CreateSandboxesByNameForkV2RequestResources | undefined;
@@ -3305,7 +3311,7 @@ export type DeleteSandboxError =
   | NotFound
   | UnprocessableEntity
   | VercelOpError;
-/** Delete a sandbox Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale. */
+/** Delete a sandbox Deletes a sandbox by name and stops its running session. The response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale. */
 export const deleteSandbox: API.OperationMethod<
   DeleteSandboxRequest,
   DeleteSandboxResponse,
