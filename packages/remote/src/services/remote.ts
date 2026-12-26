@@ -1673,7 +1673,11 @@ export type ResponseTimeoffType =
   | "business_trip_eu"
   | "business_trip_non_eu"
   | "training"
-  | "sustainable_employability";
+  | "sustainable_employability"
+  | "neonatal_care_leave"
+  | "parental_bereavement_leave"
+  | "shared_parental_leave"
+  | "bereaved_partners_paternity_leave";
 /** The leave policy associated with a time off request. Policies define the rules and entitlements for specific types of leave. */
 export interface LeavePolicy {
   /** The unique identifier (slug) of the specific policy variant. */
@@ -3838,14 +3842,14 @@ export type WebhookTriggerBillingParamsDocumentType =
   | "prefunding_credit_note"
   | "reconciliation_credit_note"
   | "credit_note"
-  | "payroll_service_invoice"
   | "eor_reserve_invoice"
-  | "eor_reserve_credit_note"
   | "contractor_management_invoice"
   | "remote_plan_invoice"
-  | "peo_payroll_invoice"
+  | "payroll_service_invoice"
   | "cor_service_invoice"
-  | "peo_service_invoice";
+  | "eor_reserve_credit_note"
+  | "peo_service_invoice"
+  | "peo_payroll_invoice";
 export type WebhookTriggerBillingParamsEventType = "billing_document.issued";
 export interface WebhookTriggerBillingParams {
   document_type: WebhookTriggerBillingParamsDocumentType | (string & {});
@@ -4717,20 +4721,20 @@ export interface GetBillingDocumentPdfRequest {
 export interface GetBillingDocumentPdfResponse {}
 export type GetBillingDocumentsRequestType =
   | "credit_note"
-  | "supplemental_service_credit_note"
-  | "prefunding_credit_note"
-  | "payroll_service_invoice"
-  | "supplemental_service_invoice"
-  | "reconciliation_credit_note"
+  | "reconciliation_invoice"
   | "eor_reserve_invoice"
   | "prefunding_invoice"
-  | "eor_reserve_credit_note"
+  | "prefunding_credit_note"
+  | "reconciliation_credit_note"
   | "contractor_management_invoice"
   | "remote_plan_invoice"
-  | "peo_payroll_invoice"
-  | "reconciliation_invoice"
+  | "supplemental_service_invoice"
+  | "payroll_service_invoice"
   | "cor_service_invoice"
-  | "peo_service_invoice";
+  | "supplemental_service_credit_note"
+  | "eor_reserve_credit_note"
+  | "peo_service_invoice"
+  | "peo_payroll_invoice";
 export interface GetBillingDocumentsRequest {
   /** The month for the billing documents (in ISO-8601 format) */
   period?: string | undefined;
@@ -4743,20 +4747,20 @@ export interface GetBillingDocumentsRequest {
 }
 export type BillingDocumentsResponseDataBillingDocumentsItemBillingDocumentType =
   | "credit_note"
-  | "supplemental_service_credit_note"
-  | "prefunding_credit_note"
-  | "payroll_service_invoice"
-  | "supplemental_service_invoice"
-  | "reconciliation_credit_note"
+  | "reconciliation_invoice"
   | "eor_reserve_invoice"
   | "prefunding_invoice"
-  | "eor_reserve_credit_note"
+  | "prefunding_credit_note"
+  | "reconciliation_credit_note"
   | "contractor_management_invoice"
   | "remote_plan_invoice"
-  | "peo_payroll_invoice"
-  | "reconciliation_invoice"
+  | "supplemental_service_invoice"
+  | "payroll_service_invoice"
   | "cor_service_invoice"
-  | "peo_service_invoice";
+  | "supplemental_service_credit_note"
+  | "eor_reserve_credit_note"
+  | "peo_service_invoice"
+  | "peo_payroll_invoice";
 export interface BillingDocumentsResponseDataBillingDocumentsItem {
   /** The entity issuing the billing document. Null if not applicable. */
   bill_from?: string | null | undefined;
@@ -4923,17 +4927,17 @@ export interface AccountsAccount {
 export type AccountsAssignedRolesItemDataScope =
   | "all"
   | "employment_entities"
-  | "external"
-  | "internal"
-  | "rps"
   | "secondary_reports"
   | "direct_reports"
-  | "employment_countries"
   | "direct_and_indirect_reports"
+  | "employment_countries"
   | "employment_departments"
   | "employment_company_structure_nodes"
   | "onboarding_reports"
-  | "assigned_billing_legal_entities";
+  | "assigned_billing_legal_entities"
+  | "external"
+  | "internal"
+  | "rps";
 export type AccountsAssignedRolesItemType = "default" | "custom" | "template" | "owner";
 export interface AccountsAssignedRolesItem {
   data_scope?: AccountsAssignedRolesItemDataScope | undefined;
@@ -4996,7 +5000,7 @@ export type BulkEmploymentImportJobReuploadModesItem =
   | "merge_or_add"
   | "merge_only"
   | "append";
-/** How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag is off only `replace` is listed. */
+/** How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag, or the uploader's own `reupload_modes_feature_flag`, is off only `replace` is listed. */
 export type BulkEmploymentImportJobReuploadModesList =
   Array<BulkEmploymentImportJobReuploadModesItem>;
 export type BulkEmploymentImportJobErrorsList = Array<string>;
@@ -5114,7 +5118,7 @@ export interface BulkEmploymentImportJob {
   file_order?: BulkEmploymentImportJobFileOrderList | null | undefined;
   /** Someone registered in Remote using a unique email address. */
   inserted_by: BulkEmploymentImportJobInsertedBy;
-  /** How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag is off only `replace` is listed. */
+  /** How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag, or the uploader's own `reupload_modes_feature_flag`, is off only `replace` is listed. */
   reupload_modes?: BulkEmploymentImportJobReuploadModesList | undefined;
   errors?: BulkEmploymentImportJobErrorsList | undefined;
   /** File types this uploader accepts as an upload, as lowercase extensions without the dot (for example, csv, xlsx). Only an uploader that sets its own list refuses any other type, with a 422 that names these; an uploader without one publishes the default list and refuses nothing by type. */
@@ -5343,8 +5347,8 @@ export interface ImportJobRowMetadata {
 }
 export type ImportJobRowRowErrorDetailsAmbiguousItemCreatedByRolesItemUserType =
   | "contractor"
-  | "admin"
   | "employer"
+  | "admin"
   | "employee"
   | "freelancer";
 export interface ImportJobRowRowErrorDetailsAmbiguousItemCreatedByRolesItem {
@@ -7011,6 +7015,10 @@ export type LeavePolicyDetailsLeavePolicyVariantId =
   | "business_trip_non_eu"
   | "training"
   | "sustainable_employability"
+  | "neonatal_care_leave"
+  | "parental_bereavement_leave"
+  | "shared_parental_leave"
+  | "bereaved_partners_paternity_leave"
   | (string & {});
 /** Leave Policy Details */
 export interface LeavePolicyDetails {
@@ -7146,6 +7154,10 @@ export type EmployeeLeavePolicyLeavePolicyVariantId =
   | "business_trip_non_eu"
   | "training"
   | "sustainable_employability"
+  | "neonatal_care_leave"
+  | "parental_bereavement_leave"
+  | "shared_parental_leave"
+  | "bereaved_partners_paternity_leave"
   | (string & {});
 export type EmployeeLeavePolicyUnit = "days" | "hours" | "unlimited";
 /** Leave Policy abstraction representation for the employee */
@@ -11966,8 +11978,8 @@ export type ResourceErrorResponseMessageCode =
   | "resource_not_found"
   | "resource_restricted"
   | "resource_invalid_state"
-  | "parameter_value_unknown"
   | "request_body_empty"
+  | "parameter_value_unknown"
   | "request_internal_server_error"
   | "parameter_one_of_required_missing"
   | "parameter_too_many"
