@@ -438,6 +438,8 @@ export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6Opti
   appliesTo: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesTo;
   discount: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDiscount;
   duration: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDuration;
+  /** Optional name for the discount recorded in Orb subscription discount metadata and payment-time credit grant attribution */
+  name?: string | undefined;
 }
 /** Discounts for the initial purchase and recurring billing. Requires subscription_price_write. */
 export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsList =
