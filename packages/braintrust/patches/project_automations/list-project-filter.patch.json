@@ -1,0 +1,17 @@
+{
+  "description": "Filter `GET /v1/span_iframe`, `GET /v1/mcp_server` and `GET /v1/project_automation` by project. The spec declares no `project_id` query parameter on these three lists, though their objects belong to a project and the sibling lists (`/v1/project_score`, `/v1/project_tag`, `/v1/function`, ...) declare one. Observed live 2026-12-19 against api.braintrust.dev with two throwaway projects `distilled-p3-pf-1797659523-p1` and `-p2`, each holding one span iframe, MCP server and automation: for each of the three lists, the call without a filter returned both objects (`-if1`, `-if2`; `-mcp1`, `-mcp2`; `-auto1`, `-auto2`), `?project_id=<p1>` returned only the p1 object, `?project_id=<p2>` only the p2 object, and `?project_id=00000000-0000-0000-0000-000000000000` returned `{\"objects\":[]}`. An undeclared key is not silently dropped on these routes (`?bogus_x=1` answers 400 `Error: Extraneous key \"bogus_x\" at path []`), so the filter is read, not ignored. The official Rust client sends it on the automation list: braintrustdata/braintrust-sdk-rust `crates/braintrust-api-client/src/backend/extensions.rs` (33d53d9) L700-708 `project_automations` builds `/v1/project_automation?project_id=<id>`. The other lists do not take it and get no member: `GET /v1/dataset_snapshot` (whose snapshots belong to a dataset in a project), `/v1/project`, `/v1/role`, `/v1/group`, `/v1/project_group`, `/v1/acl`, `/v1/acl/list_org`, `/v1/user`, `/v1/view`, `/v1/organization`, `/v1/organization/api_keys`, `/v1/api_key`, `/v1/service_token`, `/v1/ai_secret`, `/v1/env_var`, `/v1/column` and `/environment` all answer 400 `Extraneous key \"project_id\" at path []` to `?project_id=<p1>`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.project_automations#GetProjectAutomationRequest/members/project_id",
+      "before": "org_name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "project_id",
+          "smithy.api#documentation": "Project id"
+        }
+      }
+    }
+  ]
+}

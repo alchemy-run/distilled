@@ -47,163 +47,165 @@ export class BadRequest
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface ProxyAutoRequest {
+export interface CreateProxyAutoRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
-  /** Name of the configured AI provider endpoint to use. */
+  /** Use only the AI secret with this name (`x-bt-endpoint-name`). Without it the proxy may try every secret configured for the model's provider. */
   endpoint_name?: string | undefined;
 }
-export type ProxyAutoResponse = unknown;
-export interface ProxyChatCompletionsRequest {
+export type CreateProxyAutoResponse = unknown;
+export interface CreateProxyByPathRequest {
+  /** The path to proxy */
+  path_: string;
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
-  /** Name of the configured AI provider endpoint to use. */
+  /** Use only the AI secret with this name (`x-bt-endpoint-name`). Without it the proxy may try every secret configured for the model's provider. */
   endpoint_name?: string | undefined;
 }
-export type ProxyChatCompletionsResponse = unknown;
-export interface ProxyCompletionsRequest {
+export type CreateProxyByPathResponse = unknown;
+export interface CreateProxyChatCompletionRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
-  /** Name of the configured AI provider endpoint to use. */
+  /** Use only the AI secret with this name (`x-bt-endpoint-name`). Without it the proxy may try every secret configured for the model's provider. */
   endpoint_name?: string | undefined;
 }
-export type ProxyCompletionsResponse = unknown;
+export type CreateProxyChatCompletionResponse = unknown;
+export interface CreateProxyCompletionRequest {
+  /** JSON request payload forwarded to the Braintrust AI Proxy */
+  body?: unknown | undefined;
+  /** Name of the configured AI provider endpoint to use (`x-bt-endpoint-name`). The hosted API ignores it on this route (observed 2026-12-19). */
+  endpoint_name?: string | undefined;
+}
+export type CreateProxyCompletionResponse = unknown;
 /** If present, proxy will log requests to the given Braintrust project name. */
-export interface ProxyCredentialsRequestLogging {
+export interface CreateProxyCredentialsRequestLogging {
   project_name: string;
   compress_audio?: boolean | undefined;
 }
-export interface ProxyCredentialsRequest {
+export interface CreateProxyCredentialsRequest {
   /** Granted model name. Null/undefined to grant usage of all models. */
   model?: string | null | undefined;
   /** TTL of the temporary credential. 10 minutes by default. */
   ttl_seconds?: number | undefined;
   /** If present, proxy will log requests to the given Braintrust project name. */
-  logging?: ProxyCredentialsRequestLogging | null | undefined;
+  logging?: CreateProxyCredentialsRequestLogging | null | undefined;
 }
-export interface ProxyCredentialsResponse {
+export interface CreateProxyCredentialsResponse {
   key: Redacted.Redacted<string>;
 }
-export interface ProxyEmbeddingsRequest {
+export interface CreateProxyEmbeddingRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
-  /** Name of the configured AI provider endpoint to use. */
+  /** Name of the configured AI provider endpoint to use (`x-bt-endpoint-name`). The hosted API ignores it on this route (observed 2026-12-19). */
   endpoint_name?: string | undefined;
 }
-export type ProxyEmbeddingsResponse = unknown;
-export interface ProxyPathRequest {
-  /** The path to proxy */
-  path_: string;
-  /** JSON request payload forwarded to the Braintrust AI Proxy */
-  body?: unknown | undefined;
-}
-export type ProxyPathResponse = unknown;
-export type ProxyAutoError = BraintrustOpError;
+export type CreateProxyEmbeddingResponse = unknown;
+export type CreateProxyAutoError = BraintrustOpError;
 /** Proxy a model to chat/completions or completions automatically Proxy a request to either chat/completions or completions automatically based on the model. Will cache if temperature=0 or seed is set. */
-export const proxyAuto: API.OperationMethod<
-  ProxyAutoRequest,
-  ProxyAutoResponse,
-  ProxyAutoError,
+export const createProxyAuto: API.OperationMethod<
+  CreateProxyAutoRequest,
+  CreateProxyAutoResponse,
+  CreateProxyAutoError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ProxyAutoRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ProxyAutoResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateProxyAutoRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<CreateProxyAutoResponse>,
   errors: [],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ProxyAuto",
+  span: "CreateProxyAuto",
 }));
 
-export type ProxyChatCompletionsError = BraintrustOpError;
+export type CreateProxyByPathError = BraintrustOpError;
+/** Proxy any OpenAI request (fallback) Any requests which do not match the above paths will be proxied directly to the OpenAI API. */
+export const createProxyByPath: API.OperationMethod<
+  CreateProxyByPathRequest,
+  CreateProxyByPathResponse,
+  CreateProxyByPathError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c2, 0) as any as S.Schema<CreateProxyByPathRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<CreateProxyByPathResponse>,
+  errors: [],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateProxyByPath",
+}));
+
+export type CreateProxyChatCompletionError = BraintrustOpError;
 /** Proxy chat/completions Proxy a chat/completions request to the specified model, converting its format as needed. Will cache if temperature=0 or seed is set. */
-export const proxyChatCompletions: API.OperationMethod<
-  ProxyChatCompletionsRequest,
-  ProxyChatCompletionsResponse,
-  ProxyChatCompletionsError,
+export const createProxyChatCompletion: API.OperationMethod<
+  CreateProxyChatCompletionRequest,
+  CreateProxyChatCompletionResponse,
+  CreateProxyChatCompletionError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<ProxyChatCompletionsRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ProxyChatCompletionsResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<CreateProxyChatCompletionRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<CreateProxyChatCompletionResponse>,
   errors: [],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ProxyChatCompletions",
+  span: "CreateProxyChatCompletion",
 }));
 
-export type ProxyCompletionsError = BraintrustOpError;
+export type CreateProxyCompletionError = BraintrustOpError;
 /** Proxy completions Proxy a completions request to the specified model, converting its format as needed. Will cache if temperature=0 or seed is set. */
-export const proxyCompletions: API.OperationMethod<
-  ProxyCompletionsRequest,
-  ProxyCompletionsResponse,
-  ProxyCompletionsError,
+export const createProxyCompletion: API.OperationMethod<
+  CreateProxyCompletionRequest,
+  CreateProxyCompletionResponse,
+  CreateProxyCompletionError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<ProxyCompletionsRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ProxyCompletionsResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<CreateProxyCompletionRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<CreateProxyCompletionResponse>,
   errors: [],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ProxyCompletions",
+  span: "CreateProxyCompletion",
 }));
 
-export type ProxyCredentialsError = BadRequest | BraintrustOpError;
+export type CreateProxyCredentialsError = BadRequest | BraintrustOpError;
 /** Create temporary credential Create a temporary credential which can access the proxy for a limited time. The temporary credential will be allowed to make requests on behalf of the Braintrust API key (or model provider API key) provided in the `Authorization` header. See [docs](/docs/deploy/ai-proxy#create-temporary-credentials) for code examples. */
-export const proxyCredentials: API.OperationMethod<
-  ProxyCredentialsRequest,
-  ProxyCredentialsResponse,
-  ProxyCredentialsError,
+export const createProxyCredentials: API.OperationMethod<
+  CreateProxyCredentialsRequest,
+  CreateProxyCredentialsResponse,
+  CreateProxyCredentialsError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c4, 1) as any as S.Schema<ProxyCredentialsRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<ProxyCredentialsResponse>,
+  input: __S(21, __c5, 1) as any as S.Schema<CreateProxyCredentialsRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<CreateProxyCredentialsResponse>,
   errors: [BadRequest],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ProxyCredentials",
+  span: "CreateProxyCredentials",
 }));
 
-export type ProxyEmbeddingsError = BraintrustOpError;
+export type CreateProxyEmbeddingError = BraintrustOpError;
 /** Proxy embeddings Proxy an embeddings request to the specified model, converting its format as needed. Will cache automatically. */
-export const proxyEmbeddings: API.OperationMethod<
-  ProxyEmbeddingsRequest,
-  ProxyEmbeddingsResponse,
-  ProxyEmbeddingsError,
+export const createProxyEmbedding: API.OperationMethod<
+  CreateProxyEmbeddingRequest,
+  CreateProxyEmbeddingResponse,
+  CreateProxyEmbeddingError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<ProxyEmbeddingsRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ProxyEmbeddingsResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<CreateProxyEmbeddingRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<CreateProxyEmbeddingResponse>,
   errors: [],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ProxyEmbeddings",
-}));
-
-export type ProxyPathError = BraintrustOpError;
-/** Proxy any OpenAI request (fallback) Any requests which do not match the above paths will be proxied directly to the OpenAI API. */
-export const proxyPath: API.OperationMethod<
-  ProxyPathRequest,
-  ProxyPathResponse,
-  ProxyPathError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ProxyPathRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ProxyPathResponse>,
-  errors: [],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ProxyPath",
+  span: "CreateProxyEmbedding",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -215,14 +217,14 @@ function __c0(j: number): any {
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
           endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/auto", code: 200 })),
-      ).annotate({ identifier: "ProxyAutoRequest" });
+      ).annotate({ identifier: "CreateProxyAutoRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "ProxyAutoResponse",
+        identifier: "CreateProxyAutoResponse",
       });
   }
 }
@@ -231,10 +233,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          path_: S.String.pipe(T.Label()),
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
           endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/chat/completions", code: 200 })),
-      ).annotate({ identifier: "ProxyChatCompletionsRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/{path_+}", code: 200 })),
+      ).annotate({ identifier: "CreateProxyByPathRequest" });
   }
 }
 function __c3(j: number): any {
@@ -244,8 +247,8 @@ function __c3(j: number): any {
         S.Struct({
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
           endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/completions", code: 200 })),
-      ).annotate({ identifier: "ProxyCompletionsRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/chat/completions", code: 200 })),
+      ).annotate({ identifier: "CreateProxyChatCompletionRequest" });
   }
 }
 function __c4(j: number): any {
@@ -253,24 +256,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project_name: S.String,
-          compress_audio: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ProxyCredentialsRequestLogging" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          model: S.optional(S.NullOr(S.String)),
-          ttl_seconds: S.optional(S.Number),
-          logging: S.optional(S.NullOr(__S(16, __c4, 0))),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/credentials", code: 200 })),
-      ).annotate({ identifier: "ProxyCredentialsRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "ProxyCredentialsResponse" });
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+          endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/completions", code: 200 })),
+      ).annotate({ identifier: "CreateProxyCompletionRequest" });
   }
 }
 function __c5(j: number): any {
@@ -278,10 +267,24 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-          endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/embeddings", code: 200 })),
-      ).annotate({ identifier: "ProxyEmbeddingsRequest" });
+          project_name: S.String,
+          compress_audio: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateProxyCredentialsRequestLogging" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.optional(S.NullOr(S.String)),
+          ttl_seconds: S.optional(S.Number),
+          logging: S.optional(S.NullOr(__S(20, __c5, 0))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/credentials", code: 200 })),
+      ).annotate({ identifier: "CreateProxyCredentialsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "CreateProxyCredentialsResponse" });
   }
 }
 function __c6(j: number): any {
@@ -289,10 +292,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          path_: S.String.pipe(T.Label()),
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/{path_+}", code: 200 })),
-      ).annotate({ identifier: "ProxyPathRequest" });
+          endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/embeddings", code: 200 })),
+      ).annotate({ identifier: "CreateProxyEmbeddingRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -63,10 +63,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface DeleteCustomColumnIdRequest {
-  /** CustomColumn id */
-  column_id: string;
-}
 /** The object type that the ACL applies to */
 export type AclObjectType =
   | "organization"
@@ -86,6 +82,25 @@ export type AclObjectType =
   | "ai_secret"
   | "org_ai_secret"
   | "org_account";
+export type CreateColumnRequestSubtypeCase1 = "";
+/** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
+export type CreateColumnRequestSubtype =
+  | AclObjectType
+  | (string & {})
+  | CreateColumnRequestSubtypeCase1
+  | (string & {});
+export interface CreateColumnRequest {
+  object_type: unknown;
+  /** The ID of the scoping object. Use the project ID for project logs, experiment spans, and the experiments list. Use the dataset ID for dataset rows */
+  object_id: string;
+  /** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
+  subtype: CreateColumnRequestSubtype;
+  variant?: unknown | undefined;
+  /** The name of the custom column */
+  name: string;
+  /** The expression used to extract the value for the custom column */
+  expr: string;
+}
 export type CustomColumnSubtypeCase1 = "";
 /** The object type that the ACL applies to */
 export type CustomColumnSubtype = AclObjectType | CustomColumnSubtypeCase1;
@@ -112,8 +127,12 @@ export interface CustomColumn {
   /** Date of custom columns creation */
   created?: string | null | undefined;
 }
+export interface DeleteColumnRequest {
+  /** CustomColumn id */
+  column_id: string;
+}
 /** The type of the object the custom column is scoped to, usually `project` */
-export type GetCustomColumnRequestObjectType =
+export type ListColumnsRequestObjectType =
   | "organization"
   | "project"
   | "experiment"
@@ -131,24 +150,47 @@ export type GetCustomColumnRequestObjectType =
   | "ai_secret"
   | "org_ai_secret"
   | "org_account";
-export type GetCustomColumnRequestSubtypeCase1 = "";
+export type ListColumnsRequestSubtypeCase1 = "";
 /** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
-export type GetCustomColumnRequestSubtype = AclObjectType | GetCustomColumnRequestSubtypeCase1;
-export interface GetCustomColumnRequest {
+export type ListColumnsRequestSubtype =
+  | AclObjectType
+  | (string & {})
+  | ListColumnsRequestSubtypeCase1
+  | (string & {});
+export interface ListColumnsRequest {
   /** The type of the object the custom column is scoped to, usually `project` */
-  object_type: GetCustomColumnRequestObjectType | (string & {});
+  object_type: ListColumnsRequestObjectType | (string & {});
   /** The ID of the scoping object. Use the project ID for project logs, experiment spans, and the experiments list. Use the dataset ID for dataset rows */
   object_id: string;
   /** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
-  subtype?: GetCustomColumnRequestSubtype | undefined;
+  subtype?: ListColumnsRequestSubtype | undefined;
   /** The table variant the custom column applies to. If omitted, defaults to the nonempty `subtype`, or otherwise to `object_type`. Set `experiment_list` explicitly to target the experiments list instead of experiment details. Use the same scope when creating and listing columns */
   variant?: unknown | undefined;
 }
-export type GetCustomColumnResponseObjectsList = Array<CustomColumn>;
-export interface GetCustomColumnResponse {
-  objects: GetCustomColumnResponseObjectsList;
+export type ListColumnsResponseObjectsList = Array<CustomColumn>;
+export interface ListColumnsResponse {
+  objects: ListColumnsResponseObjectsList;
 }
-export interface PatchCustomColumnIdRequest {
+export type ReplaceColumnRequestSubtypeCase1 = "";
+/** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
+export type ReplaceColumnRequestSubtype =
+  | AclObjectType
+  | (string & {})
+  | ReplaceColumnRequestSubtypeCase1
+  | (string & {});
+export interface ReplaceColumnRequest {
+  object_type: unknown;
+  /** The ID of the scoping object. Use the project ID for project logs, experiment spans, and the experiments list. Use the dataset ID for dataset rows */
+  object_id: string;
+  /** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
+  subtype: ReplaceColumnRequestSubtype;
+  variant?: unknown | undefined;
+  /** The name of the custom column */
+  name: string;
+  /** The expression used to extract the value for the custom column */
+  expr: string;
+}
+export interface UpdateColumnRequest {
   /** CustomColumn id */
   column_id: string;
   /** The name of the custom column */
@@ -156,124 +198,94 @@ export interface PatchCustomColumnIdRequest {
   /** The expression used to extract the value for the custom column */
   expr?: string | undefined;
 }
-export type PostCustomColumnRequestSubtypeCase1 = "";
-/** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
-export type PostCustomColumnRequestSubtype = AclObjectType | PostCustomColumnRequestSubtypeCase1;
-export interface PostCustomColumnRequest {
-  object_type: unknown;
-  /** The ID of the scoping object. Use the project ID for project logs, experiment spans, and the experiments list. Use the dataset ID for dataset rows */
-  object_id: string;
-  /** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
-  subtype: PostCustomColumnRequestSubtype;
-  variant?: unknown | undefined;
-  /** The name of the custom column */
-  name: string;
-  /** The expression used to extract the value for the custom column */
-  expr: string;
-}
-export type PutCustomColumnRequestSubtypeCase1 = "";
-/** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
-export type PutCustomColumnRequestSubtype = AclObjectType | PutCustomColumnRequestSubtypeCase1;
-export interface PutCustomColumnRequest {
-  object_type: unknown;
-  /** The ID of the scoping object. Use the project ID for project logs, experiment spans, and the experiments list. Use the dataset ID for dataset rows */
-  object_id: string;
-  /** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
-  subtype: PutCustomColumnRequestSubtype;
-  variant?: unknown | undefined;
-  /** The name of the custom column */
-  name: string;
-  /** The expression used to extract the value for the custom column */
-  expr: string;
-}
-export type DeleteCustomColumnIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Delete custom column Delete a custom column object by its id. Requires delete permission on the scoping object. */
-export const deleteCustomColumnId: API.OperationMethod<
-  DeleteCustomColumnIdRequest,
-  CustomColumn,
-  DeleteCustomColumnIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteCustomColumnIdRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CustomColumn>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteCustomColumnId",
-}));
-
-export type GetCustomColumnError = BadRequest | Forbidden | BraintrustOpError;
-/** List custom columns List the custom columns defined for a table. Requires read permission on the scoping object. Custom columns are scoped to a specific table by the combination of `object_type`, `object_id`, `subtype`, and `variant`. Use the same scope when creating and listing columns. Use these combinations to display columns in the corresponding UI table: Experiment span columns apply across experiments in the project. */
-export const getCustomColumn: API.OperationMethod<
-  GetCustomColumnRequest,
-  GetCustomColumnResponse,
-  GetCustomColumnError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetCustomColumnRequest>,
-  output: __S(10, __c2, 2) as any as S.Schema<GetCustomColumnResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetCustomColumn",
-}));
-
-export type PatchCustomColumnIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Partially update custom column Update the name or expression of a custom column. Fields that are omitted are left unchanged. Requires update permission on the scoping object. */
-export const patchCustomColumnId: API.OperationMethod<
-  PatchCustomColumnIdRequest,
-  CustomColumn,
-  PatchCustomColumnIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<PatchCustomColumnIdRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CustomColumn>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchCustomColumnId",
-}));
-
-export type PostCustomColumnError = BadRequest | Forbidden | BraintrustOpError;
+export type CreateColumnError = BadRequest | Forbidden | BraintrustOpError;
 /** Create custom column Create a new custom column. If there is an existing custom column with the same name in the same scope, will return the existing custom column unmodified. Requires update permission on the scoping object. Custom columns are scoped to a specific table by the combination of `object_type`, `object_id`, `subtype`, and `variant`. Use the same scope when creating and listing columns. Use these combinations to display columns in the corresponding UI table: Experiment span columns apply across experiments in the project. */
-export const postCustomColumn: API.OperationMethod<
-  PostCustomColumnRequest,
+export const createColumn: API.OperationMethod<
+  CreateColumnRequest,
   CustomColumn,
-  PostCustomColumnError,
+  CreateColumnError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<PostCustomColumnRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CustomColumn>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateColumnRequest>,
+  output: __S(5, __c1, 1) as any as S.Schema<CustomColumn>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PostCustomColumn",
+  span: "CreateColumn",
 }));
 
-export type PutCustomColumnError = BadRequest | Forbidden | BraintrustOpError;
-/** Create or replace custom column Create or replace a custom column. If there is an existing custom column with the same name in the same scope, will replace its expression. Requires update permission on the scoping object. Custom columns are scoped to a specific table by the combination of `object_type`, `object_id`, `subtype`, and `variant`. Use the same scope when creating and listing columns. Use these combinations to display columns in the corresponding UI table: Experiment span columns apply across experiments in the project. */
-export const putCustomColumn: API.OperationMethod<
-  PutCustomColumnRequest,
+export type DeleteColumnError = BadRequest | Forbidden | BraintrustOpError;
+/** Delete custom column Delete a custom column object by its id. Requires delete permission on the scoping object. */
+export const deleteColumn: API.OperationMethod<
+  DeleteColumnRequest,
   CustomColumn,
-  PutCustomColumnError,
+  DeleteColumnError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutCustomColumnRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CustomColumn>,
+  input: __S(8, __c2, 0) as any as S.Schema<DeleteColumnRequest>,
+  output: __S(5, __c1, 1) as any as S.Schema<CustomColumn>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutCustomColumn",
+  span: "DeleteColumn",
+}));
+
+export type ListColumnsError = BadRequest | Forbidden | BraintrustOpError;
+/** List custom columns List the custom columns defined for a table. Requires read permission on the scoping object. Custom columns are scoped to a specific table by the combination of `object_type`, `object_id`, `subtype`, and `variant`. Use the same scope when creating and listing columns. Use these combinations to display columns in the corresponding UI table: Experiment span columns apply across experiments in the project. */
+export const listColumns: API.OperationMethod<
+  ListColumnsRequest,
+  ListColumnsResponse,
+  ListColumnsError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<ListColumnsRequest>,
+  output: __S(14, __c3, 2) as any as S.Schema<ListColumnsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListColumns",
+}));
+
+export type ReplaceColumnError = BadRequest | Forbidden | BraintrustOpError;
+/** Create or replace custom column Create or replace a custom column. If there is an existing custom column with the same name in the same scope, will replace its expression. Requires update permission on the scoping object. Custom columns are scoped to a specific table by the combination of `object_type`, `object_id`, `subtype`, and `variant`. Use the same scope when creating and listing columns. Use these combinations to display columns in the corresponding UI table: Experiment span columns apply across experiments in the project. */
+export const replaceColumn: API.OperationMethod<
+  ReplaceColumnRequest,
+  CustomColumn,
+  ReplaceColumnError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<ReplaceColumnRequest>,
+  output: __S(5, __c1, 1) as any as S.Schema<CustomColumn>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReplaceColumn",
+}));
+
+export type UpdateColumnError = BadRequest | Forbidden | BraintrustOpError;
+/** Partially update custom column Update the name or expression of a custom column. Fields that are omitted are left unchanged. Requires update permission on the scoping object. */
+export const updateColumn: API.OperationMethod<
+  UpdateColumnRequest,
+  CustomColumn,
+  UpdateColumnError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(20, __c5, 0) as any as S.Schema<UpdateColumnRequest>,
+  output: __S(5, __c1, 1) as any as S.Schema<CustomColumn>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateColumn",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -282,20 +294,27 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          column_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/column/{column_id}", code: 200 })),
-      ).annotate({ identifier: "DeleteCustomColumnIdRequest" });
+          object_type: S.Unknown,
+          object_id: S.String,
+          subtype: __S(4, __c1, 0),
+          variant: S.optional(S.Unknown),
+          name: S.String,
+          expr: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/column", code: 200 })),
+      ).annotate({ identifier: "CreateColumnRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, S.String]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           object_type: S.String,
           object_id: S.String,
-          subtype: S.Unknown,
+          subtype: __S(4, __c1, 0),
           variant: S.String,
           name: S.String,
           expr: S.String,
@@ -309,20 +328,9 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          object_type: S.String.pipe(T.Query()),
-          object_id: S.String.pipe(T.Query()),
-          subtype: S.optional(S.Unknown.pipe(T.Query())),
-          variant: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/column", code: 200 })),
-      ).annotate({ identifier: "GetCustomColumnRequest" });
-    case 1:
-      return S.Array(__S(4, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(9, __c2, 1),
-        }),
-      ).annotate({ identifier: "GetCustomColumnResponse" });
+          column_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/column/{column_id}", code: 200 })),
+      ).annotate({ identifier: "DeleteColumnRequest" });
   }
 }
 function __c3(j: number): any {
@@ -330,11 +338,20 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          column_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          expr: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/column/{column_id}", code: 200 })),
-      ).annotate({ identifier: "PatchCustomColumnIdRequest" });
+          object_type: S.String.pipe(T.Query()),
+          object_id: S.String.pipe(T.Query()),
+          subtype: S.optional(__S(4, __c1, 0).pipe(T.Query())),
+          variant: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/column", code: 200 })),
+      ).annotate({ identifier: "ListColumnsRequest" });
+    case 1:
+      return S.Array(__S(5, __c1, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(13, __c3, 1),
+        }),
+      ).annotate({ identifier: "ListColumnsResponse" });
   }
 }
 function __c4(j: number): any {
@@ -344,12 +361,12 @@ function __c4(j: number): any {
         S.Struct({
           object_type: S.Unknown,
           object_id: S.String,
-          subtype: S.Unknown,
+          subtype: __S(4, __c1, 0),
           variant: S.optional(S.Unknown),
           name: S.String,
           expr: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/column", code: 200 })),
-      ).annotate({ identifier: "PostCustomColumnRequest" });
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/column", code: 200 })),
+      ).annotate({ identifier: "ReplaceColumnRequest" });
   }
 }
 function __c5(j: number): any {
@@ -357,14 +374,11 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          object_type: S.Unknown,
-          object_id: S.String,
-          subtype: S.Unknown,
-          variant: S.optional(S.Unknown),
-          name: S.String,
-          expr: S.String,
-        }).pipe(T.Http({ method: "PUT", uri: "/v1/column", code: 200 })),
-      ).annotate({ identifier: "PutCustomColumnRequest" });
+          column_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          expr: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/column/{column_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateColumnRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

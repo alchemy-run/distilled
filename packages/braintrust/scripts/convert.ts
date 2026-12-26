@@ -13,6 +13,10 @@ import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
 import { convertOpenApiToSmithy } from "@distilled.cloud/dev/codegen/openapi";
 import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
+import {
+  pathToVerbNoun,
+  type OperationIdContext,
+} from "@distilled.cloud/dev/codegen/rewrite-operation-ids";
 import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
@@ -54,6 +58,100 @@ const resolveSchema = (s: any): any => {
     return fullSpec.components?.schemas?.[key] ?? s;
   }
   return s;
+};
+
+/** Resolve any local `$ref` (schemas, request bodies, parameters). */
+const deref = (node: any): any => {
+  let n = node;
+  while (typeof n?.$ref === "string" && n.$ref.startsWith("#/")) {
+    n = n.$ref
+      .slice(2)
+      .split("/")
+      .reduce((o: any, k: string) => o?.[k], fullSpec);
+  }
+  return n;
+};
+
+const jsonSchema = (content: any): any => deref(content?.["application/json"]?.schema);
+const hasArray = (schema: any, member: string): boolean =>
+  deref(schema?.properties?.[member])?.type === "array";
+
+const isParam = (seg: string): boolean => seg.startsWith("{");
+/** A greedy label (`{path+}`) is a path suffix, not a member id. */
+const greedyLabel = (seg: string): string | undefined => /^\{([^}]+)\+\}$/.exec(seg)?.[1];
+
+/** Pluralise the last word of a PascalCase noun (`ApiKey` → `ApiKeys`). */
+const plural = (noun: string): string =>
+  noun.endsWith("s") ? noun : /[^aeiou]y$/.test(noun) ? `${noun.slice(0, -1)}ies` : `${noun}s`;
+
+/** A collection-level action segment: one with a verb in it (`batch_update`, `list_org`). */
+const ACTION_VERBS = new Set(["list", "get", "create", "update", "delete"]);
+const actionVerb = (seg: string): string | undefined => {
+  const tokens = seg.split("_");
+  if (tokens.length < 2 || !tokens.some((t) => ACTION_VERBS.has(t))) return undefined;
+  const [first, ...rest] = tokens;
+  return first! + toPascal(rest.join("_"));
+};
+
+/**
+ * Name an operation from its route. Braintrust's operationIds restate the
+ * method and path (`getProject` lists projects, `getProjectId` gets one), so
+ * they say nothing a name can use. Built on {@link pathToVerbNoun}
+ * (`POST /v1/project` → `createProject`), with the route shapes it does not
+ * know:
+ *
+ *   GET    /v1/x               → listXs         (the 200 is `{ objects }` or an array)
+ *   PUT    /v1/x[/…]           → replaceX       (every Braintrust PUT is "Create or replace")
+ *   DELETE /v1/x               → findAndDeleteX (deletes the one the body matches)
+ *   *      /v1/x/<verb_noun>   → <verb><Noun>Xs (`batch_update` → batchUpdateAcls)
+ *   GET    /v1/x/{id}/<action> → <action>X      (`summarize` → summarizeExperiment)
+ *   *      /v1/x/{id}/<action> on events → <action>XEvents, getXEvents for the GET
+ *   POST   /v1/x/{path+}       → createXByPath  (the label forwards a sub-path; it names no member)
+ *   POST   /v1/<verb>          → <verb><Tag>    (the route names no resource)
+ *
+ * The verbs are the official SDK's (`list`, `replace`, `findAndDelete`,
+ * `summarize`).
+ */
+const operationName = (_operationId: string, ctx: OperationIdContext): string => {
+  const op = fullSpec.paths[ctx.path][ctx.method];
+  const method = ctx.method.toLowerCase();
+  const segments = ctx.path.split("/").filter(Boolean);
+  const greedy = segments.map(greedyLabel).find((label) => label !== undefined);
+  const routedSegments = segments.filter((s) => greedyLabel(s) === undefined);
+  const routed = `/${routedSegments.join("/")}`;
+  const response = jsonSchema(op.responses?.["200"]?.content);
+  const body = jsonSchema(deref(op.requestBody)?.content);
+  const returnsCollection = response?.type === "array" || hasArray(response, "objects");
+  const base = pathToVerbNoun({ path: routed, method: ctx.method }, { returnsCollection });
+
+  const literals = routedSegments.filter((s) => s !== "v1" && !isParam(s));
+  const resource = literals[0];
+  const memberAction = routedSegments.some(isParam) && !isParam(routedSegments.at(-1)!);
+
+  const verb = literals.length === 2 ? actionVerb(literals[1]!) : undefined;
+  if (verb !== undefined && resource !== undefined) return verb + plural(toPascal(resource));
+
+  if (memberAction && resource !== undefined) {
+    const action = literals.slice(1);
+    const noun = pathToVerbNoun({ path: `/${resource}/{id}`, method: "get" }).slice("get".length);
+    if (hasArray(body, "events") || hasArray(response, "events")) {
+      return `${method === "get" ? "get" : action[0]}${noun}Events`;
+    }
+    if (method === "get") return action[0] + noun;
+    return base;
+  }
+
+  if (greedy !== undefined) return `${base}By${toPascal(greedy)}`;
+  const atCollection = !isParam(segments.at(-1)!);
+  // `pathToVerbNoun` says `get` for a route that ends in a parameter.
+  const noun = base.replace(/^[a-z]+/, "");
+  if (method === "get" && returnsCollection) return `list${plural(noun)}`;
+  if (method === "put") return `replace${noun}`;
+  if (method === "delete" && atCollection) return `findAndDelete${noun}`;
+  if (/^[a-z]+$/.test(base) && literals.length === 1) {
+    return base + toPascal(toSlug(String(op.tags?.[0] ?? "")));
+  }
+  return base;
 };
 
 // Bucket paths by primary tag.
@@ -129,14 +227,7 @@ for (const slug of [...tagBuckets.keys()].sort()) {
     namespace: `dev.braintrust.${slug}`,
     serviceName: toPascal(slug),
     skipDeprecated: true,
-    operationNames: {
-      "POST /v1/proxy/auto": "proxyAuto",
-      "POST /v1/proxy/chat/completions": "proxyChatCompletions",
-      "POST /v1/proxy/completions": "proxyCompletions",
-      "POST /v1/proxy/embeddings": "proxyEmbeddings",
-      "POST /v1/proxy/credentials": "proxyCredentials",
-      "POST /v1/proxy/{path+}": "proxyPath",
-    },
+    operationNames: operationName,
   });
 
   const operations = Object.entries<any>(model.shapes).filter(([, s]) => s.type === "operation");
@@ -171,4 +262,8 @@ console.log(
   `✅ ${written} Smithy models (${totalOps} operations, ${totalPaginated} paginated) → ${outDir}`,
 );
 
-await finalizeConvert({ root: rootDir });
+await finalizeConvert({
+  root: rootDir,
+  // operationName computed the names; finalize only applies them.
+  operationNaming: "as-is",
+});

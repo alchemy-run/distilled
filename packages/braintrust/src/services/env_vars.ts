@@ -130,6 +130,10 @@ export interface DeleteEnvVarRequest {
   /** EnvVar id */
   env_var_id: string;
 }
+export interface GetEnvVarRequest {
+  /** EnvVar id */
+  env_var_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
@@ -141,7 +145,7 @@ export type EnvVarSecretCategory =
   | "ai_provider"
   | "sandbox_provider"
   | "automation_integration";
-export interface GetEnvVarRequest {
+export interface ListEnvVarsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
@@ -156,28 +160,24 @@ export interface GetEnvVarRequest {
   secret_category?: EnvVarSecretCategory | (string & {}) | undefined;
 }
 /** A list of env var objects */
-export type GetEnvVarResponseObjectsList = Array<EnvVar>;
-export interface GetEnvVarResponse {
+export type ListEnvVarsResponseObjectsList = Array<EnvVar>;
+export interface ListEnvVarsResponse {
   /** A list of env var objects */
-  objects: GetEnvVarResponseObjectsList;
-}
-export interface GetEnvVarByEnvVarIdRequest {
-  /** EnvVar id */
-  env_var_id: string;
+  objects: ListEnvVarsResponseObjectsList;
 }
 /** The type of the object the environment variable is scoped for */
-export type PutEnvVarRequestObjectType = "organization" | "project" | "function" | "mcp_server";
+export type ReplaceEnvVarRequestObjectType = "organization" | "project" | "function" | "mcp_server";
 /** Optional metadata associated with the environment variable when managed via the function secrets API */
-export type PutEnvVarRequestMetadataMap = { [key: string]: unknown | undefined };
+export type ReplaceEnvVarRequestMetadataMap = { [key: string]: unknown | undefined };
 /** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */
-export type PutEnvVarRequestSecretCategory =
+export type ReplaceEnvVarRequestSecretCategory =
   | "env_var"
   | "ai_provider"
   | "sandbox_provider"
   | "automation_integration";
-export interface PutEnvVarRequest {
+export interface ReplaceEnvVarRequest {
   /** The type of the object the environment variable is scoped for */
-  object_type: PutEnvVarRequestObjectType | (string & {});
+  object_type: ReplaceEnvVarRequestObjectType | (string & {});
   /** The id of the object the environment variable is scoped for */
   object_id: string;
   /** The name of the environment variable */
@@ -185,11 +185,11 @@ export interface PutEnvVarRequest {
   /** The value of the environment variable. Will be encrypted at rest. */
   value: Redacted.Redacted<string>;
   /** Optional metadata associated with the environment variable when managed via the function secrets API */
-  metadata?: PutEnvVarRequestMetadataMap | null | undefined;
+  metadata?: ReplaceEnvVarRequestMetadataMap | null | undefined;
   /** Optional classification for the secret (for example, the AI provider name) */
   secret_type?: string | null | undefined;
   /** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */
-  secret_category?: PutEnvVarRequestSecretCategory | (string & {}) | undefined;
+  secret_category?: ReplaceEnvVarRequestSecretCategory | (string & {}) | undefined;
 }
 /** Optional metadata associated with the environment variable when managed via the function secrets API */
 export type UpdateEnvVarRequestMetadataMap = { [key: string]: unknown | undefined };
@@ -214,7 +214,7 @@ export const createEnvVar: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateEnvVarRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<EnvVar>,
+  output: __S(9, __c1, 1) as any as S.Schema<EnvVar>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -231,8 +231,8 @@ export const deleteEnvVar: API.OperationMethod<
   DeleteEnvVarError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteEnvVarRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<EnvVar>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteEnvVarRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<EnvVar>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -242,15 +242,15 @@ export const deleteEnvVar: API.OperationMethod<
 }));
 
 export type GetEnvVarError = BadRequest | Forbidden | BraintrustOpError;
-/** List env vars List out all env vars. The env vars are sorted by creation date, with the most recently-created env vars coming first */
+/** Get env var Get an env var object by its id */
 export const getEnvVar: API.OperationMethod<
   GetEnvVarRequest,
-  GetEnvVarResponse,
+  EnvVar,
   GetEnvVarError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetEnvVarRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<GetEnvVarResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetEnvVarRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<EnvVar>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -259,40 +259,40 @@ export const getEnvVar: API.OperationMethod<
   span: "GetEnvVar",
 }));
 
-export type GetEnvVarByEnvVarIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get env var Get an env var object by its id */
-export const getEnvVarByEnvVarId: API.OperationMethod<
-  GetEnvVarByEnvVarIdRequest,
-  EnvVar,
-  GetEnvVarByEnvVarIdError,
+export type ListEnvVarsError = BadRequest | Forbidden | BraintrustOpError;
+/** List env vars List out all env vars. The env vars are sorted by creation date, with the most recently-created env vars coming first */
+export const listEnvVars: API.OperationMethod<
+  ListEnvVarsRequest,
+  ListEnvVarsResponse,
+  ListEnvVarsError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetEnvVarByEnvVarIdRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<EnvVar>,
+  input: __S(34, __c4, 2) as any as S.Schema<ListEnvVarsRequest>,
+  output: __S(36, __c4, 4) as any as S.Schema<ListEnvVarsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEnvVarByEnvVarId",
+  span: "ListEnvVars",
 }));
 
-export type PutEnvVarError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceEnvVarError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace env var Create or replace env var. If there is an existing env var with the same name as the one specified in the request, will replace the existing env var with the provided fields */
-export const putEnvVar: API.OperationMethod<
-  PutEnvVarRequest,
+export const replaceEnvVar: API.OperationMethod<
+  ReplaceEnvVarRequest,
   EnvVar,
-  PutEnvVarError,
+  ReplaceEnvVarError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutEnvVarRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<EnvVar>,
+  input: __S(40, __c5, 0) as any as S.Schema<ReplaceEnvVarRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<EnvVar>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutEnvVar",
+  span: "ReplaceEnvVar",
 }));
 
 export type UpdateEnvVarError = BadRequest | Forbidden | BraintrustOpError;
@@ -303,8 +303,8 @@ export const updateEnvVar: API.OperationMethod<
   UpdateEnvVarError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateEnvVarRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<EnvVar>,
+  input: __S(48, __c6, 0) as any as S.Schema<UpdateEnvVarRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<EnvVar>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -323,7 +323,7 @@ function __c0(j: number): any {
           object_id: S.String,
           name: S.String,
           value: S.String.pipe(T.SensitiveValue({})),
-          metadata: S.optional(S.NullOr(__S(4, __c1, 0))),
+          metadata: S.optional(S.NullOr(__S(8, __c1, 0))),
           secret_type: S.optional(S.NullOr(S.String)),
           secret_category: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/env_var", code: 200 })),
@@ -345,7 +345,7 @@ function __c1(j: number): any {
           secret_updated_at: S.optional(S.NullOr(S.String)),
           secret_updated_by_user_id: S.optional(S.NullOr(S.String)),
           used: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(4, __c1, 0))),
+          metadata: S.optional(S.NullOr(__S(8, __c1, 0))),
           preview_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           secret_type: S.optional(S.NullOr(S.String)),
           secret_category: S.optional(S.String),
@@ -368,32 +368,36 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
-          env_var_name: S.optional(S.String.pipe(T.Query())),
-          object_type: S.String.pipe(T.Query()),
-          object_id: S.String.pipe(T.Query()),
-          secret_category: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/env_var", code: 200 })),
+          env_var_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/env_var/{env_var_id}", code: 200 })),
       ).annotate({ identifier: "GetEnvVarRequest" });
-    case 1:
-      return S.Array(__S(5, __c1, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(13, __c3, 1),
-        }),
-      ).annotate({ identifier: "GetEnvVarResponse" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(32, __c4, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          env_var_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/env_var/{env_var_id}", code: 200 })),
-      ).annotate({ identifier: "GetEnvVarByEnvVarIdRequest" });
+          limit: S.optional(S.Number.pipe(T.Query())),
+          ids: S.optional(__S(33, __c4, 1).pipe(T.Query())),
+          env_var_name: S.optional(S.String.pipe(T.Query())),
+          object_type: S.String.pipe(T.Query()),
+          object_id: S.String.pipe(T.Query()),
+          secret_category: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/env_var", code: 200 })),
+      ).annotate({ identifier: "ListEnvVarsRequest" });
+    case 3:
+      return S.Array(__S(9, __c1, 1));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(35, __c4, 3),
+        }),
+      ).annotate({ identifier: "ListEnvVarsResponse" });
   }
 }
 function __c5(j: number): any {
@@ -405,11 +409,11 @@ function __c5(j: number): any {
           object_id: S.String,
           name: S.String,
           value: S.String.pipe(T.SensitiveValue({})),
-          metadata: S.optional(S.NullOr(__S(4, __c1, 0))),
+          metadata: S.optional(S.NullOr(__S(8, __c1, 0))),
           secret_type: S.optional(S.NullOr(S.String)),
           secret_category: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/env_var", code: 200 })),
-      ).annotate({ identifier: "PutEnvVarRequest" });
+      ).annotate({ identifier: "ReplaceEnvVarRequest" });
   }
 }
 function __c6(j: number): any {
@@ -420,7 +424,7 @@ function __c6(j: number): any {
           env_var_id: S.String.pipe(T.Label()),
           name: S.String,
           value: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          metadata: S.optional(S.NullOr(__S(4, __c1, 0))),
+          metadata: S.optional(S.NullOr(__S(8, __c1, 0))),
           secret_type: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/env_var/{env_var_id}", code: 200 })),
       ).annotate({ identifier: "UpdateEnvVarRequest" });

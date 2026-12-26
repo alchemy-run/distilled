@@ -60,25 +60,86 @@ export class DataPlaneRedirectError
   ) {}
 
 /**
- * HTTP 404 from the AI gateway when the requested model has no accessible
- * upstream AI provider. Observed on live Function Invoke and Proxy Chat
- * Completions calls on 2026-12-10; adding an AI provider key is required.
+ * The AI gateway found no upstream AI provider the caller can use for the
+ * requested model; adding an AI provider key is required. Observed live as
+ * 404 `No provider found for '<model>'` on Function Invoke and Proxy Chat
+ * Completions (2026-12-10), and as 401 text/plain `Braintrust gateway error:
+ * no provider credentials available` on `POST /v1/proxy/completions` and
+ * `POST /v1/proxy/embeddings` (2026-12-20), which a provider's own 401 (a bad
+ * key) would otherwise share as `Unauthorized`.
  */
 export class AIProviderNotConfigured
   extends /*@__PURE__*/ applyErrorMatchers(
     /*@__PURE__*/ Schema.TaggedError<AIProviderNotConfigured>()("AIProviderNotConfigured", {
       message: Schema.String,
     }).pipe(Category.withBadRequestError),
-    [{ status: 404, message: { includes: "No provider found for" } }],
+    [
+      { status: 404, message: { includes: "No provider found for" } },
+      {
+        status: 401,
+        message: { includes: "Braintrust gateway error: no provider credentials available" },
+      },
+    ],
   ) {}
 
-/** A deleted object and revoked read access have the same response. Never infer absence. */
+/**
+ * The AI gateway refused the caller's own Braintrust API key. Observed live as
+ * 401 text/plain `Braintrust gateway error: auth failed [401 Unauthorized]:
+ * Invalid API Key` on every `POST /v1/proxy/*` route with an invalid bearer
+ * (2026-12-21). An upstream provider's 401 (a bad provider key) stays
+ * `Unauthorized`, so the two can be told apart.
+ */
+export class GatewayAuthFailed
+  extends /*@__PURE__*/ applyErrorMatchers(
+    /*@__PURE__*/ Schema.TaggedError<GatewayAuthFailed>()("GatewayAuthFailed", {
+      message: Schema.String,
+    }).pipe(Category.withAuthError),
+    [{ status: 401, message: { includes: "Braintrust gateway error: auth failed" } }],
+  ) {}
+
+/**
+ * A deleted object and revoked read access have the same response. Never infer absence.
+ *
+ * Braintrust answers a missing (or inaccessible) object with a status and
+ * wording that vary by resource and method; each matcher is one live form
+ * (api.braintrust.dev, full-access service token, random or just-deleted id):
+ *
+ * - 403 `Missing read access to project id <id>, or the project does not
+ *   exist` on GETs, also `GET /v1/column` and `GET /v1/env_var` for a missing
+ *   scoping project (2026-11-12, 2026-11-13, 2026-11-18).
+ * - 400 text/plain `Missing update access to project id <id>, or the project
+ *   does not exist` on PATCH and DELETE, and the ACL routes' 400 `..., or the
+ *   acl does not exist` (2026-11-12).
+ * - 400 `Prompt does not exist or you do not have access` (and `Function ...`)
+ *   on prompt and function reads, updates and deletes (2026-11-12).
+ * - 400 text/plain `Service token not found` on `DELETE /v1/service_token/{id}`
+ *   (2026-11-12).
+ * - 404 `Function not found (searching for {"function_id":...})` on
+ *   `POST /v1/function/{id}/invoke` (2026-11-12).
+ * - The environment assignment routes (2026-12-19): 400 `No association found
+ *   for object <id> in environment <slug>` for a missing assignment, 400
+ *   `Environment(s) not found: <slug>` and `Environment with slug '<slug>' not
+ *   found` for a missing environment. Only those routes use these phrases, so
+ *   they are matched here with the rest rather than on four operations.
+ *
+ * Each matcher pairs a status with the object-specific phrase, so a
+ * validation 400 (zod issues, `Extraneous key`) stays `BadRequest`.
+ */
 export class ResourceInaccessible
   extends /*@__PURE__*/ applyErrorMatchers(
     /*@__PURE__*/ Schema.TaggedError<ResourceInaccessible>()("ResourceInaccessible", {
       message: Schema.String,
     }).pipe(Category.withAuthError),
-    [{ status: 403, message: { matches: "^Missing .+ access to .+, or .+ does not exist" } }],
+    [
+      { status: 403, message: { matches: "^Missing .+ access to .+, or .+ does not exist" } },
+      { status: 400, message: { matches: "^Missing .+ access to .+, or .+ does not exist" } },
+      { status: 400, message: { matches: "^\\w+ does not exist or you do not have access" } },
+      { status: 400, message: { matches: "^Service token not found" } },
+      { status: 404, message: { matches: "^Function not found \\(searching for " } },
+      { status: 400, message: { matches: "^No association found for object " } },
+      { status: 400, message: { matches: "^Environment\\(s\\) not found: " } },
+      { status: 400, message: { matches: "^Environment with slug '[^']*' not found" } },
+    ],
   ) {}
 
 /** Minting a token requires an owner service token or a UI session. */
@@ -124,6 +185,7 @@ export const BraintrustServiceErrors = [
   PaymentRequired,
   DataPlaneRedirectError,
   AIProviderNotConfigured,
+  GatewayAuthFailed,
   ResourceInaccessible,
   ServiceTokenRequiresServiceToken,
 ] as const;

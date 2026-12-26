@@ -999,10 +999,14 @@ export interface DeleteProjectAutomationRequest {
   /** ProjectAutomation id */
   project_automation_id: string;
 }
+export interface GetProjectAutomationRequest {
+  /** ProjectAutomation id */
+  project_automation_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetProjectAutomationRequest {
+export interface ListProjectAutomationsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -1013,48 +1017,46 @@ export interface GetProjectAutomationRequest {
   ids?: Ids | undefined;
   /** Name of the project_automation to search for */
   project_automation_name?: string | undefined;
+  /** Project id */
+  project_id?: string | undefined;
   /** Filter search results to within a particular organization */
   org_name?: string | undefined;
 }
 /** A list of project automation objects */
-export type GetProjectAutomationResponseObjectsList = Array<ProjectAutomation>;
-export interface GetProjectAutomationResponse {
+export type ListProjectAutomationsResponseObjectsList = Array<ProjectAutomation>;
+export interface ListProjectAutomationsResponse {
   /** A list of project automation objects */
-  objects: GetProjectAutomationResponseObjectsList;
-}
-export interface GetProjectAutomationByProjectAutomationIdRequest {
-  /** ProjectAutomation id */
-  project_automation_id: string;
+  objects: ListProjectAutomationsResponseObjectsList;
 }
 /** The type of automation. */
-export type PutProjectAutomationRequestConfigCase0EventType = "logs";
+export type ReplaceProjectAutomationRequestConfigCase0EventType = "logs";
 /** The type of action to take */
-export type PutProjectAutomationRequestConfigCase0ActionCase0Type = "webhook";
-export type PutProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase0 =
+export type ReplaceProjectAutomationRequestConfigCase0ActionCase0Type = "webhook";
+export type ReplaceProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase0 =
   CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase0;
-export type PutProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase1 =
+export type ReplaceProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase1 =
   CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase1;
-export type PutProjectAutomationRequestConfigCase0ActionCase0HeadersItem =
+export type ReplaceProjectAutomationRequestConfigCase0ActionCase0HeadersItem =
   | CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase0
   | CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase1;
 /** Custom HTTP headers to send with the webhook request */
-export type PutProjectAutomationRequestConfigCase0ActionCase0HeadersList =
-  Array<PutProjectAutomationRequestConfigCase0ActionCase0HeadersItem>;
-export interface PutProjectAutomationRequestConfigCase0ActionCase0 {
+export type ReplaceProjectAutomationRequestConfigCase0ActionCase0HeadersList =
+  Array<ReplaceProjectAutomationRequestConfigCase0ActionCase0HeadersItem>;
+export interface ReplaceProjectAutomationRequestConfigCase0ActionCase0 {
   /** The type of action to take */
-  type: PutProjectAutomationRequestConfigCase0ActionCase0Type;
+  type: ReplaceProjectAutomationRequestConfigCase0ActionCase0Type;
   /** The webhook URL to send the request to */
   url: string;
   /** Custom HTTP headers to send with the webhook request */
-  headers?: PutProjectAutomationRequestConfigCase0ActionCase0HeadersList | undefined;
+  headers?: ReplaceProjectAutomationRequestConfigCase0ActionCase0HeadersList | undefined;
   /** Formatting instructions for Loop to use when generating notifications for [custom scheduled tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation). These instructions do not affect the notification format for log alerts, Pattern alerts, environment alerts, Digest reports, or time window alerts that do not use Loop. */
   formatting_prompt?: string | undefined;
 }
 /** The type of action to take */
-export type PutProjectAutomationRequestConfigCase0ActionCase1Type = "slack";
-export interface PutProjectAutomationRequestConfigCase0ActionCase1 {
+export type ReplaceProjectAutomationRequestConfigCase0ActionCase1Type = "slack";
+export interface ReplaceProjectAutomationRequestConfigCase0ActionCase1 {
   /** The type of action to take */
-  type: PutProjectAutomationRequestConfigCase0ActionCase1Type;
+  type: ReplaceProjectAutomationRequestConfigCase0ActionCase1Type;
   /** The Slack workspace ID to post to */
   workspace_id: string;
   /** The Slack channel ID or resolved Slack member ID for a direct message */
@@ -1065,166 +1067,166 @@ export interface PutProjectAutomationRequestConfigCase0ActionCase1 {
   formatting_prompt?: string | undefined;
 }
 /** The type of action to take */
-export type PutProjectAutomationRequestConfigCase0ActionCase2Type = "pagerduty";
-export type PutProjectAutomationRequestConfigCase0ActionCase2Severity =
+export type ReplaceProjectAutomationRequestConfigCase0ActionCase2Type = "pagerduty";
+export type ReplaceProjectAutomationRequestConfigCase0ActionCase2Severity =
   | "critical"
   | "error"
   | "warning"
   | "info";
-export interface PutProjectAutomationRequestConfigCase0ActionCase2 {
+export interface ReplaceProjectAutomationRequestConfigCase0ActionCase2 {
   /** The type of action to take */
-  type: PutProjectAutomationRequestConfigCase0ActionCase2Type;
+  type: ReplaceProjectAutomationRequestConfigCase0ActionCase2Type;
   /** The data-plane secret containing the PagerDuty routing key */
   routing_key_secret_name: string;
-  severity: PutProjectAutomationRequestConfigCase0ActionCase2Severity | (string & {});
+  severity: ReplaceProjectAutomationRequestConfigCase0ActionCase2Severity | (string & {});
   /** Formatting instructions for Loop to use when generating notifications for [custom scheduled tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation). These instructions do not affect the notification format for log alerts, Pattern alerts, environment alerts, Digest reports, or time window alerts that do not use Loop. */
   formatting_prompt?: string | undefined;
 }
 /** The action to take when the automation rule is triggered */
-export type PutProjectAutomationRequestConfigCase0Action =
-  | PutProjectAutomationRequestConfigCase0ActionCase0
-  | PutProjectAutomationRequestConfigCase0ActionCase1
-  | PutProjectAutomationRequestConfigCase0ActionCase2;
-export interface PutProjectAutomationRequestConfigCase0 {
+export type ReplaceProjectAutomationRequestConfigCase0Action =
+  | ReplaceProjectAutomationRequestConfigCase0ActionCase0
+  | ReplaceProjectAutomationRequestConfigCase0ActionCase1
+  | ReplaceProjectAutomationRequestConfigCase0ActionCase2;
+export interface ReplaceProjectAutomationRequestConfigCase0 {
   /** The type of automation. */
-  event_type: PutProjectAutomationRequestConfigCase0EventType;
+  event_type: ReplaceProjectAutomationRequestConfigCase0EventType;
   status?: AutomationStatus | (string & {}) | undefined;
   /** BTQL filter to identify rows for the automation rule */
   btql_filter: string;
   /** Perform the triggered action at most once in this interval of seconds */
   interval_seconds: number;
   /** The action to take when the automation rule is triggered */
-  action: PutProjectAutomationRequestConfigCase0Action;
+  action: ReplaceProjectAutomationRequestConfigCase0Action;
 }
 /** The type of automation. */
-export type PutProjectAutomationRequestConfigCase1EventType = "btql_export";
-export type PutProjectAutomationRequestConfigCase1ExportDefinitionCase0Type = "log_traces";
-export interface PutProjectAutomationRequestConfigCase1ExportDefinitionCase0 {
-  type: PutProjectAutomationRequestConfigCase1ExportDefinitionCase0Type;
+export type ReplaceProjectAutomationRequestConfigCase1EventType = "btql_export";
+export type ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase0Type = "log_traces";
+export interface ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase0 {
+  type: ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase0Type;
 }
-export type PutProjectAutomationRequestConfigCase1ExportDefinitionCase1Type = "log_spans";
-export interface PutProjectAutomationRequestConfigCase1ExportDefinitionCase1 {
-  type: PutProjectAutomationRequestConfigCase1ExportDefinitionCase1Type;
+export type ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase1Type = "log_spans";
+export interface ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase1 {
+  type: ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase1Type;
 }
-export type PutProjectAutomationRequestConfigCase1ExportDefinitionCase2Type = "btql_query";
-export interface PutProjectAutomationRequestConfigCase1ExportDefinitionCase2 {
-  type: PutProjectAutomationRequestConfigCase1ExportDefinitionCase2Type;
+export type ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase2Type = "btql_query";
+export interface ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase2 {
+  type: ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase2Type;
   /** The BTQL query to export */
   btql_query: string;
 }
 /** The definition of what to export */
-export type PutProjectAutomationRequestConfigCase1ExportDefinition =
-  | PutProjectAutomationRequestConfigCase1ExportDefinitionCase0
-  | PutProjectAutomationRequestConfigCase1ExportDefinitionCase1
-  | PutProjectAutomationRequestConfigCase1ExportDefinitionCase2;
+export type ReplaceProjectAutomationRequestConfigCase1ExportDefinition =
+  | ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase0
+  | ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase1
+  | ReplaceProjectAutomationRequestConfigCase1ExportDefinitionCase2;
 /** Execution scope for export automation. Defaults to span-level execution. */
-export type PutProjectAutomationRequestConfigCase1Scope = SpanScope | TraceScope | GroupScope;
+export type ReplaceProjectAutomationRequestConfigCase1Scope = SpanScope | TraceScope | GroupScope;
 /** The format to export the results in */
-export type PutProjectAutomationRequestConfigCase1Format = "jsonl" | "parquet";
-export type PutProjectAutomationRequestConfigCase1CredentialsCase0Type = "aws_iam";
-export interface PutProjectAutomationRequestConfigCase1CredentialsCase0 {
-  type: PutProjectAutomationRequestConfigCase1CredentialsCase0Type;
+export type ReplaceProjectAutomationRequestConfigCase1Format = "jsonl" | "parquet";
+export type ReplaceProjectAutomationRequestConfigCase1CredentialsCase0Type = "aws_iam";
+export interface ReplaceProjectAutomationRequestConfigCase1CredentialsCase0 {
+  type: ReplaceProjectAutomationRequestConfigCase1CredentialsCase0Type;
   /** The ARN of the IAM role to use */
   role_arn: string;
   /** The automation-specific external id component (auto-generated by default) */
   external_id: string;
 }
-export type PutProjectAutomationRequestConfigCase1CredentialsCase1Type = "gcp_service_account";
-export interface PutProjectAutomationRequestConfigCase1CredentialsCase1 {
-  type: PutProjectAutomationRequestConfigCase1CredentialsCase1Type;
+export type ReplaceProjectAutomationRequestConfigCase1CredentialsCase1Type = "gcp_service_account";
+export interface ReplaceProjectAutomationRequestConfigCase1CredentialsCase1 {
+  type: ReplaceProjectAutomationRequestConfigCase1CredentialsCase1Type;
   /** The GCP service account email to impersonate */
   service_account_email: string;
   /** The name of a Google workload identity federation credential configured in this organization's AI providers. Supported data planes can use it regardless of hosting environment. If omitted, the data plane's GCP identity is used. */
   credential_name?: string | undefined;
 }
-export type PutProjectAutomationRequestConfigCase1Credentials =
-  | PutProjectAutomationRequestConfigCase1CredentialsCase0
-  | PutProjectAutomationRequestConfigCase1CredentialsCase1;
-export interface PutProjectAutomationRequestConfigCase1 {
+export type ReplaceProjectAutomationRequestConfigCase1Credentials =
+  | ReplaceProjectAutomationRequestConfigCase1CredentialsCase0
+  | ReplaceProjectAutomationRequestConfigCase1CredentialsCase1;
+export interface ReplaceProjectAutomationRequestConfigCase1 {
   /** The type of automation. */
-  event_type: PutProjectAutomationRequestConfigCase1EventType;
+  event_type: ReplaceProjectAutomationRequestConfigCase1EventType;
   status?: AutomationStatus | (string & {}) | undefined;
   /** The definition of what to export */
-  export_definition: PutProjectAutomationRequestConfigCase1ExportDefinition;
+  export_definition: ReplaceProjectAutomationRequestConfigCase1ExportDefinition;
   /** Execution scope for export automation. Defaults to span-level execution. */
-  scope?: PutProjectAutomationRequestConfigCase1Scope | null | undefined;
+  scope?: ReplaceProjectAutomationRequestConfigCase1Scope | null | undefined;
   /** The path to export the results to. It should include the storage protocol and prefix, e.g. s3://bucket-name/path/to/export */
   export_path: string;
   /** The format to export the results in */
-  format: PutProjectAutomationRequestConfigCase1Format | (string & {});
+  format: ReplaceProjectAutomationRequestConfigCase1Format | (string & {});
   /** Perform the triggered action at most once in this interval of seconds */
   interval_seconds: number;
-  credentials: PutProjectAutomationRequestConfigCase1Credentials;
+  credentials: ReplaceProjectAutomationRequestConfigCase1Credentials;
   /** The number of rows to export in each batch */
   batch_size?: number | null | undefined;
 }
 /** The type of automation. */
-export type PutProjectAutomationRequestConfigCase2EventType = "async_query";
+export type ReplaceProjectAutomationRequestConfigCase2EventType = "async_query";
 /** The source object type for the async query */
-export type PutProjectAutomationRequestConfigCase2ObjectType =
+export type ReplaceProjectAutomationRequestConfigCase2ObjectType =
   | "project_logs"
   | "experiment"
   | "dataset"
   | "playground_logs";
 /** The materialized result format */
-export type PutProjectAutomationRequestConfigCase2Format = "jsonl";
-export interface PutProjectAutomationRequestConfigCase2 {
+export type ReplaceProjectAutomationRequestConfigCase2Format = "jsonl";
+export interface ReplaceProjectAutomationRequestConfigCase2 {
   /** The type of automation. */
-  event_type: PutProjectAutomationRequestConfigCase2EventType;
+  event_type: ReplaceProjectAutomationRequestConfigCase2EventType;
   status?: AutomationStatus | (string & {}) | undefined;
   /** The user who submitted the async query */
   created_by_user_id: string;
   /** The source object type for the async query */
-  object_type: PutProjectAutomationRequestConfigCase2ObjectType | (string & {});
+  object_type: ReplaceProjectAutomationRequestConfigCase2ObjectType | (string & {});
   /** The source object ID for the async query */
   object_id: string;
   /** The SQL query to execute asynchronously */
   query: string;
   /** The materialized result format */
-  format: PutProjectAutomationRequestConfigCase2Format;
+  format: ReplaceProjectAutomationRequestConfigCase2Format;
   /** The maximum number of result rows to write per async query batch */
   batch_size?: number | null | undefined;
 }
 /** The type of automation. */
-export type PutProjectAutomationRequestConfigCase3EventType = "retention";
-export interface PutProjectAutomationRequestConfigCase3 {
+export type ReplaceProjectAutomationRequestConfigCase3EventType = "retention";
+export interface ReplaceProjectAutomationRequestConfigCase3 {
   /** The type of automation. */
-  event_type: PutProjectAutomationRequestConfigCase3EventType;
+  event_type: ReplaceProjectAutomationRequestConfigCase3EventType;
   object_type: RetentionObjectType | (string & {});
   /** The number of days to retain the object */
   retention_days: number;
 }
 /** The type of automation. */
-export type PutProjectAutomationRequestConfigCase4EventType = "environment_update";
+export type ReplaceProjectAutomationRequestConfigCase4EventType = "environment_update";
 /** Optional list of environment slugs to filter by */
-export type PutProjectAutomationRequestConfigCase4EnvironmentFilterList = Array<string>;
+export type ReplaceProjectAutomationRequestConfigCase4EnvironmentFilterList = Array<string>;
 /** The type of action to take */
-export type PutProjectAutomationRequestConfigCase4ActionCase0Type = "webhook";
-export type PutProjectAutomationRequestConfigCase4ActionCase0HeadersItemCase0 =
+export type ReplaceProjectAutomationRequestConfigCase4ActionCase0Type = "webhook";
+export type ReplaceProjectAutomationRequestConfigCase4ActionCase0HeadersItemCase0 =
   CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase0;
-export type PutProjectAutomationRequestConfigCase4ActionCase0HeadersItemCase1 =
+export type ReplaceProjectAutomationRequestConfigCase4ActionCase0HeadersItemCase1 =
   CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase1;
-export type PutProjectAutomationRequestConfigCase4ActionCase0HeadersItem =
+export type ReplaceProjectAutomationRequestConfigCase4ActionCase0HeadersItem =
   | CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase0
   | CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase1;
 /** Custom HTTP headers to send with the webhook request */
-export type PutProjectAutomationRequestConfigCase4ActionCase0HeadersList =
-  Array<PutProjectAutomationRequestConfigCase4ActionCase0HeadersItem>;
-export interface PutProjectAutomationRequestConfigCase4ActionCase0 {
+export type ReplaceProjectAutomationRequestConfigCase4ActionCase0HeadersList =
+  Array<ReplaceProjectAutomationRequestConfigCase4ActionCase0HeadersItem>;
+export interface ReplaceProjectAutomationRequestConfigCase4ActionCase0 {
   /** The type of action to take */
-  type: PutProjectAutomationRequestConfigCase4ActionCase0Type;
+  type: ReplaceProjectAutomationRequestConfigCase4ActionCase0Type;
   /** The webhook URL to send the request to */
   url: string;
   /** Custom HTTP headers to send with the webhook request */
-  headers?: PutProjectAutomationRequestConfigCase4ActionCase0HeadersList | undefined;
+  headers?: ReplaceProjectAutomationRequestConfigCase4ActionCase0HeadersList | undefined;
   /** Formatting instructions for Loop to use when generating notifications for [custom scheduled tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation). These instructions do not affect the notification format for log alerts, Pattern alerts, environment alerts, Digest reports, or time window alerts that do not use Loop. */
   formatting_prompt?: string | undefined;
 }
 /** The type of action to take */
-export type PutProjectAutomationRequestConfigCase4ActionCase1Type = "slack";
-export interface PutProjectAutomationRequestConfigCase4ActionCase1 {
+export type ReplaceProjectAutomationRequestConfigCase4ActionCase1Type = "slack";
+export interface ReplaceProjectAutomationRequestConfigCase4ActionCase1 {
   /** The type of action to take */
-  type: PutProjectAutomationRequestConfigCase4ActionCase1Type;
+  type: ReplaceProjectAutomationRequestConfigCase4ActionCase1Type;
   /** The Slack workspace ID to post to */
   workspace_id: string;
   /** The Slack channel ID or resolved Slack member ID for a direct message */
@@ -1235,46 +1237,46 @@ export interface PutProjectAutomationRequestConfigCase4ActionCase1 {
   formatting_prompt?: string | undefined;
 }
 /** The type of action to take */
-export type PutProjectAutomationRequestConfigCase4ActionCase2Type = "pagerduty";
-export type PutProjectAutomationRequestConfigCase4ActionCase2Severity =
+export type ReplaceProjectAutomationRequestConfigCase4ActionCase2Type = "pagerduty";
+export type ReplaceProjectAutomationRequestConfigCase4ActionCase2Severity =
   | "critical"
   | "error"
   | "warning"
   | "info";
-export interface PutProjectAutomationRequestConfigCase4ActionCase2 {
+export interface ReplaceProjectAutomationRequestConfigCase4ActionCase2 {
   /** The type of action to take */
-  type: PutProjectAutomationRequestConfigCase4ActionCase2Type;
+  type: ReplaceProjectAutomationRequestConfigCase4ActionCase2Type;
   /** The data-plane secret containing the PagerDuty routing key */
   routing_key_secret_name: string;
-  severity: PutProjectAutomationRequestConfigCase4ActionCase2Severity | (string & {});
+  severity: ReplaceProjectAutomationRequestConfigCase4ActionCase2Severity | (string & {});
   /** Formatting instructions for Loop to use when generating notifications for [custom scheduled tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation). These instructions do not affect the notification format for log alerts, Pattern alerts, environment alerts, Digest reports, or time window alerts that do not use Loop. */
   formatting_prompt?: string | undefined;
 }
 /** The action to take when the automation rule is triggered */
-export type PutProjectAutomationRequestConfigCase4Action =
-  | PutProjectAutomationRequestConfigCase4ActionCase0
-  | PutProjectAutomationRequestConfigCase4ActionCase1
-  | PutProjectAutomationRequestConfigCase4ActionCase2;
-export interface PutProjectAutomationRequestConfigCase4 {
+export type ReplaceProjectAutomationRequestConfigCase4Action =
+  | ReplaceProjectAutomationRequestConfigCase4ActionCase0
+  | ReplaceProjectAutomationRequestConfigCase4ActionCase1
+  | ReplaceProjectAutomationRequestConfigCase4ActionCase2;
+export interface ReplaceProjectAutomationRequestConfigCase4 {
   /** The type of automation. */
-  event_type: PutProjectAutomationRequestConfigCase4EventType;
+  event_type: ReplaceProjectAutomationRequestConfigCase4EventType;
   status?: AutomationStatus | (string & {}) | undefined;
   /** Optional list of environment slugs to filter by */
-  environment_filter?: PutProjectAutomationRequestConfigCase4EnvironmentFilterList | undefined;
+  environment_filter?: ReplaceProjectAutomationRequestConfigCase4EnvironmentFilterList | undefined;
   /** The action to take when the automation rule is triggered */
-  action: PutProjectAutomationRequestConfigCase4Action;
+  action: ReplaceProjectAutomationRequestConfigCase4Action;
 }
 /** The configuration for the automation rule */
-export type PutProjectAutomationRequestConfig =
-  | PutProjectAutomationRequestConfigCase0
-  | PutProjectAutomationRequestConfigCase1
-  | PutProjectAutomationRequestConfigCase2
-  | PutProjectAutomationRequestConfigCase3
-  | PutProjectAutomationRequestConfigCase4
+export type ReplaceProjectAutomationRequestConfig =
+  | ReplaceProjectAutomationRequestConfigCase0
+  | ReplaceProjectAutomationRequestConfigCase1
+  | ReplaceProjectAutomationRequestConfigCase2
+  | ReplaceProjectAutomationRequestConfigCase3
+  | ReplaceProjectAutomationRequestConfigCase4
   | WindowedAutomationConfig
   | TopicAutomationConfig
   | TopicDigestAutomationConfig;
-export interface PutProjectAutomationRequest {
+export interface ReplaceProjectAutomationRequest {
   /** Unique identifier for the project that the project automation belongs under */
   project_id: string;
   /** Name of the project automation */
@@ -1282,7 +1284,7 @@ export interface PutProjectAutomationRequest {
   /** Textual description of the project automation */
   description?: string | null | undefined;
   /** The configuration for the automation rule */
-  config: PutProjectAutomationRequestConfig;
+  config: ReplaceProjectAutomationRequestConfig;
 }
 /** The type of automation. */
 export type UpdateProjectAutomationRequestConfigCase0EventType = "logs";
@@ -1551,7 +1553,7 @@ export const createProjectAutomation: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectAutomationRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectAutomation>,
+  output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1568,8 +1570,8 @@ export const deleteProjectAutomation: API.OperationMethod<
   DeleteProjectAutomationError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteProjectAutomationRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectAutomation>,
+  input: __S(96, __c3, 0) as any as S.Schema<DeleteProjectAutomationRequest>,
+  output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1579,23 +1581,41 @@ export const deleteProjectAutomation: API.OperationMethod<
 }));
 
 export type GetProjectAutomationError = BadRequest | Forbidden | BraintrustOpError;
-/** List project automations List out all project automations. The project automations are sorted by creation date, with the most recently-created project automations coming first */
-export const getProjectAutomation: API.PaginatedOperationMethod<
+/** Get project automation Get a project automation object by its id */
+export const getProjectAutomation: API.OperationMethod<
   GetProjectAutomationRequest,
-  GetProjectAutomationResponse,
+  ProjectAutomation,
   GetProjectAutomationError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c4, 0) as any as S.Schema<GetProjectAutomationRequest>,
+  output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProjectAutomation",
+}));
+
+export type ListProjectAutomationsError = BadRequest | Forbidden | BraintrustOpError;
+/** List project automations List out all project automations. The project automations are sorted by creation date, with the most recently-created project automations coming first */
+export const listProjectAutomations: API.PaginatedOperationMethod<
+  ListProjectAutomationsRequest,
+  ListProjectAutomationsResponse,
+  ListProjectAutomationsError,
   BraintrustOpContext,
   ProjectAutomation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<GetProjectAutomationRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<GetProjectAutomationResponse>,
+    input: __S(161, __c5, 1) as any as S.Schema<ListProjectAutomationsRequest>,
+    output: __S(163, __c5, 3) as any as S.Schema<ListProjectAutomationsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetProjectAutomation",
+    span: "ListProjectAutomations",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -1607,43 +1627,22 @@ export const getProjectAutomation: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetProjectAutomationByProjectAutomationIdError =
-  | BadRequest
-  | Forbidden
-  | BraintrustOpError;
-/** Get project automation Get a project automation object by its id */
-export const getProjectAutomationByProjectAutomationId: API.OperationMethod<
-  GetProjectAutomationByProjectAutomationIdRequest,
-  ProjectAutomation,
-  GetProjectAutomationByProjectAutomationIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetProjectAutomationByProjectAutomationIdRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectAutomation>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetProjectAutomationByProjectAutomationId",
-}));
-
-export type PutProjectAutomationError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceProjectAutomationError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace project automation Create or replace project automation. If there is an existing project automation with the same name as the one specified in the request, will replace the existing project automation with the provided fields */
-export const putProjectAutomation: API.OperationMethod<
-  PutProjectAutomationRequest,
+export const replaceProjectAutomation: API.OperationMethod<
+  ReplaceProjectAutomationRequest,
   ProjectAutomation,
-  PutProjectAutomationError,
+  ReplaceProjectAutomationError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutProjectAutomationRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectAutomation>,
+  input: __S(192, __c6, 0) as any as S.Schema<ReplaceProjectAutomationRequest>,
+  output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutProjectAutomation",
+  span: "ReplaceProjectAutomation",
 }));
 
 export type UpdateProjectAutomationError = BadRequest | Forbidden | BraintrustOpError;
@@ -1654,8 +1653,8 @@ export const updateProjectAutomation: API.OperationMethod<
   UpdateProjectAutomationError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateProjectAutomationRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectAutomation>,
+  input: __S(224, __c7, 0) as any as S.Schema<UpdateProjectAutomationRequest>,
+  output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1673,7 +1672,7 @@ function __c0(j: number): any {
           project_id: S.String,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          config: S.Unknown,
+          config: __S(84, __c2, 20),
         }).pipe(T.Http({ method: "POST", uri: "/v1/project_automation", code: 200 })),
       ).annotate({ identifier: "CreateProjectAutomationRequest" });
   }
@@ -1683,11 +1682,395 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+          value: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase0",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          secret_name: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase1",
+      });
+    case 2:
+      return S.Union([__S(32, __c1, 0), __S(33, __c1, 1)]);
+    case 3:
+      return S.Array(__S(34, __c1, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+          headers: S.optional(__S(35, __c1, 3)),
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase0ActionCase0" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          workspace_id: S.String,
+          channel: S.String,
+          message_template: S.optional(S.String),
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase0ActionCase1" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          routing_key_secret_name: S.String,
+          severity: S.String,
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase0ActionCase2" });
+    case 7:
+      return S.Union([__S(36, __c1, 4), __S(37, __c1, 5), __S(38, __c1, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          btql_filter: S.String,
+          interval_seconds: S.Number,
+          action: __S(39, __c1, 7),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase0" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase1ExportDefinitionCase0" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          btql_query: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase1ExportDefinitionCase2" });
+    case 11:
+      return S.Union([__S(41, __c1, 9), __S(41, __c1, 9), __S(42, __c1, 10)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          idle_seconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TraceScope" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          group_by: S.String,
+          interval_seconds: S.optional(S.Number),
+          max_traces: S.optional(S.Number),
+          placement: S.String,
+          idle_seconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GroupScope" });
+    case 14:
+      return S.Union([__S(41, __c1, 9), __S(44, __c1, 12), __S(45, __c1, 13)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          role_arn: S.String,
+          external_id: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase1CredentialsCase0" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          service_account_email: S.String,
+          credential_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase1CredentialsCase1" });
+    case 17:
+      return S.Union([__S(47, __c1, 15), __S(48, __c1, 16)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          export_definition: __S(43, __c1, 11),
+          scope: S.optional(S.NullOr(__S(46, __c1, 14))),
+          export_path: S.String,
+          format: S.String,
+          interval_seconds: S.Number,
+          credentials: __S(49, __c1, 17),
+          batch_size: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase1" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          created_by_user_id: S.String,
+          object_type: S.String,
+          object_id: S.String,
+          query: S.String,
+          format: S.String,
+          batch_size: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase2" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          object_type: S.String,
+          retention_days: S.Number,
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase3" });
+    case 21:
+      return S.Array(S.String);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          environment_filter: S.optional(__S(53, __c1, 21)),
+          action: __S(39, __c1, 7),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase4" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value_column: S.String,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigThresholdCalculationOutput" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          btql_query: S.String,
+          output: __S(55, __c1, 23),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigThresholdCalculation" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          operator: S.String,
+          threshold: S.Number,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigThresholdPolicyCondition" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          condition: __S(57, __c1, 25),
+          pending_seconds: S.Number,
+          no_data_behavior: S.String,
+          renotify_interval_seconds: S.optional(S.NullOr(S.Number)),
+          notify_on_recovery: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigThresholdPolicy" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          calculation: __S(56, __c1, 24),
+          policy: __S(58, __c1, 26),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigThreshold" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          evaluation_interval_seconds: S.Number,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigWindowScheduleCase0" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          cron_expression: S.String,
+          timezone: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigWindowScheduleCase1" });
+    case 30:
+      return S.Union([__S(60, __c1, 28), __S(61, __c1, 29)]);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          window_seconds: S.Number,
+          schedule: __S(62, __c1, 30),
+          evaluation_delay_seconds: S.Number,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigWindow" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          writing_style: S.String,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigLoopDigest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigLoopTarget" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          prompt: S.String,
+          digest: S.optional(__S(64, __c2, 0)),
+          include_trigger_input: S.optional(S.Boolean),
+          agent_slug: S.String,
+          auto_approve_tools: S.optional(__S(53, __c1, 21)),
+          harness: S.optional(S.String),
+          model: S.optional(S.String),
+          endpoint_name: S.optional(S.String),
+          reasoning_effort: S.optional(S.String),
+          target: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigLoop" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedPreprocessorIdCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedPreprocessorIdCase1" });
+    case 5:
+      return S.Union([__S(67, __c2, 3), __S(68, __c2, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          daily_target_usd: S.Number,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigPatternsClassification" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          preprocessor: S.optional(__S(69, __c2, 5)),
+          classification: S.optional(__S(70, __c2, 6)),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigPatterns" });
+    case 8:
+      return S.Array(__S(39, __c1, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          product_origin: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.String),
+          continuous: S.optional(S.Boolean),
+          threshold: S.optional(__S(59, __c1, 27)),
+          slack_threading: S.optional(S.Boolean),
+          window: __S(63, __c1, 31),
+          loop: S.optional(__S(66, __c2, 2)),
+          patterns: S.optional(__S(71, __c2, 7)),
+          actions: S.optional(__S(72, __c2, 8)),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          id: S.optional(S.String),
+          version: S.optional(S.String),
+          name: S.optional(S.String),
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TopicAutomationConfigFacetFunctionsItem" });
+    case 11:
+      return S.Array(__S(74, __c2, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          function: __S(74, __c2, 10),
+          btql_filter: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TopicMapFunctionAutomation" });
+    case 13:
+      return S.Array(__S(76, __c2, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          experiment_id: S.String,
+        }),
+      ).annotate({ identifier: "TopicAutomationDataScopeCase2" });
+    case 15:
+      return S.Union([__S(41, __c1, 9), __S(41, __c1, 9), __S(78, __c2, 14)]);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.String,
+          to: S.String,
+        }),
+      ).annotate({ identifier: "TopicAutomationConfigBackfillTimeRangeCase1" });
+    case 17:
+      return S.Union([S.String, __S(80, __c2, 16)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          sampling_rate: S.Number,
+          facet_model: S.optional(S.NullOr(S.String)),
+          facet_functions: __S(75, __c2, 11),
+          topic_map_functions: __S(77, __c2, 13),
+          scope: S.optional(S.NullOr(__S(46, __c1, 14))),
+          data_scope: S.optional(S.NullOr(__S(79, __c2, 15))),
+          btql_filter: S.optional(S.NullOr(S.String)),
+          rerun_seconds: S.optional(S.NullOr(S.Number)),
+          relabel_overlap_seconds: S.optional(S.NullOr(S.Number)),
+          backfill_time_range: S.optional(S.NullOr(__S(81, __c2, 17))),
+        }),
+      ).annotate({ identifier: "TopicAutomationConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          window_seconds: S.optional(S.Number),
+          scheduled_time_minutes_utc: S.Number,
+          action: __S(37, __c1, 5),
+          topic_map_function_ids: S.optional(__S(53, __c1, 21)),
+        }),
+      ).annotate({ identifier: "TopicDigestAutomationConfig" });
+    case 20:
+      return S.Union([
+        __S(40, __c1, 8),
+        __S(50, __c1, 18),
+        __S(51, __c1, 19),
+        __S(52, __c1, 20),
+        __S(54, __c1, 22),
+        __S(73, __c2, 9),
+        __S(82, __c2, 18),
+        __S(83, __c2, 19),
+      ]);
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
           reason: S.String,
           model: S.String,
         }),
       ).annotate({ identifier: "ProjectAutomationRuntimeBlock" });
-    case 1:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1696,13 +2079,13 @@ function __c1(j: number): any {
           created: S.optional(S.NullOr(S.String)),
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          config: S.Unknown,
-          runtime_block: S.optional(__S(4, __c1, 0)),
+          config: __S(84, __c2, 20),
+          runtime_block: S.optional(__S(85, __c2, 21)),
         }),
       ).annotate({ identifier: "ProjectAutomation" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1718,29 +2101,6 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteProjectAutomationRequest" });
   }
 }
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
-          project_automation_name: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/project_automation", code: 200 })),
-      ).annotate({ identifier: "GetProjectAutomationRequest" });
-    case 1:
-      return S.Array(__S(5, __c1, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(13, __c3, 1),
-        }),
-      ).annotate({ identifier: "GetProjectAutomationResponse" });
-  }
-}
 function __c4(j: number): any {
   switch (j) {
     case 0:
@@ -1754,20 +2114,33 @@ function __c4(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetProjectAutomationByProjectAutomationIdRequest" });
+      ).annotate({ identifier: "GetProjectAutomationRequest" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(53, __c1, 21)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          project_id: S.String,
-          name: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          config: S.Unknown,
-        }).pipe(T.Http({ method: "PUT", uri: "/v1/project_automation", code: 200 })),
-      ).annotate({ identifier: "PutProjectAutomationRequest" });
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          project_automation_name: S.optional(S.String.pipe(T.Query("name"))),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/project_automation", code: 200 })),
+      ).annotate({ identifier: "ListProjectAutomationsRequest" });
+    case 2:
+      return S.Array(__S(86, __c2, 22));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(162, __c5, 2),
+        }),
+      ).annotate({ identifier: "ListProjectAutomationsResponse" });
   }
 }
 function __c6(j: number): any {
@@ -1775,10 +2148,23 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          project_id: S.String,
+          name: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          config: __S(84, __c2, 20),
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/project_automation", code: 200 })),
+      ).annotate({ identifier: "ReplaceProjectAutomationRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           project_automation_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          config: S.optional(S.NullOr(S.Unknown)),
+          config: S.optional(S.NullOr(__S(84, __c2, 20))),
         }).pipe(
           T.Http({
             method: "PATCH",
