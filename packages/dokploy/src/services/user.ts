@@ -114,11 +114,66 @@ export type CheckUserOrganizationsResponse = unknown;
 export interface CreateUserApiKeyRequestMetadata {
   organizationId: string;
 }
+export type CreateUserApiKeyRequestAccessCase0ResourcesAccessedProjectsList = Array<string>;
+export type CreateUserApiKeyRequestAccessCase0ResourcesAccessedEnvironmentsList = Array<string>;
+export type CreateUserApiKeyRequestAccessCase0ResourcesAccessedServicesList = Array<string>;
+export interface CreateUserApiKeyRequestAccessCase0Resources {
+  accessedProjects: CreateUserApiKeyRequestAccessCase0ResourcesAccessedProjectsList;
+  accessedEnvironments: CreateUserApiKeyRequestAccessCase0ResourcesAccessedEnvironmentsList;
+  accessedServices: CreateUserApiKeyRequestAccessCase0ResourcesAccessedServicesList;
+}
+export interface CreateUserApiKeyRequestAccessCase0 {
+  type: string;
+  resources?: CreateUserApiKeyRequestAccessCase0Resources | null | undefined;
+}
+export interface CreateUserApiKeyRequestAccessCase1Capabilities {
+  canCreateProjects?: boolean | undefined;
+  canDeleteProjects?: boolean | undefined;
+  canCreateEnvironments?: boolean | undefined;
+  canDeleteEnvironments?: boolean | undefined;
+  canCreateServices?: boolean | undefined;
+  canDeleteServices?: boolean | undefined;
+  canAccessToDocker?: boolean | undefined;
+  canAccessToTraefikFiles?: boolean | undefined;
+  canAccessToSSHKeys?: boolean | undefined;
+  canAccessToGitProviders?: boolean | undefined;
+}
+export type CreateUserApiKeyRequestAccessCase1ResourcesAccessedProjectsList = Array<string>;
+export type CreateUserApiKeyRequestAccessCase1ResourcesAccessedEnvironmentsList = Array<string>;
+export type CreateUserApiKeyRequestAccessCase1ResourcesAccessedServicesList = Array<string>;
+export interface CreateUserApiKeyRequestAccessCase1Resources {
+  accessedProjects: CreateUserApiKeyRequestAccessCase1ResourcesAccessedProjectsList;
+  accessedEnvironments: CreateUserApiKeyRequestAccessCase1ResourcesAccessedEnvironmentsList;
+  accessedServices: CreateUserApiKeyRequestAccessCase1ResourcesAccessedServicesList;
+}
+export interface CreateUserApiKeyRequestAccessCase1 {
+  type: string;
+  capabilities: CreateUserApiKeyRequestAccessCase1Capabilities;
+  resources?: CreateUserApiKeyRequestAccessCase1Resources | null | undefined;
+}
+export type CreateUserApiKeyRequestAccessCase2ResourcesAccessedProjectsList = Array<string>;
+export type CreateUserApiKeyRequestAccessCase2ResourcesAccessedEnvironmentsList = Array<string>;
+export type CreateUserApiKeyRequestAccessCase2ResourcesAccessedServicesList = Array<string>;
+export interface CreateUserApiKeyRequestAccessCase2Resources {
+  accessedProjects: CreateUserApiKeyRequestAccessCase2ResourcesAccessedProjectsList;
+  accessedEnvironments: CreateUserApiKeyRequestAccessCase2ResourcesAccessedEnvironmentsList;
+  accessedServices: CreateUserApiKeyRequestAccessCase2ResourcesAccessedServicesList;
+}
+export interface CreateUserApiKeyRequestAccessCase2 {
+  type: string;
+  role: string;
+  resources?: CreateUserApiKeyRequestAccessCase2Resources | null | undefined;
+}
+export type CreateUserApiKeyRequestAccess =
+  | CreateUserApiKeyRequestAccessCase0
+  | CreateUserApiKeyRequestAccessCase1
+  | CreateUserApiKeyRequestAccessCase2;
 export interface CreateUserApiKeyRequest {
   name: string;
   prefix?: string | undefined;
   expiresIn?: number | undefined;
   metadata: CreateUserApiKeyRequestMetadata;
+  access?: CreateUserApiKeyRequestAccess | undefined;
   rateLimitEnabled?: boolean | undefined;
   rateLimitTimeWindow?: number | undefined;
   rateLimitMax?: number | undefined;
@@ -1117,6 +1172,7 @@ function __c29(j: number): any {
           prefix: S.optional(S.String),
           expiresIn: S.optional(S.Number),
           metadata: __S(116, __c29, 0),
+          access: S.optional(S.Unknown),
           rateLimitEnabled: S.optional(S.Boolean),
           rateLimitTimeWindow: S.optional(S.Number),
           rateLimitMax: S.optional(S.Number),

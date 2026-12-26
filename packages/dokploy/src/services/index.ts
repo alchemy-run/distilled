@@ -28,6 +28,7 @@ export * as gitlab from "./gitlab.ts";
 export * as libsql from "./libsql.ts";
 export * as licenseKey from "./license_key.ts";
 export * as mariadb from "./mariadb.ts";
+export * as mcp from "./mcp.ts";
 export * as mongo from "./mongo.ts";
 export * as mounts from "./mounts.ts";
 export * as mysql from "./mysql.ts";
