@@ -2520,7 +2520,7 @@ export interface CreateSessionRequest {
   stealth?: CreateSessionRequestStealth | undefined;
   /** Deprecated. Use `stealth` instead; this stops working on 2027-03-09. Until then, a request that sets any of these fields keeps the browser it got before and `stealth` is ignored. `humanizeInteractions` is on unless set to false. */
   stealthConfig?: CreateSessionRequestStealthConfig | undefined;
-  /** Session timeout duration in milliseconds. Default is 300000 (5 minutes). On Launch and Scale, a value over the plan's maximum runs at the maximum; the response's `timeout` shows the value used. */
+  /** Session timeout duration in milliseconds. Default is 300000 (5 minutes). A value over the plan's maximum is rejected with `session_timeout_exceeded`. */
   timeout?: number | undefined;
   useProxy?: CreateSessionRequestUseProxy | undefined;
   /** Custom user agent string for the browser session */
