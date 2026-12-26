@@ -11772,6 +11772,14 @@ export type OrdersListRequestSubscriptionId = string | OrdersListRequestSubscrip
 export type OrdersListRequestStatusCase1List = Array<OrderStatus | (string & {})>;
 /** Filter by order status. */
 export type OrdersListRequestStatus = OrderStatus | OrdersListRequestStatusCase1List;
+export type OrdersListRequestBillingReasonCase1List = Array<OrderBillingReason | (string & {})>;
+/** Filter by billing reason. */
+export type OrdersListRequestBillingReason =
+  | OrderBillingReason
+  | OrdersListRequestBillingReasonCase1List;
+export type OrdersListRequestCustomFieldSlugCase1List = Array<string>;
+/** Only include orders with a value for one of these custom fields. */
+export type OrdersListRequestCustomFieldSlug = string | OrdersListRequestCustomFieldSlugCase1List;
 export type OrderSortProperty =
   | "created_at"
   | "-created_at"
@@ -11813,6 +11821,10 @@ export interface OrdersListRequest {
   subscription_id?: OrdersListRequestSubscriptionId | undefined;
   /** Filter by order status. */
   status?: OrdersListRequestStatus | undefined;
+  /** Filter by billing reason. */
+  billing_reason?: OrdersListRequestBillingReason | undefined;
+  /** Only include orders with a value for one of these custom fields. */
+  custom_field_slug?: OrdersListRequestCustomFieldSlug | undefined;
   /** Filter by customer name, email or external ID, invoice number, or an order, customer, subscription or checkout ID. */
   query?: string | undefined;
   /** Only include orders created after this date */
@@ -13848,6 +13860,11 @@ export type ProductsListRequestVisibilityList = Array<ProductVisibility | (strin
 export type ProductsListRequestMeterIdCase1List = Array<string>;
 /** Filter products with a metered price on one of these meters. */
 export type ProductsListRequestMeterId = string | ProductsListRequestMeterIdCase1List;
+export type ProductsListRequestCustomFieldSlugCase1List = Array<string>;
+/** Filter products with one of these custom fields attached. */
+export type ProductsListRequestCustomFieldSlug =
+  | string
+  | ProductsListRequestCustomFieldSlugCase1List;
 export type ProductSortProperty =
   | "created_at"
   | "-created_at"
@@ -13881,6 +13898,8 @@ export interface ProductsListRequest {
   visibility?: ProductsListRequestVisibilityList | undefined;
   /** Filter products with a metered price on one of these meters. */
   meter_id?: ProductsListRequestMeterId | undefined;
+  /** Filter products with one of these custom fields attached. */
+  custom_field_slug?: ProductsListRequestCustomFieldSlug | undefined;
   /** Page number, defaults to 1. */
   page?: number | undefined;
   /** Size of a page, defaults to 10. Maximum is 100. */
@@ -20950,6 +20969,8 @@ function __c83(j: number): any {
           checkout_id: S.optional(S.Unknown.pipe(T.Query())),
           subscription_id: S.optional(S.Unknown.pipe(T.Query())),
           status: S.optional(S.Unknown.pipe(T.Query())),
+          billing_reason: S.optional(S.Unknown.pipe(T.Query())),
+          custom_field_slug: S.optional(S.Unknown.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
@@ -21779,6 +21800,7 @@ function __c127(j: number): any {
           benefit_id: S.optional(S.Unknown.pipe(T.Query())),
           visibility: S.optional(__S(32, __c4, 0).pipe(T.Query())),
           meter_id: S.optional(S.Unknown.pipe(T.Query())),
+          custom_field_slug: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
