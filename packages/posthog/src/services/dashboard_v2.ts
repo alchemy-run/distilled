@@ -93,13 +93,1261 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
-export type CreateDashboardV2BoardRequestSpecMap = { [key: string]: unknown | undefined };
+export type BoardDocumentKind = "dashboard";
+export type BoardDocumentVersion = 2;
+export type BoardDocumentTagsList = Array<string>;
+export type BoardDocumentUserAccessLevel =
+  | "none"
+  | "member"
+  | "admin"
+  | "viewer"
+  | "editor"
+  | "manager";
+export type BoardDocumentFiltersItemPlacement = "bar" | "menu";
+export interface BoardDocumentFiltersItem {
+  id: string;
+  type: string;
+  label?: string | undefined;
+  config: unknown;
+  locked?: boolean | undefined;
+  placement?: BoardDocumentFiltersItemPlacement | (string & {}) | undefined;
+  value?: unknown | undefined;
+}
+export type BoardDocumentFiltersList = Array<BoardDocumentFiltersItem>;
+export type BoardDocumentFilterPresetsItemFiltersItemFilterPlacement = "bar" | "menu";
+export interface BoardDocumentFilterPresetsItemFiltersItemFilter {
+  type: string;
+  label?: string | undefined;
+  config: unknown;
+  locked?: boolean | undefined;
+  placement?: BoardDocumentFilterPresetsItemFiltersItemFilterPlacement | (string & {}) | undefined;
+  value?: unknown | undefined;
+}
+export interface BoardDocumentFilterPresetsItemFiltersItem {
+  filter: BoardDocumentFilterPresetsItemFiltersItemFilter;
+  value: unknown;
+}
+export type BoardDocumentFilterPresetsItemFiltersList =
+  Array<BoardDocumentFilterPresetsItemFiltersItem>;
+export interface BoardDocumentFilterPresetsItem {
+  key: string;
+  label: string;
+  filters: BoardDocumentFilterPresetsItemFiltersList;
+}
+export type BoardDocumentFilterPresetsList = Array<BoardDocumentFilterPresetsItem>;
+export type BoardDocumentColorTheme = number | string;
+export type BoardDocumentAnnotationsScope = "all" | "project" | "organization";
+export type BoardDocumentAnnotationsStyle = "markers" | "lines" | "hover";
+export interface BoardDocumentAnnotations {
+  show?: boolean | undefined;
+  scope?: BoardDocumentAnnotationsScope | (string & {}) | undefined;
+  style?: BoardDocumentAnnotationsStyle | (string & {}) | undefined;
+  [key: string]: unknown;
+}
+export type BoardDocumentHoverTooltips = "single" | "all";
+export type BoardDocumentPanelsValueCase0Type = "chart";
+export type BoardDocumentChartConfigQueryCase0Language = "hogql";
+export interface BoardDocumentChartConfigQueryCase0 {
+  language: BoardDocumentChartConfigQueryCase0Language;
+  query: string;
+}
+export type BoardDocumentChartConfigQueryCase1Language = "query";
+export interface BoardDocumentChartConfigQueryCase1Query {
+  /** The query node's kind, such as `TrendsQuery`. */
+  kind: string;
+  [key: string]: unknown;
+}
+export interface BoardDocumentChartConfigQueryCase1 {
+  language: BoardDocumentChartConfigQueryCase1Language;
+  query: BoardDocumentChartConfigQueryCase1Query;
+}
+export type BoardDocumentChartConfigQueryCase2Language = "promql";
+export interface BoardDocumentChartConfigQueryCase2 {
+  language: BoardDocumentChartConfigQueryCase2Language;
+  query: string;
+}
+export type BoardDocumentChartConfigQueryCase3Language = "logql";
+export interface BoardDocumentChartConfigQueryCase3 {
+  language: BoardDocumentChartConfigQueryCase3Language;
+  query: string;
+}
+export type BoardDocumentChartConfigQuery =
+  | BoardDocumentChartConfigQueryCase0
+  | BoardDocumentChartConfigQueryCase1
+  | BoardDocumentChartConfigQueryCase2
+  | BoardDocumentChartConfigQueryCase3;
+export type BoardDocumentChartConfigTargetsItemQueryCase0Language = "hogql";
+export interface BoardDocumentChartConfigTargetsItemQueryCase0 {
+  language: BoardDocumentChartConfigTargetsItemQueryCase0Language;
+  query: string;
+}
+export type BoardDocumentChartConfigTargetsItemQueryCase1Language = "query";
+export type BoardDocumentChartConfigTargetsItemQueryCase1Query =
+  BoardDocumentChartConfigQueryCase1Query;
+export interface BoardDocumentChartConfigTargetsItemQueryCase1 {
+  language: BoardDocumentChartConfigTargetsItemQueryCase1Language;
+  query: BoardDocumentChartConfigQueryCase1Query;
+}
+export type BoardDocumentChartConfigTargetsItemQueryCase2Language = "promql";
+export interface BoardDocumentChartConfigTargetsItemQueryCase2 {
+  language: BoardDocumentChartConfigTargetsItemQueryCase2Language;
+  query: string;
+}
+export type BoardDocumentChartConfigTargetsItemQueryCase3Language = "logql";
+export interface BoardDocumentChartConfigTargetsItemQueryCase3 {
+  language: BoardDocumentChartConfigTargetsItemQueryCase3Language;
+  query: string;
+}
+export type BoardDocumentChartConfigTargetsItemQuery =
+  | BoardDocumentChartConfigTargetsItemQueryCase0
+  | BoardDocumentChartConfigTargetsItemQueryCase1
+  | BoardDocumentChartConfigTargetsItemQueryCase2
+  | BoardDocumentChartConfigTargetsItemQueryCase3;
+export interface BoardDocumentChartConfigTargetsItem {
+  refId: string;
+  query: BoardDocumentChartConfigTargetsItemQuery;
+  legend?: string | undefined;
+  project?: number | undefined;
+}
+export type BoardDocumentChartConfigTargetsList = Array<BoardDocumentChartConfigTargetsItem>;
+export type BoardDocumentChartConfigVizCase0Type = "metric";
+export type BoardDocumentChartConfigVizCase0OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase0OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase0OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase0OptionsThresholdsItemColor = "green" | "yellow" | "red";
+export interface BoardDocumentChartConfigVizCase0OptionsThresholdsItem {
+  above: number;
+  color: BoardDocumentChartConfigVizCase0OptionsThresholdsItemColor | (string & {});
+}
+export type BoardDocumentChartConfigVizCase0OptionsThresholdsList =
+  Array<BoardDocumentChartConfigVizCase0OptionsThresholdsItem>;
+/** Summary */
+export type BoardDocumentChartConfigVizCase0OptionsSummary = "latest" | "average" | "total";
+export interface BoardDocumentChartConfigVizCase0Options {
+  number?: BoardDocumentChartConfigVizCase0OptionsNumber | undefined;
+  thresholds?: BoardDocumentChartConfigVizCase0OptionsThresholdsList | undefined;
+  /** Show decreases as good (green) */
+  lowerIsBetter?: boolean | undefined;
+  /** Summary */
+  summary?: BoardDocumentChartConfigVizCase0OptionsSummary | (string & {}) | undefined;
+  showChange?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase0 {
+  type: BoardDocumentChartConfigVizCase0Type;
+  options?: BoardDocumentChartConfigVizCase0Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase1Type = "big-number";
+export type BoardDocumentChartConfigVizCase1OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase1OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase1OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase1OptionsThresholdsItemColor = "green" | "yellow" | "red";
+export interface BoardDocumentChartConfigVizCase1OptionsThresholdsItem {
+  above: number;
+  color: BoardDocumentChartConfigVizCase1OptionsThresholdsItemColor | (string & {});
+}
+export type BoardDocumentChartConfigVizCase1OptionsThresholdsList =
+  Array<BoardDocumentChartConfigVizCase1OptionsThresholdsItem>;
+export interface BoardDocumentChartConfigVizCase1Options {
+  number?: BoardDocumentChartConfigVizCase1OptionsNumber | undefined;
+  thresholds?: BoardDocumentChartConfigVizCase1OptionsThresholdsList | undefined;
+  /** Show decreases as good (green) */
+  lowerIsBetter?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase1 {
+  type: BoardDocumentChartConfigVizCase1Type;
+  options?: BoardDocumentChartConfigVizCase1Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase2Type = "line";
+export type BoardDocumentChartConfigVizCase2OptionsValueLabelMode = "latest" | "all";
+export type BoardDocumentChartConfigVizCase2OptionsLegendPosition =
+  | "bottom"
+  | "top"
+  | "left"
+  | "right";
+export interface BoardDocumentChartConfigVizCase2OptionsLegend {
+  show?: boolean | undefined;
+  position?: BoardDocumentChartConfigVizCase2OptionsLegendPosition | (string & {}) | undefined;
+}
+export interface BoardDocumentChartConfigVizCase2OptionsXAxis {
+  label?: string | undefined;
+  tickLabelRotation?: number | undefined;
+  hide?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase2OptionsYAxisScale = "linear" | "log";
+export interface BoardDocumentChartConfigVizCase2OptionsYAxis {
+  label?: string | undefined;
+  scale?: BoardDocumentChartConfigVizCase2OptionsYAxisScale | (string & {}) | undefined;
+  startAtZero?: boolean | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
+  hide?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase2OptionsCurve = "monotone" | "linear";
+export interface BoardDocumentChartConfigVizCase2OptionsStroke {
+  width?: number | undefined;
+}
+export interface BoardDocumentChartConfigVizCase2OptionsPoints {
+  radius?: number | undefined;
+}
+export interface BoardDocumentChartConfigVizCase2OptionsTooltip {
+  showTotal?: boolean | undefined;
+  hideZeroRows?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase2OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase2OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase2OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase2OptionsSeriesOverridesValueNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase2OptionsSeriesOverridesValueNumber {
+  format?:
+    | BoardDocumentChartConfigVizCase2OptionsSeriesOverridesValueNumberFormat
+    | (string & {})
+    | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase2OptionsSeriesOverridesValueAxis = "left" | "right";
+export interface BoardDocumentChartConfigVizCase2OptionsSeriesOverridesValue {
+  label?: string | undefined;
+  color?: string | undefined;
+  number?: BoardDocumentChartConfigVizCase2OptionsSeriesOverridesValueNumber | undefined;
+  axis?:
+    | BoardDocumentChartConfigVizCase2OptionsSeriesOverridesValueAxis
+    | (string & {})
+    | undefined;
+}
+export type BoardDocumentChartConfigVizCase2OptionsSeriesOverridesMap = {
+  [key: string]: BoardDocumentChartConfigVizCase2OptionsSeriesOverridesValue | undefined;
+};
+export interface BoardDocumentChartConfigVizCase2OptionsGoalLinesItem {
+  label: string;
+  value: number;
+}
+export type BoardDocumentChartConfigVizCase2OptionsGoalLinesList =
+  Array<BoardDocumentChartConfigVizCase2OptionsGoalLinesItem>;
+export type BoardDocumentChartConfigVizCase2OptionsRightAxisSeriesList = Array<string>;
+export interface BoardDocumentChartConfigVizCase2Options {
+  cumulative?: boolean | undefined;
+  valueLabels?: boolean | undefined;
+  valueLabelMode?:
+    | BoardDocumentChartConfigVizCase2OptionsValueLabelMode
+    | (string & {})
+    | undefined;
+  legend?: BoardDocumentChartConfigVizCase2OptionsLegend | undefined;
+  xAxis?: BoardDocumentChartConfigVizCase2OptionsXAxis | undefined;
+  yAxis?: BoardDocumentChartConfigVizCase2OptionsYAxis | undefined;
+  showGrid?: boolean | undefined;
+  showAxisLines?: boolean | undefined;
+  showTickMarks?: boolean | undefined;
+  curve?: BoardDocumentChartConfigVizCase2OptionsCurve | (string & {}) | undefined;
+  stroke?: BoardDocumentChartConfigVizCase2OptionsStroke | undefined;
+  points?: BoardDocumentChartConfigVizCase2OptionsPoints | undefined;
+  showCrosshair?: boolean | undefined;
+  tooltip?: BoardDocumentChartConfigVizCase2OptionsTooltip | undefined;
+  number?: BoardDocumentChartConfigVizCase2OptionsNumber | undefined;
+  seriesOverrides?: BoardDocumentChartConfigVizCase2OptionsSeriesOverridesMap | undefined;
+  rightYAxisLabel?: string | undefined;
+  onlyListedSeries?: boolean | undefined;
+  trendLines?: boolean | undefined;
+  movingAverage?: number | undefined;
+  confidenceInterval?: number | undefined;
+  goalLines?: BoardDocumentChartConfigVizCase2OptionsGoalLinesList | undefined;
+  rightAxisSeries?: BoardDocumentChartConfigVizCase2OptionsRightAxisSeriesList | undefined;
+}
+export interface BoardDocumentChartConfigVizCase2 {
+  type: BoardDocumentChartConfigVizCase2Type;
+  options?: BoardDocumentChartConfigVizCase2Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase3Type = "bar";
+/** Horizontal draws one bar per category, such as a breakdown value, instead of one per time */
+export type BoardDocumentChartConfigVizCase3OptionsOrientation = "vertical" | "horizontal";
+export type BoardDocumentChartConfigVizCase3OptionsValueLabelMode = "totals" | "each";
+export type BoardDocumentChartConfigVizCase3OptionsLegendPosition =
+  | "bottom"
+  | "top"
+  | "left"
+  | "right";
+export interface BoardDocumentChartConfigVizCase3OptionsLegend {
+  show?: boolean | undefined;
+  position?: BoardDocumentChartConfigVizCase3OptionsLegendPosition | (string & {}) | undefined;
+}
+export type BoardDocumentChartConfigVizCase3OptionsXAxis =
+  BoardDocumentChartConfigVizCase2OptionsXAxis;
+export type BoardDocumentChartConfigVizCase3OptionsYAxisScale = "linear" | "log";
+export interface BoardDocumentChartConfigVizCase3OptionsYAxis {
+  label?: string | undefined;
+  scale?: BoardDocumentChartConfigVizCase3OptionsYAxisScale | (string & {}) | undefined;
+  hide?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase3OptionsFillStyle = "flat" | "gradient" | "gloss";
+export type BoardDocumentChartConfigVizCase3OptionsTooltip =
+  BoardDocumentChartConfigVizCase2OptionsTooltip;
+export type BoardDocumentChartConfigVizCase3OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase3OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase3OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase3OptionsSeriesOverridesValueNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase3OptionsSeriesOverridesValueNumber {
+  format?:
+    | BoardDocumentChartConfigVizCase3OptionsSeriesOverridesValueNumberFormat
+    | (string & {})
+    | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase3OptionsSeriesOverridesValueAxis = "left" | "right";
+export interface BoardDocumentChartConfigVizCase3OptionsSeriesOverridesValue {
+  label?: string | undefined;
+  color?: string | undefined;
+  number?: BoardDocumentChartConfigVizCase3OptionsSeriesOverridesValueNumber | undefined;
+  axis?:
+    | BoardDocumentChartConfigVizCase3OptionsSeriesOverridesValueAxis
+    | (string & {})
+    | undefined;
+}
+export type BoardDocumentChartConfigVizCase3OptionsSeriesOverridesMap = {
+  [key: string]: BoardDocumentChartConfigVizCase3OptionsSeriesOverridesValue | undefined;
+};
+export type BoardDocumentChartConfigVizCase3OptionsGoalLinesItem =
+  BoardDocumentChartConfigVizCase2OptionsGoalLinesItem;
+export type BoardDocumentChartConfigVizCase3OptionsGoalLinesList =
+  Array<BoardDocumentChartConfigVizCase2OptionsGoalLinesItem>;
+export interface BoardDocumentChartConfigVizCase3Options {
+  /** Stack bars */
+  stack?: boolean | undefined;
+  /** Stacked bars fill the height, each its share */
+  percent?: boolean | undefined;
+  /** Horizontal draws one bar per category, such as a breakdown value, instead of one per time */
+  orientation?: BoardDocumentChartConfigVizCase3OptionsOrientation | (string & {}) | undefined;
+  valueLabels?: boolean | undefined;
+  valueLabelMode?:
+    | BoardDocumentChartConfigVizCase3OptionsValueLabelMode
+    | (string & {})
+    | undefined;
+  legend?: BoardDocumentChartConfigVizCase3OptionsLegend | undefined;
+  xAxis?: BoardDocumentChartConfigVizCase2OptionsXAxis | undefined;
+  yAxis?: BoardDocumentChartConfigVizCase3OptionsYAxis | undefined;
+  showGrid?: boolean | undefined;
+  showAxisLines?: boolean | undefined;
+  showTickMarks?: boolean | undefined;
+  barCornerRadius?: number | undefined;
+  fillStyle?: BoardDocumentChartConfigVizCase3OptionsFillStyle | (string & {}) | undefined;
+  bandPadding?: number | undefined;
+  showCrosshair?: boolean | undefined;
+  tooltip?: BoardDocumentChartConfigVizCase2OptionsTooltip | undefined;
+  number?: BoardDocumentChartConfigVizCase3OptionsNumber | undefined;
+  seriesOverrides?: BoardDocumentChartConfigVizCase3OptionsSeriesOverridesMap | undefined;
+  rightYAxisLabel?: string | undefined;
+  onlyListedSeries?: boolean | undefined;
+  goalLines?: BoardDocumentChartConfigVizCase3OptionsGoalLinesList | undefined;
+}
+export interface BoardDocumentChartConfigVizCase3 {
+  type: BoardDocumentChartConfigVizCase3Type;
+  options?: BoardDocumentChartConfigVizCase3Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase4Type = "area";
+export type BoardDocumentChartConfigVizCase4OptionsLegendPosition =
+  | "bottom"
+  | "top"
+  | "left"
+  | "right";
+export interface BoardDocumentChartConfigVizCase4OptionsLegend {
+  show?: boolean | undefined;
+  position?: BoardDocumentChartConfigVizCase4OptionsLegendPosition | (string & {}) | undefined;
+}
+export type BoardDocumentChartConfigVizCase4OptionsXAxis =
+  BoardDocumentChartConfigVizCase2OptionsXAxis;
+export type BoardDocumentChartConfigVizCase4OptionsYAxisScale = "linear" | "log";
+export interface BoardDocumentChartConfigVizCase4OptionsYAxis {
+  label?: string | undefined;
+  scale?: BoardDocumentChartConfigVizCase4OptionsYAxisScale | (string & {}) | undefined;
+  startAtZero?: boolean | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
+  hide?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase4OptionsCurve = "monotone" | "linear";
+export type BoardDocumentChartConfigVizCase4OptionsStroke =
+  BoardDocumentChartConfigVizCase2OptionsStroke;
+export type BoardDocumentChartConfigVizCase4OptionsPoints =
+  BoardDocumentChartConfigVizCase2OptionsPoints;
+export interface BoardDocumentChartConfigVizCase4OptionsFill {
+  opacity?: number | undefined;
+  gradient?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase4OptionsTooltip =
+  BoardDocumentChartConfigVizCase2OptionsTooltip;
+export type BoardDocumentChartConfigVizCase4OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase4OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase4OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase4OptionsSeriesOverridesValueNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase4OptionsSeriesOverridesValueNumber {
+  format?:
+    | BoardDocumentChartConfigVizCase4OptionsSeriesOverridesValueNumberFormat
+    | (string & {})
+    | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase4OptionsSeriesOverridesValue {
+  label?: string | undefined;
+  color?: string | undefined;
+  number?: BoardDocumentChartConfigVizCase4OptionsSeriesOverridesValueNumber | undefined;
+}
+export type BoardDocumentChartConfigVizCase4OptionsSeriesOverridesMap = {
+  [key: string]: BoardDocumentChartConfigVizCase4OptionsSeriesOverridesValue | undefined;
+};
+export type BoardDocumentChartConfigVizCase4OptionsGoalLinesItem =
+  BoardDocumentChartConfigVizCase2OptionsGoalLinesItem;
+export type BoardDocumentChartConfigVizCase4OptionsGoalLinesList =
+  Array<BoardDocumentChartConfigVizCase2OptionsGoalLinesItem>;
+export interface BoardDocumentChartConfigVizCase4Options {
+  /** Stacked areas fill the height, each its share */
+  percent?: boolean | undefined;
+  valueLabels?: boolean | undefined;
+  legend?: BoardDocumentChartConfigVizCase4OptionsLegend | undefined;
+  xAxis?: BoardDocumentChartConfigVizCase2OptionsXAxis | undefined;
+  yAxis?: BoardDocumentChartConfigVizCase4OptionsYAxis | undefined;
+  showGrid?: boolean | undefined;
+  showAxisLines?: boolean | undefined;
+  showTickMarks?: boolean | undefined;
+  curve?: BoardDocumentChartConfigVizCase4OptionsCurve | (string & {}) | undefined;
+  stroke?: BoardDocumentChartConfigVizCase2OptionsStroke | undefined;
+  points?: BoardDocumentChartConfigVizCase2OptionsPoints | undefined;
+  fill?: BoardDocumentChartConfigVizCase4OptionsFill | undefined;
+  showCrosshair?: boolean | undefined;
+  tooltip?: BoardDocumentChartConfigVizCase2OptionsTooltip | undefined;
+  number?: BoardDocumentChartConfigVizCase4OptionsNumber | undefined;
+  seriesOverrides?: BoardDocumentChartConfigVizCase4OptionsSeriesOverridesMap | undefined;
+  onlyListedSeries?: boolean | undefined;
+  goalLines?: BoardDocumentChartConfigVizCase4OptionsGoalLinesList | undefined;
+}
+export interface BoardDocumentChartConfigVizCase4 {
+  type: BoardDocumentChartConfigVizCase4Type;
+  options?: BoardDocumentChartConfigVizCase4Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase5Type = "combo";
+export type BoardDocumentChartConfigVizCase5OptionsLegendPosition =
+  | "bottom"
+  | "top"
+  | "left"
+  | "right";
+export interface BoardDocumentChartConfigVizCase5OptionsLegend {
+  show?: boolean | undefined;
+  position?: BoardDocumentChartConfigVizCase5OptionsLegendPosition | (string & {}) | undefined;
+}
+export type BoardDocumentChartConfigVizCase5OptionsXAxis =
+  BoardDocumentChartConfigVizCase2OptionsXAxis;
+export type BoardDocumentChartConfigVizCase5OptionsYAxisScale = "linear" | "log";
+export interface BoardDocumentChartConfigVizCase5OptionsYAxis {
+  label?: string | undefined;
+  scale?: BoardDocumentChartConfigVizCase5OptionsYAxisScale | (string & {}) | undefined;
+  hide?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase5OptionsCurve = "monotone" | "linear";
+export type BoardDocumentChartConfigVizCase5OptionsStroke =
+  BoardDocumentChartConfigVizCase2OptionsStroke;
+export type BoardDocumentChartConfigVizCase5OptionsPoints =
+  BoardDocumentChartConfigVizCase2OptionsPoints;
+export type BoardDocumentChartConfigVizCase5OptionsTooltip =
+  BoardDocumentChartConfigVizCase2OptionsTooltip;
+export type BoardDocumentChartConfigVizCase5OptionsGoalLinesItem =
+  BoardDocumentChartConfigVizCase2OptionsGoalLinesItem;
+export type BoardDocumentChartConfigVizCase5OptionsGoalLinesList =
+  Array<BoardDocumentChartConfigVizCase2OptionsGoalLinesItem>;
+export type BoardDocumentChartConfigVizCase5OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase5OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase5OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase5OptionsSeriesOverridesValueNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase5OptionsSeriesOverridesValueNumber {
+  format?:
+    | BoardDocumentChartConfigVizCase5OptionsSeriesOverridesValueNumberFormat
+    | (string & {})
+    | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export type BoardDocumentChartConfigVizCase5OptionsSeriesOverridesValueAxis = "left" | "right";
+export type BoardDocumentChartConfigVizCase5OptionsSeriesOverridesValueType = "bar" | "line";
+export interface BoardDocumentChartConfigVizCase5OptionsSeriesOverridesValue {
+  label?: string | undefined;
+  color?: string | undefined;
+  number?: BoardDocumentChartConfigVizCase5OptionsSeriesOverridesValueNumber | undefined;
+  axis?:
+    | BoardDocumentChartConfigVizCase5OptionsSeriesOverridesValueAxis
+    | (string & {})
+    | undefined;
+  type?:
+    | BoardDocumentChartConfigVizCase5OptionsSeriesOverridesValueType
+    | (string & {})
+    | undefined;
+}
+export type BoardDocumentChartConfigVizCase5OptionsSeriesOverridesMap = {
+  [key: string]: BoardDocumentChartConfigVizCase5OptionsSeriesOverridesValue | undefined;
+};
+export interface BoardDocumentChartConfigVizCase5Options {
+  valueLabels?: boolean | undefined;
+  legend?: BoardDocumentChartConfigVizCase5OptionsLegend | undefined;
+  xAxis?: BoardDocumentChartConfigVizCase2OptionsXAxis | undefined;
+  yAxis?: BoardDocumentChartConfigVizCase5OptionsYAxis | undefined;
+  showGrid?: boolean | undefined;
+  showAxisLines?: boolean | undefined;
+  showTickMarks?: boolean | undefined;
+  curve?: BoardDocumentChartConfigVizCase5OptionsCurve | (string & {}) | undefined;
+  stroke?: BoardDocumentChartConfigVizCase2OptionsStroke | undefined;
+  points?: BoardDocumentChartConfigVizCase2OptionsPoints | undefined;
+  barCornerRadius?: number | undefined;
+  showCrosshair?: boolean | undefined;
+  tooltip?: BoardDocumentChartConfigVizCase2OptionsTooltip | undefined;
+  goalLines?: BoardDocumentChartConfigVizCase5OptionsGoalLinesList | undefined;
+  number?: BoardDocumentChartConfigVizCase5OptionsNumber | undefined;
+  seriesOverrides?: BoardDocumentChartConfigVizCase5OptionsSeriesOverridesMap | undefined;
+  rightYAxisLabel?: string | undefined;
+  onlyListedSeries?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase5 {
+  type: BoardDocumentChartConfigVizCase5Type;
+  options?: BoardDocumentChartConfigVizCase5Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase6Type = "pie";
+export type BoardDocumentChartConfigVizCase6OptionsLegendPosition =
+  | "bottom"
+  | "top"
+  | "left"
+  | "right";
+export interface BoardDocumentChartConfigVizCase6OptionsLegend {
+  show?: boolean | undefined;
+  position?: BoardDocumentChartConfigVizCase6OptionsLegendPosition | (string & {}) | undefined;
+}
+export type BoardDocumentChartConfigVizCase6OptionsSeriesOverridesValueNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase6OptionsSeriesOverridesValueNumber {
+  format?:
+    | BoardDocumentChartConfigVizCase6OptionsSeriesOverridesValueNumberFormat
+    | (string & {})
+    | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase6OptionsSeriesOverridesValue {
+  label?: string | undefined;
+  color?: string | undefined;
+  number?: BoardDocumentChartConfigVizCase6OptionsSeriesOverridesValueNumber | undefined;
+}
+export type BoardDocumentChartConfigVizCase6OptionsSeriesOverridesMap = {
+  [key: string]: BoardDocumentChartConfigVizCase6OptionsSeriesOverridesValue | undefined;
+};
+export type BoardDocumentChartConfigVizCase6OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase6OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase6OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase6Options {
+  legend?: BoardDocumentChartConfigVizCase6OptionsLegend | undefined;
+  seriesOverrides?: BoardDocumentChartConfigVizCase6OptionsSeriesOverridesMap | undefined;
+  onlyListedSeries?: boolean | undefined;
+  number?: BoardDocumentChartConfigVizCase6OptionsNumber | undefined;
+  hideValues?: boolean | undefined;
+  showLabels?: boolean | undefined;
+  showTotal?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase6 {
+  type: BoardDocumentChartConfigVizCase6Type;
+  options?: BoardDocumentChartConfigVizCase6Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase7Type = "donut";
+export type BoardDocumentChartConfigVizCase7OptionsSeriesOverridesValueNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase7OptionsSeriesOverridesValueNumber {
+  format?:
+    | BoardDocumentChartConfigVizCase7OptionsSeriesOverridesValueNumberFormat
+    | (string & {})
+    | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase7OptionsSeriesOverridesValue {
+  label?: string | undefined;
+  color?: string | undefined;
+  number?: BoardDocumentChartConfigVizCase7OptionsSeriesOverridesValueNumber | undefined;
+}
+export type BoardDocumentChartConfigVizCase7OptionsSeriesOverridesMap = {
+  [key: string]: BoardDocumentChartConfigVizCase7OptionsSeriesOverridesValue | undefined;
+};
+export type BoardDocumentChartConfigVizCase7OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase7OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase7OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase7Options {
+  seriesOverrides?: BoardDocumentChartConfigVizCase7OptionsSeriesOverridesMap | undefined;
+  onlyListedSeries?: boolean | undefined;
+  number?: BoardDocumentChartConfigVizCase7OptionsNumber | undefined;
+}
+export interface BoardDocumentChartConfigVizCase7 {
+  type: BoardDocumentChartConfigVizCase7Type;
+  options?: BoardDocumentChartConfigVizCase7Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase8Type = "bar-list";
+export interface BoardDocumentChartConfigVizCase8 {
+  type: BoardDocumentChartConfigVizCase8Type;
+  options?: unknown | undefined;
+}
+export type BoardDocumentChartConfigVizCase9Type = "table";
+export type BoardDocumentChartConfigVizCase9OptionsSeriesOverridesValueNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase9OptionsSeriesOverridesValueNumber {
+  format?:
+    | BoardDocumentChartConfigVizCase9OptionsSeriesOverridesValueNumberFormat
+    | (string & {})
+    | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase9OptionsSeriesOverridesValue {
+  label?: string | undefined;
+  color?: string | undefined;
+  number?: BoardDocumentChartConfigVizCase9OptionsSeriesOverridesValueNumber | undefined;
+}
+export type BoardDocumentChartConfigVizCase9OptionsSeriesOverridesMap = {
+  [key: string]: BoardDocumentChartConfigVizCase9OptionsSeriesOverridesValue | undefined;
+};
+export interface BoardDocumentChartConfigVizCase9Options {
+  seriesOverrides?: BoardDocumentChartConfigVizCase9OptionsSeriesOverridesMap | undefined;
+  onlyListedSeries?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase9 {
+  type: BoardDocumentChartConfigVizCase9Type;
+  options?: BoardDocumentChartConfigVizCase9Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase10Type = "proportion";
+export type BoardDocumentChartConfigVizCase10OptionsLegendPosition =
+  | "bottom"
+  | "top"
+  | "left"
+  | "right";
+export interface BoardDocumentChartConfigVizCase10OptionsLegend {
+  show?: boolean | undefined;
+  position?: BoardDocumentChartConfigVizCase10OptionsLegendPosition | (string & {}) | undefined;
+}
+export type BoardDocumentChartConfigVizCase10OptionsSeriesOverridesValueNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase10OptionsSeriesOverridesValueNumber {
+  format?:
+    | BoardDocumentChartConfigVizCase10OptionsSeriesOverridesValueNumberFormat
+    | (string & {})
+    | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase10OptionsSeriesOverridesValue {
+  label?: string | undefined;
+  color?: string | undefined;
+  number?: BoardDocumentChartConfigVizCase10OptionsSeriesOverridesValueNumber | undefined;
+}
+export type BoardDocumentChartConfigVizCase10OptionsSeriesOverridesMap = {
+  [key: string]: BoardDocumentChartConfigVizCase10OptionsSeriesOverridesValue | undefined;
+};
+export type BoardDocumentChartConfigVizCase10OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase10OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase10OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase10Options {
+  legend?: BoardDocumentChartConfigVizCase10OptionsLegend | undefined;
+  seriesOverrides?: BoardDocumentChartConfigVizCase10OptionsSeriesOverridesMap | undefined;
+  onlyListedSeries?: boolean | undefined;
+  number?: BoardDocumentChartConfigVizCase10OptionsNumber | undefined;
+}
+export interface BoardDocumentChartConfigVizCase10 {
+  type: BoardDocumentChartConfigVizCase10Type;
+  options?: BoardDocumentChartConfigVizCase10Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase11Type = "funnel";
+export type BoardDocumentChartConfigVizCase11OptionsGoalLinesItem =
+  BoardDocumentChartConfigVizCase2OptionsGoalLinesItem;
+export type BoardDocumentChartConfigVizCase11OptionsGoalLinesList =
+  Array<BoardDocumentChartConfigVizCase2OptionsGoalLinesItem>;
+export type BoardDocumentChartConfigVizCase11OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase11OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase11OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase11Options {
+  goalLines?: BoardDocumentChartConfigVizCase11OptionsGoalLinesList | undefined;
+  number?: BoardDocumentChartConfigVizCase11OptionsNumber | undefined;
+}
+export interface BoardDocumentChartConfigVizCase11 {
+  type: BoardDocumentChartConfigVizCase11Type;
+  options?: BoardDocumentChartConfigVizCase11Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase12Type = "gauge";
+export interface BoardDocumentChartConfigVizCase12Options {
+  /** Minimum */
+  min?: number | undefined;
+  /** Maximum */
+  max?: number | undefined;
+}
+export interface BoardDocumentChartConfigVizCase12 {
+  type: BoardDocumentChartConfigVizCase12Type;
+  options?: BoardDocumentChartConfigVizCase12Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase13Type = "heatmap";
+export interface BoardDocumentChartConfigVizCase13 {
+  type: BoardDocumentChartConfigVizCase13Type;
+  options?: unknown | undefined;
+}
+export type BoardDocumentChartConfigVizCase14Type = "scatter";
+export interface BoardDocumentChartConfigVizCase14 {
+  type: BoardDocumentChartConfigVizCase14Type;
+  options?: unknown | undefined;
+}
+export type BoardDocumentChartConfigVizCase15Type = "box-plot";
+export type BoardDocumentChartConfigVizCase15OptionsShape = "box" | "violin";
+export interface BoardDocumentChartConfigVizCase15Options {
+  shape?: BoardDocumentChartConfigVizCase15OptionsShape | (string & {}) | undefined;
+}
+export interface BoardDocumentChartConfigVizCase15 {
+  type: BoardDocumentChartConfigVizCase15Type;
+  options?: BoardDocumentChartConfigVizCase15Options | undefined;
+}
+export type BoardDocumentChartConfigVizCase16Type = "slope";
+export interface BoardDocumentChartConfigVizCase16 {
+  type: BoardDocumentChartConfigVizCase16Type;
+  options?: unknown | undefined;
+}
+export type BoardDocumentChartConfigVizCase17Type = "sankey";
+export interface BoardDocumentChartConfigVizCase17 {
+  type: BoardDocumentChartConfigVizCase17Type;
+  options?: unknown | undefined;
+}
+export type BoardDocumentChartConfigVizCase18Type = "flame-graph";
+export interface BoardDocumentChartConfigVizCase18 {
+  type: BoardDocumentChartConfigVizCase18Type;
+  options?: unknown | undefined;
+}
+export type BoardDocumentChartConfigVizCase19Type = "retention-grid";
+export interface BoardDocumentChartConfigVizCase19 {
+  type: BoardDocumentChartConfigVizCase19Type;
+  options?: unknown | undefined;
+}
+export type BoardDocumentChartConfigVizCase20Type = "world-map";
+export type BoardDocumentChartConfigVizCase20OptionsNumberFormat =
+  | "number"
+  | "currency"
+  | "percentage"
+  | "duration";
+export interface BoardDocumentChartConfigVizCase20OptionsNumber {
+  format?: BoardDocumentChartConfigVizCase20OptionsNumberFormat | (string & {}) | undefined;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  decimals?: number | undefined;
+  compact?: boolean | undefined;
+}
+export interface BoardDocumentChartConfigVizCase20Options {
+  number?: BoardDocumentChartConfigVizCase20OptionsNumber | undefined;
+}
+export interface BoardDocumentChartConfigVizCase20 {
+  type: BoardDocumentChartConfigVizCase20Type;
+  options?: BoardDocumentChartConfigVizCase20Options | undefined;
+}
+export type BoardDocumentChartConfigViz =
+  | BoardDocumentChartConfigVizCase0
+  | BoardDocumentChartConfigVizCase1
+  | BoardDocumentChartConfigVizCase2
+  | BoardDocumentChartConfigVizCase3
+  | BoardDocumentChartConfigVizCase4
+  | BoardDocumentChartConfigVizCase5
+  | BoardDocumentChartConfigVizCase6
+  | BoardDocumentChartConfigVizCase7
+  | BoardDocumentChartConfigVizCase8
+  | BoardDocumentChartConfigVizCase9
+  | BoardDocumentChartConfigVizCase10
+  | BoardDocumentChartConfigVizCase11
+  | BoardDocumentChartConfigVizCase12
+  | BoardDocumentChartConfigVizCase13
+  | BoardDocumentChartConfigVizCase14
+  | BoardDocumentChartConfigVizCase15
+  | BoardDocumentChartConfigVizCase16
+  | BoardDocumentChartConfigVizCase17
+  | BoardDocumentChartConfigVizCase18
+  | BoardDocumentChartConfigVizCase19
+  | BoardDocumentChartConfigVizCase20;
+export type BoardDocumentChartConfigIgnoredFilterTypesList = Array<string>;
+export type BoardDocumentChartConfigFilterOverridesValuesItemConfigMap = {
+  [key: string]: unknown | undefined;
+};
+export interface BoardDocumentChartConfigFilterOverridesValuesItem {
+  type: string;
+  config: BoardDocumentChartConfigFilterOverridesValuesItemConfigMap;
+  value: unknown;
+}
+export type BoardDocumentChartConfigFilterOverridesValuesList =
+  Array<BoardDocumentChartConfigFilterOverridesValuesItem>;
+export interface BoardDocumentChartConfigFilterOverrides {
+  replace?: boolean | undefined;
+  values: BoardDocumentChartConfigFilterOverridesValuesList;
+}
+export type BoardDocumentChartConfigAnnotationsScope = "all" | "project" | "organization";
+export type BoardDocumentChartConfigAnnotationsStyle = "markers" | "lines" | "hover";
+export interface BoardDocumentChartConfigAnnotations {
+  show?: boolean | undefined;
+  scope?: BoardDocumentChartConfigAnnotationsScope | (string & {}) | undefined;
+  style?: BoardDocumentChartConfigAnnotationsStyle | (string & {}) | undefined;
+  [key: string]: unknown;
+}
+export interface BoardDocumentChartConfig {
+  query?: BoardDocumentChartConfigQuery | undefined;
+  targets?: BoardDocumentChartConfigTargetsList | undefined;
+  project?: number | undefined;
+  viz: BoardDocumentChartConfigViz;
+  ignoredFilterTypes?: BoardDocumentChartConfigIgnoredFilterTypesList | undefined;
+  filterOverrides?: BoardDocumentChartConfigFilterOverrides | undefined;
+  click?: string | undefined;
+  clickProperty?: string | undefined;
+  annotations?: BoardDocumentChartConfigAnnotations | undefined;
+}
+export interface BoardDocumentPanelsValueCase0 {
+  title?: string | undefined;
+  description?: string | undefined;
+  refreshedAt?: string | undefined;
+  redacted?: boolean | undefined;
+  missing?: boolean | undefined;
+  type: BoardDocumentPanelsValueCase0Type;
+  config: BoardDocumentChartConfig;
+}
+export type BoardDocumentPanelsValueCase1Type = "markdown";
+export interface BoardDocumentPanelsValueCase1Config {
+  text: string;
+}
+export interface BoardDocumentPanelsValueCase1 {
+  title?: string | undefined;
+  description?: string | undefined;
+  refreshedAt?: string | undefined;
+  redacted?: boolean | undefined;
+  missing?: boolean | undefined;
+  type: BoardDocumentPanelsValueCase1Type;
+  config: BoardDocumentPanelsValueCase1Config;
+}
+export interface BoardDocumentPanelsValueCase2 {
+  title?: string | undefined;
+  description?: string | undefined;
+  refreshedAt?: string | undefined;
+  redacted?: boolean | undefined;
+  missing?: boolean | undefined;
+  type: string;
+  config: unknown;
+}
+export interface BoardDocumentPanelsValueCase3Config {
+  project?: number | undefined;
+}
+export interface BoardDocumentPanelsValueCase3 {
+  title?: string | undefined;
+  description?: string | undefined;
+  refreshedAt?: string | undefined;
+  redacted: boolean;
+  missing?: boolean | undefined;
+  type: string;
+  config: BoardDocumentPanelsValueCase3Config;
+}
+export type BoardDocumentPanelsValue =
+  | BoardDocumentPanelsValueCase0
+  | BoardDocumentPanelsValueCase1
+  | BoardDocumentPanelsValueCase2
+  | BoardDocumentPanelsValueCase3;
+export type BoardDocumentPanelsMap = { [key: string]: BoardDocumentPanelsValue | undefined };
+export type BoardDocumentGridTabColor =
+  | "blue"
+  | "green"
+  | "yellow"
+  | "red"
+  | "purple"
+  | (string & {});
+export interface BoardDocumentTilePlace {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+export type BoardDocumentSectionType = "section";
+export type BoardDocumentSectionAppearanceDescription = "icon" | "below" | "hidden";
+export type BoardDocumentSectionAppearanceBackgroundColor =
+  | "blue"
+  | "green"
+  | "yellow"
+  | "red"
+  | "purple"
+  | "var(--color-blue-500)"
+  | "var(--color-green-500)"
+  | "var(--color-yellow-500)"
+  | "var(--color-red-500)"
+  | "var(--color-purple-500)"
+  | "transparent"
+  | (string & {});
+export type BoardDocumentSectionAppearanceColorTheme = number | string;
+export interface BoardDocumentSectionAppearance {
+  border?: boolean | undefined;
+  description?: BoardDocumentSectionAppearanceDescription | (string & {}) | undefined;
+  backgroundColor?: BoardDocumentSectionAppearanceBackgroundColor | undefined;
+  colorTheme?: BoardDocumentSectionAppearanceColorTheme | undefined;
+}
+export type BoardDocumentSectionTilesList = Array<BoardDocumentTile>;
+export interface BoardDocumentSection {
+  type: BoardDocumentSectionType;
+  title: string;
+  description?: string | undefined;
+  collapsed?: boolean | undefined;
+  appearance?: BoardDocumentSectionAppearance | undefined;
+  minRows?: number | undefined;
+  tiles: BoardDocumentSectionTilesList;
+}
+export interface BoardDocumentTilePanelCase1Parts {
+  header?: boolean | undefined;
+  footer?: boolean | undefined;
+}
+export type BoardDocumentTilePanelCase1AppearanceDescription = "icon" | "below" | "hidden";
+export type BoardDocumentTilePanelCase1AppearanceBackgroundColor =
+  | "blue"
+  | "green"
+  | "yellow"
+  | "red"
+  | "purple"
+  | "var(--color-blue-500)"
+  | "var(--color-green-500)"
+  | "var(--color-yellow-500)"
+  | "var(--color-red-500)"
+  | "var(--color-purple-500)"
+  | "transparent"
+  | (string & {});
+export type BoardDocumentTilePanelCase1AppearanceColorTheme = number | string;
+export interface BoardDocumentTilePanelCase1Appearance {
+  border?: boolean | undefined;
+  description?: BoardDocumentTilePanelCase1AppearanceDescription | (string & {}) | undefined;
+  backgroundColor?: BoardDocumentTilePanelCase1AppearanceBackgroundColor | undefined;
+  colorTheme?: BoardDocumentTilePanelCase1AppearanceColorTheme | undefined;
+}
+export interface BoardDocumentTilePanelCase1 {
+  ref: string;
+  parts?: BoardDocumentTilePanelCase1Parts | undefined;
+  appearance?: BoardDocumentTilePanelCase1Appearance | undefined;
+}
+export type BoardDocumentTilePanelCase2Parts = BoardDocumentTilePanelCase1Parts;
+export type BoardDocumentTilePanelCase2AppearanceDescription = "icon" | "below" | "hidden";
+export type BoardDocumentTilePanelCase2AppearanceBackgroundColor =
+  | "blue"
+  | "green"
+  | "yellow"
+  | "red"
+  | "purple"
+  | "var(--color-blue-500)"
+  | "var(--color-green-500)"
+  | "var(--color-yellow-500)"
+  | "var(--color-red-500)"
+  | "var(--color-purple-500)"
+  | "transparent"
+  | (string & {});
+export type BoardDocumentTilePanelCase2AppearanceColorTheme = number | string;
+export interface BoardDocumentTilePanelCase2Appearance {
+  border?: boolean | undefined;
+  description?: BoardDocumentTilePanelCase2AppearanceDescription | (string & {}) | undefined;
+  backgroundColor?: BoardDocumentTilePanelCase2AppearanceBackgroundColor | undefined;
+  colorTheme?: BoardDocumentTilePanelCase2AppearanceColorTheme | undefined;
+}
+export type BoardDocumentTilePanelCase2Type = "chart";
+export interface BoardDocumentTilePanelCase2 {
+  title?: string | undefined;
+  description?: string | undefined;
+  refreshedAt?: string | undefined;
+  parts?: BoardDocumentTilePanelCase1Parts | undefined;
+  appearance?: BoardDocumentTilePanelCase2Appearance | undefined;
+  redacted?: boolean | undefined;
+  missing?: boolean | undefined;
+  type: BoardDocumentTilePanelCase2Type;
+  config: BoardDocumentChartConfig;
+}
+export type BoardDocumentTilePanelCase3Parts = BoardDocumentTilePanelCase1Parts;
+export type BoardDocumentTilePanelCase3AppearanceDescription = "icon" | "below" | "hidden";
+export type BoardDocumentTilePanelCase3AppearanceBackgroundColor =
+  | "blue"
+  | "green"
+  | "yellow"
+  | "red"
+  | "purple"
+  | "var(--color-blue-500)"
+  | "var(--color-green-500)"
+  | "var(--color-yellow-500)"
+  | "var(--color-red-500)"
+  | "var(--color-purple-500)"
+  | "transparent"
+  | (string & {});
+export type BoardDocumentTilePanelCase3AppearanceColorTheme = number | string;
+export interface BoardDocumentTilePanelCase3Appearance {
+  border?: boolean | undefined;
+  description?: BoardDocumentTilePanelCase3AppearanceDescription | (string & {}) | undefined;
+  backgroundColor?: BoardDocumentTilePanelCase3AppearanceBackgroundColor | undefined;
+  colorTheme?: BoardDocumentTilePanelCase3AppearanceColorTheme | undefined;
+}
+export type BoardDocumentTilePanelCase3Type = "markdown";
+export type BoardDocumentTilePanelCase3Config = BoardDocumentPanelsValueCase1Config;
+export interface BoardDocumentTilePanelCase3 {
+  title?: string | undefined;
+  description?: string | undefined;
+  refreshedAt?: string | undefined;
+  parts?: BoardDocumentTilePanelCase1Parts | undefined;
+  appearance?: BoardDocumentTilePanelCase3Appearance | undefined;
+  redacted?: boolean | undefined;
+  missing?: boolean | undefined;
+  type: BoardDocumentTilePanelCase3Type;
+  config: BoardDocumentPanelsValueCase1Config;
+}
+export type BoardDocumentTilePanelCase4Parts = BoardDocumentTilePanelCase1Parts;
+export type BoardDocumentTilePanelCase4AppearanceDescription = "icon" | "below" | "hidden";
+export type BoardDocumentTilePanelCase4AppearanceBackgroundColor =
+  | "blue"
+  | "green"
+  | "yellow"
+  | "red"
+  | "purple"
+  | "var(--color-blue-500)"
+  | "var(--color-green-500)"
+  | "var(--color-yellow-500)"
+  | "var(--color-red-500)"
+  | "var(--color-purple-500)"
+  | "transparent"
+  | (string & {});
+export type BoardDocumentTilePanelCase4AppearanceColorTheme = number | string;
+export interface BoardDocumentTilePanelCase4Appearance {
+  border?: boolean | undefined;
+  description?: BoardDocumentTilePanelCase4AppearanceDescription | (string & {}) | undefined;
+  backgroundColor?: BoardDocumentTilePanelCase4AppearanceBackgroundColor | undefined;
+  colorTheme?: BoardDocumentTilePanelCase4AppearanceColorTheme | undefined;
+}
+export interface BoardDocumentTilePanelCase4 {
+  title?: string | undefined;
+  description?: string | undefined;
+  refreshedAt?: string | undefined;
+  parts?: BoardDocumentTilePanelCase1Parts | undefined;
+  appearance?: BoardDocumentTilePanelCase4Appearance | undefined;
+  redacted?: boolean | undefined;
+  missing?: boolean | undefined;
+  type: string;
+  config: unknown;
+}
+export type BoardDocumentTilePanelCase5Parts = BoardDocumentTilePanelCase1Parts;
+export type BoardDocumentTilePanelCase5AppearanceDescription = "icon" | "below" | "hidden";
+export type BoardDocumentTilePanelCase5AppearanceBackgroundColor =
+  | "blue"
+  | "green"
+  | "yellow"
+  | "red"
+  | "purple"
+  | "var(--color-blue-500)"
+  | "var(--color-green-500)"
+  | "var(--color-yellow-500)"
+  | "var(--color-red-500)"
+  | "var(--color-purple-500)"
+  | "transparent"
+  | (string & {});
+export type BoardDocumentTilePanelCase5AppearanceColorTheme = number | string;
+export interface BoardDocumentTilePanelCase5Appearance {
+  border?: boolean | undefined;
+  description?: BoardDocumentTilePanelCase5AppearanceDescription | (string & {}) | undefined;
+  backgroundColor?: BoardDocumentTilePanelCase5AppearanceBackgroundColor | undefined;
+  colorTheme?: BoardDocumentTilePanelCase5AppearanceColorTheme | undefined;
+}
+export type BoardDocumentTilePanelCase5Config = BoardDocumentPanelsValueCase3Config;
+export interface BoardDocumentTilePanelCase5 {
+  title?: string | undefined;
+  description?: string | undefined;
+  refreshedAt?: string | undefined;
+  parts?: BoardDocumentTilePanelCase1Parts | undefined;
+  appearance?: BoardDocumentTilePanelCase5Appearance | undefined;
+  redacted: boolean;
+  missing?: boolean | undefined;
+  type: string;
+  config: BoardDocumentPanelsValueCase3Config;
+}
+export type BoardDocumentTilePanel =
+  | BoardDocumentSection
+  | BoardDocumentTilePanelCase1
+  | BoardDocumentTilePanelCase2
+  | BoardDocumentTilePanelCase3
+  | BoardDocumentTilePanelCase4
+  | BoardDocumentTilePanelCase5;
+export interface BoardDocumentTile {
+  id: string;
+  place: BoardDocumentTilePlace;
+  panel: BoardDocumentTilePanel;
+}
+export type BoardDocumentGridTabTilesList = Array<BoardDocumentTile>;
+export interface BoardDocumentGridTab {
+  id: string;
+  title: string;
+  color?: BoardDocumentGridTabColor | undefined;
+  tiles: BoardDocumentGridTabTilesList;
+}
+export type BoardDocumentTabsItemCase1Color =
+  | "blue"
+  | "green"
+  | "yellow"
+  | "red"
+  | "purple"
+  | (string & {});
+export interface BoardDocumentTabsItemCase1 {
+  id: string;
+  title: string;
+  color?: BoardDocumentTabsItemCase1Color | undefined;
+  href: string;
+}
+export type BoardDocumentTabsItem = BoardDocumentGridTab | BoardDocumentTabsItemCase1;
+export type BoardDocumentTabsList = Array<BoardDocumentTabsItem>;
+export interface BoardDocument {
+  kind?: BoardDocumentKind | (string & {}) | undefined;
+  panel?: unknown | undefined;
+  version: BoardDocumentVersion | (number & {});
+  title: string;
+  description?: string | undefined;
+  tags?: BoardDocumentTagsList | undefined;
+  folder?: string | undefined;
+  user_access_level?: BoardDocumentUserAccessLevel | (string & {}) | undefined;
+  showFilterBar?: boolean | undefined;
+  filters?: BoardDocumentFiltersList | undefined;
+  filterPresets?: BoardDocumentFilterPresetsList | undefined;
+  colorTheme?: BoardDocumentColorTheme | undefined;
+  annotations?: BoardDocumentAnnotations | undefined;
+  hoverTooltips?: BoardDocumentHoverTooltips | (string & {}) | undefined;
+  panels?: BoardDocumentPanelsMap | undefined;
+  tabs: BoardDocumentTabsList;
+}
 export interface CreateDashboardV2BoardRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
-  spec: CreateDashboardV2BoardRequestSpecMap;
+  spec: BoardDocument;
   /** The id of a classic dashboard whose access rules the new board gets, written as rules on the board. You must be able to manage access to that dashboard. The board is created only if every rule is copied. */
   copy_access_from_dashboard?: number | undefined;
   /** The `uid` of a board whose own access rules the new board gets, as when duplicating it, so a copy is never more open than its source. You must be able to view that board. */
@@ -108,11 +1356,57 @@ export interface CreateDashboardV2BoardRequest {
 /** * `dashboard` - Dashboard * `chart` - Chart */
 export type BoardKindEnum = "dashboard" | "chart";
 /** The document's `tags` when it was last saved. */
-export type BoardDetailTagsList = Array<string>;
+export type BoardCreateResponseTagsList = Array<string>;
 /** * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
 export type BoardManagedByEnum = "native" | "builtin" | "iac";
-/** The whole board document, upgraded to the current schema version. */
-export type BoardDetailSpecMap = { [key: string]: unknown | undefined };
+/** Titles of tiles a copy left out because they read a project or product you can't access. Always empty for a new board that isn't a copy. */
+export type BoardCreateResponseSkippedTilesList = Array<string>;
+export interface BoardCreateResponse {
+  /** The kind of document stored on this board. * `dashboard` - Dashboard * `chart` - Chart */
+  kind: BoardKindEnum;
+  /** How the board was created. Empty for older boards. */
+  created_via: string;
+  /** The board's row id. Object access rules on the `board` resource use it. */
+  id: string;
+  /** Identifier of the board in URLs. Unique among the project's live boards. */
+  uid: string;
+  /** The document's `title` when it was last saved. */
+  title: string;
+  /** The document's `tags` when it was last saved. */
+  tags: BoardCreateResponseTagsList;
+  /** Counts saves: starts at 1, and each save adds 1. Send it as `base_version` to refuse a save over a newer one. Not the document's schema version, which is `spec.version`. */
+  version: number;
+  /** `native` boards are saved through this API. Other boards are read-only here. * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
+  managed_by: BoardManagedByEnum;
+  /** The template the board was made from, or null. */
+  template_id: string | null;
+  /** The version of `template_id` the board was made from, or null. */
+  template_version: number | null;
+  /** When the board was first saved. */
+  created_at: string;
+  /** ID of the user who created the board. */
+  created_by_id: number | null;
+  /** When the board was last saved. */
+  last_modified_at: string;
+  /** ID of the user who last saved the board. */
+  last_modified_by_id: number | null;
+  /** The effective access level the user has for this object */
+  user_access_level: string | null;
+  /** The whole board document, upgraded to the current schema version. A panel that reads a project you can't view comes back as `{type, redacted: true, config: {project}}`; send it back unchanged to keep it. */
+  spec: BoardDocument;
+  /** Titles of tiles a copy left out because they read a project or product you can't access. Always empty for a new board that isn't a copy. */
+  skipped_tiles: BoardCreateResponseSkippedTilesList;
+}
+export interface CreateDashboardV2BoardsDiscardSessionRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+  /** The board's `version` as you last saw it. When it has moved on, the response is a 409. */
+  base_version: number;
+}
+/** The document's `tags` when it was last saved. */
+export type BoardDetailTagsList = Array<string>;
 export interface BoardDetail {
   /** The kind of document stored on this board. * `dashboard` - Dashboard * `chart` - Chart */
   kind: BoardKindEnum;
@@ -144,16 +1438,8 @@ export interface BoardDetail {
   last_modified_by_id: number | null;
   /** The effective access level the user has for this object */
   user_access_level: string | null;
-  /** The whole board document, upgraded to the current schema version. */
-  spec: BoardDetailSpecMap;
-}
-export interface CreateDashboardV2BoardsDiscardSessionRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** The `uid` of the board. */
-  uid: string;
-  /** The board's `version` as you last saw it. When it has moved on, the response is a 409. */
-  base_version: number;
+  /** The whole board document, upgraded to the current schema version. A panel that reads a project you can't view comes back as `{type, redacted: true, config: {project}}`; send it back unchanged to keep it. */
+  spec: BoardDocument;
 }
 /** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
 export type CreateDashboardV2ChartRequestSpecMap = { [key: string]: unknown | undefined };
@@ -167,6 +1453,48 @@ export interface CreateDashboardV2ChartRequest {
   /** The `uid` of a board whose own access rules the new board gets, as when duplicating it, so a copy is never more open than its source. You must be able to view that board. */
   copy_access_from_board?: string | undefined;
 }
+/** The document's `tags` when it was last saved. */
+export type ChartCreateResponseTagsList = Array<string>;
+/** The whole chart document, upgraded to the current schema version. */
+export type ChartCreateResponseSpecMap = { [key: string]: unknown | undefined };
+/** Titles of tiles a copy left out because they read a project or product you can't access. Always empty for a new board that isn't a copy. */
+export type ChartCreateResponseSkippedTilesList = Array<string>;
+export interface ChartCreateResponse {
+  /** The kind of document stored on this board. * `dashboard` - Dashboard * `chart` - Chart */
+  kind: BoardKindEnum;
+  /** How the board was created. Empty for older boards. */
+  created_via: string;
+  /** The board's row id. Object access rules on the `board` resource use it. */
+  id: string;
+  /** Identifier of the board in URLs. Unique among the project's live boards. */
+  uid: string;
+  /** The document's `title` when it was last saved. */
+  title: string;
+  /** The document's `tags` when it was last saved. */
+  tags: ChartCreateResponseTagsList;
+  /** Counts saves: starts at 1, and each save adds 1. Send it as `base_version` to refuse a save over a newer one. Not the document's schema version, which is `spec.version`. */
+  version: number;
+  /** `native` boards are saved through this API. Other boards are read-only here. * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
+  managed_by: BoardManagedByEnum;
+  /** The template the board was made from, or null. */
+  template_id: string | null;
+  /** The version of `template_id` the board was made from, or null. */
+  template_version: number | null;
+  /** When the board was first saved. */
+  created_at: string;
+  /** ID of the user who created the board. */
+  created_by_id: number | null;
+  /** When the board was last saved. */
+  last_modified_at: string;
+  /** ID of the user who last saved the board. */
+  last_modified_by_id: number | null;
+  /** The effective access level the user has for this object */
+  user_access_level: string | null;
+  /** The whole chart document, upgraded to the current schema version. */
+  spec: ChartCreateResponseSpecMap;
+  /** Titles of tiles a copy left out because they read a project or product you can't access. Always empty for a new board that isn't a copy. */
+  skipped_tiles: ChartCreateResponseSkippedTilesList;
+}
 export interface CreateDashboardV2ChartsDiscardSessionRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -174,6 +1502,44 @@ export interface CreateDashboardV2ChartsDiscardSessionRequest {
   uid: string;
   /** The board's `version` as you last saw it. When it has moved on, the response is a 409. */
   base_version: number;
+}
+/** The document's `tags` when it was last saved. */
+export type ChartDetailTagsList = Array<string>;
+/** The whole chart document, upgraded to the current schema version. */
+export type ChartDetailSpecMap = { [key: string]: unknown | undefined };
+export interface ChartDetail {
+  /** The kind of document stored on this board. * `dashboard` - Dashboard * `chart` - Chart */
+  kind: BoardKindEnum;
+  /** How the board was created. Empty for older boards. */
+  created_via: string;
+  /** The board's row id. Object access rules on the `board` resource use it. */
+  id: string;
+  /** Identifier of the board in URLs. Unique among the project's live boards. */
+  uid: string;
+  /** The document's `title` when it was last saved. */
+  title: string;
+  /** The document's `tags` when it was last saved. */
+  tags: ChartDetailTagsList;
+  /** Counts saves: starts at 1, and each save adds 1. Send it as `base_version` to refuse a save over a newer one. Not the document's schema version, which is `spec.version`. */
+  version: number;
+  /** `native` boards are saved through this API. Other boards are read-only here. * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
+  managed_by: BoardManagedByEnum;
+  /** The template the board was made from, or null. */
+  template_id: string | null;
+  /** The version of `template_id` the board was made from, or null. */
+  template_version: number | null;
+  /** When the board was first saved. */
+  created_at: string;
+  /** ID of the user who created the board. */
+  created_by_id: number | null;
+  /** When the board was last saved. */
+  last_modified_at: string;
+  /** ID of the user who last saved the board. */
+  last_modified_by_id: number | null;
+  /** The effective access level the user has for this object */
+  user_access_level: string | null;
+  /** The whole chart document, upgraded to the current schema version. */
+  spec: ChartDetailSpecMap;
 }
 /** * `query` - Query * `insight` - Insight * `hogql` - HogQL * `promql` - PromQL * `logql` - LogQL */
 export type QueryBatchLanguageEnum = "query" | "insight" | "hogql" | "promql" | "logql";
@@ -275,8 +1641,6 @@ export interface DashboardV2BoardsRestoreCreateRequest {
 }
 /** The document's `tags` when it was last saved. */
 export type BoardRestoreResponseTagsList = Array<string>;
-/** The whole board document, upgraded to the current schema version. */
-export type BoardRestoreResponseSpecMap = { [key: string]: unknown | undefined };
 /** Titles of tiles left out because they show a product you can't access or are over today's size limit for one tile. Everything else was restored. */
 export type BoardRestoreResponseSkippedTilesList = Array<string>;
 export interface BoardRestoreResponse {
@@ -310,8 +1674,8 @@ export interface BoardRestoreResponse {
   last_modified_by_id: number | null;
   /** The effective access level the user has for this object */
   user_access_level: string | null;
-  /** The whole board document, upgraded to the current schema version. */
-  spec: BoardRestoreResponseSpecMap;
+  /** The whole board document, upgraded to the current schema version. A panel that reads a project you can't view comes back as `{type, redacted: true, config: {project}}`; send it back unchanged to keep it. */
+  spec: BoardDocument;
   /** Titles of tiles left out because they show a product you can't access or are over today's size limit for one tile. Everything else was restored. */
   skipped_tiles: BoardRestoreResponseSkippedTilesList;
 }
@@ -348,6 +1712,48 @@ export interface DashboardV2ChartsRestoreCreateRequest {
   /** The `version` this restore is based on. A board at another version answers 409. */
   base_version?: number | undefined;
 }
+/** The document's `tags` when it was last saved. */
+export type ChartRestoreResponseTagsList = Array<string>;
+/** The whole chart document, upgraded to the current schema version. */
+export type ChartRestoreResponseSpecMap = { [key: string]: unknown | undefined };
+/** Titles of tiles left out because they show a product you can't access or are over today's size limit for one tile. Everything else was restored. */
+export type ChartRestoreResponseSkippedTilesList = Array<string>;
+export interface ChartRestoreResponse {
+  /** The kind of document stored on this board. * `dashboard` - Dashboard * `chart` - Chart */
+  kind: BoardKindEnum;
+  /** How the board was created. Empty for older boards. */
+  created_via: string;
+  /** The board's row id. Object access rules on the `board` resource use it. */
+  id: string;
+  /** Identifier of the board in URLs. Unique among the project's live boards. */
+  uid: string;
+  /** The document's `title` when it was last saved. */
+  title: string;
+  /** The document's `tags` when it was last saved. */
+  tags: ChartRestoreResponseTagsList;
+  /** Counts saves: starts at 1, and each save adds 1. Send it as `base_version` to refuse a save over a newer one. Not the document's schema version, which is `spec.version`. */
+  version: number;
+  /** `native` boards are saved through this API. Other boards are read-only here. * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
+  managed_by: BoardManagedByEnum;
+  /** The template the board was made from, or null. */
+  template_id: string | null;
+  /** The version of `template_id` the board was made from, or null. */
+  template_version: number | null;
+  /** When the board was first saved. */
+  created_at: string;
+  /** ID of the user who created the board. */
+  created_by_id: number | null;
+  /** When the board was last saved. */
+  last_modified_at: string;
+  /** ID of the user who last saved the board. */
+  last_modified_by_id: number | null;
+  /** The effective access level the user has for this object */
+  user_access_level: string | null;
+  /** The whole chart document, upgraded to the current schema version. */
+  spec: ChartRestoreResponseSpecMap;
+  /** Titles of tiles left out because they show a product you can't access or are over today's size limit for one tile. Everything else was restored. */
+  skipped_tiles: ChartRestoreResponseSkippedTilesList;
+}
 export interface DashboardV2ChartsUndeleteCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -380,7 +1786,7 @@ export interface BoardVersionDetail {
   id: string;
   /** The entry's `version` as of this document. Send it to `restore`. */
   version: number;
-  /** The board's document at this version, upgraded to the current schema. */
+  /** The board's document at this version, upgraded to the current schema, with panels hidden as on the board. */
   spec: unknown;
 }
 export interface GetDashboardV2ChartRequest {
@@ -581,15 +1987,13 @@ export interface ListDashboardV2ChartsVersionsRequest {
   /** The initial index from which to return the results. */
   offset?: number | undefined;
 }
-/** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
-export type UpdateDashboardV2BoardRequestSpecMap = { [key: string]: unknown | undefined };
 export interface UpdateDashboardV2BoardRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** The `uid` of the board. */
   uid: string;
   /** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
-  spec: UpdateDashboardV2BoardRequestSpecMap;
+  spec: BoardDocument;
   /** The `version` this save is based on. When the board is at another version, nothing is saved and the response is a 409. Leave it out to save over any version. */
   base_version?: number | undefined;
 }
@@ -609,12 +2013,12 @@ export type CreateDashboardV2BoardError = BadRequest | Forbidden | NotFound | Po
 /** Save a document as a new board at version 1. */
 export const createDashboardV2Board: API.OperationMethod<
   CreateDashboardV2BoardRequest,
-  BoardDetail,
+  BoardCreateResponse,
   CreateDashboardV2BoardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<CreateDashboardV2BoardRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  input: __S(336, __c21, 0) as any as S.Schema<CreateDashboardV2BoardRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<BoardCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -636,8 +2040,8 @@ export const createDashboardV2BoardsDiscardSession: API.OperationMethod<
   CreateDashboardV2BoardsDiscardSessionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<CreateDashboardV2BoardsDiscardSessionRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  input: __S(400, __c25, 0) as any as S.Schema<CreateDashboardV2BoardsDiscardSessionRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<BoardDetail>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -650,12 +2054,12 @@ export type CreateDashboardV2ChartError = BadRequest | Forbidden | NotFound | Po
 /** Save a standalone chart. Set `spec.kind` to `chart` and supply a unique `spec.id` and one inline `spec.panel`. */
 export const createDashboardV2Chart: API.OperationMethod<
   CreateDashboardV2ChartRequest,
-  BoardDetail,
+  ChartCreateResponse,
   CreateDashboardV2ChartError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<CreateDashboardV2ChartRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  input: __S(432, __c27, 0) as any as S.Schema<CreateDashboardV2ChartRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<ChartCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -673,12 +2077,12 @@ export type CreateDashboardV2ChartsDiscardSessionError =
 /** Undo your open editing session: put the board back as it was before it, and remove its history entry. */
 export const createDashboardV2ChartsDiscardSession: API.OperationMethod<
   CreateDashboardV2ChartsDiscardSessionRequest,
-  BoardDetail,
+  ChartDetail,
   CreateDashboardV2ChartsDiscardSessionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<CreateDashboardV2ChartsDiscardSessionRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  input: __S(480, __c30, 0) as any as S.Schema<CreateDashboardV2ChartsDiscardSessionRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<ChartDetail>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -695,8 +2099,8 @@ export const createDashboardV2QueryBatch: API.OperationMethod<
   CreateDashboardV2QueryBatchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(238, __c29, 6) as any as S.Schema<CreateDashboardV2QueryBatchRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<CreateDashboardV2QueryBatchResponse>,
+  input: __S(518, __c32, 6) as any as S.Schema<CreateDashboardV2QueryBatchRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<CreateDashboardV2QueryBatchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -713,8 +2117,8 @@ export const dashboardV2BoardsDestroy: API.OperationMethod<
   DashboardV2BoardsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<DashboardV2BoardsDestroyRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<DashboardV2BoardsDestroyResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<DashboardV2BoardsDestroyRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<DashboardV2BoardsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -737,7 +2141,7 @@ export const dashboardV2BoardsRestoreCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DashboardV2BoardsRestoreCreateRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<BoardRestoreResponse>,
+  output: __S(352, __c22, 0) as any as S.Schema<BoardRestoreResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -754,8 +2158,8 @@ export const dashboardV2BoardsUndeleteCreate: API.OperationMethod<
   DashboardV2BoardsUndeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DashboardV2BoardsUndeleteCreateRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  input: __S(16, __c1, 0) as any as S.Schema<DashboardV2BoardsUndeleteCreateRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<BoardDetail>,
   errors: [NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -776,8 +2180,8 @@ export const dashboardV2BoardsVersionsDestroy: API.OperationMethod<
   DashboardV2BoardsVersionsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DashboardV2BoardsVersionsDestroyRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<DashboardV2BoardsVersionsDestroyResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<DashboardV2BoardsVersionsDestroyRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<DashboardV2BoardsVersionsDestroyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -794,8 +2198,8 @@ export const dashboardV2ChartsDestroy: API.OperationMethod<
   DashboardV2ChartsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DashboardV2ChartsDestroyRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<DashboardV2ChartsDestroyResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<DashboardV2ChartsDestroyRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<DashboardV2ChartsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -813,12 +2217,12 @@ export type DashboardV2ChartsRestoreCreateError =
 /** Save an earlier chart document as the next version. */
 export const dashboardV2ChartsRestoreCreate: API.OperationMethod<
   DashboardV2ChartsRestoreCreateRequest,
-  BoardRestoreResponse,
+  ChartRestoreResponse,
   DashboardV2ChartsRestoreCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DashboardV2ChartsRestoreCreateRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<BoardRestoreResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<DashboardV2ChartsRestoreCreateRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<ChartRestoreResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -831,12 +2235,12 @@ export type DashboardV2ChartsUndeleteCreateError = NotFound | Conflict | Posthog
 /** Bring back a deleted chart with its history. */
 export const dashboardV2ChartsUndeleteCreate: API.OperationMethod<
   DashboardV2ChartsUndeleteCreateRequest,
-  BoardDetail,
+  ChartDetail,
   DashboardV2ChartsUndeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DashboardV2ChartsUndeleteCreateRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  input: __S(80, __c5, 0) as any as S.Schema<DashboardV2ChartsUndeleteCreateRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<ChartDetail>,
   errors: [NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -857,8 +2261,8 @@ export const dashboardV2ChartsVersionsDestroy: API.OperationMethod<
   DashboardV2ChartsVersionsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DashboardV2ChartsVersionsDestroyRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<DashboardV2ChartsVersionsDestroyResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<DashboardV2ChartsVersionsDestroyRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<DashboardV2ChartsVersionsDestroyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -875,8 +2279,8 @@ export const getDashboardV2Board: API.OperationMethod<
   GetDashboardV2BoardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetDashboardV2BoardRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetDashboardV2BoardRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<BoardDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -893,8 +2297,8 @@ export const getDashboardV2BoardsVersion: API.OperationMethod<
   GetDashboardV2BoardsVersionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetDashboardV2BoardsVersionRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<BoardVersionDetail>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetDashboardV2BoardsVersionRequest>,
+  output: __S(144, __c9, 0) as any as S.Schema<BoardVersionDetail>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -907,12 +2311,12 @@ export type GetDashboardV2ChartError = NotFound | PosthogOpError;
 /** Get a standalone chart with its document. */
 export const getDashboardV2Chart: API.OperationMethod<
   GetDashboardV2ChartRequest,
-  BoardDetail,
+  ChartDetail,
   GetDashboardV2ChartError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetDashboardV2ChartRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetDashboardV2ChartRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<ChartDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -929,8 +2333,8 @@ export const getDashboardV2ChartsVersion: API.OperationMethod<
   GetDashboardV2ChartsVersionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetDashboardV2ChartsVersionRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<BoardVersionDetail>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetDashboardV2ChartsVersionRequest>,
+  output: __S(144, __c9, 0) as any as S.Schema<BoardVersionDetail>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -947,8 +2351,8 @@ export const listDashboardV2Boards: API.OperationMethod<
   ListDashboardV2BoardsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ListDashboardV2BoardsRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<PaginatedBoardListItemList>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListDashboardV2BoardsRequest>,
+  output: __S(226, __c14, 2) as any as S.Schema<PaginatedBoardListItemList>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -965,8 +2369,8 @@ export const listDashboardV2BoardsVersions: API.OperationMethod<
   ListDashboardV2BoardsVersionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ListDashboardV2BoardsVersionsRequest>,
-  output: __S(140, __c17, 4) as any as S.Schema<PaginatedBoardVersionList>,
+  input: __S(240, __c15, 0) as any as S.Schema<ListDashboardV2BoardsVersionsRequest>,
+  output: __S(260, __c16, 4) as any as S.Schema<PaginatedBoardVersionList>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -983,8 +2387,8 @@ export const listDashboardV2Charts: API.OperationMethod<
   ListDashboardV2ChartsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ListDashboardV2ChartsRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<PaginatedBoardListItemList>,
+  input: __S(272, __c17, 0) as any as S.Schema<ListDashboardV2ChartsRequest>,
+  output: __S(226, __c14, 2) as any as S.Schema<PaginatedBoardListItemList>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1001,8 +2405,8 @@ export const listDashboardV2ChartsVersions: API.OperationMethod<
   ListDashboardV2ChartsVersionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ListDashboardV2ChartsVersionsRequest>,
-  output: __S(140, __c17, 4) as any as S.Schema<PaginatedBoardVersionList>,
+  input: __S(288, __c18, 0) as any as S.Schema<ListDashboardV2ChartsVersionsRequest>,
+  output: __S(260, __c16, 4) as any as S.Schema<PaginatedBoardVersionList>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1024,8 +2428,8 @@ export const updateDashboardV2Board: API.OperationMethod<
   UpdateDashboardV2BoardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<UpdateDashboardV2BoardRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  input: __S(304, __c19, 0) as any as S.Schema<UpdateDashboardV2BoardRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<BoardDetail>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1043,12 +2447,12 @@ export type UpdateDashboardV2ChartError =
 /** Replace the chart document, keeping its `kind` and `id`. */
 export const updateDashboardV2Chart: API.OperationMethod<
   UpdateDashboardV2ChartRequest,
-  BoardDetail,
+  ChartDetail,
   UpdateDashboardV2ChartError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<UpdateDashboardV2ChartRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  input: __S(320, __c20, 0) as any as S.Schema<UpdateDashboardV2ChartRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<ChartDetail>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1083,32 +2487,6 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.String,
-          created_via: S.String,
-          id: S.String,
-          uid: S.String,
-          title: S.String,
-          tags: __S(200, __c25, 0),
-          version: S.Number,
-          managed_by: S.String,
-          template_id: S.NullOr(S.String),
-          template_version: S.NullOr(S.Number),
-          created_at: S.String,
-          created_by_id: S.NullOr(S.Number),
-          last_modified_at: S.String,
-          last_modified_by_id: S.NullOr(S.Number),
-          user_access_level: S.NullOr(S.String),
-          spec: __S(192, __c24, 0),
-          skipped_tiles: __S(200, __c25, 0),
-        }),
-      ).annotate({ identifier: "BoardRestoreResponse" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           project_id: S.String.pipe(T.Label()),
           uid: S.String.pipe(T.Label()),
         }).pipe(
@@ -1121,7 +2499,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DashboardV2BoardsUndeleteCreateRequest" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1139,7 +2517,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DashboardV2BoardsVersionsDestroyRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1156,7 +2534,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DashboardV2ChartsDestroyRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1176,7 +2554,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DashboardV2ChartsRestoreCreateRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1193,7 +2571,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DashboardV2ChartsUndeleteCreateRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1211,7 +2589,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DashboardV2ChartsVersionsDestroyRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1228,7 +2606,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetDashboardV2BoardRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1246,7 +2624,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetDashboardV2BoardsVersionRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1258,7 +2636,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "BoardVersionDetail" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1275,7 +2653,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetDashboardV2ChartRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1293,7 +2671,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetDashboardV2ChartsVersionRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1315,7 +2693,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ListDashboardV2BoardsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1328,13 +2706,13 @@ function __c14(j: number): any {
           last_name: S.optional(S.String),
           email: S.String,
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.NullOr(__S(192, __c24, 0)),
+          hedgehog_config: S.NullOr(__S(464, __c29, 0)),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1344,7 +2722,7 @@ function __c15(j: number): any {
           id: S.String,
           uid: S.String,
           title: S.String,
-          tags: __S(200, __c25, 0),
+          tags: __S(384, __c24, 0),
           version: S.Number,
           managed_by: S.String,
           template_id: S.NullOr(S.String),
@@ -1354,25 +2732,25 @@ function __c15(j: number): any {
           last_modified_at: S.String,
           last_modified_by_id: S.NullOr(S.Number),
           user_access_level: S.NullOr(S.String),
-          created_by: S.NullOr(__S(112, __c14, 0)),
+          created_by: S.NullOr(__S(208, __c13, 0)),
           last_viewed_at: S.NullOr(S.String),
           file_system_path: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BoardListItem" });
     case 1:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(224, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(121, __c15, 1),
+          results: __S(225, __c14, 1),
         }),
       ).annotate({ identifier: "PaginatedBoardListItemList" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1392,7 +2770,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ListDashboardV2BoardsVersionsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1402,36 +2780,36 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "BoardVersionChange" });
     case 1:
-      return S.Array(__S(136, __c17, 0));
+      return S.Array(__S(256, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           version: S.Number,
-          changes: __S(137, __c17, 1),
+          changes: __S(257, __c16, 1),
           created_at: S.String,
           saved_at: S.String,
           restored_from: S.NullOr(S.String),
           created_by_id: S.NullOr(S.Number),
           client: S.String,
-          created_by: S.NullOr(__S(112, __c14, 0)),
+          created_by: S.NullOr(__S(208, __c13, 0)),
           session_seconds_left: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "BoardVersion" });
     case 3:
-      return S.Array(__S(138, __c17, 2));
+      return S.Array(__S(258, __c16, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(139, __c17, 3),
+          results: __S(259, __c16, 3),
         }),
       ).annotate({ identifier: "PaginatedBoardVersionList" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1453,7 +2831,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ListDashboardV2ChartsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1473,14 +2851,14 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ListDashboardV2ChartsVersionsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           uid: S.String.pipe(T.Label()),
-          spec: __S(192, __c24, 0),
+          spec: __S(378, __c23, 10),
           base_version: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -1492,14 +2870,14 @@ function __c20(j: number): any {
       ).annotate({ identifier: "UpdateDashboardV2BoardRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           uid: S.String.pipe(T.Label()),
-          spec: __S(192, __c24, 0),
+          spec: __S(464, __c29, 0),
           base_version: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -1511,13 +2889,13 @@ function __c21(j: number): any {
       ).annotate({ identifier: "UpdateDashboardV2ChartRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          spec: __S(192, __c24, 0),
+          spec: __S(378, __c23, 10),
           copy_access_from_dashboard: S.optional(S.Number),
           copy_access_from_board: S.optional(S.String),
         }).pipe(
@@ -1530,7 +2908,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateDashboardV2BoardRequest" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1540,7 +2918,7 @@ function __c23(j: number): any {
           id: S.String,
           uid: S.String,
           title: S.String,
-          tags: __S(200, __c25, 0),
+          tags: __S(384, __c24, 0),
           version: S.Number,
           managed_by: S.String,
           template_id: S.NullOr(S.String),
@@ -1550,24 +2928,103 @@ function __c23(j: number): any {
           last_modified_at: S.String,
           last_modified_by_id: S.NullOr(S.Number),
           user_access_level: S.NullOr(S.String),
-          spec: __S(192, __c24, 0),
+          spec: __S(378, __c23, 10),
+          skipped_tiles: __S(384, __c24, 0),
         }),
-      ).annotate({ identifier: "BoardDetail" });
+      ).annotate({ identifier: "BoardCreateResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          type: S.String,
+          label: S.optional(S.String),
+          config: S.Unknown,
+          locked: S.optional(S.Boolean),
+          placement: S.optional(S.String),
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "BoardDocumentFiltersItem" });
+    case 1:
+      return S.Array(__S(368, __c23, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          label: S.optional(S.String),
+          config: S.Unknown,
+          locked: S.optional(S.Boolean),
+          placement: S.optional(S.String),
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "BoardDocumentFilterPresetsItemFiltersItemFilter" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          filter: __S(370, __c23, 2),
+          value: S.Unknown,
+        }),
+      ).annotate({ identifier: "BoardDocumentFilterPresetsItemFiltersItem" });
+    case 4:
+      return S.Array(__S(371, __c23, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          label: S.String,
+          filters: __S(372, __c23, 4),
+        }),
+      ).annotate({ identifier: "BoardDocumentFilterPresetsItem" });
+    case 6:
+      return S.Array(__S(373, __c23, 5));
+    case 7:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            show: S.optional(S.Boolean),
+            scope: S.optional(S.String),
+            style: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BoardDocumentAnnotations" });
+    case 8:
+      return S.Record(S.String, S.Unknown);
+    case 9:
+      return S.Array(S.Unknown);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          panel: S.optional(S.Unknown),
+          version: S.Number,
+          title: S.String,
+          description: S.optional(S.String),
+          tags: S.optional(__S(384, __c24, 0)),
+          folder: S.optional(S.String),
+          user_access_level: S.optional(S.String),
+          showFilterBar: S.optional(S.Boolean),
+          filters: S.optional(__S(369, __c23, 1)),
+          filterPresets: S.optional(__S(374, __c23, 6)),
+          colorTheme: S.optional(S.Unknown),
+          annotations: S.optional(__S(375, __c23, 7)),
+          hoverTooltips: S.optional(S.String),
+          panels: S.optional(__S(376, __c23, 8)),
+          tabs: __S(377, __c23, 9),
+        }),
+      ).annotate({ identifier: "BoardDocument" });
   }
 }
 function __c24(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1585,13 +3042,38 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CreateDashboardV2BoardsDiscardSessionRequest" });
   }
 }
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          created_via: S.String,
+          id: S.String,
+          uid: S.String,
+          title: S.String,
+          tags: __S(384, __c24, 0),
+          version: S.Number,
+          managed_by: S.String,
+          template_id: S.NullOr(S.String),
+          template_version: S.NullOr(S.Number),
+          created_at: S.String,
+          created_by_id: S.NullOr(S.Number),
+          last_modified_at: S.String,
+          last_modified_by_id: S.NullOr(S.Number),
+          user_access_level: S.NullOr(S.String),
+          spec: __S(378, __c23, 10),
+        }),
+      ).annotate({ identifier: "BoardDetail" });
+  }
+}
 function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          spec: __S(192, __c24, 0),
+          spec: __S(464, __c29, 0),
           copy_access_from_dashboard: S.optional(S.Number),
           copy_access_from_board: S.optional(S.String),
         }).pipe(
@@ -1609,6 +3091,38 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.String,
+          created_via: S.String,
+          id: S.String,
+          uid: S.String,
+          title: S.String,
+          tags: __S(384, __c24, 0),
+          version: S.Number,
+          managed_by: S.String,
+          template_id: S.NullOr(S.String),
+          template_version: S.NullOr(S.Number),
+          created_at: S.String,
+          created_by_id: S.NullOr(S.Number),
+          last_modified_at: S.String,
+          last_modified_by_id: S.NullOr(S.Number),
+          user_access_level: S.NullOr(S.String),
+          spec: __S(464, __c29, 0),
+          skipped_tiles: __S(384, __c24, 0),
+        }),
+      ).annotate({ identifier: "ChartCreateResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           project_id: S.String.pipe(T.Label()),
           uid: S.String.pipe(T.Label()),
           base_version: S.Number,
@@ -1622,7 +3136,32 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateDashboardV2ChartsDiscardSessionRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          created_via: S.String,
+          id: S.String,
+          uid: S.String,
+          title: S.String,
+          tags: __S(384, __c24, 0),
+          version: S.Number,
+          managed_by: S.String,
+          template_id: S.NullOr(S.String),
+          template_version: S.NullOr(S.Number),
+          created_at: S.String,
+          created_by_id: S.NullOr(S.Number),
+          last_modified_at: S.String,
+          last_modified_by_id: S.NullOr(S.Number),
+          user_access_level: S.NullOr(S.String),
+          spec: __S(464, __c29, 0),
+        }),
+      ).annotate({ identifier: "ChartDetail" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1648,32 +3187,32 @@ function __c29(j: number): any {
           key: S.String,
           type: S.String,
           operator: S.String,
-          value: S.optional(__S(200, __c25, 0)),
+          value: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "QueryBatchProperty" });
     case 3:
-      return S.Array(__S(234, __c29, 2));
+      return S.Array(__S(514, __c32, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          target: __S(232, __c29, 0),
-          time: S.optional(S.NullOr(__S(233, __c29, 1))),
-          variables: S.optional(S.NullOr(__S(192, __c24, 0))),
+          target: __S(512, __c32, 0),
+          time: S.optional(S.NullOr(__S(513, __c32, 1))),
+          variables: S.optional(S.NullOr(__S(464, __c29, 0))),
           interval: S.optional(S.String),
           maxDataPoints: S.optional(S.Number),
           swr: S.optional(S.Boolean),
           cacheOnly: S.optional(S.Boolean),
           tile: S.optional(S.String),
-          properties: S.optional(__S(235, __c29, 3)),
+          properties: S.optional(__S(515, __c32, 3)),
         }),
       ).annotate({ identifier: "QueryBatchQuery" });
     case 5:
-      return S.Array(__S(236, __c29, 4));
+      return S.Array(__S(516, __c32, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          queries: __S(237, __c29, 5),
+          queries: __S(517, __c32, 5),
           format: S.optional(S.String),
           dashboard: S.optional(S.NullOr(S.Number)),
         }).pipe(
@@ -1686,7 +3225,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CreateDashboardV2QueryBatchRequest" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1694,7 +3233,7 @@ function __c30(j: number): any {
       });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

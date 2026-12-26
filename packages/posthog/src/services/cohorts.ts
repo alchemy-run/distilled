@@ -303,10 +303,14 @@ export interface CohortRealtimeReadiness {
   ready_at: string | null;
   /** The build preparing the cohort. Null unless the state is `building` or `rebuilding`. */
   build: CohortHistoryBuild | null;
+  /** Why real-time cohorts can't run one of this cohort's SQL expression event filters, such as "Real-time cohorts can't run this SQL expression filter: `lower` is not available in real time". Set only while real-time is on. Always null in list responses. */
+  sql_expression_warning?: string | null | undefined;
   /** Why feature flags can't target the cohort. On a `daily` cohort, the first of these that keeps it off real-time: `unsupported_criteria`, one of its criteria can't be matched in real time, such as a sequence of events or a lifecycle criterion. `action_criteria`, one of its criteria matches on an action. `includes_non_realtime_cohort`, it includes a cohort that was not real-time when it was last saved. `history_over_limit`, its criteria look back further than real-time cohorts can. `members_over_limit`, it matches more people than a real-time cohort can hold. `test_account_filter`, it filters out internal and test users. On an `off` cohort, the first of these that keeps it from being turned on: `unsupported_time_range`, one of its event criteria uses a time range real-time cohorts don't support. `negated_criteria`, some people match it only through negated criteria, such as did not complete an event. `history_over_limit`, its criteria look back further than the project's plan allows. On a `needs_attention` cohort, why nothing can prepare it: `too_large_to_build`, the events in its criteria happen too often for PostHog to prepare it automatically. `unsupported_time_range`, one of its event criteria uses a time range real-time cohorts don't support, so PostHog can't prepare it. `negated_criteria`, some people match it only through negated criteria, so PostHog can't prepare it. Null in every other case, including a `daily` cohort whose stored criteria don't show why. * `history_over_limit` - History over limit * `too_large_to_build` - Too large to build * `unsupported_criteria` - Unsupported criteria * `action_criteria` - Action criteria * `includes_non_realtime_cohort` - Includes a cohort that is not realtime * `members_over_limit` - Members over limit * `test_account_filter` - Test account filter * `unsupported_time_range` - Unsupported time range * `negated_criteria` - Negated criteria */
   reason: CohortRealtimeUnavailableReasonEnum | null;
   /** The most days real-time cohort criteria can look back on the project's plan. Null unless the reason is `history_over_limit`. */
   history_limit_days: number | null;
+  /** What the last save found wrong with one of the cohort's SQL expression event filters, such as "`lower` is not available in real time". Null unless the reason is `unsupported_criteria` and its SQL expression filters are the only criteria that keep the cohort off real time. */
+  sql_expression_problem: string | null;
 }
 export type CohortOutputExperimentSetList = Array<number>;
 export type SearchMatchTypeEnum = "exact" | "similar";
@@ -1553,8 +1557,10 @@ function __c16(j: number): any {
           state: S.String,
           ready_at: S.NullOr(S.String),
           build: S.NullOr(__S(261, __c16, 5)),
+          sql_expression_warning: S.optional(S.NullOr(S.String)),
           reason: S.NullOr(S.String),
           history_limit_days: S.NullOr(S.Number),
+          sql_expression_problem: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CohortRealtimeReadiness" });
     case 7:

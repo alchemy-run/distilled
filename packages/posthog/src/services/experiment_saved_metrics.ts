@@ -84,7 +84,7 @@ export interface CreateExperimentSavedMetricsRequest {
   name?: string | undefined;
   /** Short description of what the metric measures. */
   description?: string | null | undefined;
-  /** ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), 'quantile' (set source to an EventsNode or ActionsNode with math_property, the numeric property to measure, and quantile, the level in [0.01, 0.99], for example 0.9 for p90), or 'retention' (set start_event and completion_event). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics. */
+  /** ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), 'quantile' (set source to an EventsNode or ActionsNode with math_property, the numeric property to measure, and quantile, the level in [0.01, 0.99], for example 0.9 for p90), or 'retention' (set start_event and completion_event). To read a data warehouse table, use an ExperimentDataWarehouseNode as a mean source, a funnel step, or a ratio numerator or denominator, with table_name, timestamp_field, events_join_key (for example 'person_id') and data_warehouse_join_key (the table column that holds that value). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics. */
   query?: unknown | undefined;
   tags?: CreateExperimentSavedMetricsRequestTagsList | undefined;
 }
@@ -136,7 +136,7 @@ export interface ExperimentSavedMetric {
   name?: string | undefined;
   /** Short description of what the metric measures. */
   description?: string | null | undefined;
-  /** ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), 'quantile' (set source to an EventsNode or ActionsNode with math_property, the numeric property to measure, and quantile, the level in [0.01, 0.99], for example 0.9 for p90), or 'retention' (set start_event and completion_event). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics. */
+  /** ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), 'quantile' (set source to an EventsNode or ActionsNode with math_property, the numeric property to measure, and quantile, the level in [0.01, 0.99], for example 0.9 for p90), or 'retention' (set start_event and completion_event). To read a data warehouse table, use an ExperimentDataWarehouseNode as a mean source, a funnel step, or a ratio numerator or denominator, with table_name, timestamp_field, events_join_key (for example 'person_id') and data_warehouse_join_key (the table column that holds that value). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics. */
   query?: unknown | undefined;
   created_by?: UserBasic | null | undefined;
   created_at?: string | undefined;
@@ -202,7 +202,7 @@ export interface UpdateExperimentSavedMetricsRequest {
   name?: string | undefined;
   /** Short description of what the metric measures. */
   description?: string | null | undefined;
-  /** ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), 'quantile' (set source to an EventsNode or ActionsNode with math_property, the numeric property to measure, and quantile, the level in [0.01, 0.99], for example 0.9 for p90), or 'retention' (set start_event and completion_event). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics. */
+  /** ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), 'quantile' (set source to an EventsNode or ActionsNode with math_property, the numeric property to measure, and quantile, the level in [0.01, 0.99], for example 0.9 for p90), or 'retention' (set start_event and completion_event). To read a data warehouse table, use an ExperimentDataWarehouseNode as a mean source, a funnel step, or a ratio numerator or denominator, with table_name, timestamp_field, events_join_key (for example 'person_id') and data_warehouse_join_key (the table column that holds that value). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics. */
   query?: unknown | undefined;
   tags?: UpdateExperimentSavedMetricsRequestTagsList | undefined;
 }
@@ -216,7 +216,7 @@ export interface UpdateExperimentSavedMetricsPartialRequest {
   name?: string | undefined;
   /** Short description of what the metric measures. */
   description?: string | null | undefined;
-  /** ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), 'quantile' (set source to an EventsNode or ActionsNode with math_property, the numeric property to measure, and quantile, the level in [0.01, 0.99], for example 0.9 for p90), or 'retention' (set start_event and completion_event). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics. */
+  /** ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), 'quantile' (set source to an EventsNode or ActionsNode with math_property, the numeric property to measure, and quantile, the level in [0.01, 0.99], for example 0.9 for p90), or 'retention' (set start_event and completion_event). To read a data warehouse table, use an ExperimentDataWarehouseNode as a mean source, a funnel step, or a ratio numerator or denominator, with table_name, timestamp_field, events_join_key (for example 'person_id') and data_warehouse_join_key (the table column that holds that value). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics. */
   query?: unknown | undefined;
   tags?: UpdateExperimentSavedMetricsPartialRequestTagsList | undefined;
 }

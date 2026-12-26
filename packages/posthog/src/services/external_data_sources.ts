@@ -1727,11 +1727,28 @@ export type SourceSetupErrorCodeEnum =
   | "invalid_cdc_management_mode"
   | "host_not_allowed"
   | "connection_failed";
+/** * `credentials_rejected` - The database rejected the user or password * `pooler_user` - The connection pooler did not accept the user * `host_format` - The host or port is not in a form PostHog can use * `host_not_allowed` - PostHog does not connect to this host * `dns` - The host name did not resolve * `unreachable` - The host refused or dropped the connection * `timeout` - The connection timed out * `ssl` - Encryption or certificate problem * `database_not_found` - The database does not exist * `no_tables` - The database has no tables to import * `server_unavailable` - The server is starting up or has no free connections * `ssh_tunnel` - The SSH tunnel failed * `other` - A failure with no category */
+export type CredentialFailureReasonEnum =
+  | "credentials_rejected"
+  | "pooler_user"
+  | "host_format"
+  | "host_not_allowed"
+  | "dns"
+  | "unreachable"
+  | "timeout"
+  | "ssl"
+  | "database_not_found"
+  | "no_tables"
+  | "server_unavailable"
+  | "ssh_tunnel"
+  | "other";
 export interface ExternalDataSourceErrorResponse {
   /** Human-readable explanation of why the request failed and what to do next. */
   message: string;
   /** Stable machine-readable failure cause, for example 'credential_expired', 'invalid_config' or 'credential_validation_failed'. Branch on this instead of parsing the message. Absent on errors that have no dedicated code. * `unresolved_secret_ref` - Unresolved secret reference * `credential_not_found` - Stored credential not found * `credential_expired` - Stored credential expired * `credential_source_type_mismatch` - Stored credential is for another source type * `reserved_name` - Reserved source name * `direct_query_unsupported` - Direct query not supported for this source type * `direct_query_name_required` - Direct query sources need a name * `duplicate_source` - A source of this type already exists without a prefix * `duplicate_prefix` - Prefix already used by another source of this type * `billing_limit_reached` - Monthly sync limit reached * `max_instances_reached` - Too many sources of this type * `source_unavailable` - Source cannot be set up this way * `invalid_config` - Invalid source config * `credential_validation_failed` - Credential validation failed * `schema_discovery_failed` - Table discovery failed * `no_tables_found` - No tables found * `cdc_unsupported_source_type` - Source type does not support CDC * `invalid_cdc_management_mode` - Invalid CDC management mode * `host_not_allowed` - Host not allowed * `connection_failed` - Connection failed */
   code?: SourceSetupErrorCodeEnum | undefined;
+  /** Category of a failed live credential check, such as 'credentials_rejected', 'dns' or 'ssl'. Only present when code is 'credential_validation_failed'. 'other' means the source gives this failure no category. * `credentials_rejected` - The database rejected the user or password * `pooler_user` - The connection pooler did not accept the user * `host_format` - The host or port is not in a form PostHog can use * `host_not_allowed` - PostHog does not connect to this host * `dns` - The host name did not resolve * `unreachable` - The host refused or dropped the connection * `timeout` - The connection timed out * `ssl` - Encryption or certificate problem * `database_not_found` - The database does not exist * `no_tables` - The database has no tables to import * `server_unavailable` - The server is starting up or has no free connections * `ssh_tunnel` - The SSH tunnel failed * `other` - A failure with no category */
+  reason?: CredentialFailureReasonEnum | undefined;
 }
 export type CreateExternalDataSourceError = BadRequest | Forbidden | NotFound | PosthogOpError;
 /** Create, Read, Update and Delete External data Sources. */
@@ -2635,6 +2652,7 @@ function __c0(j: number): any {
         S.Struct({
           message: S.String,
           code: S.optional(S.String),
+          reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalDataSourceErrorResponse" });
   }

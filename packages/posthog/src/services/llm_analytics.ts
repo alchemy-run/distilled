@@ -361,11 +361,11 @@ export interface LLMProviderKeyOutput {
   state?: LLMProviderKeyStateEnum | undefined;
   error_message?: string | null | undefined;
   api_key_masked?: string | undefined;
-  /** Configured provider base URL (read-only, for display) */
+  /** Configured provider base URL (read-only, for display). Only the scheme and host, except for a project admin signed in to PostHog. */
   base_url_display?: string | null | undefined;
   /** Configured System One model ID. */
   system_one_model_display?: string | null | undefined;
-  /** Azure endpoint (read-only, for display) */
+  /** Azure endpoint (read-only, for display). Only the scheme and host, except for a project admin signed in to PostHog. */
   azure_endpoint_display?: string | null | undefined;
   /** Azure API version (read-only, for display) */
   api_version_display?: string | null | undefined;

@@ -973,6 +973,76 @@ export interface WarehouseSavedQueriesResumeSchedulesCreateRequest {
   view_ids: WarehouseSavedQueriesResumeSchedulesCreateRequestViewIdsList;
 }
 export interface WarehouseSavedQueriesResumeSchedulesCreateResponse {}
+/** * `create` - Create * `edit` - Edit * `rename` - Rename * `delete` - Delete */
+export type ModelChangeKindEnum = "create" | "edit" | "rename" | "delete";
+export interface ModelChangeInput {
+  /** What the change does to the model: create a new one, edit its SQL, rename it, or delete it. * `create` - Create * `edit` - Edit * `rename` - Rename * `delete` - Delete */
+  kind: ModelChangeKindEnum | (string & {});
+  /** The model's name, for example 'orders' or 'models.orders'. For a create, the name of the new model. */
+  name: string;
+  /** The model's new HogQL SQL. Required for create and edit, optional for rename, ignored for delete. */
+  sql?: string | null | undefined;
+  /** The model's new name. Required for rename. */
+  new_name?: string | null | undefined;
+}
+/** Check up to 100 changes at once. Each model can appear in one change only. */
+export type WarehouseSavedQueriesValidateCreateRequestChangesList = Array<ModelChangeInput>;
+export interface WarehouseSavedQueriesValidateCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Check up to 100 changes at once. Each model can appear in one change only. */
+  changes: WarehouseSavedQueriesValidateCreateRequestChangesList;
+}
+export interface ModelChangedModel {
+  /** The model's name after the change. */
+  name: string;
+  /** What the change does to the model. * `create` - Create * `edit` - Edit * `rename` - Rename * `delete` - Delete */
+  change: ModelChangeKindEnum;
+  /** The model's name before a rename, else null. */
+  previous_name: string | null;
+}
+/** The models the changes create, edit, rename or delete, upstream first. */
+export type ModelChangesValidationChangedModelsList = Array<ModelChangedModel>;
+export interface ModelChangeFailure {
+  /** A model that works today and fails after the change. */
+  name: string;
+  /** 'broken' when its own SQL no longer resolves, 'blocked' when a model it reads fails. */
+  status: string;
+  /** Why it fails, for example 'unknown_column' or 'parent_deleted'. */
+  reason: string | null;
+  /** The failure, in words a person can act on. */
+  message: string | null;
+}
+/** Models that work today and fail after the changes. Empty when valid is true. */
+export type ModelChangesValidationNewlyFailingList = Array<ModelChangeFailure>;
+/** Columns the model's SQL gives that its table does not have. */
+export type ModelChangeWarningMissingFromTableList = Array<string>;
+/** Columns the table has that the model's SQL no longer gives. */
+export type ModelChangeWarningExtraInTableList = Array<string>;
+export interface ModelChangeWarning {
+  /** The warning type. 'table_behind_sql' means a materialized table does not match its SQL yet. */
+  kind: string;
+  /** The model the warning is about. */
+  name: string;
+  /** The warning, in words a person can act on. */
+  message: string;
+  /** Columns the model's SQL gives that its table does not have. */
+  missing_from_table: ModelChangeWarningMissingFromTableList;
+  /** Columns the table has that the model's SQL no longer gives. */
+  extra_in_table: ModelChangeWarningExtraInTableList;
+}
+/** Problems that do not make the changes invalid, such as a table behind its SQL. */
+export type ModelChangesValidationWarningsList = Array<ModelChangeWarning>;
+export interface ModelChangesValidation {
+  /** True when the changes break no model that works today. */
+  valid: boolean;
+  /** The models the changes create, edit, rename or delete, upstream first. */
+  changed_models: ModelChangesValidationChangedModelsList;
+  /** Models that work today and fail after the changes. Empty when valid is true. */
+  newly_failing: ModelChangesValidationNewlyFailingList;
+  /** Problems that do not make the changes invalid, such as a table behind its SQL. */
+  warnings: ModelChangesValidationWarningsList;
+}
 export type CreateWarehouseSavedQueriesAncestorError =
   | BadRequest
   | Forbidden
@@ -985,8 +1055,8 @@ export const createWarehouseSavedQueriesAncestor: API.OperationMethod<
   CreateWarehouseSavedQueriesAncestorError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<CreateWarehouseSavedQueriesAncestorRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<SavedQueryAncestors>,
+  input: __S(320, __c20, 0) as any as S.Schema<CreateWarehouseSavedQueriesAncestorRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<SavedQueryAncestors>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1003,8 +1073,8 @@ export const createWarehouseSavedQueriesCheckIncremental: API.OperationMethod<
   CreateWarehouseSavedQueriesCheckIncrementalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<CreateWarehouseSavedQueriesCheckIncrementalRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<IncrementalEligibility>,
+  input: __S(352, __c22, 0) as any as S.Schema<CreateWarehouseSavedQueriesCheckIncrementalRequest>,
+  output: __S(354, __c22, 2) as any as S.Schema<IncrementalEligibility>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1025,8 +1095,8 @@ export const createWarehouseSavedQueriesDescendant: API.OperationMethod<
   CreateWarehouseSavedQueriesDescendantError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<CreateWarehouseSavedQueriesDescendantRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<SavedQueryDescendants>,
+  input: __S(368, __c23, 0) as any as S.Schema<CreateWarehouseSavedQueriesDescendantRequest>,
+  output: __S(369, __c23, 1) as any as S.Schema<SavedQueryDescendants>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1047,8 +1117,8 @@ export const createWarehouseSavedQueriesMaterialize: API.OperationMethod<
   CreateWarehouseSavedQueriesMaterializeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<CreateWarehouseSavedQueriesMaterializeRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<CreateWarehouseSavedQueriesMaterializeResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<CreateWarehouseSavedQueriesMaterializeRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<CreateWarehouseSavedQueriesMaterializeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1065,8 +1135,8 @@ export const createWarehouseSavedQueriesRevert: API.OperationMethod<
   CreateWarehouseSavedQueriesRevertError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<CreateWarehouseSavedQueriesRevertRequest>,
-  output: __S(401, __c25, 1) as any as S.Schema<SavedQueryRevertOutput>,
+  input: __S(416, __c26, 0) as any as S.Schema<CreateWarehouseSavedQueriesRevertRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<SavedQueryRevertOutput>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1088,11 +1158,11 @@ export const createWarehouseSavedQueriesRevertMaterialization: API.OperationMeth
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    448,
-    __c28,
+    464,
+    __c29,
     0,
   ) as any as S.Schema<CreateWarehouseSavedQueriesRevertMaterializationRequest>,
-  output: __S(443, __c27, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(459, __c28, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1132,7 +1202,7 @@ export const createWarehouseSavedQuery: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<CreateWarehouseSavedQueryRequest>,
-  output: __S(443, __c27, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(459, __c28, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1150,7 +1220,7 @@ export const getWarehouseSavedQueriesActivity: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<GetWarehouseSavedQueriesActivityRequest>,
-  output: __S(443, __c27, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(459, __c28, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1222,7 +1292,7 @@ export const getWarehouseSavedQuery: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetWarehouseSavedQueryRequest>,
-  output: __S(443, __c27, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(459, __c28, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1280,7 +1350,7 @@ export const updateWarehouseSavedQueriesPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<UpdateWarehouseSavedQueriesPartialRequest>,
-  output: __S(443, __c27, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(459, __c28, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1298,7 +1368,7 @@ export const updateWarehouseSavedQuery: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<UpdateWarehouseSavedQueryRequest>,
-  output: __S(443, __c27, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(459, __c28, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1338,7 +1408,7 @@ export const warehouseSavedQueriesCancelCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<WarehouseSavedQueriesCancelCreateRequest>,
-  output: __S(443, __c27, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(459, __c28, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1356,7 +1426,7 @@ export const warehouseSavedQueriesDestroy: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<WarehouseSavedQueriesDestroyRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<WarehouseSavedQueriesDestroyResponse>,
+  output: __S(400, __c25, 0) as any as S.Schema<WarehouseSavedQueriesDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1374,7 +1444,7 @@ export const warehouseSavedQueriesRenameCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<WarehouseSavedQueriesRenameCreateRequest>,
-  output: __S(443, __c27, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(459, __c28, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1432,13 +1502,31 @@ export const warehouseSavedQueriesResumeSchedulesCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<WarehouseSavedQueriesResumeSchedulesCreateRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<WarehouseSavedQueriesResumeSchedulesCreateResponse>,
+  output: __S(400, __c25, 0) as any as S.Schema<WarehouseSavedQueriesResumeSchedulesCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "WarehouseSavedQueriesResumeSchedulesCreate",
+}));
+
+export type WarehouseSavedQueriesValidateCreateError = BadRequest | Forbidden | PosthogOpError;
+/** Create, Read, Update and Delete Warehouse Tables. */
+export const warehouseSavedQueriesValidateCreate: API.OperationMethod<
+  WarehouseSavedQueriesValidateCreateRequest,
+  ModelChangesValidation,
+  WarehouseSavedQueriesValidateCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(306, __c19, 2) as any as S.Schema<WarehouseSavedQueriesValidateCreateRequest>,
+  output: __S(313, __c19, 9) as any as S.Schema<ModelChangesValidation>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "WarehouseSavedQueriesValidateCreate",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1473,7 +1561,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          node_ids: __S(320, __c20, 0),
+          node_ids: __S(336, __c21, 0),
           skipped: __S(2, __c0, 2),
         }),
       ).annotate({ identifier: "SavedQueryRunResponse" });
@@ -1486,8 +1574,8 @@ function __c1(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          query: S.optional(__S(432, __c27, 0)),
-          incremental: S.optional(S.NullOr(__S(433, __c27, 1))),
+          query: S.optional(__S(448, __c28, 0)),
+          incremental: S.optional(S.NullOr(__S(449, __c28, 1))),
           description: S.optional(S.NullOr(S.String)),
           sync_frequency: S.optional(S.NullOr(S.String)),
           folder_id: S.optional(S.NullOr(S.String)),
@@ -1665,26 +1753,26 @@ function __c8(j: number): any {
           id: S.optional(S.String),
           deleted: S.optional(S.NullOr(S.Boolean)),
           name: S.optional(S.String),
-          tags: __S(320, __c20, 0),
-          created_by: S.optional(S.NullOr(__S(417, __c26, 1))),
+          tags: __S(336, __c21, 0),
+          created_by: S.optional(S.NullOr(__S(433, __c27, 1))),
           created_at: S.optional(S.String),
           description: S.optional(S.String),
           sync_frequency: S.optional(S.NullOr(S.String)),
-          columns: S.optional(__S(418, __c26, 2)),
+          columns: S.optional(__S(434, __c27, 2)),
           status: S.optional(S.NullOr(S.String)),
           last_run_at: S.optional(S.NullOr(S.String)),
           managed_viewset_kind: S.optional(S.NullOr(S.String)),
           folder_id: S.optional(S.NullOr(S.String)),
           folder_name: S.optional(S.NullOr(S.String)),
           latest_error: S.optional(S.NullOr(S.String)),
-          suspended: __S(420, __c26, 4),
+          suspended: __S(436, __c27, 4),
           is_materialized: S.optional(S.NullOr(S.Boolean)),
           is_incremental: S.optional(S.Boolean),
           origin: S.optional(S.NullOr(S.String)),
           is_test: S.optional(S.Boolean),
           expires_at: S.optional(S.NullOr(S.String)),
           user_access_level: S.optional(S.NullOr(S.String)),
-          engine: __S(423, __c26, 7),
+          engine: __S(439, __c27, 7),
         }),
       ).annotate({ identifier: "DataWarehouseSavedQueryMinimal" });
     case 2:
@@ -1736,8 +1824,8 @@ function __c10(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          query: S.optional(__S(432, __c27, 0)),
-          incremental: S.optional(S.NullOr(__S(433, __c27, 1))),
+          query: S.optional(__S(448, __c28, 0)),
+          incremental: S.optional(S.NullOr(__S(449, __c28, 1))),
           description: S.optional(S.NullOr(S.String)),
           sync_frequency: S.optional(S.NullOr(S.String)),
           folder_id: S.optional(S.NullOr(S.String)),
@@ -1763,8 +1851,8 @@ function __c11(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          query: S.optional(__S(432, __c27, 0)),
-          incremental: S.optional(S.NullOr(__S(433, __c27, 1))),
+          query: S.optional(__S(448, __c28, 0)),
+          incremental: S.optional(S.NullOr(__S(449, __c28, 1))),
           description: S.optional(S.NullOr(S.String)),
           sync_frequency: S.optional(S.NullOr(S.String)),
           folder_id: S.optional(S.NullOr(S.String)),
@@ -1788,9 +1876,9 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: __S(320, __c20, 0),
+          ids: __S(336, __c21, 0),
           action: S.String,
-          tags: __S(320, __c20, 0),
+          tags: __S(336, __c21, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1803,7 +1891,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          tags: __S(320, __c20, 0),
+          tags: __S(336, __c21, 0),
         }),
       ).annotate({ identifier: "BulkUpdateTagsUUIDItem" });
     case 2:
@@ -1834,8 +1922,8 @@ function __c13(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          query: S.optional(__S(432, __c27, 0)),
-          incremental: S.optional(S.NullOr(__S(433, __c27, 1))),
+          query: S.optional(__S(448, __c28, 0)),
+          incremental: S.optional(S.NullOr(__S(449, __c28, 1))),
           description: S.optional(S.NullOr(S.String)),
           sync_frequency: S.optional(S.NullOr(S.String)),
           folder_id: S.optional(S.NullOr(S.String)),
@@ -1996,7 +2084,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          view_ids: __S(320, __c20, 0),
+          view_ids: __S(336, __c21, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2008,6 +2096,76 @@ function __c18(j: number): any {
   }
 }
 function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          name: S.String,
+          sql: S.optional(S.NullOr(S.String)),
+          new_name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ModelChangeInput" });
+    case 1:
+      return S.Array(__S(304, __c19, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          changes: __S(305, __c19, 1),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/warehouse_saved_queries/validate/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "WarehouseSavedQueriesValidateCreateRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          change: S.String,
+          previous_name: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ModelChangedModel" });
+    case 4:
+      return S.Array(__S(307, __c19, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          status: S.String,
+          reason: S.NullOr(S.String),
+          message: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ModelChangeFailure" });
+    case 6:
+      return S.Array(__S(309, __c19, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          name: S.String,
+          message: S.String,
+          missing_from_table: __S(336, __c21, 0),
+          extra_in_table: __S(336, __c21, 0),
+        }),
+      ).annotate({ identifier: "ModelChangeWarning" });
+    case 8:
+      return S.Array(__S(311, __c19, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          valid: S.Boolean,
+          changed_models: __S(308, __c19, 4),
+          newly_failing: __S(310, __c19, 6),
+          warnings: __S(312, __c19, 8),
+        }),
+      ).annotate({ identifier: "ModelChangesValidation" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2026,18 +2184,18 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ancestors: __S(320, __c20, 0),
+          ancestors: __S(336, __c21, 0),
         }),
       ).annotate({ identifier: "SavedQueryAncestors" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2045,7 +2203,7 @@ function __c21(j: number): any {
           project_id: S.String.pipe(T.Label()),
           query: S.String,
           incremental_key: S.optional(S.NullOr(S.String)),
-          unique_key: S.optional(S.NullOr(__S(320, __c20, 0))),
+          unique_key: S.optional(S.NullOr(__S(336, __c21, 0))),
           lookback_seconds: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -2061,16 +2219,16 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           eligible: S.Boolean,
-          key_candidates: __S(320, __c20, 0),
-          unique_key_candidates: __S(320, __c20, 0),
-          key_candidate_types: __S(337, __c21, 1),
-          blockers: __S(320, __c20, 0),
-          warnings: __S(320, __c20, 0),
+          key_candidates: __S(336, __c21, 0),
+          unique_key_candidates: __S(336, __c21, 0),
+          key_candidate_types: __S(353, __c22, 1),
+          blockers: __S(336, __c21, 0),
+          warnings: __S(336, __c21, 0),
         }),
       ).annotate({ identifier: "IncrementalEligibility" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2089,12 +2247,12 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          descendants: __S(320, __c20, 0),
+          descendants: __S(336, __c21, 0),
         }),
       ).annotate({ identifier: "SavedQueryDescendants" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2112,7 +2270,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateWarehouseSavedQueriesMaterializeRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -2120,7 +2278,7 @@ function __c24(j: number): any {
       });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2142,12 +2300,12 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reverted: S.Boolean,
-          saved_query: __S(443, __c27, 11),
+          saved_query: __S(459, __c28, 11),
         }),
       ).annotate({ identifier: "SavedQueryRevertOutput" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -2162,12 +2320,12 @@ function __c26(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(416, __c26, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(432, __c27, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
     case 2:
-      return S.Array(__S(416, __c26, 0));
+      return S.Array(__S(432, __c27, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2177,7 +2335,7 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "SavedQuerySuspension" });
     case 4:
-      return S.Record(S.String, __S(419, __c26, 3));
+      return S.Record(S.String, __S(435, __c27, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2188,9 +2346,9 @@ function __c26(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          materialize: __S(421, __c26, 5),
-          lineage: __S(421, __c26, 5),
-          referenceable_from_clickhouse: __S(421, __c26, 5),
+          materialize: __S(437, __c27, 5),
+          lineage: __S(437, __c27, 5),
+          referenceable_from_clickhouse: __S(437, __c27, 5),
           column_source: S.String,
         }),
       ).annotate({ identifier: "ViewEngineCapabilities" });
@@ -2200,12 +2358,12 @@ function __c26(j: number): any {
           target: S.String,
           dialect: S.String,
           connection_id: S.NullOr(S.String),
-          capabilities: __S(422, __c26, 6),
+          capabilities: __S(438, __c27, 6),
         }),
       ).annotate({ identifier: "ViewEngine" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2219,7 +2377,7 @@ function __c27(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
           incremental_key: S.String,
-          unique_key: __S(320, __c20, 0),
+          unique_key: __S(336, __c21, 0),
           lookback_seconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IncrementalConfig" });
@@ -2240,25 +2398,25 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "SyncFrequencyBlocker" });
     case 4:
-      return S.Array(__S(435, __c27, 3));
+      return S.Array(__S(451, __c28, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           cadence: S.String,
           allowed: S.Boolean,
           blocked_by: S.NullOr(S.String),
-          blocker: S.NullOr(__S(435, __c27, 3)),
-          speeds_up: __S(436, __c27, 4),
+          blocker: S.NullOr(__S(451, __c28, 3)),
+          speeds_up: __S(452, __c28, 4),
           speeds_up_withheld: S.Boolean,
         }),
       ).annotate({ identifier: "SyncFrequencyOption" });
     case 6:
-      return S.Array(__S(437, __c27, 5));
+      return S.Array(__S(453, __c28, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           label: S.String,
-          blocker: S.NullOr(__S(435, __c27, 3)),
+          blocker: S.NullOr(__S(451, __c28, 3)),
           pinned: S.Boolean,
         }),
       ).annotate({ identifier: "SyncFrequencyBound" });
@@ -2266,11 +2424,11 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           frequency_mode: S.String,
-          options: __S(438, __c27, 6),
-          floor: S.NullOr(__S(439, __c27, 7)),
-          plan_floor: S.NullOr(__S(439, __c27, 7)),
-          ceiling: S.NullOr(__S(439, __c27, 7)),
-          best_effort_sources: __S(436, __c27, 4),
+          options: __S(454, __c28, 6),
+          floor: S.NullOr(__S(455, __c28, 7)),
+          plan_floor: S.NullOr(__S(455, __c28, 7)),
+          ceiling: S.NullOr(__S(455, __c28, 7)),
+          best_effort_sources: __S(452, __c28, 4),
           best_effort_sources_withheld: S.Boolean,
         }),
       ).annotate({ identifier: "SyncFrequencyBounds" });
@@ -2296,20 +2454,20 @@ function __c27(j: number): any {
           id: S.optional(S.String),
           deleted: S.optional(S.NullOr(S.Boolean)),
           name: S.optional(S.String),
-          tags: __S(320, __c20, 0),
-          query: S.optional(__S(432, __c27, 0)),
-          incremental: S.optional(S.NullOr(__S(433, __c27, 1))),
-          incremental_state: S.optional(S.NullOr(__S(434, __c27, 2))),
+          tags: __S(336, __c21, 0),
+          query: S.optional(__S(448, __c28, 0)),
+          incremental: S.optional(S.NullOr(__S(449, __c28, 1))),
+          incremental_state: S.optional(S.NullOr(__S(450, __c28, 2))),
           has_incremental_history: S.optional(S.Boolean),
-          created_by: S.optional(S.NullOr(__S(417, __c26, 1))),
+          created_by: S.optional(S.NullOr(__S(433, __c27, 1))),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           sync_frequency: S.optional(S.NullOr(S.String)),
-          sync_frequency_bounds: S.optional(__S(440, __c27, 8)),
-          plan_clamp: S.NullOr(__S(441, __c27, 9)),
-          schedule_overrun: S.NullOr(__S(442, __c27, 10)),
-          columns: S.optional(__S(418, __c26, 2)),
+          sync_frequency_bounds: S.optional(__S(456, __c28, 8)),
+          plan_clamp: S.NullOr(__S(457, __c28, 9)),
+          schedule_overrun: S.NullOr(__S(458, __c28, 10)),
+          columns: S.optional(__S(434, __c27, 2)),
           status: S.optional(S.NullOr(S.String)),
           last_run_at: S.optional(S.NullOr(S.String)),
           managed_viewset_kind: S.optional(S.NullOr(S.String)),
@@ -2322,13 +2480,13 @@ function __c27(j: number): any {
           is_test: S.optional(S.Boolean),
           expires_at: S.optional(S.NullOr(S.String)),
           user_access_level: S.optional(S.NullOr(S.String)),
-          suspended: S.optional(__S(420, __c26, 4)),
-          engine: __S(423, __c26, 7),
+          suspended: S.optional(__S(436, __c27, 4)),
+          engine: __S(439, __c27, 7),
         }),
       ).annotate({ identifier: "DataWarehouseSavedQueryOutput" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2336,8 +2494,8 @@ function __c28(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          query: S.optional(__S(432, __c27, 0)),
-          incremental: S.optional(S.NullOr(__S(433, __c27, 1))),
+          query: S.optional(__S(448, __c28, 0)),
+          incremental: S.optional(S.NullOr(__S(449, __c28, 1))),
           description: S.optional(S.NullOr(S.String)),
           sync_frequency: S.optional(S.NullOr(S.String)),
           folder_id: S.optional(S.NullOr(S.String)),

@@ -2372,6 +2372,14 @@ export interface EntityAgesResponse {
   results: EntityAgesResponseResultsList;
   /** Days of the date range that have elapsed, today included. Null without a date range, for all time, and before the range starts. */
   range_days: number | null;
+  /** First day of the date range, as YYYY-MM-DD in the project's time zone. Null without a date range and for all time. */
+  range_start_date: string | null;
+  /** Last day of the date range, as YYYY-MM-DD in the project's time zone. Null without a date range and for all time. */
+  range_end_date: string | null;
+  /** First day of the period the date range is compared with, as YYYY-MM-DD in the project's time zone. Null without a comparison, without a date range and for all time. */
+  previous_period_start_date: string | null;
+  /** Last day of the period the date range is compared with, as YYYY-MM-DD in the project's time zone. Null without a comparison, without a date range and for all time. */
+  previous_period_end_date: string | null;
 }
 /** Ad platform IDs of the campaigns to return. Omit to return every campaign with a recorded change. */
 export type ListMarketingAnalyticsEntityChangesRequestIdsList = Array<string>;
@@ -2389,6 +2397,8 @@ export interface ListMarketingAnalyticsEntityChangesRequest {
     | ListMarketingAnalyticsEntityChangesRequestIntegrationSourceIdsList
     | undefined;
 }
+/** Days in the last `window_days` days with a synced change a person made to the campaign's settings or budget, as YYYY-MM-DD in the ad account's own time zone, oldest first. Days before the `history_start_date` of its source may be missing, and any day may be when that date is null. */
+export type EntityLastEditEditDatesList = Array<string>;
 /** Value before the change: a `budget` as a number in the ad account currency, a `status` as text. Null for other fields and when the ad platform did not record it. */
 export type EntityFieldChangeOldValue = number | string;
 /** Value after the change, in the same form as `old_value`. */
@@ -2410,6 +2420,8 @@ export interface EntityLastEdit {
   id: string;
   /** Day of the last change a person made to the campaign's settings or budget, as YYYY-MM-DD in the ad account's own time zone. */
   last_edit_date: string;
+  /** Days in the last `window_days` days with a synced change a person made to the campaign's settings or budget, as YYYY-MM-DD in the ad account's own time zone, oldest first. Days before the `history_start_date` of its source may be missing, and any day may be when that date is null. */
+  edit_dates: EntityLastEditEditDatesList;
   /** Fields that the last change touched. */
   changes: EntityLastEditChangesList;
   /** Earlier edits a person made to the campaign's settings or budget since the `history_start_date` of its source. 0 when that date is null. */
@@ -3990,6 +4002,10 @@ function __c11(j: number): any {
         S.Struct({
           results: __S(354, __c11, 2),
           range_days: S.NullOr(S.Number),
+          range_start_date: S.NullOr(S.String),
+          range_end_date: S.NullOr(S.String),
+          previous_period_start_date: S.NullOr(S.String),
+          previous_period_end_date: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "EntityAgesResponse" });
   }
@@ -4027,6 +4043,7 @@ function __c12(j: number): any {
           source: S.String,
           id: S.String,
           last_edit_date: S.String,
+          edit_dates: __S(608, __c19, 0),
           changes: __S(386, __c12, 2),
           more_changes_count: S.Number,
         }),

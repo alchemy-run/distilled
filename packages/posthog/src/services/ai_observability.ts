@@ -1902,6 +1902,7 @@ export interface GetAiObservabilityPatternEvaluationRequest {
   timestamp: string;
 }
 export type PatternEvaluationMetricEnum = "pass" | "negative" | "mean" | "category";
+export type PatternEvaluationTargetEnum = "generation" | "trace" | "session";
 export interface PatternCategory {
   key: string;
   label: string;
@@ -1927,6 +1928,9 @@ export interface PatternEvaluation {
   id: string;
   name: string;
   metric: PatternEvaluationMetricEnum;
+  target: PatternEvaluationTargetEnum;
+  scoreMin: number | null;
+  scoreMax: number | null;
   categories: PatternEvaluationCategoriesList;
   /** One result per pattern and category, including zero coverage. */
   results: PatternEvaluationResultsList;
@@ -7949,6 +7953,9 @@ function __c73(j: number): any {
           id: S.String,
           name: S.String,
           metric: S.String,
+          target: S.String,
+          scoreMin: S.NullOr(S.Number),
+          scoreMax: S.NullOr(S.Number),
           categories: __S(2338, __c73, 2),
           results: __S(2340, __c73, 4),
         }),

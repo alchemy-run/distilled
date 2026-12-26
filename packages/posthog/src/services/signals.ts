@@ -84,8 +84,8 @@ export class Forbidden
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(4000, __c125, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(4000, __c125, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4448, __c139, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4448, __c139, 0)),
           /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
           S.String,
         ]),
@@ -327,6 +327,21 @@ export interface JobState {
   slack_available: boolean;
   /** Whether the project has a Slack workspace. */
   slack_connected: boolean;
+}
+export interface ArchiveSignalsJobRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  id: string;
+}
+export interface ArchiveSignalsJobResponse {}
+export interface ArchiveSignalsJobConfirmationRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  id: string;
+}
+export interface AgentJobLink {
+  /** Open this job in PostHog. */
+  url: string;
 }
 export interface ArchiveSignalsScoutConfigTrialComparisonRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -1660,10 +1675,6 @@ export interface CreateSignalsJobFromAgentRequest {
   /** Skip matching other project members. */
   only_me?: boolean | undefined;
 }
-export interface AgentJobLink {
-  /** Open the job space to follow setup and refine it. */
-  url: string;
-}
 /** Job configuration matching the schema in the setup skill. */
 export type CreateSignalsJobFromScoutRequestConfigurationMap = {
   [key: string]: unknown | undefined;
@@ -1962,6 +1973,37 @@ export interface CreateSignalsOnboardingRequest {
   /** Lowest priority to implement automatically; P1 includes P0 and P1. * `P0` - P0 * `P1` - P1 * `P2` - P2 * `P3` - P3 * `P4` - P4 */
   implementation_priority: AutonomyPriorityEnum | (string & {});
 }
+/** * `access_required` - Project access required * `github_disconnected` - GitHub disconnected * `usage_limit_reached` - Usage limit reached * `daily_report_limit_reached` - Daily report limit reached * `ai_consent_off` - AI data processing off */
+export type SelfDrivingNoticeCodeEnum =
+  | "access_required"
+  | "github_disconnected"
+  | "usage_limit_reached"
+  | "daily_report_limit_reached"
+  | "ai_consent_off";
+/** * `research` - Research * `scouts` - Scouts * `implementation` - Implementation */
+export type SelfDrivingStoppedCapabilityEnum = "research" | "scouts" | "implementation";
+/** Self-driving capabilities paused by this blocker. */
+export type SelfDrivingNoticeStoppedList = Array<SelfDrivingStoppedCapabilityEnum>;
+export interface SelfDrivingNoticeAction {
+  /** One-sentence next step a person can take to clear this blocker. */
+  description: string;
+  /** Project-scoped URL where the user can take the action. */
+  url: string;
+}
+export interface SelfDrivingNotice {
+  /** Stable identifier for the blocker. * `access_required` - Project access required * `github_disconnected` - GitHub disconnected * `usage_limit_reached` - Usage limit reached * `daily_report_limit_reached` - Daily report limit reached * `ai_consent_off` - AI data processing off */
+  code: SelfDrivingNoticeCodeEnum;
+  /** Plain one-sentence summary of what stopped and why. */
+  message: string;
+  /** Self-driving capabilities paused by this blocker. */
+  stopped: SelfDrivingNoticeStoppedList;
+  /** Recommended next step and project-scoped link. */
+  action: SelfDrivingNoticeAction;
+  /** Whether the calling user has permission to take the action in the web app. */
+  can_act: boolean;
+}
+/** Known blockers pausing Self-driving in this project, or an empty list. */
+export type InboxOnboardingStateNoticesList = Array<SelfDrivingNotice>;
 /** Canonical scout skill names that quick setup enables for this project, with the general scout first. */
 export type InboxOnboardingStateSetupDefaultSkillsList = Array<string>;
 /** * `source` - Source * `scout` - Scout */
@@ -2049,10 +2091,22 @@ export interface InboxOnboardingDraft {
   /** Lowest priority to implement automatically; P1 includes P0 and P1. * `P0` - P0 * `P1` - P1 * `P2` - P2 * `P3` - P3 * `P4` - P4 */
   implementation_priority: AutonomyPriorityEnum;
 }
+/** * `not_started` - Not started * `in_progress` - In progress * `active` - Active * `paused` - Paused * `ai_disabled` - AI data processing disabled */
+export type InboxSetupStateEnum =
+  | "not_started"
+  | "in_progress"
+  | "active"
+  | "paused"
+  | "ai_disabled";
 export interface InboxOnboardingState {
+  /** Whether this caller can confirm continuing without GitHub for the pending disconnect. */
   can_confirm_github_disconnect?: boolean | undefined;
-  /** The disconnect awaiting a project decision, if any. */
+  /** Pending GitHub disconnect UUID, only available to callers who can confirm it. */
   github_disconnect_id?: string | null | undefined;
+  /** Integration settings for the environment that needs GitHub reconnected. */
+  github_reconnect_url?: string | null | undefined;
+  /** Known blockers pausing Self-driving in this project, or an empty list. */
+  notices?: InboxOnboardingStateNoticesList | undefined;
   /** Whether this project can activate Self-driving without connecting GitHub. */
   github_optional_available?: boolean | undefined;
   /** Canonical scout skill names that quick setup enables for this project, with the general scout first. */
@@ -2073,7 +2127,9 @@ export interface InboxOnboardingState {
   jobs?: InboxOnboardingJobs | undefined;
   /** Saved setup choices, without activating them. */
   draft: InboxOnboardingDraft | null;
-  /** When verified setup completed. */
+  /** Current Inbox setup state when reading onboarding. * `not_started` - Not started * `in_progress` - In progress * `active` - Active * `paused` - Paused * `ai_disabled` - AI data processing disabled */
+  setup_state?: InboxSetupStateEnum | undefined;
+  /** When the setup wizard completed. */
   completed_at: string | null;
 }
 /** Staged signal source choices. */
@@ -2111,6 +2167,7 @@ export interface CreateSignalsOnboardingCompleteRequest {
 export interface CreateSignalsOnboardingContinueWithoutGithubRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** UUID of the pending GitHub disconnect episode to confirm. */
   disconnect_id: string;
 }
 export interface CreateSignalsOnboardingExposeRequest {
@@ -2118,6 +2175,16 @@ export interface CreateSignalsOnboardingExposeRequest {
   project_id: string;
   /** Where setup started: the app or a link from an agent. * `app` - App * `agent` - Agent */
   onboarding_origin?: InboxOnboardingOriginEnum | (string & {}) | undefined;
+}
+/** Ids of suggestions from the quick setup plan to turn on as well. */
+export type CreateSignalsOnboardingQuickSetupRequestSuggestionIdsList = Array<string>;
+export interface CreateSignalsOnboardingQuickSetupRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Opt in to automatically creating pull requests. Requires the task:write scope when true. */
+  automatic_implementation: boolean;
+  /** Ids of suggestions from the quick setup plan to turn on as well. */
+  suggestion_ids?: CreateSignalsOnboardingQuickSetupRequestSuggestionIdsList | undefined;
 }
 /** One observation backing an authored report -- becomes a bound signal row on the report. */
 export interface ReportEvidence {
@@ -4217,6 +4284,50 @@ export interface GetSignalsJobRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+}
+export interface GetSignalsOnboardingQuickSetupRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+/** * `connected` - Connected * `missing` - Missing * `unknown` - Unknown */
+export type QuickSetupGithubRepositoryEnum = "connected" | "missing" | "unknown";
+export interface InboxQuickSetupSource {
+  /** Source product quick setup turns on. * `session_replay` - Session replay * `llm_analytics` - LLM analytics * `github` - GitHub * `linear` - Linear * `jira` - Jira * `zendesk` - Zendesk * `conversations` - Conversations * `error_tracking` - Error tracking * `pganalyze` - pganalyze * `signals_scout` - Signals scout * `signals_check` - Report check * `user_authored` - Team member * `logs` - Logs * `health_checks` - Health checks * `warehouse_suggestions` - Warehouse suggestions * `endpoints` - Endpoints * `replay_vision` - Replay Vision * `analytics` - Product analytics * `slack` - Slack * `freshdesk` - Freshdesk * `freshservice` - Freshservice * `front` - Front * `gorgias` - Gorgias * `kustomer` - Kustomer * `dixa` - Dixa * `plain` - Plain * `gitlab` - GitLab * `gitea` - Gitea * `shortcut` - Shortcut * `sentry` - Sentry * `rollbar` - Rollbar * `bugsnag` - Bugsnag * `honeybadger` - Honeybadger * `raygun` - Raygun * `datadog` - Datadog * `snyk` - Snyk * `sonarqube` - SonarQube * `semgrep` - Semgrep * `rapid7_insightvm` - Rapid7 InsightVM * `featurebase` - Featurebase * `frill` - Frill * `aha` - Aha * `uservoice` - UserVoice * `productboard` - Productboard * `canny` - Canny * `asknicely` - AskNicely * `retently` - Retently * `appfigures` - Appfigures * `appfollow` - AppFollow * `judgeme_reviews` - Judge.me * `intercom` - Intercom * `hubspot` - HubSpot * `engineering_analytics` - Engineering analytics * `google_search_console` - Google Search Console * `bing_webmaster_tools` - Bing Webmaster Tools * `ahrefs` - Ahrefs * `semrush` - Semrush * `pagerduty` - PagerDuty * `opsgenie` - Opsgenie * `incident_io` - incident.io * `firehydrant` - FireHydrant * `squadcast` - Squadcast * `servicenow` - ServiceNow * `solarwinds_service_desk` - SolarWinds Service Desk * `grafana_irm` - Grafana IRM * `xmatters` - xMatters * `betterstack` - Better Stack * `newrelic` - New Relic * `trigger_dev` - Trigger.dev * `checkly` - Checkly * `roark` - Roark * `monte_carlo` - Monte Carlo * `bigeye` - Bigeye * `aws_security_hub` - AWS Security Hub * `aws_guardduty` - AWS GuardDuty * `aws_inspector` - AWS Inspector * `microsoft_defender_cloud_apps` - Microsoft Defender for Cloud Apps * `clickup` - ClickUp * `wrike` - Wrike * `trello` - Trello * `bugherd` - BugHerd * `dynamics365` - Dynamics 365 * `zoho_crm` - Zoho CRM * `planhat` - Planhat * `trustpilot` - Trustpilot * `okendo` - Okendo * `sleekplan` - Sleekplan * `bettermode` - Bettermode * `discourse` - Discourse * `mintlify` - Mintlify * `langsmith` - LangSmith * `sprig` - Sprig * `gainsight_px` - Gainsight PX * `dynatrace` - Dynatrace * `statuspage` - Statuspage * `cronitor` - Cronitor * `instatus` - Instatus * `rootly` - Rootly * `zenduty` - Zenduty * `splunk_observability_cloud` - Splunk Observability Cloud * `uptimerobot` - UptimeRobot * `rootly_alerts` - Rootly alerts * `incident_io_alerts` - incident.io alerts * `firehydrant_alerts` - FireHydrant alerts * `grafana_irm_alert_groups` - Grafana IRM alert groups * `asana` - Asana * `monday` - monday.com * `plane` - Plane * `azure_devops` - Azure DevOps * `helpscout` - Help Scout * `decagon` - Decagon * `vitally` - Vitally * `intercom_tickets` - Intercom tickets * `pylon` - Pylon * `usersnap` - Usersnap * `typeform` - Typeform * `qualtrics` - Qualtrics * `surveymonkey` - SurveyMonkey * `formbricks` - Formbricks * `survicate` - Survicate * `surveysparrow` - SurveySparrow * `lacework` - Lacework * `orca_security` - Orca Security * `tenable_vulnerability_management` - Tenable Vulnerability Management * `google_play_console` - Google Play Console * `azure_application_insights` - Azure Application Insights * `appsignal` - AppSignal * `cursor` - Cursor * `github_dependabot` - GitHub Dependabot * `github_code_scanning` - GitHub code scanning * `github_secret_scanning` - GitHub secret scanning * `beamer` - Beamer * `beamer_nps` - Beamer NPS * `chameleon` - Chameleon * `etsy` - Etsy * `featurebase_surveys` - Featurebase surveys * `g2` - G2 * `gumroad` - Gumroad * `trustpilot_product_reviews` - Trustpilot product reviews * `uservoice_nps` - UserVoice NPS * `vitally_nps` - Vitally NPS * `woocommerce` - WooCommerce * `yotpo` - Yotpo * `airbrake` - Airbrake * `amazon_cloudwatch` - Amazon CloudWatch * `logicmonitor` - LogicMonitor * `mux` - Mux * `sonarcloud` - SonarCloud * `checkmarx` - Checkmarx * `veracode` - Veracode * `veracode_sca` - Veracode SCA * `semgrep_sca` - Semgrep Supply Chain * `gitguardian` - GitGuardian * `infisical` - Infisical * `aws_macie` - AWS Macie * `sentinelone` - SentinelOne * `jfrog_xray` - JFrog Xray * `dynatrace_security` - Dynatrace Application Security * `app_store_connect` - App Store Connect * `sentry_feedback` - Sentry user feedback */
+  source_product: SignalSourceProductEnum;
+  /** Signal type quick setup turns on. * `session_analysis_cluster` - Session analysis cluster * `evaluation_report` - Evaluation report * `issue` - Issue * `ticket` - Ticket * `issue_created` - Issue created * `issue_reopened` - Issue reopened * `issue_spiking` - Issue spiking * `cross_source_issue` - Cross source issue * `alert_state_change` - Alert state change * `health_issue` - Health issue * `warehouse_suggestion` - Warehouse suggestion * `endpoint_execution_failed` - Endpoint execution failed * `endpoint_breakdown_limit_exceeded` - Endpoint breakdown limit exceeded * `scanner_finding` - Scanner finding * `anomaly_investigation` - Anomaly investigation * `feedback` - Feedback * `review` - Review * `ci_flaky_check` - CI flaky check * `ci_broken_default_branch` - CI broken default branch * `ci_duration_regression` - CI duration regression * `search_opportunity` - Search opportunity * `incident` - Incident */
+  source_type: SignalSourceConfigSourceTypeEnum;
+  /** Name of the PostHog product this source reads, for display. */
+  label: string;
+}
+/** Signal sources quick setup turns on: only PostHog products this project already sends data for. */
+export type InboxQuickSetupPlanSourcesList = Array<InboxQuickSetupSource>;
+export interface InboxQuickSetupScout {
+  /** Skill name of a built-in scout quick setup turns on. */
+  skill_name: string;
+  /** The scout's label, for display. */
+  display_name: string;
+}
+/** Built-in scouts quick setup turns on, general scout first. Empty when quick setup is unavailable. */
+export type InboxQuickSetupPlanScoutsList = Array<InboxQuickSetupScout>;
+/** Fresh scout suggestions for this project that can be added at setup, best first. Empty when none have been generated recently. */
+export type InboxQuickSetupPlanSuggestionsList = Array<ScoutSuggestionItem>;
+export interface InboxQuickSetupPlan {
+  /** Whether Self-driving is already set up for this project. */
+  completed: boolean;
+  /** Whether a connected GitHub integration can see at least one repository. Quick setup needs `connected`; `unknown` means GitHub could not be checked, so retry shortly. * `connected` - Connected * `missing` - Missing * `unknown` - Unknown */
+  github_repository: QuickSetupGithubRepositoryEnum;
+  /** Whether the organization approved AI data processing. Quick setup is refused without it. */
+  ai_data_processing_approved: boolean;
+  /** Why new Self-driving work is paused until billing is set up, or null when it is not paused. */
+  billing_pause_detail: string | null;
+  /** Signal sources quick setup turns on: only PostHog products this project already sends data for. */
+  sources: InboxQuickSetupPlanSourcesList;
+  /** Built-in scouts quick setup turns on, general scout first. Empty when quick setup is unavailable. */
+  scouts: InboxQuickSetupPlanScoutsList;
+  /** Fresh scout suggestions for this project that can be added at setup, best first. Empty when none have been generated recently. */
+  suggestions: InboxQuickSetupPlanSuggestionsList;
+  /** Whether to offer automatic pull requests as on by default. */
+  automatic_implementation_default: boolean;
 }
 export interface GetSignalsReportRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -7583,13 +7694,6 @@ export interface ListSignalsInboxStatusRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
 }
-/** * `not_started` - Not started * `in_progress` - In progress * `active` - Active * `paused` - Paused * `ai_disabled` - AI data processing disabled */
-export type InboxSetupStateEnum =
-  | "not_started"
-  | "in_progress"
-  | "active"
-  | "paused"
-  | "ai_disabled";
 export interface InboxStatus {
   /** Current project setup state. * `not_started` - Not started * `in_progress` - In progress * `active` - Active * `paused` - Paused * `ai_disabled` - AI data processing disabled */
   setup_state: InboxSetupStateEnum;
@@ -11347,14 +11451,50 @@ export const addSignalsJobScout: API.OperationMethod<
   AddSignalsJobScoutError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<AddSignalsJobScoutRequest>,
-  output: __S(5160, __c161, 8) as any as S.Schema<JobState>,
+  input: __S(5472, __c171, 0) as any as S.Schema<AddSignalsJobScoutRequest>,
+  output: __S(5544, __c173, 8) as any as S.Schema<JobState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddSignalsJobScout",
+}));
+
+export type ArchiveSignalsJobError = PosthogOpError;
+/** Archive a Self-driving job */
+export const archiveSignalsJob: API.OperationMethod<
+  ArchiveSignalsJobRequest,
+  ArchiveSignalsJobResponse,
+  ArchiveSignalsJobError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6080, __c190, 0) as any as S.Schema<ArchiveSignalsJobRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<ArchiveSignalsJobResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ArchiveSignalsJob",
+}));
+
+export type ArchiveSignalsJobConfirmationError = PosthogOpError;
+/** Open archive confirmation for a Self-driving job */
+export const archiveSignalsJobConfirmation: API.OperationMethod<
+  ArchiveSignalsJobConfirmationRequest,
+  AgentJobLink,
+  ArchiveSignalsJobConfirmationError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6592, __c206, 0) as any as S.Schema<ArchiveSignalsJobConfirmationRequest>,
+  output: __S(6624, __c207, 0) as any as S.Schema<AgentJobLink>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ArchiveSignalsJobConfirmation",
 }));
 
 export type ArchiveSignalsScoutConfigTrialComparisonError = PosthogOpError;
@@ -11365,8 +11505,8 @@ export const archiveSignalsScoutConfigTrialComparison: API.OperationMethod<
   ArchiveSignalsScoutConfigTrialComparisonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<ArchiveSignalsScoutConfigTrialComparisonRequest>,
-  output: __S(5794, __c181, 2) as any as S.Schema<ScoutTrialComparison>,
+  input: __S(7008, __c219, 0) as any as S.Schema<ArchiveSignalsScoutConfigTrialComparisonRequest>,
+  output: __S(7074, __c221, 2) as any as S.Schema<ScoutTrialComparison>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11383,8 +11523,8 @@ export const bulkSignalsReportClaim: API.OperationMethod<
   BulkSignalsReportClaimError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<BulkSignalsReportClaimRequest>,
-  output: __S(6339, __c198, 3) as any as S.Schema<SignalReportBulkClaimResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<BulkSignalsReportClaimRequest>,
+  output: __S(7683, __c240, 3) as any as S.Schema<SignalReportBulkClaimResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11401,8 +11541,8 @@ export const cancelSignalsScoutReportCheck: API.OperationMethod<
   CancelSignalsScoutReportCheckError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<CancelSignalsScoutReportCheckRequest>,
-  output: __S(6720, __c210, 0) as any as S.Schema<ScoutCheckSummary>,
+  input: __S(8064, __c252, 0) as any as S.Schema<CancelSignalsScoutReportCheckRequest>,
+  output: __S(8096, __c253, 0) as any as S.Schema<ScoutCheckSummary>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11419,8 +11559,8 @@ export const checkSignalsScoutRecordResult: API.OperationMethod<
   CheckSignalsScoutRecordResultError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<CheckSignalsScoutRecordResultRequest>,
-  output: __S(7297, __c228, 1) as any as S.Schema<RecordCheckResultResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<CheckSignalsScoutRecordResultRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<RecordCheckResultResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11437,8 +11577,8 @@ export const claimSignalsReport: API.OperationMethod<
   ClaimSignalsReportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<ClaimSignalsReportRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<SignalReport>,
+  input: __S(512, __c16, 0) as any as S.Schema<ClaimSignalsReportRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<SignalReport>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11455,8 +11595,8 @@ export const createSignalsAnomaliesPoint: API.OperationMethod<
   CreateSignalsAnomaliesPointError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c3, 2) as any as S.Schema<CreateSignalsAnomaliesPointRequest>,
-  output: __S(101, __c3, 5) as any as S.Schema<AnomalyPointsResponse>,
+  input: __S(1186, __c37, 2) as any as S.Schema<CreateSignalsAnomaliesPointRequest>,
+  output: __S(1189, __c37, 5) as any as S.Schema<AnomalyPointsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11473,8 +11613,8 @@ export const createSignalsConfig: API.OperationMethod<
   CreateSignalsConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<CreateSignalsConfigRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<SignalTeamConfig>,
+  input: __S(1600, __c50, 0) as any as S.Schema<CreateSignalsConfigRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<SignalTeamConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11491,8 +11631,8 @@ export const createSignalsJob: API.OperationMethod<
   CreateSignalsJobError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<CreateSignalsJobRequest>,
-  output: __S(5160, __c161, 8) as any as S.Schema<JobState>,
+  input: __S(2048, __c64, 0) as any as S.Schema<CreateSignalsJobRequest>,
+  output: __S(5544, __c173, 8) as any as S.Schema<JobState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11509,8 +11649,8 @@ export const createSignalsJobFromAgent: API.OperationMethod<
   CreateSignalsJobFromAgentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<CreateSignalsJobFromAgentRequest>,
-  output: __S(1408, __c44, 0) as any as S.Schema<AgentJobLink>,
+  input: __S(2432, __c76, 0) as any as S.Schema<CreateSignalsJobFromAgentRequest>,
+  output: __S(6624, __c207, 0) as any as S.Schema<AgentJobLink>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11527,8 +11667,8 @@ export const createSignalsJobFromScout: API.OperationMethod<
   CreateSignalsJobFromScoutError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<CreateSignalsJobFromScoutRequest>,
-  output: __S(1408, __c44, 0) as any as S.Schema<AgentJobLink>,
+  input: __S(2784, __c87, 0) as any as S.Schema<CreateSignalsJobFromScoutRequest>,
+  output: __S(6624, __c207, 0) as any as S.Schema<AgentJobLink>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11545,8 +11685,8 @@ export const createSignalsMonitorPr: API.OperationMethod<
   CreateSignalsMonitorPrError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<CreateSignalsMonitorPrRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<MonitorPRResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<CreateSignalsMonitorPrRequest>,
+  output: __S(3265, __c102, 1) as any as S.Schema<MonitorPRResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11562,8 +11702,8 @@ export const createSignalsOnboarding: API.OperationMethod<
   CreateSignalsOnboardingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<CreateSignalsOnboardingRequest>,
-  output: __S(2632, __c82, 8) as any as S.Schema<InboxOnboardingState>,
+  input: __S(3616, __c113, 0) as any as S.Schema<CreateSignalsOnboardingRequest>,
+  output: __S(3755, __c117, 11) as any as S.Schema<InboxOnboardingState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11579,8 +11719,8 @@ export const createSignalsOnboardingComplete: API.OperationMethod<
   CreateSignalsOnboardingCompleteError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<CreateSignalsOnboardingCompleteRequest>,
-  output: __S(2632, __c82, 8) as any as S.Schema<InboxOnboardingState>,
+  input: __S(4128, __c129, 0) as any as S.Schema<CreateSignalsOnboardingCompleteRequest>,
+  output: __S(3755, __c117, 11) as any as S.Schema<InboxOnboardingState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11597,11 +11737,11 @@ export const createSignalsOnboardingContinueWithoutGithub: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3456,
-    __c108,
+    4480,
+    __c140,
     0,
   ) as any as S.Schema<CreateSignalsOnboardingContinueWithoutGithubRequest>,
-  output: __S(2632, __c82, 8) as any as S.Schema<InboxOnboardingState>,
+  output: __S(3755, __c117, 11) as any as S.Schema<InboxOnboardingState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11617,14 +11757,32 @@ export const createSignalsOnboardingExpose: API.OperationMethod<
   CreateSignalsOnboardingExposeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<CreateSignalsOnboardingExposeRequest>,
-  output: __S(2632, __c82, 8) as any as S.Schema<InboxOnboardingState>,
+  input: __S(4512, __c141, 0) as any as S.Schema<CreateSignalsOnboardingExposeRequest>,
+  output: __S(3755, __c117, 11) as any as S.Schema<InboxOnboardingState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSignalsOnboardingExpose",
+}));
+
+export type CreateSignalsOnboardingQuickSetupError = PosthogOpError;
+/** Run quick setup Turn on Self-driving in one call, with the choices the app's quick setup makes: the signal sources for products the project already uses, the built-in scouts, any chosen suggestions, and activation, which starts the first report. Needs AI data processing approved and GitHub connected with a repository. */
+export const createSignalsOnboardingQuickSetup: API.OperationMethod<
+  CreateSignalsOnboardingQuickSetupRequest,
+  InboxOnboardingState,
+  CreateSignalsOnboardingQuickSetupError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4544, __c142, 0) as any as S.Schema<CreateSignalsOnboardingQuickSetupRequest>,
+  output: __S(3755, __c117, 11) as any as S.Schema<InboxOnboardingState>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSignalsOnboardingQuickSetup",
 }));
 
 export type CreateSignalsReportError = BadRequest | Forbidden | PosthogOpError;
@@ -11635,8 +11793,8 @@ export const createSignalsReport: API.OperationMethod<
   CreateSignalsReportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<CreateSignalsReportRequest>,
-  output: __S(4064, __c127, 0) as any as S.Schema<EmitReportResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<CreateSignalsReportRequest>,
+  output: __S(4608, __c144, 0) as any as S.Schema<EmitReportResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11653,8 +11811,8 @@ export const createSignalsReportArtefact: API.OperationMethod<
   CreateSignalsReportArtefactError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<CreateSignalsReportArtefactRequest>,
-  output: __S(4160, __c130, 0) as any as S.Schema<SignalReportArtefactWriteResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<CreateSignalsReportArtefactRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<SignalReportArtefactWriteResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11675,8 +11833,8 @@ export const createSignalsReportPrReviewComment: API.OperationMethod<
   CreateSignalsReportPrReviewCommentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<CreateSignalsReportPrReviewCommentRequest>,
-  output: __S(4256, __c133, 0) as any as S.Schema<PullRequestReviewCommentCreateResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<CreateSignalsReportPrReviewCommentRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<PullRequestReviewCommentCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11693,8 +11851,8 @@ export const createSignalsReportPrReviewCommentReaction: API.OperationMethod<
   CreateSignalsReportPrReviewCommentReactionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<CreateSignalsReportPrReviewCommentReactionRequest>,
-  output: __S(4321, __c135, 1) as any as S.Schema<PullRequestReviewCommentReactionCreateResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<CreateSignalsReportPrReviewCommentReactionRequest>,
+  output: __S(4865, __c152, 1) as any as S.Schema<PullRequestReviewCommentReactionCreateResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11716,8 +11874,8 @@ export const createSignalsReportsActionsRun: API.OperationMethod<
   CreateSignalsReportsActionsRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<CreateSignalsReportsActionsRunRequest>,
-  output: __S(4353, __c136, 1) as any as S.Schema<SignalReportTaskActionRunResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<CreateSignalsReportsActionsRunRequest>,
+  output: __S(4897, __c153, 1) as any as S.Schema<SignalReportTaskActionRunResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11734,8 +11892,8 @@ export const createSignalsReportsFeedback: API.OperationMethod<
   CreateSignalsReportsFeedbackError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<CreateSignalsReportsFeedbackRequest>,
-  output: __S(4385, __c137, 1) as any as S.Schema<SignalReportFeedbackResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<CreateSignalsReportsFeedbackRequest>,
+  output: __S(4929, __c154, 1) as any as S.Schema<SignalReportFeedbackResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11752,8 +11910,8 @@ export const createSignalsReportsMerge: API.OperationMethod<
   CreateSignalsReportsMergeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<CreateSignalsReportsMergeRequest>,
-  output: __S(4419, __c138, 3) as any as S.Schema<SignalReportMergeResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<CreateSignalsReportsMergeRequest>,
+  output: __S(4963, __c155, 3) as any as S.Schema<SignalReportMergeResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11770,8 +11928,8 @@ export const createSignalsReportsPlanStep: API.OperationMethod<
   CreateSignalsReportsPlanStepError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<CreateSignalsReportsPlanStepRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<SignalReport>,
+  input: __S(4992, __c156, 0) as any as S.Schema<CreateSignalsReportsPlanStepRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<SignalReport>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11788,8 +11946,8 @@ export const createSignalsReportsRefund: API.OperationMethod<
   CreateSignalsReportsRefundError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<CreateSignalsReportsRefundRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<SignalReportRefundResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<CreateSignalsReportsRefundRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<SignalReportRefundResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11806,8 +11964,8 @@ export const createSignalsReportsReingest: API.OperationMethod<
   CreateSignalsReportsReingestError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<CreateSignalsReportsReingestRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<SignalReportReingestionStatus>,
+  input: __S(5056, __c158, 0) as any as S.Schema<CreateSignalsReportsReingestRequest>,
+  output: __S(5088, __c159, 0) as any as S.Schema<SignalReportReingestionStatus>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11824,8 +11982,8 @@ export const createSignalsReportsReviewersMe: API.OperationMethod<
   CreateSignalsReportsReviewersMeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<CreateSignalsReportsReviewersMeRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<CreateSignalsReportsReviewersMeResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<CreateSignalsReportsReviewersMeRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<CreateSignalsReportsReviewersMeResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11842,8 +12000,8 @@ export const createSignalsReportsSourceMetadata: API.OperationMethod<
   CreateSignalsReportsSourceMetadataError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<CreateSignalsReportsSourceMetadataRequest>,
-  output: __S(4643, __c145, 3) as any as S.Schema<SignalReportSourceMetadataResponse>,
+  input: __S(5152, __c161, 0) as any as S.Schema<CreateSignalsReportsSourceMetadataRequest>,
+  output: __S(5155, __c161, 3) as any as S.Schema<SignalReportSourceMetadataResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11860,8 +12018,8 @@ export const createSignalsReportsState: API.OperationMethod<
   CreateSignalsReportsStateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<CreateSignalsReportsStateRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<SignalReport>,
+  input: __S(5184, __c162, 0) as any as S.Schema<CreateSignalsReportsStateRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<SignalReport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11878,8 +12036,8 @@ export const createSignalsReportsViewed: API.OperationMethod<
   CreateSignalsReportsViewedError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<CreateSignalsReportsViewedRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<CreateSignalsReportsViewedResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<CreateSignalsReportsViewedRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<CreateSignalsReportsViewedResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11896,8 +12054,8 @@ export const createSignalsReviewerExclusion: API.OperationMethod<
   CreateSignalsReviewerExclusionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<CreateSignalsReviewerExclusionRequest>,
-  output: __S(4737, __c148, 1) as any as S.Schema<ReviewerExclusionCreateResult>,
+  input: __S(5248, __c164, 0) as any as S.Schema<CreateSignalsReviewerExclusionRequest>,
+  output: __S(5249, __c164, 1) as any as S.Schema<ReviewerExclusionCreateResult>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11914,8 +12072,8 @@ export const createSignalsScout: API.OperationMethod<
   CreateSignalsScoutError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4804, __c150, 4) as any as S.Schema<CreateSignalsScoutRequest>,
-  output: __S(4806, __c150, 6) as any as S.Schema<SignalScoutCreateResponse>,
+  input: __S(5316, __c166, 4) as any as S.Schema<CreateSignalsScoutRequest>,
+  output: __S(5318, __c166, 6) as any as S.Schema<SignalScoutCreateResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11932,8 +12090,8 @@ export const createSignalsScoutChatTask: API.OperationMethod<
   CreateSignalsScoutChatTaskError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4961, __c155, 1) as any as S.Schema<CreateSignalsScoutChatTaskRequest>,
-  output: __S(4962, __c155, 2) as any as S.Schema<ScoutChatTask>,
+  input: __S(5441, __c170, 1) as any as S.Schema<CreateSignalsScoutChatTaskRequest>,
+  output: __S(5442, __c170, 2) as any as S.Schema<ScoutChatTask>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11950,8 +12108,8 @@ export const createSignalsScoutConfig: API.OperationMethod<
   CreateSignalsScoutConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<CreateSignalsScoutConfigRequest>,
-  output: __S(4945, __c154, 17) as any as S.Schema<SignalScoutConfig>,
+  input: __S(5664, __c177, 0) as any as S.Schema<CreateSignalsScoutConfigRequest>,
+  output: __S(5425, __c169, 17) as any as S.Schema<SignalScoutConfig>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11968,8 +12126,8 @@ export const createSignalsScoutConfigTrialComparison: API.OperationMethod<
   CreateSignalsScoutConfigTrialComparisonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5026, __c157, 2) as any as S.Schema<CreateSignalsScoutConfigTrialComparisonRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<CreateSignalsScoutConfigTrialComparisonResponse>,
+  input: __S(5698, __c178, 2) as any as S.Schema<CreateSignalsScoutConfigTrialComparisonRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<CreateSignalsScoutConfigTrialComparisonResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11986,8 +12144,8 @@ export const createSignalsScoutConfigTrialEvaluation: API.OperationMethod<
   CreateSignalsScoutConfigTrialEvaluationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<CreateSignalsScoutConfigTrialEvaluationRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<CreateSignalsScoutConfigTrialEvaluationResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<CreateSignalsScoutConfigTrialEvaluationRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<CreateSignalsScoutConfigTrialEvaluationResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12004,8 +12162,8 @@ export const createSignalsScoutNote: API.OperationMethod<
   CreateSignalsScoutNoteError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<CreateSignalsScoutNoteRequest>,
-  output: __S(5312, __c166, 0) as any as S.Schema<ScoutNote>,
+  input: __S(5760, __c180, 0) as any as S.Schema<CreateSignalsScoutNoteRequest>,
+  output: __S(5792, __c181, 0) as any as S.Schema<ScoutNote>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12022,8 +12180,8 @@ export const createSignalsScoutReportCheck: API.OperationMethod<
   CreateSignalsScoutReportCheckError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<CreateSignalsScoutReportCheckRequest>,
-  output: __S(6720, __c210, 0) as any as S.Schema<ScoutCheckSummary>,
+  input: __S(5824, __c182, 0) as any as S.Schema<CreateSignalsScoutReportCheckRequest>,
+  output: __S(8096, __c253, 0) as any as S.Schema<ScoutCheckSummary>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12040,8 +12198,8 @@ export const createSignalsSlackChannelScout: API.OperationMethod<
   CreateSignalsSlackChannelScoutError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<CreateSignalsSlackChannelScoutRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<SlackChannelScoutCreateResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<CreateSignalsSlackChannelScoutRequest>,
+  output: __S(5857, __c183, 1) as any as S.Schema<SlackChannelScoutCreateResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12057,8 +12215,8 @@ export const createSignalsSourceConfig: API.OperationMethod<
   CreateSignalsSourceConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<CreateSignalsSourceConfigRequest>,
-  output: __S(5441, __c170, 1) as any as S.Schema<SignalSourceConfigOutput>,
+  input: __S(5888, __c184, 0) as any as S.Schema<CreateSignalsSourceConfigRequest>,
+  output: __S(5921, __c185, 1) as any as S.Schema<SignalSourceConfigOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12076,11 +12234,11 @@ export const createSignalsSourceConfigsAlertPatternPreview: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5472,
-    __c171,
+    5952,
+    __c186,
     0,
   ) as any as S.Schema<CreateSignalsSourceConfigsAlertPatternPreviewRequest>,
-  output: __S(5475, __c171, 3) as any as S.Schema<AlertPatternPreviewResponse>,
+  output: __S(5955, __c186, 3) as any as S.Schema<AlertPatternPreviewResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12097,8 +12255,8 @@ export const createSignalsSourceConfigsFilterPreview: API.OperationMethod<
   CreateSignalsSourceConfigsFilterPreviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<CreateSignalsSourceConfigsFilterPreviewRequest>,
-  output: __S(5508, __c172, 4) as any as S.Schema<SourceFilterPreviewResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<CreateSignalsSourceConfigsFilterPreviewRequest>,
+  output: __S(5988, __c187, 4) as any as S.Schema<SourceFilterPreviewResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12116,11 +12274,11 @@ export const createSignalsSourceConfigsGithubRepositoriesPause: API.OperationMet
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5536,
-    __c173,
+    6016,
+    __c188,
     0,
   ) as any as S.Schema<CreateSignalsSourceConfigsGithubRepositoriesPauseRequest>,
-  output: __S(5570, __c174, 2) as any as S.Schema<GithubIssuesRepositoryList>,
+  output: __S(6050, __c189, 2) as any as S.Schema<GithubIssuesRepositoryList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12136,8 +12294,8 @@ export const createSignalsTrial: API.OperationMethod<
   CreateSignalsTrialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<CreateSignalsTrialRequest>,
-  output: __S(5632, __c176, 0) as any as S.Schema<SelfDrivingTrialStatus>,
+  input: __S(6144, __c192, 0) as any as S.Schema<CreateSignalsTrialRequest>,
+  output: __S(6176, __c193, 0) as any as S.Schema<SelfDrivingTrialStatus>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12154,8 +12312,8 @@ export const dismissSignalsScoutSuggestion: API.OperationMethod<
   DismissSignalsScoutSuggestionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<DismissSignalsScoutSuggestionRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<ScoutSuggestionItem>,
+  input: __S(6208, __c194, 0) as any as S.Schema<DismissSignalsScoutSuggestionRequest>,
+  output: __S(3681, __c115, 1) as any as S.Schema<ScoutSuggestionItem>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12172,8 +12330,8 @@ export const editSignalsScoutReport: API.OperationMethod<
   EditSignalsScoutReportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<EditSignalsScoutReportRequest>,
-  output: __S(5699, __c178, 3) as any as S.Schema<EditReportResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<EditSignalsScoutReportRequest>,
+  output: __S(6243, __c195, 3) as any as S.Schema<EditReportResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12189,8 +12347,8 @@ export const generateSignalsScoutRubric: API.OperationMethod<
   GenerateSignalsScoutRubricError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<GenerateSignalsScoutRubricRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<GenerateSignalsScoutRubricResponse>,
+  input: __S(6272, __c196, 0) as any as S.Schema<GenerateSignalsScoutRubricRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<GenerateSignalsScoutRubricResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12207,8 +12365,8 @@ export const getSignalsActivitySummaryVersion: API.OperationMethod<
   GetSignalsActivitySummaryVersionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<GetSignalsActivitySummaryVersionRequest>,
-  output: __S(5923, __c185, 3) as any as S.Schema<GetSignalsActivitySummaryVersionResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<GetSignalsActivitySummaryVersionRequest>,
+  output: __S(6307, __c197, 3) as any as S.Schema<GetSignalsActivitySummaryVersionResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12225,8 +12383,8 @@ export const getSignalsAnomaliesInsight: API.OperationMethod<
   GetSignalsAnomaliesInsightError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<GetSignalsAnomaliesInsightRequest>,
-  output: __S(6021, __c188, 5) as any as S.Schema<AnomalyInsightResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<GetSignalsAnomaliesInsightRequest>,
+  output: __S(6405, __c200, 5) as any as S.Schema<AnomalyInsightResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12243,14 +12401,32 @@ export const getSignalsJob: API.OperationMethod<
   GetSignalsJobError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<GetSignalsJobRequest>,
-  output: __S(5160, __c161, 8) as any as S.Schema<JobState>,
+  input: __S(6432, __c201, 0) as any as S.Schema<GetSignalsJobRequest>,
+  output: __S(5544, __c173, 8) as any as S.Schema<JobState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSignalsJob",
+}));
+
+export type GetSignalsOnboardingQuickSetupError = PosthogOpError;
+/** Plan quick setup What quick setup would turn on for this project, and what still blocks it. */
+export const getSignalsOnboardingQuickSetup: API.OperationMethod<
+  GetSignalsOnboardingQuickSetupRequest,
+  InboxQuickSetupPlan,
+  GetSignalsOnboardingQuickSetupError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6464, __c202, 0) as any as S.Schema<GetSignalsOnboardingQuickSetupRequest>,
+  output: __S(6469, __c202, 5) as any as S.Schema<InboxQuickSetupPlan>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSignalsOnboardingQuickSetup",
 }));
 
 export type GetSignalsReportError = PosthogOpError;
@@ -12260,8 +12436,8 @@ export const getSignalsReport: API.OperationMethod<
   GetSignalsReportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<GetSignalsReportRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<SignalReport>,
+  input: __S(6496, __c203, 0) as any as S.Schema<GetSignalsReportRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<SignalReport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12278,8 +12454,8 @@ export const getSignalsReportArtefact: API.OperationMethod<
   GetSignalsReportArtefactError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<GetSignalsReportArtefactRequest>,
-  output: __S(6144, __c192, 0) as any as S.Schema<SignalReportArtefact>,
+  input: __S(6528, __c204, 0) as any as S.Schema<GetSignalsReportArtefactRequest>,
+  output: __S(6560, __c205, 0) as any as S.Schema<SignalReportArtefact>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12296,8 +12472,8 @@ export const getSignalsReportCheck: API.OperationMethod<
   GetSignalsReportCheckError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<GetSignalsReportCheckRequest>,
-  output: __S(6209, __c194, 1) as any as S.Schema<SignalReportCheck>,
+  input: __S(6656, __c208, 0) as any as S.Schema<GetSignalsReportCheckRequest>,
+  output: __S(6689, __c209, 1) as any as S.Schema<SignalReportCheck>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12314,8 +12490,8 @@ export const getSignalsReportsAvailableReviewer: API.OperationMethod<
   GetSignalsReportsAvailableReviewerError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<GetSignalsReportsAvailableReviewerRequest>,
-  output: __S(6243, __c195, 3) as any as S.Schema<GetSignalsReportsAvailableReviewerResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<GetSignalsReportsAvailableReviewerRequest>,
+  output: __S(6723, __c210, 3) as any as S.Schema<GetSignalsReportsAvailableReviewerResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12332,8 +12508,8 @@ export const getSignalsReportsConfigPlan: API.OperationMethod<
   GetSignalsReportsConfigPlanError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<GetSignalsReportsConfigPlanRequest>,
-  output: __S(6278, __c196, 6) as any as S.Schema<SignalReportConfigPlanResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<GetSignalsReportsConfigPlanRequest>,
+  output: __S(6758, __c211, 6) as any as S.Schema<SignalReportConfigPlanResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12349,8 +12525,8 @@ export const getSignalsReportsFeedbackState: API.OperationMethod<
   GetSignalsReportsFeedbackStateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<GetSignalsReportsFeedbackStateRequest>,
-  output: __S(6305, __c197, 1) as any as S.Schema<SignalReportFeedbackState>,
+  input: __S(6784, __c212, 0) as any as S.Schema<GetSignalsReportsFeedbackStateRequest>,
+  output: __S(6785, __c212, 1) as any as S.Schema<SignalReportFeedbackState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12367,8 +12543,8 @@ export const getSignalsReportsForMe: API.OperationMethod<
   GetSignalsReportsForMeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetSignalsReportsForMeRequest>,
-  output: __S(6375, __c199, 7) as any as S.Schema<PersonalRanking>,
+  input: __S(6816, __c213, 0) as any as S.Schema<GetSignalsReportsForMeRequest>,
+  output: __S(6823, __c213, 7) as any as S.Schema<PersonalRanking>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12385,8 +12561,8 @@ export const getSignalsReportsForYouCount: API.OperationMethod<
   GetSignalsReportsForYouCountError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<GetSignalsReportsForYouCountRequest>,
-  output: __S(6401, __c200, 1) as any as S.Schema<SignalReportForYouCount>,
+  input: __S(6848, __c214, 0) as any as S.Schema<GetSignalsReportsForYouCountRequest>,
+  output: __S(6849, __c214, 1) as any as S.Schema<SignalReportForYouCount>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12403,8 +12579,8 @@ export const getSignalsReportsRefundSummary: API.OperationMethod<
   GetSignalsReportsRefundSummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<GetSignalsReportsRefundSummaryRequest>,
-  output: __S(6433, __c201, 1) as any as S.Schema<SignalReportRefundSummaryResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetSignalsReportsRefundSummaryRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<SignalReportRefundSummaryResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12421,8 +12597,8 @@ export const getSignalsReportsSectionCount: API.OperationMethod<
   GetSignalsReportsSectionCountError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<GetSignalsReportsSectionCountRequest>,
-  output: __S(6465, __c202, 1) as any as S.Schema<SignalReportSectionCounts>,
+  input: __S(6912, __c216, 0) as any as S.Schema<GetSignalsReportsSectionCountRequest>,
+  output: __S(6913, __c216, 1) as any as S.Schema<SignalReportSectionCounts>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12439,8 +12615,8 @@ export const getSignalsReportsSignal: API.OperationMethod<
   GetSignalsReportsSignalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<GetSignalsReportsSignalRequest>,
-  output: __S(6499, __c203, 3) as any as S.Schema<ReportSignalsResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<GetSignalsReportsSignalRequest>,
+  output: __S(6947, __c217, 3) as any as S.Schema<ReportSignalsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12457,8 +12633,8 @@ export const getSignalsReportsTagOption: API.OperationMethod<
   GetSignalsReportsTagOptionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<GetSignalsReportsTagOptionRequest>,
-  output: __S(6529, __c204, 1) as any as S.Schema<SignalReportTagOptions>,
+  input: __S(6976, __c218, 0) as any as S.Schema<GetSignalsReportsTagOptionRequest>,
+  output: __S(6977, __c218, 1) as any as S.Schema<SignalReportTagOptions>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12475,8 +12651,8 @@ export const getSignalsReviewerExclusion: API.OperationMethod<
   GetSignalsReviewerExclusionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<GetSignalsReviewerExclusionRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<ReviewerExclusion>,
+  input: __S(7168, __c224, 0) as any as S.Schema<GetSignalsReviewerExclusionRequest>,
+  output: __S(5280, __c165, 0) as any as S.Schema<ReviewerExclusion>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12493,8 +12669,8 @@ export const getSignalsScoutConfig: API.OperationMethod<
   GetSignalsScoutConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<GetSignalsScoutConfigRequest>,
-  output: __S(4945, __c154, 17) as any as S.Schema<SignalScoutConfig>,
+  input: __S(7200, __c225, 0) as any as S.Schema<GetSignalsScoutConfigRequest>,
+  output: __S(5425, __c169, 17) as any as S.Schema<SignalScoutConfig>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12511,8 +12687,8 @@ export const getSignalsScoutConfigTrialComparison: API.OperationMethod<
   GetSignalsScoutConfigTrialComparisonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<GetSignalsScoutConfigTrialComparisonRequest>,
-  output: __S(5794, __c181, 2) as any as S.Schema<ScoutTrialComparison>,
+  input: __S(7232, __c226, 0) as any as S.Schema<GetSignalsScoutConfigTrialComparisonRequest>,
+  output: __S(7074, __c221, 2) as any as S.Schema<ScoutTrialComparison>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12529,8 +12705,8 @@ export const getSignalsScoutConfigTrialEvaluation: API.OperationMethod<
   GetSignalsScoutConfigTrialEvaluationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<GetSignalsScoutConfigTrialEvaluationRequest>,
-  output: __S(5846, __c182, 22) as any as S.Schema<ScoutTrialEvaluation>,
+  input: __S(7264, __c227, 0) as any as S.Schema<GetSignalsScoutConfigTrialEvaluationRequest>,
+  output: __S(7126, __c222, 22) as any as S.Schema<ScoutTrialEvaluation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12547,8 +12723,8 @@ export const getSignalsScoutMetadata: API.OperationMethod<
   GetSignalsScoutMetadataError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<GetSignalsScoutMetadataRequest>,
-  output: __S(6754, __c211, 2) as any as S.Schema<ScoutMetadata>,
+  input: __S(7296, __c228, 0) as any as S.Schema<GetSignalsScoutMetadataRequest>,
+  output: __S(7298, __c228, 2) as any as S.Schema<ScoutMetadata>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12565,8 +12741,8 @@ export const getSignalsScoutProjectProfile: API.OperationMethod<
   GetSignalsScoutProjectProfileError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<GetSignalsScoutProjectProfileRequest>,
-  output: __S(6848, __c214, 0) as any as S.Schema<ProjectProfile>,
+  input: __S(7328, __c229, 0) as any as S.Schema<GetSignalsScoutProjectProfileRequest>,
+  output: __S(7392, __c231, 0) as any as S.Schema<ProjectProfile>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12582,8 +12758,8 @@ export const getSignalsScoutRubric: API.OperationMethod<
   GetSignalsScoutRubricError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<GetSignalsScoutRubricRequest>,
-  output: __S(6948, __c217, 4) as any as S.Schema<ScoutRubricDocument>,
+  input: __S(7456, __c233, 0) as any as S.Schema<GetSignalsScoutRubricRequest>,
+  output: __S(7492, __c234, 4) as any as S.Schema<ScoutRubricDocument>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12600,8 +12776,8 @@ export const getSignalsScoutRun: API.OperationMethod<
   GetSignalsScoutRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<GetSignalsScoutRunRequest>,
-  output: __S(7040, __c220, 0) as any as S.Schema<SignalScoutRunDetail>,
+  input: __S(7520, __c235, 0) as any as S.Schema<GetSignalsScoutRunRequest>,
+  output: __S(7584, __c237, 0) as any as S.Schema<SignalScoutRunDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12618,8 +12794,8 @@ export const getSignalsSlackChannelScoutsChannel: API.OperationMethod<
   GetSignalsSlackChannelScoutsChannelError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<GetSignalsSlackChannelScoutsChannelRequest>,
-  output: __S(7077, __c221, 5) as any as S.Schema<SlackScoutChannelSources>,
+  input: __S(7616, __c238, 0) as any as S.Schema<GetSignalsSlackChannelScoutsChannelRequest>,
+  output: __S(7621, __c238, 5) as any as S.Schema<SlackScoutChannelSources>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12635,8 +12811,8 @@ export const getSignalsSourceConfig: API.OperationMethod<
   GetSignalsSourceConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<GetSignalsSourceConfigRequest>,
-  output: __S(5441, __c170, 1) as any as S.Schema<SignalSourceConfigOutput>,
+  input: __S(7648, __c239, 0) as any as S.Schema<GetSignalsSourceConfigRequest>,
+  output: __S(5921, __c185, 1) as any as S.Schema<SignalSourceConfigOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12653,8 +12829,8 @@ export const getSignalsSourceConfigsFilterCatalog: API.OperationMethod<
   GetSignalsSourceConfigsFilterCatalogError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<GetSignalsSourceConfigsFilterCatalogRequest>,
-  output: __S(7141, __c223, 5) as any as S.Schema<SourceFilterCatalogList>,
+  input: __S(7712, __c241, 0) as any as S.Schema<GetSignalsSourceConfigsFilterCatalogRequest>,
+  output: __S(7717, __c241, 5) as any as S.Schema<SourceFilterCatalogList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12671,8 +12847,8 @@ export const getSignalsSourceConfigsGithubRepository: API.OperationMethod<
   GetSignalsSourceConfigsGithubRepositoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<GetSignalsSourceConfigsGithubRepositoryRequest>,
-  output: __S(5570, __c174, 2) as any as S.Schema<GithubIssuesRepositoryList>,
+  input: __S(7744, __c242, 0) as any as S.Schema<GetSignalsSourceConfigsGithubRepositoryRequest>,
+  output: __S(6050, __c189, 2) as any as S.Schema<GithubIssuesRepositoryList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12689,8 +12865,8 @@ export const getSignalsSourceSpendLimit: API.OperationMethod<
   GetSignalsSourceSpendLimitError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<GetSignalsSourceSpendLimitRequest>,
-  output: __S(7232, __c226, 0) as any as S.Schema<SignalSourceSpendLimit>,
+  input: __S(7776, __c243, 0) as any as S.Schema<GetSignalsSourceSpendLimitRequest>,
+  output: __S(7808, __c244, 0) as any as S.Schema<SignalSourceSpendLimit>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12707,8 +12883,8 @@ export const listSignalsActivitySummary: API.OperationMethod<
   ListSignalsActivitySummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<ListSignalsActivitySummaryRequest>,
-  output: __S(7265, __c227, 1) as any as S.Schema<ActivitySummary>,
+  input: __S(7840, __c245, 0) as any as S.Schema<ListSignalsActivitySummaryRequest>,
+  output: __S(7841, __c245, 1) as any as S.Schema<ActivitySummary>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12725,8 +12901,8 @@ export const listSignalsConfig: API.OperationMethod<
   ListSignalsConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<ListSignalsConfigRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<SignalTeamConfig>,
+  input: __S(7872, __c246, 0) as any as S.Schema<ListSignalsConfigRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<SignalTeamConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12742,8 +12918,8 @@ export const listSignalsInboxStatus: API.OperationMethod<
   ListSignalsInboxStatusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<ListSignalsInboxStatusRequest>,
-  output: __S(7361, __c230, 1) as any as S.Schema<InboxStatus>,
+  input: __S(7904, __c247, 0) as any as S.Schema<ListSignalsInboxStatusRequest>,
+  output: __S(7905, __c247, 1) as any as S.Schema<InboxStatus>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12759,8 +12935,8 @@ export const listSignalsInboxSummary: API.OperationMethod<
   ListSignalsInboxSummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<ListSignalsInboxSummaryRequest>,
-  output: __S(7397, __c231, 5) as any as S.Schema<InboxSummary>,
+  input: __S(7936, __c248, 0) as any as S.Schema<ListSignalsInboxSummaryRequest>,
+  output: __S(7941, __c248, 5) as any as S.Schema<InboxSummary>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12777,8 +12953,8 @@ export const listSignalsJobs: API.OperationMethod<
   ListSignalsJobsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<ListSignalsJobsRequest>,
-  output: __S(5160, __c161, 8) as any as S.Schema<JobState>,
+  input: __S(7968, __c249, 0) as any as S.Schema<ListSignalsJobsRequest>,
+  output: __S(5544, __c173, 8) as any as S.Schema<JobState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12795,8 +12971,8 @@ export const listSignalsJobsOverview: API.OperationMethod<
   ListSignalsJobsOverviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<ListSignalsJobsOverviewRequest>,
-  output: __S(7459, __c233, 3) as any as S.Schema<ListSignalsJobsOverviewResponse>,
+  input: __S(8000, __c250, 0) as any as S.Schema<ListSignalsJobsOverviewRequest>,
+  output: __S(8003, __c250, 3) as any as S.Schema<ListSignalsJobsOverviewResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12812,8 +12988,8 @@ export const listSignalsOnboarding: API.OperationMethod<
   ListSignalsOnboardingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<ListSignalsOnboardingRequest>,
-  output: __S(2632, __c82, 8) as any as S.Schema<InboxOnboardingState>,
+  input: __S(8032, __c251, 0) as any as S.Schema<ListSignalsOnboardingRequest>,
+  output: __S(3755, __c117, 11) as any as S.Schema<InboxOnboardingState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12830,8 +13006,8 @@ export const listSignalsProcessing: API.OperationMethod<
   ListSignalsProcessingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<ListSignalsProcessingRequest>,
-  output: __S(7523, __c235, 3) as any as S.Schema<PaginatedPauseStateResponseList>,
+  input: __S(8128, __c254, 0) as any as S.Schema<ListSignalsProcessingRequest>,
+  output: __S(8131, __c254, 3) as any as S.Schema<PaginatedPauseStateResponseList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12848,8 +13024,8 @@ export const listSignalsPullRequests: API.OperationMethod<
   ListSignalsPullRequestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<ListSignalsPullRequestsRequest>,
-  output: __S(7556, __c236, 4) as any as S.Schema<PRBrowserPage>,
+  input: __S(8160, __c255, 0) as any as S.Schema<ListSignalsPullRequestsRequest>,
+  output: __S(8164, __c255, 4) as any as S.Schema<PRBrowserPage>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12866,8 +13042,8 @@ export const listSignalsReportArtefacts: API.OperationMethod<
   ListSignalsReportArtefactsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<ListSignalsReportArtefactsRequest>,
-  output: __S(7586, __c237, 2) as any as S.Schema<PaginatedSignalReportArtefactList>,
+  input: __S(8192, __c256, 0) as any as S.Schema<ListSignalsReportArtefactsRequest>,
+  output: __S(8194, __c256, 2) as any as S.Schema<PaginatedSignalReportArtefactList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12884,8 +13060,8 @@ export const listSignalsReportChecks: API.OperationMethod<
   ListSignalsReportChecksError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<ListSignalsReportChecksRequest>,
-  output: __S(7618, __c238, 2) as any as S.Schema<PaginatedSignalReportCheckList>,
+  input: __S(8224, __c257, 0) as any as S.Schema<ListSignalsReportChecksRequest>,
+  output: __S(8226, __c257, 2) as any as S.Schema<PaginatedSignalReportCheckList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12901,8 +13077,8 @@ export const listSignalsReports: API.OperationMethod<
   ListSignalsReportsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<ListSignalsReportsRequest>,
-  output: __S(7983, __c249, 15) as any as S.Schema<PaginatedSignalReportListList>,
+  input: __S(8256, __c258, 0) as any as S.Schema<ListSignalsReportsRequest>,
+  output: __S(8271, __c258, 15) as any as S.Schema<PaginatedSignalReportListList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12919,8 +13095,8 @@ export const listSignalsReportsActions: API.OperationMethod<
   ListSignalsReportsActionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<ListSignalsReportsActionsRequest>,
-  output: __S(8067, __c252, 3) as any as S.Schema<SignalReportTaskActionListResponse>,
+  input: __S(8352, __c261, 0) as any as S.Schema<ListSignalsReportsActionsRequest>,
+  output: __S(8355, __c261, 3) as any as S.Schema<SignalReportTaskActionListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12937,8 +13113,8 @@ export const listSignalsReportsRankingOutcomes: API.OperationMethod<
   ListSignalsReportsRankingOutcomesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<ListSignalsReportsRankingOutcomesRequest>,
-  output: __S(8099, __c253, 3) as any as S.Schema<RankingOutcomesResponse>,
+  input: __S(8384, __c262, 0) as any as S.Schema<ListSignalsReportsRankingOutcomesRequest>,
+  output: __S(8387, __c262, 3) as any as S.Schema<RankingOutcomesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12955,8 +13131,8 @@ export const listSignalsReviewerExclusions: API.OperationMethod<
   ListSignalsReviewerExclusionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<ListSignalsReviewerExclusionsRequest>,
-  output: __S(8130, __c254, 2) as any as S.Schema<ListSignalsReviewerExclusionsResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<ListSignalsReviewerExclusionsRequest>,
+  output: __S(8418, __c263, 2) as any as S.Schema<ListSignalsReviewerExclusionsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12973,8 +13149,8 @@ export const listSignalsScoutConfig: API.OperationMethod<
   ListSignalsScoutConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<ListSignalsScoutConfigRequest>,
-  output: __S(8193, __c256, 1) as any as S.Schema<ListSignalsScoutConfigResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<ListSignalsScoutConfigRequest>,
+  output: __S(8481, __c265, 1) as any as S.Schema<ListSignalsScoutConfigResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12991,8 +13167,8 @@ export const listSignalsScoutMembers: API.OperationMethod<
   ListSignalsScoutMembersError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<ListSignalsScoutMembersRequest>,
-  output: __S(8231, __c257, 7) as any as S.Schema<ListSignalsScoutMembersResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<ListSignalsScoutMembersRequest>,
+  output: __S(8519, __c266, 7) as any as S.Schema<ListSignalsScoutMembersResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13009,8 +13185,8 @@ export const listSignalsScoutMessages: API.OperationMethod<
   ListSignalsScoutMessagesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<ListSignalsScoutMessagesRequest>,
-  output: __S(8261, __c258, 5) as any as S.Schema<ListSignalsScoutMessagesResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<ListSignalsScoutMessagesRequest>,
+  output: __S(133, __c4, 5) as any as S.Schema<ListSignalsScoutMessagesResponse>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13027,8 +13203,8 @@ export const listSignalsScoutNotes: API.OperationMethod<
   ListSignalsScoutNotesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<ListSignalsScoutNotesRequest>,
-  output: __S(8290, __c259, 2) as any as S.Schema<ListSignalsScoutNotesResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<ListSignalsScoutNotesRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<ListSignalsScoutNotesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13045,8 +13221,8 @@ export const listSignalsScoutReportCheck: API.OperationMethod<
   ListSignalsScoutReportCheckError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<ListSignalsScoutReportCheckRequest>,
-  output: __S(8353, __c261, 1) as any as S.Schema<ListSignalsScoutReportCheckResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<ListSignalsScoutReportCheckRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<ListSignalsScoutReportCheckResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13063,8 +13239,8 @@ export const listSignalsScoutReportChecks: API.OperationMethod<
   ListSignalsScoutReportChecksError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<ListSignalsScoutReportChecksRequest>,
-  output: __S(8353, __c261, 1) as any as S.Schema<ListSignalsScoutReportChecksResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<ListSignalsScoutReportChecksRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<ListSignalsScoutReportChecksResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13081,8 +13257,8 @@ export const listSignalsScoutReportDiscussions: API.OperationMethod<
   ListSignalsScoutReportDiscussionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<ListSignalsScoutReportDiscussionsRequest>,
-  output: __S(164, __c5, 4) as any as S.Schema<ListSignalsScoutReportDiscussionsResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<ListSignalsScoutReportDiscussionsRequest>,
+  output: __S(292, __c9, 4) as any as S.Schema<ListSignalsScoutReportDiscussionsResponse>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13099,8 +13275,8 @@ export const listSignalsScoutRuns: API.OperationMethod<
   ListSignalsScoutRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<ListSignalsScoutRunsRequest>,
-  output: __S(226, __c7, 2) as any as S.Schema<ListSignalsScoutRunsResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListSignalsScoutRunsRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<ListSignalsScoutRunsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13117,8 +13293,8 @@ export const listSignalsScoutSuggestions: API.OperationMethod<
   ListSignalsScoutSuggestionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<ListSignalsScoutSuggestionsRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<ScoutSuggestionSet>,
+  input: __S(384, __c12, 0) as any as S.Schema<ListSignalsScoutSuggestionsRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<ScoutSuggestionSet>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13134,8 +13310,8 @@ export const listSignalsSourceConfigs: API.OperationMethod<
   ListSignalsSourceConfigsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ListSignalsSourceConfigsRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<PaginatedSignalSourceConfigListOutput>,
+  input: __S(416, __c13, 0) as any as S.Schema<ListSignalsSourceConfigsRequest>,
+  output: __S(418, __c13, 2) as any as S.Schema<PaginatedSignalSourceConfigListOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13152,8 +13328,8 @@ export const listSignalsSourceSpendLimits: API.OperationMethod<
   ListSignalsSourceSpendLimitsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListSignalsSourceSpendLimitsRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<ListSignalsSourceSpendLimitsResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<ListSignalsSourceSpendLimitsRequest>,
+  output: __S(450, __c14, 2) as any as S.Schema<ListSignalsSourceSpendLimitsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13169,8 +13345,8 @@ export const listSignalsTrial: API.OperationMethod<
   ListSignalsTrialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ListSignalsTrialRequest>,
-  output: __S(5632, __c176, 0) as any as S.Schema<SelfDrivingTrialStatus>,
+  input: __S(480, __c15, 0) as any as S.Schema<ListSignalsTrialRequest>,
+  output: __S(6176, __c193, 0) as any as S.Schema<SelfDrivingTrialStatus>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13187,8 +13363,8 @@ export const pauseSignalsProcessingDestroy: API.OperationMethod<
   PauseSignalsProcessingDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<PauseSignalsProcessingDestroyRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<PauseResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<PauseSignalsProcessingDestroyRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<PauseResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13205,8 +13381,8 @@ export const previewSignalsJobScouts: API.OperationMethod<
   PreviewSignalsJobScoutsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<PreviewSignalsJobScoutsRequest>,
-  output: __S(451, __c14, 3) as any as S.Schema<JobScoutPreview>,
+  input: __S(896, __c28, 0) as any as S.Schema<PreviewSignalsJobScoutsRequest>,
+  output: __S(899, __c28, 3) as any as S.Schema<JobScoutPreview>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13223,8 +13399,8 @@ export const publishSignalsScoutConfigHandover: API.OperationMethod<
   PublishSignalsScoutConfigHandoverError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<PublishSignalsScoutConfigHandoverRequest>,
-  output: __S(483, __c15, 3) as any as S.Schema<ScoutPublishHandover>,
+  input: __S(928, __c29, 0) as any as S.Schema<PublishSignalsScoutConfigHandoverRequest>,
+  output: __S(931, __c29, 3) as any as S.Schema<ScoutPublishHandover>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13241,8 +13417,8 @@ export const refreshSignalsScoutSuggestion: API.OperationMethod<
   RefreshSignalsScoutSuggestionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<RefreshSignalsScoutSuggestionRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RefreshSignalsScoutSuggestionResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<RefreshSignalsScoutSuggestionRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<RefreshSignalsScoutSuggestionResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13259,8 +13435,8 @@ export const removeSignalsJobScout: API.OperationMethod<
   RemoveSignalsJobScoutError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<RemoveSignalsJobScoutRequest>,
-  output: __S(5160, __c161, 8) as any as S.Schema<JobState>,
+  input: __S(992, __c31, 0) as any as S.Schema<RemoveSignalsJobScoutRequest>,
+  output: __S(5544, __c173, 8) as any as S.Schema<JobState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13277,8 +13453,8 @@ export const resumeSignalsScoutConfigTrialComparison: API.OperationMethod<
   ResumeSignalsScoutConfigTrialComparisonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ResumeSignalsScoutConfigTrialComparisonRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<ResumeSignalsScoutConfigTrialComparisonResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ResumeSignalsScoutConfigTrialComparisonRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<ResumeSignalsScoutConfigTrialComparisonResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13295,8 +13471,8 @@ export const retrySignalsJobSetup: API.OperationMethod<
   RetrySignalsJobSetupError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<RetrySignalsJobSetupRequest>,
-  output: __S(5160, __c161, 8) as any as S.Schema<JobState>,
+  input: __S(1056, __c33, 0) as any as S.Schema<RetrySignalsJobSetupRequest>,
+  output: __S(5544, __c173, 8) as any as S.Schema<JobState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13313,8 +13489,8 @@ export const reviewSignalsReportPrCommentDestroy: API.OperationMethod<
   ReviewSignalsReportPrCommentDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ReviewSignalsReportPrCommentDestroyRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<ReviewSignalsReportPrCommentDestroyResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<ReviewSignalsReportPrCommentDestroyRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<ReviewSignalsReportPrCommentDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13334,10 +13510,10 @@ export const reviewSignalsReportPrCommentReactionDestroy: API.OperationMethod<
   ReviewSignalsReportPrCommentReactionDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<ReviewSignalsReportPrCommentReactionDestroyRequest>,
+  input: __S(1120, __c35, 0) as any as S.Schema<ReviewSignalsReportPrCommentReactionDestroyRequest>,
   output: __S(
-    4608,
-    __c144,
+    6112,
+    __c191,
     0,
   ) as any as S.Schema<ReviewSignalsReportPrCommentReactionDestroyResponse>,
   errors: [Forbidden, NotFound],
@@ -13361,8 +13537,8 @@ export const runSignalsScoutConfig: API.OperationMethod<
   RunSignalsScoutConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<RunSignalsScoutConfigRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RunSignalsScoutConfigResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<RunSignalsScoutConfigRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<RunSignalsScoutConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13379,8 +13555,8 @@ export const searchSignalsActivitySummaryMember: API.OperationMethod<
   SearchSignalsActivitySummaryMemberError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<SearchSignalsActivitySummaryMemberRequest>,
-  output: __S(839, __c26, 7) as any as S.Schema<ActivitySummarySearchResult>,
+  input: __S(1248, __c39, 0) as any as S.Schema<SearchSignalsActivitySummaryMemberRequest>,
+  output: __S(1255, __c39, 7) as any as S.Schema<ActivitySummarySearchResult>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13397,8 +13573,8 @@ export const searchSignalsReport: API.OperationMethod<
   SearchSignalsReportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<SearchSignalsReportRequest>,
-  output: __S(867, __c27, 3) as any as S.Schema<SignalReportSearchResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<SearchSignalsReportRequest>,
+  output: __S(1283, __c40, 3) as any as S.Schema<SignalReportSearchResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13415,8 +13591,8 @@ export const searchSignalsScoutScratchpad: API.OperationMethod<
   SearchSignalsScoutScratchpadError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<SearchSignalsScoutScratchpadRequest>,
-  output: __S(898, __c28, 2) as any as S.Schema<SearchSignalsScoutScratchpadResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<SearchSignalsScoutScratchpadRequest>,
+  output: __S(1314, __c41, 2) as any as S.Schema<SearchSignalsScoutScratchpadResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13433,8 +13609,8 @@ export const sendSignalsScoutMessage: API.OperationMethod<
   SendSignalsScoutMessageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<SendSignalsScoutMessageRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<SendScoutMessageResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<SendSignalsScoutMessageRequest>,
+  output: __S(1377, __c43, 1) as any as S.Schema<SendScoutMessageResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13451,8 +13627,8 @@ export const setSignalsJobPaused: API.OperationMethod<
   SetSignalsJobPausedError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<SetSignalsJobPausedRequest>,
-  output: __S(5160, __c161, 8) as any as S.Schema<JobState>,
+  input: __S(1408, __c44, 0) as any as S.Schema<SetSignalsJobPausedRequest>,
+  output: __S(5544, __c173, 8) as any as S.Schema<JobState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13469,8 +13645,8 @@ export const setSignalsJobReportExclusion: API.OperationMethod<
   SetSignalsJobReportExclusionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<SetSignalsJobReportExclusionRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<JobReportExclusion>,
+  input: __S(1440, __c45, 0) as any as S.Schema<SetSignalsJobReportExclusionRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<JobReportExclusion>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13487,8 +13663,8 @@ export const signalsAnomaliesSearchRetrieve: API.OperationMethod<
   SignalsAnomaliesSearchRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<SignalsAnomaliesSearchRetrieveRequest>,
-  output: __S(1101, __c34, 13) as any as S.Schema<AnomalySearchResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<SignalsAnomaliesSearchRetrieveRequest>,
+  output: __S(1485, __c46, 13) as any as S.Schema<AnomalySearchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13505,8 +13681,8 @@ export const signalSignalsScoutEmit: API.OperationMethod<
   SignalSignalsScoutEmitError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1123, __c35, 3) as any as S.Schema<SignalSignalsScoutEmitRequest>,
-  output: __S(1124, __c35, 4) as any as S.Schema<EmitFindingResponse>,
+  input: __S(1507, __c47, 3) as any as S.Schema<SignalSignalsScoutEmitRequest>,
+  output: __S(1508, __c47, 4) as any as S.Schema<EmitFindingResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13523,8 +13699,8 @@ export const signalsJobsChanges: API.OperationMethod<
   SignalsJobsChangesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<SignalsJobsChangesRequest>,
-  output: __S(1155, __c36, 3) as any as S.Schema<JobChangePage>,
+  input: __S(1536, __c48, 0) as any as S.Schema<SignalsJobsChangesRequest>,
+  output: __S(1539, __c48, 3) as any as S.Schema<JobChangePage>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13541,8 +13717,8 @@ export const signalsJobsMembers: API.OperationMethod<
   SignalsJobsMembersError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<SignalsJobsMembersRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<SignalsJobsMembersResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<SignalsJobsMembersRequest>,
+  output: __S(1569, __c49, 1) as any as S.Schema<SignalsJobsMembersResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13559,8 +13735,8 @@ export const signalsJobsScoutContext: API.OperationMethod<
   SignalsJobsScoutContextError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<SignalsJobsScoutContextRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<ScoutJobContextResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<SignalsJobsScoutContextRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<ScoutJobContextResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13576,8 +13752,8 @@ export const signalsMonthlyUsage: API.OperationMethod<
   SignalsMonthlyUsageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<SignalsMonthlyUsageRequest>,
-  output: __S(1286, __c40, 6) as any as S.Schema<MonthlyUsage>,
+  input: __S(1760, __c55, 0) as any as S.Schema<SignalsMonthlyUsageRequest>,
+  output: __S(1766, __c55, 6) as any as S.Schema<MonthlyUsage>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13594,8 +13770,8 @@ export const signalsReportArtefactsDestroy: API.OperationMethod<
   SignalsReportArtefactsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<SignalsReportArtefactsDestroyRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<SignalsReportArtefactsDestroyResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<SignalsReportArtefactsDestroyRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<SignalsReportArtefactsDestroyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13612,8 +13788,8 @@ export const signalsReportArtefactsDiff: API.OperationMethod<
   SignalsReportArtefactsDiffError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<SignalsReportArtefactsDiffRequest>,
-  output: __S(1345, __c42, 1) as any as S.Schema<CommitDiffResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<SignalsReportArtefactsDiffRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<CommitDiffResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13630,8 +13806,8 @@ export const signalsReportChecksApproveCreate: API.OperationMethod<
   SignalsReportChecksApproveCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<SignalsReportChecksApproveCreateRequest>,
-  output: __S(6209, __c194, 1) as any as S.Schema<SignalReportCheck>,
+  input: __S(1856, __c58, 0) as any as S.Schema<SignalsReportChecksApproveCreateRequest>,
+  output: __S(6689, __c209, 1) as any as S.Schema<SignalReportCheck>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13648,8 +13824,8 @@ export const signalsReportChecksDestroy: API.OperationMethod<
   SignalsReportChecksDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<SignalsReportChecksDestroyRequest>,
-  output: __S(6209, __c194, 1) as any as S.Schema<SignalReportCheck>,
+  input: __S(1888, __c59, 0) as any as S.Schema<SignalsReportChecksDestroyRequest>,
+  output: __S(6689, __c209, 1) as any as S.Schema<SignalReportCheck>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13666,8 +13842,8 @@ export const signalsReportChecksReplaceCreate: API.OperationMethod<
   SignalsReportChecksReplaceCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1505, __c47, 1) as any as S.Schema<SignalsReportChecksReplaceCreateRequest>,
-  output: __S(6209, __c194, 1) as any as S.Schema<SignalReportCheck>,
+  input: __S(1921, __c60, 1) as any as S.Schema<SignalsReportChecksReplaceCreateRequest>,
+  output: __S(6689, __c209, 1) as any as S.Schema<SignalReportCheck>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13684,8 +13860,8 @@ export const signalsReportPrChecks: API.OperationMethod<
   SignalsReportPrChecksError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<SignalsReportPrChecksRequest>,
-  output: __S(1539, __c48, 3) as any as S.Schema<PullRequestChecksResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<SignalsReportPrChecksRequest>,
+  output: __S(1955, __c61, 3) as any as S.Schema<PullRequestChecksResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13702,8 +13878,8 @@ export const signalsReportPrComments: API.OperationMethod<
   SignalsReportPrCommentsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<SignalsReportPrCommentsRequest>,
-  output: __S(1570, __c49, 2) as any as S.Schema<PullRequestCommentsResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<SignalsReportPrCommentsRequest>,
+  output: __S(1986, __c62, 2) as any as S.Schema<PullRequestCommentsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13720,8 +13896,8 @@ export const signalsReportsBulkStateCreate: API.OperationMethod<
   SignalsReportsBulkStateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<SignalsReportsBulkStateCreateRequest>,
-  output: __S(1603, __c50, 3) as any as S.Schema<SignalReportBulkStateResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<SignalsReportsBulkStateCreateRequest>,
+  output: __S(2019, __c63, 3) as any as S.Schema<SignalReportBulkStateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13738,8 +13914,8 @@ export const signalsReportsDestroy: API.OperationMethod<
   SignalsReportsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<SignalsReportsDestroyRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<SignalReportDeletionStatus>,
+  input: __S(2080, __c65, 0) as any as S.Schema<SignalsReportsDestroyRequest>,
+  output: __S(5088, __c159, 0) as any as S.Schema<SignalReportDeletionStatus>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13756,8 +13932,8 @@ export const signalsReportsForErrorTrackingIssue: API.OperationMethod<
   SignalsReportsForErrorTrackingIssueError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<SignalsReportsForErrorTrackingIssueRequest>,
-  output: __S(1665, __c52, 1) as any as S.Schema<SignalReportErrorTrackingIssueResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<SignalsReportsForErrorTrackingIssueRequest>,
+  output: __S(2113, __c66, 1) as any as S.Schema<SignalReportErrorTrackingIssueResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13773,8 +13949,8 @@ export const signalsReportSpend: API.OperationMethod<
   SignalsReportSpendError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<SignalsReportSpendRequest>,
-  output: __S(1697, __c53, 1) as any as S.Schema<ReportSpend>,
+  input: __S(2144, __c67, 0) as any as S.Schema<SignalsReportSpendRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<ReportSpend>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13791,8 +13967,8 @@ export const signalsReportsPlanStepsDestroy: API.OperationMethod<
   SignalsReportsPlanStepsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<SignalsReportsPlanStepsDestroyRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<SignalReport>,
+  input: __S(2208, __c69, 0) as any as S.Schema<SignalsReportsPlanStepsDestroyRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<SignalReport>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13809,8 +13985,8 @@ export const signalsReportsPrCiStatuses: API.OperationMethod<
   SignalsReportsPrCiStatusesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<SignalsReportsPrCiStatusesRequest>,
-  output: __S(1859, __c58, 3) as any as S.Schema<PullRequestCiStatusesResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<SignalsReportsPrCiStatusesRequest>,
+  output: __S(2243, __c70, 3) as any as S.Schema<PullRequestCiStatusesResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13826,8 +14002,8 @@ export const signalsReportsReadStateCreate: API.OperationMethod<
   SignalsReportsReadStateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<SignalsReportsReadStateCreateRequest>,
-  output: __S(1890, __c59, 2) as any as S.Schema<ReportReadStateResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<SignalsReportsReadStateCreateRequest>,
+  output: __S(2274, __c71, 2) as any as S.Schema<ReportReadStateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13844,8 +14020,8 @@ export const signalsReportsRefreshMetricsCreate: API.OperationMethod<
   SignalsReportsRefreshMetricsCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<SignalsReportsRefreshMetricsCreateRequest>,
-  output: __S(1923, __c60, 3) as any as S.Schema<SignalReportMetricRefreshResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<SignalsReportsRefreshMetricsCreateRequest>,
+  output: __S(2307, __c72, 3) as any as S.Schema<SignalReportMetricRefreshResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13862,8 +14038,8 @@ export const signalsReportsReviewersMeDestroy: API.OperationMethod<
   SignalsReportsReviewersMeDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<SignalsReportsReviewersMeDestroyRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<SignalsReportsReviewersMeDestroyResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<SignalsReportsReviewersMeDestroyRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<SignalsReportsReviewersMeDestroyResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13880,8 +14056,8 @@ export const signalsReviewerExclusionsRevokeCreate: API.OperationMethod<
   SignalsReviewerExclusionsRevokeCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<SignalsReviewerExclusionsRevokeCreateRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<ReviewerExclusion>,
+  input: __S(2368, __c74, 0) as any as S.Schema<SignalsReviewerExclusionsRevokeCreateRequest>,
+  output: __S(5280, __c165, 0) as any as S.Schema<ReviewerExclusion>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13898,8 +14074,8 @@ export const signalsScoutConfigDestroy: API.OperationMethod<
   SignalsScoutConfigDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<SignalsScoutConfigDestroyRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<SignalsScoutConfigDestroyResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<SignalsScoutConfigDestroyRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<SignalsScoutConfigDestroyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13916,8 +14092,8 @@ export const signalsScoutConfigToolCatalogue: API.OperationMethod<
   SignalsScoutConfigToolCatalogueError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<SignalsScoutConfigToolCatalogueRequest>,
-  output: __S(2055, __c64, 7) as any as S.Schema<ScoutToolCatalogue>,
+  input: __S(2464, __c77, 0) as any as S.Schema<SignalsScoutConfigToolCatalogueRequest>,
+  output: __S(2471, __c77, 7) as any as S.Schema<ScoutToolCatalogue>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13934,8 +14110,8 @@ export const signalsScoutConfigTrial: API.OperationMethod<
   SignalsScoutConfigTrialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<SignalsScoutConfigTrialRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<SignalsScoutConfigTrialResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<SignalsScoutConfigTrialRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<SignalsScoutConfigTrialResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13952,8 +14128,8 @@ export const signalsScoutConfigTrialComparisonHistory: API.OperationMethod<
   SignalsScoutConfigTrialComparisonHistoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<SignalsScoutConfigTrialComparisonHistoryRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<ScoutTrialComparisonHistory>,
+  input: __S(2528, __c79, 0) as any as S.Schema<SignalsScoutConfigTrialComparisonHistoryRequest>,
+  output: __S(2530, __c79, 2) as any as S.Schema<ScoutTrialComparisonHistory>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13970,8 +14146,8 @@ export const signalsScoutConfigTrialHistory: API.OperationMethod<
   SignalsScoutConfigTrialHistoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<SignalsScoutConfigTrialHistoryRequest>,
-  output: __S(2147, __c67, 3) as any as S.Schema<ScoutTrialHistory>,
+  input: __S(2560, __c80, 0) as any as S.Schema<SignalsScoutConfigTrialHistoryRequest>,
+  output: __S(2563, __c80, 3) as any as S.Schema<ScoutTrialHistory>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13988,8 +14164,8 @@ export const signalsScoutConfigTrialResult: API.OperationMethod<
   SignalsScoutConfigTrialResultError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<SignalsScoutConfigTrialResultRequest>,
-  output: __S(2213, __c69, 5) as any as S.Schema<ScoutTrialResult>,
+  input: __S(2592, __c81, 0) as any as S.Schema<SignalsScoutConfigTrialResultRequest>,
+  output: __S(2597, __c81, 5) as any as S.Schema<ScoutTrialResult>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14006,8 +14182,8 @@ export const signalsScoutConfigTrialSetup: API.OperationMethod<
   SignalsScoutConfigTrialSetupError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<SignalsScoutConfigTrialSetupRequest>,
-  output: __S(2243, __c70, 3) as any as S.Schema<ScoutTrialSetup>,
+  input: __S(2624, __c82, 0) as any as S.Schema<SignalsScoutConfigTrialSetupRequest>,
+  output: __S(2627, __c82, 3) as any as S.Schema<ScoutTrialSetup>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14024,8 +14200,8 @@ export const signalsScoutEmitReport: API.OperationMethod<
   SignalsScoutEmitReportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<SignalsScoutEmitReportRequest>,
-  output: __S(4064, __c127, 0) as any as S.Schema<EmitReportResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<SignalsScoutEmitReportRequest>,
+  output: __S(4608, __c144, 0) as any as S.Schema<EmitReportResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14042,8 +14218,8 @@ export const signalsScoutLighthouseAudit: API.OperationMethod<
   SignalsScoutLighthouseAuditError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<SignalsScoutLighthouseAuditRequest>,
-  output: __S(2311, __c72, 7) as any as S.Schema<LighthouseAuditResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<SignalsScoutLighthouseAuditRequest>,
+  output: __S(2695, __c84, 7) as any as S.Schema<LighthouseAuditResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14060,8 +14236,8 @@ export const signalsScoutLinkReport: API.OperationMethod<
   SignalsScoutLinkReportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<SignalsScoutLinkReportRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<ScoutLinkReport>,
+  input: __S(2720, __c85, 0) as any as S.Schema<SignalsScoutLinkReportRequest>,
+  output: __S(2721, __c85, 1) as any as S.Schema<ScoutLinkReport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14078,8 +14254,8 @@ export const signalsScoutNotesDestroy: API.OperationMethod<
   SignalsScoutNotesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<SignalsScoutNotesDestroyRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<SignalsScoutNotesDestroyResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<SignalsScoutNotesDestroyRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<SignalsScoutNotesDestroyResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14096,8 +14272,8 @@ export const signalsScoutRecordOutput: API.OperationMethod<
   SignalsScoutRecordOutputError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2402, __c75, 2) as any as S.Schema<SignalsScoutRecordOutputRequest>,
-  output: __S(2403, __c75, 3) as any as S.Schema<RecordStructuredOutputResponse>,
+  input: __S(2850, __c89, 2) as any as S.Schema<SignalsScoutRecordOutputRequest>,
+  output: __S(2851, __c89, 3) as any as S.Schema<RecordStructuredOutputResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14114,8 +14290,8 @@ export const signalsScoutReportBlocker: API.OperationMethod<
   SignalsScoutReportBlockerError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<SignalsScoutReportBlockerRequest>,
-  output: __S(2434, __c76, 2) as any as S.Schema<ReportBlockerResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<SignalsScoutReportBlockerRequest>,
+  output: __S(2882, __c90, 2) as any as S.Schema<ReportBlockerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14132,8 +14308,8 @@ export const signalsScoutRunsEmissionReports: API.OperationMethod<
   SignalsScoutRunsEmissionReportsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<SignalsScoutRunsEmissionReportsRequest>,
-  output: __S(2499, __c78, 3) as any as S.Schema<SignalsScoutRunsEmissionReportsResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<SignalsScoutRunsEmissionReportsRequest>,
+  output: __S(2947, __c92, 3) as any as S.Schema<SignalsScoutRunsEmissionReportsResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14150,8 +14326,8 @@ export const signalsScoutRunsEmissionReportsBatch: API.OperationMethod<
   SignalsScoutRunsEmissionReportsBatchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<SignalsScoutRunsEmissionReportsBatchRequest>,
-  output: __S(2499, __c78, 3) as any as S.Schema<SignalsScoutRunsEmissionReportsBatchResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<SignalsScoutRunsEmissionReportsBatchRequest>,
+  output: __S(2947, __c92, 3) as any as S.Schema<SignalsScoutRunsEmissionReportsBatchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14168,8 +14344,8 @@ export const signalsScoutRunsEmissions: API.OperationMethod<
   SignalsScoutRunsEmissionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<SignalsScoutRunsEmissionsRequest>,
-  output: __S(2722, __c85, 2) as any as S.Schema<SignalsScoutRunsEmissionsResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<SignalsScoutRunsEmissionsRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<SignalsScoutRunsEmissionsResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14186,8 +14362,8 @@ export const signalsScoutRunsEmissionsBatch: API.OperationMethod<
   SignalsScoutRunsEmissionsBatchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<SignalsScoutRunsEmissionsBatchRequest>,
-  output: __S(2722, __c85, 2) as any as S.Schema<SignalsScoutRunsEmissionsBatchResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<SignalsScoutRunsEmissionsBatchRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<SignalsScoutRunsEmissionsBatchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14204,8 +14380,8 @@ export const signalsScoutRunsFindingsSummary: API.OperationMethod<
   SignalsScoutRunsFindingsSummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<SignalsScoutRunsFindingsSummaryRequest>,
-  output: __S(2785, __c87, 1) as any as S.Schema<FleetFindingsSummary>,
+  input: __S(3104, __c97, 0) as any as S.Schema<SignalsScoutRunsFindingsSummaryRequest>,
+  output: __S(3105, __c97, 1) as any as S.Schema<FleetFindingsSummary>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14222,8 +14398,8 @@ export const signalsScoutRunsRecentEmissions: API.OperationMethod<
   SignalsScoutRunsRecentEmissionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<SignalsScoutRunsRecentEmissionsRequest>,
-  output: __S(2722, __c85, 2) as any as S.Schema<SignalsScoutRunsRecentEmissionsResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<SignalsScoutRunsRecentEmissionsRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<SignalsScoutRunsRecentEmissionsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14240,8 +14416,8 @@ export const signalsScoutRunsRecentPerScout: API.OperationMethod<
   SignalsScoutRunsRecentPerScoutError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<SignalsScoutRunsRecentPerScoutRequest>,
-  output: __S(226, __c7, 2) as any as S.Schema<SignalsScoutRunsRecentPerScoutResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<SignalsScoutRunsRecentPerScoutRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<SignalsScoutRunsRecentPerScoutResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14258,8 +14434,8 @@ export const signalsScoutScratchpadDiscard: API.OperationMethod<
   SignalsScoutScratchpadDiscardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<SignalsScoutScratchpadDiscardRequest>,
-  output: __S(2912, __c91, 0) as any as S.Schema<ForgetResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<SignalsScoutScratchpadDiscardRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<ForgetResponse>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14276,8 +14452,8 @@ export const signalsScoutScratchpadForget: API.OperationMethod<
   SignalsScoutScratchpadForgetError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<SignalsScoutScratchpadForgetRequest>,
-  output: __S(2912, __c91, 0) as any as S.Schema<ForgetResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<SignalsScoutScratchpadForgetRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<ForgetResponse>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14294,8 +14470,8 @@ export const signalsScoutScratchpadRemember: API.OperationMethod<
   SignalsScoutScratchpadRememberError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<SignalsScoutScratchpadRememberRequest>,
-  output: __S(933, __c29, 5) as any as S.Schema<ScratchpadEntry>,
+  input: __S(3328, __c104, 0) as any as S.Schema<SignalsScoutScratchpadRememberRequest>,
+  output: __S(1349, __c42, 5) as any as S.Schema<ScratchpadEntry>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14311,8 +14487,8 @@ export const signalsSourceConfigsDestroy: API.OperationMethod<
   SignalsSourceConfigsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<SignalsSourceConfigsDestroyRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<SignalsSourceConfigsDestroyResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<SignalsSourceConfigsDestroyRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<SignalsSourceConfigsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14329,8 +14505,8 @@ export const signalsSourceConfigsFilterValidateCreate: API.OperationMethod<
   SignalsSourceConfigsFilterValidateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<SignalsSourceConfigsFilterValidateCreateRequest>,
-  output: __S(3041, __c95, 1) as any as S.Schema<SourceFilterValidateResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<SignalsSourceConfigsFilterValidateCreateRequest>,
+  output: __S(3393, __c106, 1) as any as S.Schema<SourceFilterValidateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14346,8 +14522,8 @@ export const signalsSourceSpend: API.OperationMethod<
   SignalsSourceSpendError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<SignalsSourceSpendRequest>,
-  output: __S(3107, __c97, 3) as any as S.Schema<SignalsSourceSpendResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<SignalsSourceSpendRequest>,
+  output: __S(3427, __c107, 3) as any as S.Schema<SignalsSourceSpendResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14368,8 +14544,8 @@ export const signalsSourceSpendLimitsDestroy: API.OperationMethod<
   SignalsSourceSpendLimitsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<SignalsSourceSpendLimitsDestroyRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<SignalsSourceSpendLimitsDestroyResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<SignalsSourceSpendLimitsDestroyRequest>,
+  output: __S(6112, __c191, 0) as any as S.Schema<SignalsSourceSpendLimitsDestroyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14385,8 +14561,8 @@ export const signalsSpendOverview: API.OperationMethod<
   SignalsSpendOverviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<SignalsSpendOverviewRequest>,
-  output: __S(3171, __c99, 3) as any as S.Schema<SpendOverview>,
+  input: __S(3488, __c109, 0) as any as S.Schema<SignalsSpendOverviewRequest>,
+  output: __S(3491, __c109, 3) as any as S.Schema<SpendOverview>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14403,8 +14579,8 @@ export const stopSignalsScoutConfig: API.OperationMethod<
   StopSignalsScoutConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<StopSignalsScoutConfigRequest>,
-  output: __S(7040, __c220, 0) as any as S.Schema<SignalScoutRunDetail>,
+  input: __S(3520, __c110, 0) as any as S.Schema<StopSignalsScoutConfigRequest>,
+  output: __S(7584, __c237, 0) as any as S.Schema<SignalScoutRunDetail>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14425,8 +14601,8 @@ export const submitSignalsScoutMonitoringResult: API.OperationMethod<
   SubmitSignalsScoutMonitoringResultError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<SubmitSignalsScoutMonitoringResultRequest>,
-  output: __S(3233, __c101, 1) as any as S.Schema<SubmitMonitoringResultResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<SubmitSignalsScoutMonitoringResultRequest>,
+  output: __S(3553, __c111, 1) as any as S.Schema<SubmitMonitoringResultResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14443,8 +14619,8 @@ export const syncSignalsScoutConfig: API.OperationMethod<
   SyncSignalsScoutConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<SyncSignalsScoutConfigRequest>,
-  output: __S(8193, __c256, 1) as any as S.Schema<SyncSignalsScoutConfigResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<SyncSignalsScoutConfigRequest>,
+  output: __S(8481, __c265, 1) as any as S.Schema<SyncSignalsScoutConfigResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14461,8 +14637,8 @@ export const testSignalsScoutConfigPrecheck: API.OperationMethod<
   TestSignalsScoutConfigPrecheckError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<TestSignalsScoutConfigPrecheckRequest>,
-  output: __S(3297, __c103, 1) as any as S.Schema<SignalScoutPrecheckTest>,
+  input: __S(3776, __c118, 0) as any as S.Schema<TestSignalsScoutConfigPrecheckRequest>,
+  output: __S(3777, __c118, 1) as any as S.Schema<SignalScoutPrecheckTest>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14479,8 +14655,8 @@ export const updateSignalsJobContext: API.OperationMethod<
   UpdateSignalsJobContextError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<UpdateSignalsJobContextRequest>,
-  output: __S(5160, __c161, 8) as any as S.Schema<JobState>,
+  input: __S(3808, __c119, 0) as any as S.Schema<UpdateSignalsJobContextRequest>,
+  output: __S(5544, __c173, 8) as any as S.Schema<JobState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14497,8 +14673,8 @@ export const updateSignalsJobProgress: API.OperationMethod<
   UpdateSignalsJobProgressError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<UpdateSignalsJobProgressRequest>,
-  output: __S(5160, __c161, 8) as any as S.Schema<JobState>,
+  input: __S(3840, __c120, 0) as any as S.Schema<UpdateSignalsJobProgressRequest>,
+  output: __S(5544, __c173, 8) as any as S.Schema<JobState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14515,8 +14691,8 @@ export const updateSignalsJobsPartial: API.OperationMethod<
   UpdateSignalsJobsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<UpdateSignalsJobsPartialRequest>,
-  output: __S(5160, __c161, 8) as any as S.Schema<JobState>,
+  input: __S(3904, __c122, 0) as any as S.Schema<UpdateSignalsJobsPartialRequest>,
+  output: __S(5544, __c173, 8) as any as S.Schema<JobState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14533,8 +14709,8 @@ export const updateSignalsProcessingPause: API.OperationMethod<
   UpdateSignalsProcessingPauseError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<UpdateSignalsProcessingPauseRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<PauseResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<UpdateSignalsProcessingPauseRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<PauseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14551,8 +14727,8 @@ export const updateSignalsReportArtefactsPartial: API.OperationMethod<
   UpdateSignalsReportArtefactsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<UpdateSignalsReportArtefactsPartialRequest>,
-  output: __S(4160, __c130, 0) as any as S.Schema<SignalReportArtefactWriteResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<UpdateSignalsReportArtefactsPartialRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<SignalReportArtefactWriteResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14569,8 +14745,8 @@ export const updateSignalsReportPrReviewComment: API.OperationMethod<
   UpdateSignalsReportPrReviewCommentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<UpdateSignalsReportPrReviewCommentRequest>,
-  output: __S(4256, __c133, 0) as any as S.Schema<PullRequestReviewCommentCreateResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<UpdateSignalsReportPrReviewCommentRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<PullRequestReviewCommentCreateResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14587,8 +14763,8 @@ export const updateSignalsReportsActionability: API.OperationMethod<
   UpdateSignalsReportsActionabilityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<UpdateSignalsReportsActionabilityRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<SignalReport>,
+  input: __S(4032, __c126, 0) as any as S.Schema<UpdateSignalsReportsActionabilityRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<SignalReport>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14605,8 +14781,8 @@ export const updateSignalsReportsPartial: API.OperationMethod<
   UpdateSignalsReportsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<UpdateSignalsReportsPartialRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<SignalReport>,
+  input: __S(4064, __c127, 0) as any as S.Schema<UpdateSignalsReportsPartialRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<SignalReport>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14627,8 +14803,8 @@ export const updateSignalsReportsPlanStepsDependsOn: API.OperationMethod<
   UpdateSignalsReportsPlanStepsDependsOnError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<UpdateSignalsReportsPlanStepsDependsOnRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<SignalReport>,
+  input: __S(4096, __c128, 0) as any as S.Schema<UpdateSignalsReportsPlanStepsDependsOnRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<SignalReport>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14645,8 +14821,8 @@ export const updateSignalsReportsPriority: API.OperationMethod<
   UpdateSignalsReportsPriorityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<UpdateSignalsReportsPriorityRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<SignalReport>,
+  input: __S(4160, __c130, 0) as any as S.Schema<UpdateSignalsReportsPriorityRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<SignalReport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14663,8 +14839,8 @@ export const updateSignalsReportsRepository: API.OperationMethod<
   UpdateSignalsReportsRepositoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<UpdateSignalsReportsRepositoryRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<SignalReport>,
+  input: __S(4192, __c131, 0) as any as S.Schema<UpdateSignalsReportsRepositoryRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<SignalReport>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14681,8 +14857,8 @@ export const updateSignalsReportsReviewer: API.OperationMethod<
   UpdateSignalsReportsReviewerError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3746, __c117, 2) as any as S.Schema<UpdateSignalsReportsReviewerRequest>,
-  output: __S(3751, __c117, 7) as any as S.Schema<SignalReportSuggestedReviewersArtefact>,
+  input: __S(4226, __c132, 2) as any as S.Schema<UpdateSignalsReportsReviewerRequest>,
+  output: __S(4231, __c132, 7) as any as S.Schema<SignalReportSuggestedReviewersArtefact>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14699,8 +14875,8 @@ export const updateSignalsReviewerExclusionsPartial: API.OperationMethod<
   UpdateSignalsReviewerExclusionsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<UpdateSignalsReviewerExclusionsPartialRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<ReviewerExclusion>,
+  input: __S(4256, __c133, 0) as any as S.Schema<UpdateSignalsReviewerExclusionsPartialRequest>,
+  output: __S(5280, __c165, 0) as any as S.Schema<ReviewerExclusion>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14717,8 +14893,8 @@ export const updateSignalsScoutConfig: API.OperationMethod<
   UpdateSignalsScoutConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<UpdateSignalsScoutConfigRequest>,
-  output: __S(4945, __c154, 17) as any as S.Schema<SignalScoutConfig>,
+  input: __S(4288, __c134, 0) as any as S.Schema<UpdateSignalsScoutConfigRequest>,
+  output: __S(5425, __c169, 17) as any as S.Schema<SignalScoutConfig>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14734,8 +14910,8 @@ export const updateSignalsScoutRubric: API.OperationMethod<
   UpdateSignalsScoutRubricError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<UpdateSignalsScoutRubricRequest>,
-  output: __S(6948, __c217, 4) as any as S.Schema<ScoutRubricDocument>,
+  input: __S(4320, __c135, 0) as any as S.Schema<UpdateSignalsScoutRubricRequest>,
+  output: __S(7492, __c234, 4) as any as S.Schema<ScoutRubricDocument>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14751,8 +14927,8 @@ export const updateSignalsSourceConfig: API.OperationMethod<
   UpdateSignalsSourceConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<UpdateSignalsSourceConfigRequest>,
-  output: __S(5441, __c170, 1) as any as S.Schema<SignalSourceConfigOutput>,
+  input: __S(4352, __c136, 0) as any as S.Schema<UpdateSignalsSourceConfigRequest>,
+  output: __S(5921, __c185, 1) as any as S.Schema<SignalSourceConfigOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14772,8 +14948,8 @@ export const updateSignalsSourceConfigsPartial: API.OperationMethod<
   UpdateSignalsSourceConfigsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<UpdateSignalsSourceConfigsPartialRequest>,
-  output: __S(5441, __c170, 1) as any as S.Schema<SignalSourceConfigOutput>,
+  input: __S(4384, __c137, 0) as any as S.Schema<UpdateSignalsSourceConfigsPartialRequest>,
+  output: __S(5921, __c185, 1) as any as S.Schema<SignalSourceConfigOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14790,8 +14966,8 @@ export const updateSignalsSourceSpendLimit: API.OperationMethod<
   UpdateSignalsSourceSpendLimitError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<UpdateSignalsSourceSpendLimitRequest>,
-  output: __S(7232, __c226, 0) as any as S.Schema<SignalSourceSpendLimit>,
+  input: __S(4416, __c138, 0) as any as S.Schema<UpdateSignalsSourceSpendLimitRequest>,
+  output: __S(7808, __c244, 0) as any as S.Schema<SignalSourceSpendLimit>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14840,45 +15016,30 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          insight_id: S.Number,
-          series_key: S.String,
-          interval: S.String,
-        }),
-      ).annotate({ identifier: "AnomalySeriesRef" });
-    case 1:
-      return S.Array(__S(96, __c3, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           project_id: S.String.pipe(T.Label()),
-          series: __S(97, __c3, 1),
+          run_id: S.String.pipe(T.Label()),
+          check_id: S.String,
+          outcome: S.String,
+          reason: S.optional(S.NullOr(S.String)),
+          explanation: S.String,
+          observed_value: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/api/projects/{project_id}/signals/anomalies/points/",
+            uri: "/api/projects/{project_id}/signals/scout/runs/{run_id}/check-result/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CreateSignalsAnomaliesPointRequest" });
-    case 3:
+      ).annotate({ identifier: "CheckSignalsScoutRecordResultRequest" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          insight_id: S.Number,
-          series_key: S.String,
-          interval: S.String,
-          date_from: S.String,
-          points: __S(129, __c4, 1),
+          check_id: S.String,
+          outcome: S.String,
+          check_status: S.String,
+          runs_remaining: S.Number,
         }),
-      ).annotate({ identifier: "AnomalySeriesPoints" });
-    case 4:
-      return S.Array(__S(99, __c3, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          date_to: S.String,
-          series: __S(100, __c3, 4),
-        }),
-      ).annotate({ identifier: "AnomalyPointsResponse" });
+      ).annotate({ identifier: "RecordCheckResultResponse" });
   }
 }
 function __c4(j: number): any {
@@ -14886,18 +15047,139 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bucket_start: S.String,
-          value: S.NullOr(S.Number),
-          flag: S.Boolean,
-          anomaly_kind: S.NullOr(S.String),
-          anomaly_reason: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "AnomalySeriesPoint" });
+          project_id: S.String.pipe(T.Label()),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          report_id: S.optional(S.String.pipe(T.Query())),
+          route: S.optional(S.String.pipe(T.Query())),
+          run_id: S.optional(S.String.pipe(T.Query())),
+          skill_name: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          text: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/signals/scout/messages/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSignalsScoutMessagesRequest" });
     case 1:
-      return S.Array(__S(128, __c4, 0));
+      return S.suspend(() =>
+        S.Struct({
+          target_type: S.String,
+          target_id: S.String,
+          status: S.String,
+          error_code: S.NullOr(S.String),
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "ScoutMessageDelivery" });
+    case 2:
+      return S.Array(__S(129, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          message_id: S.String,
+          run_id: S.String,
+          skill_name: S.String,
+          report_id: S.NullOr(S.String),
+          route: S.String,
+          dedupe_key: S.NullOr(S.String),
+          title: S.NullOr(S.String),
+          body: S.NullOr(S.String),
+          status: S.String,
+          drop_reason: S.NullOr(S.String),
+          created_at: S.String,
+          sent_at: S.NullOr(S.String),
+          deliveries: __S(130, __c4, 2),
+        }),
+      ).annotate({ identifier: "ScoutMessage" });
+    case 4:
+      return S.Array(__S(131, __c4, 3));
+    case 5:
+      return S.suspend(() => __S(132, __c4, 4).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListSignalsScoutMessagesResponse",
+      });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          content_max_chars: S.optional(S.Number.pipe(T.Query())),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          include_expired: S.optional(S.Boolean.pipe(T.Query())),
+          include_general: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          only_without_expiry: S.optional(S.Boolean.pipe(T.Query())),
+          skill_name: S.optional(S.String.pipe(T.Query())),
+          text: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/signals/scout/notes/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSignalsScoutNotesRequest" });
+    case 1:
+      return S.Array(__S(5792, __c181, 0));
+    case 2:
+      return S.suspend(() => __S(161, __c5, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListSignalsScoutNotesResponse",
+      });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          report_id: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/signals/scout/runs/report-checks/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSignalsScoutReportCheckRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(8096, __c253, 0));
+    case 1:
+      return S.suspend(() => __S(224, __c7, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListSignalsScoutReportCheckResponse",
+      });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          run_id: S.String.pipe(T.Label()),
+          report_id: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/signals/scout/runs/{run_id}/report-checks/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSignalsScoutReportChecksRequest" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14935,18 +15217,18 @@ function __c5(j: number): any {
           status: S.NullOr(S.String),
           task_summary: S.NullOr(S.String),
           question: S.NullOr(S.String),
-          started_by: S.NullOr(__S(161, __c5, 1)),
+          started_by: S.NullOr(__S(289, __c9, 1)),
         }),
       ).annotate({ identifier: "ScoutReportDiscussion" });
     case 3:
-      return S.Array(__S(162, __c5, 2));
+      return S.Array(__S(290, __c9, 2));
     case 4:
-      return S.suspend(() => __S(163, __c5, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(291, __c9, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutReportDiscussionsResponse",
       });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14974,7 +15256,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ListSignalsScoutRunsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14995,22 +15277,22 @@ function __c7(j: number): any {
           error: S.optional(S.NullOr(S.String)),
           failure_reason: S.optional(S.NullOr(S.String)),
           emitted_count: S.Number,
-          emitted_finding_ids: __S(5248, __c164, 0),
-          emitted_report_ids: __S(5248, __c164, 0),
-          edited_report_ids: __S(5248, __c164, 0),
+          emitted_finding_ids: __S(5632, __c176, 0),
+          emitted_report_ids: __S(5632, __c176, 0),
+          edited_report_ids: __S(5632, __c176, 0),
           sent_message_count: S.Number,
-          metadata: __S(7012, __c219, 4),
+          metadata: __S(7556, __c236, 4),
         }),
       ).annotate({ identifier: "SignalScoutRunSummary" });
     case 1:
-      return S.Array(__S(224, __c7, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
-      return S.suspend(() => __S(225, __c7, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(353, __c11, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutRunsResponse",
       });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15030,13 +15312,13 @@ function __c8(j: number): any {
           status: S.String,
           generated_at: S.NullOr(S.String),
           model: S.String,
-          fleet_snapshot: __S(5248, __c164, 0),
-          items: __S(2656, __c83, 0),
+          fleet_snapshot: __S(5632, __c176, 0),
+          items: __S(3712, __c116, 0),
         }),
       ).annotate({ identifier: "ScoutSuggestionSet" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15053,19 +15335,19 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListSignalsSourceConfigsRequest" });
     case 1:
-      return S.Array(__S(5441, __c170, 1));
+      return S.Array(__S(5921, __c185, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(289, __c9, 1)),
+          results: S.optional(__S(417, __c13, 1)),
         }),
       ).annotate({ identifier: "PaginatedSignalSourceConfigListOutput" });
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15080,14 +15362,14 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListSignalsSourceSpendLimitsRequest" });
     case 1:
-      return S.Array(__S(7232, __c226, 0));
+      return S.Array(__S(7808, __c244, 0));
     case 2:
-      return S.suspend(() => __S(321, __c10, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(449, __c14, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsSourceSpendLimitsResponse",
       });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15099,7 +15381,475 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ListSignalsTrialRequest" });
   }
 }
-function __c12(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          claim_id: S.optional(S.String),
+          pull_requests: S.optional(__S(5632, __c176, 0)),
+          takeover: S.optional(S.Boolean),
+          takeover_claim_id: S.optional(S.String),
+          pr_url: S.optional(S.String),
+          release: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/reports/{id}/claim/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ClaimSignalsReportRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          chart_id: S.String,
+          title: S.String,
+          query: S.Unknown,
+          caption: S.optional(S.NullOr(S.String)),
+          size: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ReportChart" });
+    case 1:
+      return S.Array(__S(576, __c18, 0));
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          reviewers_id: S.NullOr(S.String),
+          corrections_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ReviewerState" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          uuid: S.optional(S.String),
+          first_name: S.optional(S.String),
+          last_name: S.optional(S.String),
+          email: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "User" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          outcome: S.String,
+          probability: S.Number,
+          lift: S.NullOr(S.Number),
+          readable: S.Boolean,
+        }),
+      ).annotate({ identifier: "ReportRankingPrediction" });
+    case 1:
+      return S.Array(__S(672, __c21, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          model: S.NullOr(S.String),
+          scored_at: S.NullOr(S.String),
+          predictions: __S(673, __c21, 1),
+        }),
+      ).annotate({ identifier: "ReportRanking" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          metric_id: S.String,
+          title: S.String,
+          kind: S.String,
+          role: S.optional(S.String),
+          value: S.optional(S.NullOr(S.Number)),
+          value_at: S.optional(S.NullOr(S.String)),
+          series: S.optional(S.NullOr(__S(544, __c17, 0))),
+          series_buckets: S.optional(S.NullOr(__S(5632, __c176, 0))),
+          value_format: S.optional(S.String),
+          unit: S.optional(S.NullOr(S.String)),
+          query: S.optional(S.Unknown),
+          caption: S.optional(S.NullOr(S.String)),
+          goal_value: S.optional(S.NullOr(S.Number)),
+          goal_direction: S.optional(S.NullOr(S.String)),
+          goal_grain: S.optional(S.String),
+          decision_window_days: S.optional(S.NullOr(S.Number)),
+          minimum_data_points: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ReportMetric" });
+    case 1:
+      return S.Array(__S(704, __c22, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.NullOr(S.String),
+          summary: S.NullOr(S.String),
+          context: S.NullOr(S.String),
+          action_plan: S.NullOr(S.String),
+          measurement_plan: S.NullOr(S.String),
+          summary_lead: S.String,
+          brief: S.NullOr(S.String),
+          reviewer_assignment: S.NullOr(__S(736, __c23, 0)),
+          status: S.String,
+          monitoring_started_at: S.optional(S.NullOr(S.String)),
+          monitoring_ended_at: S.optional(S.NullOr(S.String)),
+          total_weight: S.Number,
+          signal_count: S.Number,
+          signals_at_run: S.Number,
+          collapsed_note_count: S.Number,
+          startup_failure: S.NullOr(__S(737, __c23, 1)),
+          created_at: S.String,
+          updated_at: S.String,
+          artefact_count: S.Number,
+          charts: __S(577, __c18, 1),
+          metrics: __S(705, __c22, 1),
+          suggested_prompts: __S(5632, __c176, 0),
+          recommended_action: S.NullOr(__S(738, __c23, 2)),
+          tags: __S(5632, __c176, 0),
+          source_suggestion: S.NullOr(__S(739, __c23, 3)),
+          priority: S.NullOr(S.String),
+          actionability: S.NullOr(S.String),
+          already_addressed: S.NullOr(S.Boolean),
+          decisions: S.NullOr(__S(744, __c23, 8)),
+          dismissal_reason: S.NullOr(S.String),
+          dismissal_note: S.NullOr(S.String),
+          suppression_source: S.NullOr(S.String),
+          suppression_explanation: S.NullOr(S.String),
+          repo_slug: S.NullOr(S.String),
+          is_self_improvement_report: S.Boolean,
+          research_context: S.NullOr(__S(745, __c23, 9)),
+          is_suggested_reviewer: S.Boolean,
+          source_products: __S(5632, __c176, 0),
+          scout_name: S.NullOr(S.String),
+          implementation_pr_url: S.NullOr(S.String),
+          pull_requests: __S(748, __c23, 12),
+          implementation_pr_state: S.NullOr(S.String),
+          implementation_pr_merged: S.Boolean,
+          tracker_issue_url: S.NullOr(S.String),
+          tracker_issue_reference: S.NullOr(S.String),
+          tracker_issue_error: S.NullOr(S.String),
+          source_issues: __S(5632, __c176, 0),
+          work_state: S.String,
+          assignee: S.NullOr(__S(749, __c23, 13)),
+          implementation_in_flight: S.Boolean,
+          refund: S.NullOr(__S(750, __c23, 14)),
+          refund_ineligibility_reason: S.NullOr(S.String),
+          billing_exempt_reason: S.NullOr(S.String),
+          channel_id: S.NullOr(S.String),
+          ranking: __S(674, __c21, 2),
+          plan: S.NullOr(__S(753, __c23, 17)),
+          open_checks: S.NullOr(__S(755, __c23, 19)),
+          relationships: S.NullOr(__S(761, __c23, 25)),
+          link_summary: S.NullOr(__S(768, __c24, 0)),
+        }),
+      ).annotate({ identifier: "SignalReport" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          state: __S(608, __c19, 0),
+          pinned_user_uuids: __S(5632, __c176, 0),
+          excluded_user_uuids: __S(5632, __c176, 0),
+          confirmed: S.Boolean,
+          needs_review: S.Boolean,
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "ReviewerControlResponse" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String,
+          phase: S.String,
+          reason: S.NullOr(S.String),
+          retryability: S.String,
+          task_id: S.String,
+          run_id: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "ReportStartupFailure" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          prompt: S.String,
+          target: __S(800, __c25, 0),
+        }),
+      ).annotate({ identifier: "SignalReportRecommendedAction" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          product: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "ReportSourceSuggestion" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          user: S.NullOr(__S(640, __c20, 0)),
+          agent: S.NullOr(S.String),
+          task_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ReportDecisionSetBy" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.NullOr(S.String),
+          set_by: __S(740, __c23, 4),
+          set_at: S.String,
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ReportRepositoryDecision" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.NullOr(S.String),
+          set_by: __S(740, __c23, 4),
+          set_at: S.String,
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ReportPriorityDecision" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.NullOr(S.String),
+          set_by: __S(740, __c23, 4),
+          set_at: S.String,
+          value: S.NullOr(S.Boolean),
+        }),
+      ).annotate({ identifier: "ReportAlreadyAddressedDecision" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.NullOr(__S(741, __c23, 5)),
+          priority: S.NullOr(__S(742, __c23, 6)),
+          actionability: S.NullOr(__S(741, __c23, 5)),
+          already_addressed: S.NullOr(__S(743, __c23, 7)),
+        }),
+      ).annotate({ identifier: "ReportDecisions" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          repository_status: S.String,
+        }),
+      ).annotate({ identifier: "ReportResearchContext" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.NullOr(S.String),
+          user: S.NullOr(__S(640, __c20, 0)),
+          agent: S.NullOr(S.String),
+          task_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SignalReportPullRequestAttachedBy" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.NullOr(S.String),
+          url: S.String,
+          state: S.String,
+          merged: S.Boolean,
+          review_decision: S.NullOr(S.String),
+          merged_at: S.NullOr(S.String),
+          attached_by: S.NullOr(__S(746, __c23, 10)),
+          claim_id: S.NullOr(S.String),
+          attached_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SignalReportPullRequest" });
+    case 12:
+      return S.Array(__S(747, __c23, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          claim_id: S.NullOr(S.String),
+          kind: S.String,
+          user: S.NullOr(__S(640, __c20, 0)),
+          task_id: S.NullOr(S.String),
+          agent: S.NullOr(S.String),
+          claimed_at: S.NullOr(S.String),
+          responsible_user: S.NullOr(__S(640, __c20, 0)),
+        }),
+      ).annotate({ identifier: "SignalReportAssignee" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          reason: S.String,
+          note: S.String,
+          billing_path: S.String,
+          credits: S.Number,
+          pr_url: S.String,
+          pr_run_created_at: S.String,
+          credit_amount_usd: S.NullOr(S.String),
+          billing_synced: S.Boolean,
+          created_at: S.String,
+        }),
+      ).annotate({ identifier: "SignalReportRefund" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.NullOr(S.String),
+          status: S.String,
+          depends_on: __S(5632, __c176, 0),
+          implementation_pr_url: S.NullOr(S.String),
+          implementation_pr_state: S.NullOr(S.String),
+          suppression_source: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ReportPlanStep" });
+    case 16:
+      return S.Array(__S(751, __c23, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.NullOr(S.String),
+          status: S.String,
+          steps: __S(752, __c23, 16),
+        }),
+      ).annotate({ identifier: "ReportPlan" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.String,
+          kind: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ReportOpenCheck" });
+    case 19:
+      return S.Array(__S(754, __c23, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          direction: S.String,
+          count: S.Number,
+        }),
+      ).annotate({ identifier: "RelationshipCount" });
+    case 21:
+      return S.Array(__S(756, __c23, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.NullOr(S.String),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "RelatedReportRef" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          direction: S.String,
+          report: __S(758, __c23, 22),
+          step_position: S.NullOr(S.Number),
+          reason: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ReportRelationship" });
+    case 24:
+      return S.Array(__S(759, __c23, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.Number,
+          counts: __S(757, __c23, 21),
+          relationships: __S(760, __c23, 24),
+          next_offset: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "ReportRelationshipPage" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.NullOr(S.String),
+          status: S.String,
+          implementation_pr_url: S.NullOr(S.String),
+          implementation_pr_state: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "LinkedReportRef" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.NullOr(S.String),
+          state: S.String,
+        }),
+      ).annotate({ identifier: "LinkPlanStep" });
+    case 28:
+      return S.Array(__S(763, __c23, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.NullOr(S.String),
+          steps: __S(764, __c23, 28),
+          lead_step_id: S.String,
+        }),
+      ).annotate({ identifier: "LinkPlanSummary" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          report: __S(762, __c23, 26),
+        }),
+      ).annotate({ identifier: "OtherReportLink" });
+    case 31:
+      return S.Array(__S(766, __c23, 30));
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          report: S.NullOr(__S(762, __c23, 26)),
+          plan: S.NullOr(__S(765, __c23, 29)),
+          other_links: __S(767, __c23, 31),
+        }),
+      ).annotate({ identifier: "ReportLinkSummary" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "SignalReportRecommendedActionTarget" });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15115,7 +15865,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "PauseSignalsProcessingDestroyRequest" });
   }
 }
-function __c13(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15126,18 +15876,18 @@ function __c13(j: number): any {
       ).annotate({ identifier: "PauseResponse" });
   }
 }
-function __c14(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          scout_keys: S.optional(__S(5248, __c164, 0)),
+          scout_keys: S.optional(__S(5632, __c176, 0)),
           template_key: S.optional(S.String),
           brief: S.optional(S.String),
           area: S.optional(S.String),
           goal: S.optional(S.String),
-          muted_scouts: S.optional(__S(5248, __c164, 0)),
+          muted_scouts: S.optional(__S(5632, __c176, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15156,19 +15906,19 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "JobScoutSuggestion" });
     case 2:
-      return S.Array(__S(449, __c14, 1));
+      return S.Array(__S(897, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          products: S.optional(__S(6881, __c215, 1)),
-          scout_options: S.optional(__S(5120, __c160, 0)),
-          selected: __S(450, __c14, 2),
-          uncovered: __S(5248, __c164, 0),
+          products: S.optional(__S(7425, __c232, 1)),
+          scout_options: S.optional(__S(5504, __c172, 0)),
+          selected: __S(898, __c28, 2),
+          uncovered: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "JobScoutPreview" });
   }
 }
-function __c15(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15192,16 +15942,16 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "ScoutPublishHandoverScout" });
     case 2:
-      return S.Array(__S(481, __c15, 1));
+      return S.Array(__S(929, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scouts: __S(482, __c15, 2),
+          scouts: __S(930, __c29, 2),
         }),
       ).annotate({ identifier: "ScoutPublishHandover" });
   }
 }
-function __c16(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15217,109 +15967,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "RefreshSignalsScoutSuggestionRequest" });
   }
 }
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          autostart_enabled: S.optional(S.NullOr(S.Boolean)),
-          default_autostart_priority: S.optional(S.String),
-          default_slack_notification_channel: S.optional(S.NullOr(S.String)),
-          default_slack_notification_min_priority: S.optional(S.NullOr(S.Unknown)),
-          default_slack_notification_integration: S.optional(S.NullOr(S.Number)),
-          autostart_base_branches: S.optional(__S(5120, __c160, 0)),
-          scout_instructions: S.optional(S.String),
-          research_instructions: S.optional(S.String),
-          implementation_instructions: S.optional(S.String),
-          scout_custom_image_id: S.optional(S.NullOr(S.String)),
-          research_custom_image_id: S.optional(S.NullOr(S.String)),
-          implementation_custom_image_id: S.optional(S.NullOr(S.String)),
-          issue_tracking_integration: S.optional(S.NullOr(S.Number)),
-          issue_tracking_config: S.optional(__S(5120, __c160, 0)),
-          max_reports_per_day: S.optional(S.NullOr(S.Number)),
-          scout_spend_limit_usd: S.optional(S.NullOr(S.Number)),
-          scout_spend_limit_window: S.optional(S.NullOr(S.String)),
-          default_open_pull_request_ready: S.optional(S.Boolean),
-          github_issue_writeback_enabled: S.optional(S.Boolean),
-          pull_request_label_enabled: S.optional(S.Boolean),
-          pull_request_label: S.optional(S.NullOr(S.String)),
-          implementation_repositories: S.optional(__S(5248, __c164, 0)),
-          anomaly_scoring_enabled: S.optional(S.Boolean),
-          auto_close_inactive_reports_after_days: S.optional(S.Number),
-          monitoring_opted_in: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/api/projects/{project_id}/signals/config/", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateSignalsConfigRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          day: S.Number,
-          week: S.Number,
-          month: S.Number,
-        }),
-      ).annotate({ identifier: "ScoutSpendByWindow" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          matched: S.NullOr(S.Boolean),
-        }),
-      ).annotate({ identifier: "SlackAutomaticDirectMessagesStatus" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          autostart_enabled: S.optional(S.NullOr(S.Boolean)),
-          default_autostart_priority: S.optional(S.String),
-          default_slack_notification_channel: S.optional(S.NullOr(S.String)),
-          default_slack_notification_min_priority: S.optional(S.NullOr(S.Unknown)),
-          default_slack_notification_integration: S.optional(S.NullOr(S.Number)),
-          autostart_base_branches: S.optional(__S(5120, __c160, 0)),
-          scout_instructions: S.optional(S.String),
-          research_instructions: S.optional(S.String),
-          implementation_instructions: S.optional(S.String),
-          scout_custom_image_id: S.optional(S.NullOr(S.String)),
-          research_custom_image_id: S.optional(S.NullOr(S.String)),
-          implementation_custom_image_id: S.optional(S.NullOr(S.String)),
-          issue_tracking_integration: S.optional(S.NullOr(S.Number)),
-          issue_tracking_config: S.optional(__S(5120, __c160, 0)),
-          max_reports_per_day: S.optional(S.NullOr(S.Number)),
-          scout_spend_limit_usd: S.optional(S.NullOr(S.Number)),
-          scout_spend_limit_window: S.optional(S.NullOr(S.String)),
-          scout_spend_in_window_usd: S.NullOr(S.Number),
-          scout_spend_limit_reached: S.Boolean,
-          scout_spend_limit_resumes_at: S.NullOr(S.String),
-          scout_spend_by_window_usd: S.NullOr(__S(576, __c18, 0)),
-          default_open_pull_request_ready: S.optional(S.Boolean),
-          github_issue_writeback_enabled: S.optional(S.Boolean),
-          pull_request_label_enabled: S.optional(S.Boolean),
-          pull_request_label: S.optional(S.NullOr(S.String)),
-          implementation_repositories: S.optional(__S(5248, __c164, 0)),
-          anomaly_scoring_enabled: S.optional(S.Boolean),
-          auto_close_inactive_reports_after_days: S.optional(S.Number),
-          monitoring_opted_in: S.optional(S.Boolean),
-          monitoring_enabled: S.Boolean,
-          anomaly_scoring_available: S.Boolean,
-          reports_generated_today: S.Number,
-          daily_report_limit_reached: S.Boolean,
-          slack_automatic_direct_messages: __S(608, __c19, 0),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "SignalTeamConfig" });
-  }
-}
-function __c20(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15337,7 +15985,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "RemoveSignalsJobScoutRequest" });
   }
 }
-function __c21(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15355,7 +16003,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ResumeSignalsScoutConfigTrialComparisonRequest" });
   }
 }
-function __c22(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15373,7 +16021,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "RetrySignalsJobSetupRequest" });
   }
 }
-function __c23(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15392,7 +16040,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ReviewSignalsReportPrCommentDestroyRequest" });
   }
 }
-function __c24(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15412,7 +16060,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ReviewSignalsReportPrCommentReactionDestroyRequest" });
   }
 }
-function __c25(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15430,14 +16078,76 @@ function __c25(j: number): any {
       ).annotate({ identifier: "RunSignalsScoutConfigRequest" });
   }
 }
-function __c26(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          insight_id: S.Number,
+          series_key: S.String,
+          interval: S.String,
+        }),
+      ).annotate({ identifier: "AnomalySeriesRef" });
+    case 1:
+      return S.Array(__S(1184, __c37, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          series: __S(1185, __c37, 1),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/anomalies/points/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsAnomaliesPointRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          insight_id: S.Number,
+          series_key: S.String,
+          interval: S.String,
+          date_from: S.String,
+          points: __S(1217, __c38, 1),
+        }),
+      ).annotate({ identifier: "AnomalySeriesPoints" });
+    case 4:
+      return S.Array(__S(1187, __c37, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          date_to: S.String,
+          series: __S(1188, __c37, 4),
+        }),
+      ).annotate({ identifier: "AnomalyPointsResponse" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bucket_start: S.String,
+          value: S.NullOr(S.Number),
+          flag: S.Boolean,
+          anomaly_kind: S.NullOr(S.String),
+          anomaly_reason: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "AnomalySeriesPoint" });
+    case 1:
+      return S.Array(__S(1216, __c38, 0));
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           active_since_days: S.optional(S.Number.pipe(T.Query())),
-          exclude_user_uuids: S.optional(__S(5248, __c164, 0).pipe(T.Query())),
+          exclude_user_uuids: S.optional(__S(5632, __c176, 0).pipe(T.Query())),
           include_profile: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
@@ -15448,7 +16158,7 @@ function __c26(j: number): any {
           product: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           search_mode: S.optional(S.String.pipe(T.Query())),
-          user_uuids: S.optional(__S(5248, __c164, 0).pipe(T.Query())),
+          user_uuids: S.optional(__S(5632, __c176, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -15465,7 +16175,7 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "ActivitySummarySearchMatch" });
     case 2:
-      return S.Array(__S(833, __c26, 1));
+      return S.Array(__S(1249, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -15480,7 +16190,7 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "ActivitySummarySearchObject" });
     case 4:
-      return S.Array(__S(835, __c26, 3));
+      return S.Array(__S(1251, __c39, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -15489,23 +16199,23 @@ function __c26(j: number): any {
           last_name: S.String,
           github_login: S.NullOr(S.String),
           score: S.NullOr(S.Number),
-          matched_on: __S(834, __c26, 2),
-          objects: __S(836, __c26, 4),
+          matched_on: __S(1250, __c39, 2),
+          objects: __S(1252, __c39, 4),
           headline: S.NullOr(S.String),
-          themes: __S(5985, __c187, 1),
-          modes: __S(4864, __c152, 0),
-          products: __S(5986, __c187, 2),
+          themes: __S(6369, __c199, 1),
+          modes: __S(3648, __c114, 0),
+          products: __S(6370, __c199, 2),
           generated_at: S.NullOr(S.String),
           stale: S.Boolean,
           profile: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ActivitySummarySearchHit" });
     case 6:
-      return S.Array(__S(837, __c26, 5));
+      return S.Array(__S(1253, __c39, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          results: __S(838, __c26, 6),
+          results: __S(1254, __c39, 6),
           total: S.Number,
           semantic_used: S.Boolean,
           not_ready_count: S.Number,
@@ -15513,7 +16223,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "ActivitySummarySearchResult" });
   }
 }
-function __c27(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15545,22 +16255,22 @@ function __c27(j: number): any {
           summary_snippet: S.String,
           dismissal_reason: S.NullOr(S.String),
           dismissal_note: S.NullOr(S.String),
-          match_kinds: __S(4864, __c152, 0),
+          match_kinds: __S(3648, __c114, 0),
           score: S.Number,
         }),
       ).annotate({ identifier: "SignalReportSearchHit" });
     case 2:
-      return S.Array(__S(865, __c27, 1));
+      return S.Array(__S(1281, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(866, __c27, 2),
+          results: __S(1282, __c40, 2),
           semantic_available: S.Boolean,
         }),
       ).annotate({ identifier: "SignalReportSearchResponse" });
   }
 }
-function __c28(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15587,14 +16297,14 @@ function __c28(j: number): any {
         ),
       ).annotate({ identifier: "SearchSignalsScoutScratchpadRequest" });
     case 1:
-      return S.Array(__S(933, __c29, 5));
+      return S.Array(__S(1349, __c42, 5));
     case 2:
-      return S.suspend(() => __S(897, __c28, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1313, __c41, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchSignalsScoutScratchpadResponse",
       });
   }
 }
-function __c29(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15609,7 +16319,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "ScratchpadRevision" });
     case 1:
-      return S.Array(__S(928, __c29, 0));
+      return S.Array(__S(1344, __c42, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -15627,7 +16337,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "ScratchpadQualityHint" });
     case 4:
-      return S.Array(__S(931, __c29, 3));
+      return S.Array(__S(1347, __c42, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -15641,17 +16351,17 @@ function __c29(j: number): any {
           created_by_run_id: S.NullOr(S.String),
           created_by_skill: S.optional(S.NullOr(S.String)),
           created_by_run_url: S.optional(S.NullOr(S.String)),
-          revisions: S.optional(S.NullOr(__S(929, __c29, 1))),
+          revisions: S.optional(S.NullOr(__S(1345, __c42, 1))),
           expired: S.optional(S.Boolean),
           last_changed_by_skill: S.optional(S.NullOr(S.String)),
           last_changed_at: S.optional(S.NullOr(S.String)),
-          revived_expiry: S.optional(S.NullOr(__S(930, __c29, 2))),
-          quality_hints: S.optional(__S(932, __c29, 4)),
+          revived_expiry: S.optional(S.NullOr(__S(1346, __c42, 2))),
+          quality_hints: S.optional(__S(1348, __c42, 4)),
         }),
       ).annotate({ identifier: "ScratchpadEntry" });
   }
 }
-function __c30(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15676,32 +16386,12 @@ function __c30(j: number): any {
         S.Struct({
           outcome: S.String,
           message_id: S.NullOr(S.String),
-          recent_dedupe_keys: __S(5248, __c164, 0),
+          recent_dedupe_keys: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "SendScoutMessageResponse" });
   }
 }
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          scout_keys: S.optional(__S(5248, __c164, 0)),
-          template_key: S.optional(S.String),
-          brief: S.optional(S.String),
-          area: S.optional(S.String),
-          goal: S.optional(S.String),
-          request_id: S.optional(S.String),
-          only_me: S.optional(S.Boolean),
-          notify: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/api/projects/{project_id}/signals/jobs/", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateSignalsJobRequest" });
-  }
-}
-function __c32(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15719,7 +16409,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "SetSignalsJobPausedRequest" });
   }
 }
-function __c33(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15745,7 +16435,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "JobReportExclusion" });
   }
 }
-function __c34(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15781,7 +16471,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "AnomalyIntervalRange" });
     case 2:
-      return S.Array(__S(1089, __c34, 1));
+      return S.Array(__S(1473, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -15793,7 +16483,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "AnomalyFlaggedPoint" });
     case 4:
-      return S.Array(__S(1091, __c34, 3));
+      return S.Array(__S(1475, __c46, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -15802,7 +16492,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "AnomalyDashboard" });
     case 6:
-      return S.Array(__S(1093, __c34, 5));
+      return S.Array(__S(1477, __c46, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -15821,13 +16511,13 @@ function __c34(j: number): any {
           scored_through: S.NullOr(S.String),
           first_flagged_bucket: S.NullOr(S.String),
           last_flagged_bucket: S.NullOr(S.String),
-          flagged_points: __S(1092, __c34, 4),
-          dashboards: __S(1094, __c34, 6),
-          points: S.optional(__S(129, __c4, 1)),
+          flagged_points: __S(1476, __c46, 4),
+          dashboards: __S(1478, __c46, 6),
+          points: S.optional(__S(1217, __c38, 1)),
         }),
       ).annotate({ identifier: "AnomalySeries" });
     case 8:
-      return S.Array(__S(1095, __c34, 7));
+      return S.Array(__S(1479, __c46, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -15840,7 +16530,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "AnomalyTopSeries" });
     case 10:
-      return S.Array(__S(1097, __c34, 9));
+      return S.Array(__S(1481, __c46, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -15853,11 +16543,11 @@ function __c34(j: number): any {
           flagged_buckets: S.Number,
           anomaly_rate: S.NullOr(S.Number),
           last_flagged_bucket: S.NullOr(S.String),
-          top_series: __S(1098, __c34, 10),
+          top_series: __S(1482, __c46, 10),
         }),
       ).annotate({ identifier: "AnomalyInsightRow" });
     case 12:
-      return S.Array(__S(1099, __c34, 11));
+      return S.Array(__S(1483, __c46, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -15868,11 +16558,11 @@ function __c34(j: number): any {
           scored_history_ready: S.Boolean,
           date_from: S.String,
           date_to: S.String,
-          interval_ranges: __S(1090, __c34, 2),
+          interval_ranges: __S(1474, __c46, 2),
           group_by: S.String,
           order: S.String,
-          series: __S(1096, __c34, 8),
-          insights: __S(1100, __c34, 12),
+          series: __S(1480, __c46, 8),
+          insights: __S(1484, __c46, 12),
           has_more: S.Boolean,
           truncated: S.Boolean,
           series_capped: S.Boolean,
@@ -15884,7 +16574,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "AnomalySearchResponse" });
   }
 }
-function __c35(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15902,19 +16592,19 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "EvidenceEntry" });
     case 2:
-      return S.Array(__S(1121, __c35, 1));
+      return S.Array(__S(1505, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           run_id: S.String.pipe(T.Label()),
           description: S.String,
-          evidence: __S(1122, __c35, 2),
+          evidence: __S(1506, __c47, 2),
           hypothesis: S.optional(S.NullOr(S.String)),
           severity: S.optional(S.NullOr(S.String)),
-          dedupe_keys: S.optional(__S(5248, __c164, 0)),
-          tags: S.optional(__S(5248, __c164, 0)),
-          time_range: S.optional(S.NullOr(__S(1120, __c35, 0))),
+          dedupe_keys: S.optional(__S(5632, __c176, 0)),
+          tags: S.optional(__S(5632, __c176, 0)),
+          time_range: S.optional(S.NullOr(__S(1504, __c47, 0))),
           mcp_trace_id: S.optional(S.NullOr(S.String)),
           finding_id: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -15936,7 +16626,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "EmitFindingResponse" });
   }
 }
-function __c36(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15968,14 +16658,14 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "JobReportChange" });
     case 2:
-      return S.Array(__S(1153, __c36, 1));
+      return S.Array(__S(1537, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           job_id: S.String,
           stage: S.String,
           paused_at: S.NullOr(S.String),
-          changes: __S(1154, __c36, 2),
+          changes: __S(1538, __c48, 2),
           initial: S.Boolean,
           next_cursor: S.String,
           has_more: S.Boolean,
@@ -15984,7 +16674,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "JobChangePage" });
   }
 }
-function __c37(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16000,12 +16690,114 @@ function __c37(j: number): any {
         ),
       ).annotate({ identifier: "SignalsJobsMembersRequest" });
     case 1:
-      return S.suspend(() => __S(5185, __c162, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(5569, __c174, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SignalsJobsMembersResponse",
       });
   }
 }
-function __c38(j: number): any {
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          autostart_enabled: S.optional(S.NullOr(S.Boolean)),
+          default_autostart_priority: S.optional(S.String),
+          default_slack_notification_channel: S.optional(S.NullOr(S.String)),
+          default_slack_notification_min_priority: S.optional(S.NullOr(S.Unknown)),
+          default_slack_notification_integration: S.optional(S.NullOr(S.Number)),
+          autostart_base_branches: S.optional(__S(5504, __c172, 0)),
+          scout_instructions: S.optional(S.String),
+          research_instructions: S.optional(S.String),
+          implementation_instructions: S.optional(S.String),
+          scout_custom_image_id: S.optional(S.NullOr(S.String)),
+          research_custom_image_id: S.optional(S.NullOr(S.String)),
+          implementation_custom_image_id: S.optional(S.NullOr(S.String)),
+          issue_tracking_integration: S.optional(S.NullOr(S.Number)),
+          issue_tracking_config: S.optional(__S(5504, __c172, 0)),
+          max_reports_per_day: S.optional(S.NullOr(S.Number)),
+          scout_spend_limit_usd: S.optional(S.NullOr(S.Number)),
+          scout_spend_limit_window: S.optional(S.NullOr(S.String)),
+          default_open_pull_request_ready: S.optional(S.Boolean),
+          github_issue_writeback_enabled: S.optional(S.Boolean),
+          pull_request_label_enabled: S.optional(S.Boolean),
+          pull_request_label: S.optional(S.NullOr(S.String)),
+          implementation_repositories: S.optional(__S(5632, __c176, 0)),
+          anomaly_scoring_enabled: S.optional(S.Boolean),
+          auto_close_inactive_reports_after_days: S.optional(S.Number),
+          monitoring_opted_in: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/projects/{project_id}/signals/config/", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateSignalsConfigRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          day: S.Number,
+          week: S.Number,
+          month: S.Number,
+        }),
+      ).annotate({ identifier: "ScoutSpendByWindow" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          matched: S.NullOr(S.Boolean),
+        }),
+      ).annotate({ identifier: "SlackAutomaticDirectMessagesStatus" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          autostart_enabled: S.optional(S.NullOr(S.Boolean)),
+          default_autostart_priority: S.optional(S.String),
+          default_slack_notification_channel: S.optional(S.NullOr(S.String)),
+          default_slack_notification_min_priority: S.optional(S.NullOr(S.Unknown)),
+          default_slack_notification_integration: S.optional(S.NullOr(S.Number)),
+          autostart_base_branches: S.optional(__S(5504, __c172, 0)),
+          scout_instructions: S.optional(S.String),
+          research_instructions: S.optional(S.String),
+          implementation_instructions: S.optional(S.String),
+          scout_custom_image_id: S.optional(S.NullOr(S.String)),
+          research_custom_image_id: S.optional(S.NullOr(S.String)),
+          implementation_custom_image_id: S.optional(S.NullOr(S.String)),
+          issue_tracking_integration: S.optional(S.NullOr(S.Number)),
+          issue_tracking_config: S.optional(__S(5504, __c172, 0)),
+          max_reports_per_day: S.optional(S.NullOr(S.Number)),
+          scout_spend_limit_usd: S.optional(S.NullOr(S.Number)),
+          scout_spend_limit_window: S.optional(S.NullOr(S.String)),
+          scout_spend_in_window_usd: S.NullOr(S.Number),
+          scout_spend_limit_reached: S.Boolean,
+          scout_spend_limit_resumes_at: S.NullOr(S.String),
+          scout_spend_by_window_usd: S.NullOr(__S(1632, __c51, 0)),
+          default_open_pull_request_ready: S.optional(S.Boolean),
+          github_issue_writeback_enabled: S.optional(S.Boolean),
+          pull_request_label_enabled: S.optional(S.Boolean),
+          pull_request_label: S.optional(S.NullOr(S.String)),
+          implementation_repositories: S.optional(__S(5632, __c176, 0)),
+          anomaly_scoring_enabled: S.optional(S.Boolean),
+          auto_close_inactive_reports_after_days: S.optional(S.Number),
+          monitoring_opted_in: S.optional(S.Boolean),
+          monitoring_enabled: S.Boolean,
+          anomaly_scoring_available: S.Boolean,
+          reports_generated_today: S.Number,
+          daily_report_limit_reached: S.Boolean,
+          slack_automatic_direct_messages: __S(1664, __c52, 0),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "SignalTeamConfig" });
+  }
+}
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16026,24 +16818,24 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          pull_requests: S.optional(__S(1248, __c39, 0)),
-          recent_linked_repositories: S.optional(__S(5248, __c164, 0)),
-          progress_options: S.optional(S.NullOr(__S(1824, __c57, 0))),
-          supporting_insights: S.optional(__S(1824, __c57, 0)),
-          existing_scouts: S.optional(__S(1824, __c57, 0)),
-          scoped_activity: S.optional(__S(1824, __c57, 0)),
-          matching_events: S.optional(__S(1824, __c57, 0)),
+          pull_requests: S.optional(__S(1728, __c54, 0)),
+          recent_linked_repositories: S.optional(__S(5632, __c176, 0)),
+          progress_options: S.optional(S.NullOr(__S(2816, __c88, 0))),
+          supporting_insights: S.optional(__S(2816, __c88, 0)),
+          existing_scouts: S.optional(__S(2816, __c88, 0)),
+          scoped_activity: S.optional(__S(2816, __c88, 0)),
+          matching_events: S.optional(__S(2816, __c88, 0)),
         }),
       ).annotate({ identifier: "ScoutJobContextResponse" });
   }
 }
-function __c39(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1824, __c57, 0));
+      return S.Array(__S(2816, __c88, 0));
   }
 }
-function __c40(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16068,7 +16860,7 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "MonthlySourceUsage" });
     case 2:
-      return S.Array(__S(1281, __c40, 1));
+      return S.Array(__S(1761, __c55, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -16083,7 +16875,7 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "MonthlyScoutUsage" });
     case 4:
-      return S.Array(__S(1283, __c40, 3));
+      return S.Array(__S(1763, __c55, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -16104,14 +16896,14 @@ function __c40(j: number): any {
           unsettled_credits: S.String,
           untracked_scout_run_count: S.Number,
           attribution_incomplete: S.Boolean,
-          sources: __S(1282, __c40, 2),
-          scouts: __S(1284, __c40, 4),
-          pricing: __S(1285, __c40, 5),
+          sources: __S(1762, __c55, 2),
+          scouts: __S(1764, __c55, 4),
+          pricing: __S(1765, __c55, 5),
         }),
       ).annotate({ identifier: "MonthlyUsage" });
   }
 }
-function __c41(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16129,7 +16921,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "SignalsReportArtefactsDestroyRequest" });
   }
 }
-function __c42(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16154,40 +16946,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CommitDiffResponse" });
   }
 }
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          scout_keys: S.optional(__S(5248, __c164, 0)),
-          template_key: S.optional(S.String),
-          brief: S.optional(S.String),
-          area: S.optional(S.String),
-          goal: S.optional(S.String),
-          request_id: S.optional(S.String),
-          only_me: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/jobs/create_from_agent/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSignalsJobFromAgentRequest" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.String,
-        }),
-      ).annotate({ identifier: "AgentJobLink" });
-  }
-}
-function __c45(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16205,7 +16964,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "SignalsReportChecksApproveCreateRequest" });
   }
 }
-function __c46(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16223,15 +16982,15 @@ function __c46(j: number): any {
       ).annotate({ identifier: "SignalsReportChecksDestroyRequest" });
   }
 }
-function __c47(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           metric_id: S.optional(S.NullOr(S.String)),
-          query: S.optional(S.NullOr(__S(1824, __c57, 0))),
-          monitoring: __S(8000, __c250, 0),
-          comparison: __S(8002, __c250, 2),
+          query: S.optional(S.NullOr(__S(2816, __c88, 0))),
+          monitoring: __S(8288, __c259, 0),
+          comparison: __S(8290, __c259, 2),
           baseline_value: S.optional(S.NullOr(S.Number)),
           metric_kind: S.optional(S.NullOr(S.String)),
           value_format: S.optional(S.NullOr(S.String)),
@@ -16246,7 +17005,7 @@ function __c47(j: number): any {
           id: S.String.pipe(T.Label()),
           title: S.String,
           rationale: S.optional(S.String),
-          config: __S(1504, __c47, 0),
+          config: __S(1920, __c60, 0),
           soak_minutes: S.optional(S.Number),
           run_interval_minutes: S.optional(S.Number),
           runs_remaining: S.optional(S.Number),
@@ -16260,7 +17019,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "SignalsReportChecksReplaceCreateRequest" });
   }
 }
-function __c48(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16286,17 +17045,17 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "PullRequestCheck" });
     case 2:
-      return S.Array(__S(1537, __c48, 1));
+      return S.Array(__S(1953, __c61, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          checks: __S(1538, __c48, 2),
+          checks: __S(1954, __c61, 2),
           has_conflict: S.Boolean,
         }),
       ).annotate({ identifier: "PullRequestChecksResponse" });
   }
 }
-function __c49(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16313,16 +17072,16 @@ function __c49(j: number): any {
         ),
       ).annotate({ identifier: "SignalsReportPrCommentsRequest" });
     case 1:
-      return S.Array(__S(4225, __c132, 1));
+      return S.Array(__S(4769, __c149, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          comments: __S(1569, __c49, 1),
+          comments: __S(1985, __c62, 1),
         }),
       ).annotate({ identifier: "PullRequestCommentsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16333,7 +17092,7 @@ function __c50(j: number): any {
           dismissal_note: S.optional(S.String),
           corrected_repository: S.optional(S.String),
           snooze_for: S.optional(S.Number),
-          ids: __S(5248, __c164, 0),
+          ids: __S(5632, __c176, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -16352,11 +17111,11 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "SignalReportBulkStateResult" });
     case 2:
-      return S.Array(__S(1601, __c50, 1));
+      return S.Array(__S(2017, __c63, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(1602, __c50, 2),
+          results: __S(2018, __c63, 2),
           transitioned_count: S.Number,
           skipped_count: S.Number,
           failed_count: S.Number,
@@ -16365,7 +17124,27 @@ function __c50(j: number): any {
       ).annotate({ identifier: "SignalReportBulkStateResponse" });
   }
 }
-function __c51(j: number): any {
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          scout_keys: S.optional(__S(5632, __c176, 0)),
+          template_key: S.optional(S.String),
+          brief: S.optional(S.String),
+          area: S.optional(S.String),
+          goal: S.optional(S.String),
+          request_id: S.optional(S.String),
+          only_me: S.optional(S.Boolean),
+          notify: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/projects/{project_id}/signals/jobs/", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateSignalsJobRequest" });
+  }
+}
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16382,7 +17161,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "SignalsReportsDestroyRequest" });
   }
 }
-function __c52(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16400,12 +17179,12 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          report_ids: __S(5248, __c164, 0),
+          report_ids: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "SignalReportErrorTrackingIssueResponse" });
   }
 }
-function __c53(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16423,15 +17202,15 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          generation: __S(1728, __c54, 0),
-          implementation: __S(1728, __c54, 0),
-          shared_scout_runs: __S(1728, __c54, 0),
+          generation: __S(2176, __c68, 0),
+          implementation: __S(2176, __c68, 0),
+          shared_scout_runs: __S(2176, __c68, 0),
           scout_authored: S.Boolean,
         }),
       ).annotate({ identifier: "ReportSpend" });
   }
 }
-function __c54(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16442,7 +17221,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "SpendAmount" });
   }
 }
-function __c55(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16461,31 +17240,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "SignalsReportsPlanStepsDestroyRequest" });
   }
 }
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          job_id: S.String,
-          configuration: __S(1824, __c57, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/jobs/create_from_scout/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSignalsJobFromScoutRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c58(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16508,22 +17263,22 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "PullRequestCiStatus" });
     case 2:
-      return S.Array(__S(1857, __c58, 1));
+      return S.Array(__S(2241, __c70, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          statuses: __S(1858, __c58, 2),
+          statuses: __S(2242, __c70, 2),
         }),
       ).annotate({ identifier: "PullRequestCiStatusesResponse" });
   }
 }
-function __c59(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          report_ids: __S(5248, __c164, 0),
+          report_ids: __S(5632, __c176, 0),
           read: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -16538,18 +17293,18 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          states: __S(1889, __c59, 1),
+          states: __S(2273, __c71, 1),
         }),
       ).annotate({ identifier: "ReportReadStateResponse" });
   }
 }
-function __c60(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          report_ids: __S(5248, __c164, 0),
+          report_ids: __S(5632, __c176, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -16562,20 +17317,20 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          metrics: __S(8033, __c251, 1),
+          metrics: __S(8321, __c260, 1),
         }),
       ).annotate({ identifier: "SignalReportMetricSnapshots" });
     case 2:
-      return S.Array(__S(1921, __c60, 1));
+      return S.Array(__S(2305, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          reports: __S(1922, __c60, 2),
+          reports: __S(2306, __c72, 2),
         }),
       ).annotate({ identifier: "SignalReportMetricRefreshResponse" });
   }
 }
-function __c61(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16592,7 +17347,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "SignalsReportsReviewersMeDestroyRequest" });
   }
 }
-function __c62(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16609,7 +17364,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "SignalsReviewerExclusionsRevokeCreateRequest" });
   }
 }
-function __c63(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16626,7 +17381,30 @@ function __c63(j: number): any {
       ).annotate({ identifier: "SignalsScoutConfigDestroyRequest" });
   }
 }
-function __c64(j: number): any {
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          scout_keys: S.optional(__S(5632, __c176, 0)),
+          template_key: S.optional(S.String),
+          brief: S.optional(S.String),
+          area: S.optional(S.String),
+          goal: S.optional(S.String),
+          request_id: S.optional(S.String),
+          only_me: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/jobs/create_from_agent/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsJobFromAgentRequest" });
+  }
+}
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16648,50 +17426,50 @@ function __c64(j: number): any {
           summary: S.String,
           category: S.String,
           feature: S.String,
-          required_scopes: __S(5248, __c164, 0),
+          required_scopes: __S(5632, __c176, 0),
           is_read_only: S.Boolean,
           requires_ai_consent: S.Boolean,
           holdable: S.Boolean,
-          missing_scopes: __S(5248, __c164, 0),
+          missing_scopes: __S(5632, __c176, 0),
           feature_flag: S.NullOr(S.String),
           hidden_when_flag_on: S.NullOr(S.String),
           feature_entitlement: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ScoutToolCatalogueEntry" });
     case 2:
-      return S.Array(__S(2049, __c64, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           label: S.String,
-          tools: __S(5248, __c164, 0),
+          tools: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "ScoutToolPreset" });
     case 4:
-      return S.Array(__S(2051, __c64, 3));
+      return S.Array(__S(2467, __c77, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          scopes: __S(5248, __c164, 0),
+          scopes: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "ScoutScopePreset" });
     case 6:
-      return S.Array(__S(2053, __c64, 5));
+      return S.Array(__S(2469, __c77, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          tools: __S(2050, __c64, 2),
-          tool_presets: __S(2052, __c64, 4),
-          run_context_tools: __S(5248, __c164, 0),
-          presets: __S(2054, __c64, 6),
-          grantable_write_scopes: __S(5248, __c164, 0),
+          tools: __S(2466, __c77, 2),
+          tool_presets: __S(2468, __c77, 4),
+          run_context_tools: __S(5632, __c176, 0),
+          presets: __S(2470, __c77, 6),
+          grantable_write_scopes: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "ScoutToolCatalogue" });
   }
 }
-function __c65(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16715,7 +17493,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "SignalsScoutConfigTrialRequest" });
   }
 }
-function __c66(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16734,18 +17512,18 @@ function __c66(j: number): any {
         ),
       ).annotate({ identifier: "SignalsScoutConfigTrialComparisonHistoryRequest" });
     case 1:
-      return S.Array(__S(5794, __c181, 2));
+      return S.Array(__S(7074, __c221, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(2113, __c66, 1),
+          results: __S(2529, __c79, 1),
           has_more: S.Boolean,
           next_cursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ScoutTrialComparisonHistory" });
   }
 }
-function __c67(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16778,44 +17556,17 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "ScoutTrialHistoryItem" });
     case 2:
-      return S.Array(__S(2145, __c67, 1));
+      return S.Array(__S(2561, __c80, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(2146, __c67, 2),
+          results: __S(2562, __c80, 2),
           has_more: S.Boolean,
         }),
       ).annotate({ identifier: "ScoutTrialHistory" });
   }
 }
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          pr_url: S.String,
-          note: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/monitor_pr/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSignalsMonitorPrRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          report_id: S.String,
-          report_url: S.String,
-          status: S.String,
-          idempotent_replay: S.Boolean,
-        }),
-      ).annotate({ identifier: "MonitorPRResponse" });
-  }
-}
-function __c69(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16838,21 +17589,21 @@ function __c69(j: number): any {
         S.Struct({
           id: S.String,
           source_report_id: S.optional(S.NullOr(S.String)),
-          document: __S(1824, __c57, 0),
-          payload: S.optional(__S(1824, __c57, 0)),
-          edits: S.optional(__S(1248, __c39, 0)),
-          section_edits: S.optional(__S(2209, __c69, 1)),
-          operator_metadata: S.optional(__S(1824, __c57, 0)),
-          evidence: S.optional(__S(1248, __c39, 0)),
-          artefacts: S.optional(__S(1248, __c39, 0)),
+          document: __S(2816, __c88, 0),
+          payload: S.optional(__S(2816, __c88, 0)),
+          edits: S.optional(__S(1728, __c54, 0)),
+          section_edits: S.optional(__S(2593, __c81, 1)),
+          operator_metadata: S.optional(__S(2816, __c88, 0)),
+          evidence: S.optional(__S(1728, __c54, 0)),
+          artefacts: S.optional(__S(1728, __c54, 0)),
           content_revision_count: S.optional(S.Number),
           corroboration_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TrialReport" });
     case 3:
-      return S.Array(__S(2210, __c69, 2));
+      return S.Array(__S(2594, __c81, 2));
     case 4:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(933, __c29, 5)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1349, __c42, 5)));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -16873,8 +17624,8 @@ function __c69(j: number): any {
           error: S.NullOr(S.String),
           summary: S.String,
           invalid_reason: S.NullOr(S.String),
-          reports: __S(2211, __c69, 3),
-          memory: __S(2212, __c69, 4),
+          reports: __S(2595, __c81, 3),
+          memory: __S(2596, __c81, 4),
           cost_usd: S.NullOr(S.Number),
           input_tokens: S.NullOr(S.Number),
           output_tokens: S.NullOr(S.Number),
@@ -16882,7 +17633,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ScoutTrialResult" });
   }
 }
-function __c70(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16902,11 +17653,11 @@ function __c70(j: number): any {
       return S.suspend(() =>
         S.Struct({
           model: S.String,
-          reasoning_efforts: __S(5248, __c164, 0),
+          reasoning_efforts: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "ScoutTrialModelChoice" });
     case 2:
-      return S.Array(__S(2241, __c70, 1));
+      return S.Array(__S(2625, __c82, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -16918,12 +17669,12 @@ function __c70(j: number): any {
           blocked_reason: S.NullOr(S.String),
           model: S.NullOr(S.String),
           reasoning_effort: S.NullOr(S.String),
-          models: __S(2242, __c70, 2),
+          models: __S(2626, __c82, 2),
         }),
       ).annotate({ identifier: "ScoutTrialSetup" });
   }
 }
-function __c71(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16935,21 +17686,21 @@ function __c71(j: number): any {
           measurement_plan: S.optional(S.NullOr(S.String)),
           title: S.String,
           summary: S.optional(S.String),
-          evidence: __S(4097, __c128, 1),
+          evidence: __S(4641, __c145, 1),
           actionability_explanation: S.String,
           actionability: S.String,
           already_addressed: S.optional(S.Boolean),
           repository: S.optional(S.NullOr(S.String)),
           priority: S.optional(S.NullOr(S.String)),
           priority_explanation: S.optional(S.NullOr(S.String)),
-          suggested_reviewers: S.optional(__S(4099, __c128, 3)),
-          charts: S.optional(__S(7713, __c241, 1)),
-          metrics: S.optional(__S(4102, __c128, 6)),
-          suggested_prompts: S.optional(__S(5248, __c164, 0)),
-          links: S.optional(__S(4104, __c128, 8)),
-          source_issues: S.optional(__S(4105, __c128, 9)),
-          recommended_action: S.optional(S.NullOr(__S(4107, __c128, 11))),
-          tags: S.optional(__S(5248, __c164, 0)),
+          suggested_reviewers: S.optional(__S(4643, __c145, 3)),
+          charts: S.optional(__S(577, __c18, 1)),
+          metrics: S.optional(__S(4646, __c145, 6)),
+          suggested_prompts: S.optional(__S(5632, __c176, 0)),
+          links: S.optional(__S(4648, __c145, 8)),
+          source_issues: S.optional(__S(4649, __c145, 9)),
+          recommended_action: S.optional(S.NullOr(__S(4651, __c145, 11))),
+          tags: S.optional(__S(5632, __c176, 0)),
           idempotency_key: S.optional(S.NullOr(S.String)),
           brief: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -16962,7 +17713,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "SignalsScoutEmitReportRequest" });
   }
 }
-function __c72(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16998,7 +17749,7 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "LcpPhase" });
     case 4:
-      return S.Array(__S(2307, __c72, 3));
+      return S.Array(__S(2691, __c84, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -17008,7 +17759,7 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "AuditOpportunity" });
     case 6:
-      return S.Array(__S(2309, __c72, 5));
+      return S.Array(__S(2693, __c84, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -17017,17 +17768,17 @@ function __c72(j: number): any {
           form_factor: S.String,
           lighthouse_version: S.NullOr(S.String),
           performance_score: S.NullOr(S.Number),
-          metrics: __S(2305, __c72, 1),
-          lcp_element: S.NullOr(__S(2306, __c72, 2)),
-          lcp_phases: __S(2308, __c72, 4),
-          lcp_checks_failed: __S(2310, __c72, 6),
-          opportunities: __S(2310, __c72, 6),
+          metrics: __S(2689, __c84, 1),
+          lcp_element: S.NullOr(__S(2690, __c84, 2)),
+          lcp_phases: __S(2692, __c84, 4),
+          lcp_checks_failed: __S(2694, __c84, 6),
+          opportunities: __S(2694, __c84, 6),
           audits_remaining: S.Number,
         }),
       ).annotate({ identifier: "LighthouseAuditResponse" });
   }
 }
-function __c73(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17051,7 +17802,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ScoutLinkReport" });
   }
 }
-function __c74(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17068,23 +17819,47 @@ function __c74(j: number): any {
       ).annotate({ identifier: "SignalsScoutNotesDestroyRequest" });
   }
 }
-function __c75(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          payload: __S(1824, __c57, 0),
+          project_id: S.String.pipe(T.Label()),
+          job_id: S.String,
+          configuration: __S(2816, __c88, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/jobs/create_from_scout/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsJobFromScoutRequest" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          payload: __S(2816, __c88, 0),
           subject: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "StructuredOutputRecord" });
     case 1:
-      return S.Array(__S(2400, __c75, 0));
+      return S.Array(__S(2848, __c89, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           run_id: S.String.pipe(T.Label()),
-          records: __S(2401, __c75, 1),
+          records: __S(2849, __c89, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17097,12 +17872,12 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           recorded_count: S.Number,
-          record_ids: __S(5248, __c164, 0),
+          record_ids: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "RecordStructuredOutputResponse" });
   }
 }
-function __c76(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17134,13 +17909,13 @@ function __c76(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          blocker: __S(2433, __c76, 1),
+          blocker: __S(2881, __c90, 1),
           replaced: S.Boolean,
         }),
       ).annotate({ identifier: "ReportBlockerResponse" });
   }
 }
-function __c77(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17157,7 +17932,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "SignalsScoutRunsEmissionReportsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17172,24 +17947,24 @@ function __c78(j: number): any {
         S.Struct({
           finding_id: S.String,
           source_id: S.String,
-          report: S.NullOr(__S(2496, __c78, 0)),
+          report: S.NullOr(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "ScoutEmissionReportLink" });
     case 2:
-      return S.Array(__S(2497, __c78, 1));
+      return S.Array(__S(2945, __c92, 1));
     case 3:
-      return S.suspend(() => __S(2498, __c78, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2946, __c92, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SignalsScoutRunsEmissionReportsResponse",
       });
   }
 }
-function __c79(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          run_ids: __S(5248, __c164, 0),
+          run_ids: __S(5632, __c176, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17200,150 +17975,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "SignalsScoutRunsEmissionReportsBatchRequest" });
   }
 }
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          onboarding_origin: S.optional(S.String),
-          activation_mode: S.optional(S.String),
-          step: S.String,
-          setup_mode: S.optional(S.String),
-          sources: __S(2625, __c82, 1),
-          scanner_ids: __S(5248, __c164, 0),
-          suggestions: __S(2656, __c83, 0),
-          activation_scouts: S.optional(__S(5248, __c164, 0)),
-          automatic_implementation: S.Boolean,
-          implementation_priority: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/onboarding/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSignalsOnboardingRequest" });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          run_cron_schedule: S.optional(S.NullOr(S.String)),
-          run_interval_minutes: S.optional(S.NullOr(S.Number)),
-          emit: S.Boolean,
-        }),
-      ).annotate({ identifier: "ScoutSuggestionProposedConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          skill_name: S.String,
-          title: S.String,
-          why_here: S.String,
-          goal: S.optional(S.String),
-          description: S.String,
-          draft_body: S.String,
-          proposed_config: __S(2592, __c81, 0),
-          gap: S.Boolean,
-          confidence: S.String,
-        }),
-      ).annotate({ identifier: "ScoutSuggestionItem" });
-  }
-}
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          source_product: S.String,
-          source_type: S.String,
-          enabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "InboxOnboardingSource" });
-    case 1:
-      return S.Array(__S(2624, __c82, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          source_product: S.String,
-          producer: S.String,
-          skill_name: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "InboxOnboardingSourceProducer" });
-    case 3:
-      return S.Array(__S(2626, __c82, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          scout_run_id: S.optional(S.String),
-          task_id: S.optional(S.String),
-          task_run_id: S.optional(S.String),
-          started_at: S.optional(S.String),
-          status: S.String,
-          report_id: S.optional(S.String),
-          checked_products: S.optional(__S(5248, __c164, 0)),
-          missing_data: S.optional(__S(5248, __c164, 0)),
-        }),
-      ).annotate({ identifier: "FirstReportState" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          show_prompt: S.Boolean,
-        }),
-      ).annotate({ identifier: "InboxOnboardingSlackPrompt" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          scout: S.String,
-          recommendations: S.String,
-        }),
-      ).annotate({ identifier: "InboxOnboardingJobs" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          onboarding_origin: S.optional(S.String),
-          activation_mode: S.optional(S.String),
-          step: S.String,
-          setup_mode: S.optional(S.String),
-          sources: __S(2625, __c82, 1),
-          scanner_ids: __S(5248, __c164, 0),
-          suggestions: __S(2656, __c83, 0),
-          activation_scouts: S.optional(__S(5248, __c164, 0)),
-          automatic_implementation: S.Boolean,
-          implementation_priority: S.String,
-        }),
-      ).annotate({ identifier: "InboxOnboardingDraft" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          can_confirm_github_disconnect: S.optional(S.Boolean),
-          github_disconnect_id: S.optional(S.NullOr(S.String)),
-          github_optional_available: S.optional(S.Boolean),
-          setup_default_skills: S.optional(__S(5248, __c164, 0)),
-          source_producers: S.optional(__S(2627, __c82, 3)),
-          first_report_completion_notification: S.optional(S.Boolean),
-          first_report_notification_email: S.optional(S.NullOr(S.String)),
-          first_report: S.optional(S.NullOr(__S(2628, __c82, 4))),
-          slack_prompt: S.optional(S.NullOr(__S(2629, __c82, 5))),
-          existing_org_slack_prompt_eligible: S.optional(S.Boolean),
-          jobs: S.optional(__S(2630, __c82, 6)),
-          draft: S.NullOr(__S(2631, __c82, 7)),
-          completed_at: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "InboxOnboardingState" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2593, __c81, 1));
-  }
-}
-function __c84(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17360,7 +17992,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "SignalsScoutRunsEmissionsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17370,26 +18002,26 @@ function __c85(j: number): any {
           finding_id: S.String,
           description: S.String,
           severity: S.NullOr(S.String),
-          tags: __S(5248, __c164, 0),
+          tags: __S(5632, __c176, 0),
           source_id: S.String,
           emitted_at: S.String,
         }),
       ).annotate({ identifier: "SignalScoutEmission" });
     case 1:
-      return S.Array(__S(2720, __c85, 0));
+      return S.Array(__S(3040, __c95, 0));
     case 2:
-      return S.suspend(() => __S(2721, __c85, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3041, __c95, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SignalsScoutRunsEmissionsResponse",
       });
   }
 }
-function __c86(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          run_ids: __S(5248, __c164, 0),
+          run_ids: __S(5632, __c176, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17400,7 +18032,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "SignalsScoutRunsEmissionsBatchRequest" });
   }
 }
-function __c87(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17428,7 +18060,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "FleetFindingsSummary" });
   }
 }
-function __c88(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17448,7 +18080,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "SignalsScoutRunsRecentEmissionsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17467,7 +18099,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "SignalsScoutRunsRecentPerScoutRequest" });
   }
 }
-function __c90(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17484,7 +18116,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "SignalsScoutScratchpadDiscardRequest" });
   }
 }
-function __c91(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17494,7 +18126,34 @@ function __c91(j: number): any {
       ).annotate({ identifier: "ForgetResponse" });
   }
 }
-function __c92(j: number): any {
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          pr_url: S.String,
+          note: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/monitor_pr/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsMonitorPrRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          report_id: S.String,
+          report_url: S.String,
+          status: S.String,
+          idempotent_replay: S.Boolean,
+        }),
+      ).annotate({ identifier: "MonitorPRResponse" });
+  }
+}
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17511,7 +18170,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "SignalsScoutScratchpadForgetRequest" });
   }
 }
-function __c93(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17532,7 +18191,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "SignalsScoutScratchpadRememberRequest" });
   }
 }
-function __c94(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17549,7 +18208,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "SignalsSourceConfigsDestroyRequest" });
   }
 }
-function __c95(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17558,7 +18217,7 @@ function __c95(j: number): any {
           source_product: S.String,
           source_type: S.String,
           expression: S.String,
-          scope_ids: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          scope_ids: S.optional(S.NullOr(__S(5632, __c176, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17580,33 +18239,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "SourceFilterValidateResponse" });
   }
 }
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          onboarding_origin: S.optional(S.String),
-          activation_mode: S.optional(S.String),
-          step: S.String,
-          setup_mode: S.optional(S.String),
-          sources: __S(2625, __c82, 1),
-          scanner_ids: __S(5248, __c164, 0),
-          suggestions: __S(2656, __c83, 0),
-          activation_scouts: S.optional(__S(5248, __c164, 0)),
-          automatic_implementation: S.Boolean,
-          implementation_priority: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/onboarding/complete/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSignalsOnboardingCompleteRequest" });
-  }
-}
-function __c97(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17626,18 +18259,18 @@ function __c97(j: number): any {
           source_product: S.String,
           source_type: S.String,
           signal_count: S.Number,
-          spend: __S(1728, __c54, 0),
+          spend: __S(2176, __c68, 0),
         }),
       ).annotate({ identifier: "SourceSpend" });
     case 2:
-      return S.Array(__S(3105, __c97, 1));
+      return S.Array(__S(3425, __c107, 1));
     case 3:
-      return S.suspend(() => __S(3106, __c97, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3426, __c107, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SignalsSourceSpendResponse",
       });
   }
 }
-function __c98(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17654,7 +18287,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "SignalsSourceSpendLimitsDestroyRequest" });
   }
 }
-function __c99(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17668,26 +18301,26 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           skill_name: S.String,
-          spend: __S(1728, __c54, 0),
+          spend: __S(2176, __c68, 0),
           average_spend: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "ScoutSpend" });
     case 2:
-      return S.Array(__S(3169, __c99, 1));
+      return S.Array(__S(3489, __c109, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           period_start: S.String,
           period_end: S.String,
-          scouts: __S(3170, __c99, 2),
-          scout_spend: __S(1728, __c54, 0),
-          implementation_spend: __S(1728, __c54, 0),
+          scouts: __S(3490, __c109, 2),
+          scout_spend: __S(2176, __c68, 0),
+          implementation_spend: __S(2176, __c68, 0),
           report_count: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "SpendOverview" });
   }
 }
-function __c100(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17704,7 +18337,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "StopSignalsScoutConfigRequest" });
   }
 }
-function __c101(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17715,7 +18348,7 @@ function __c101(j: number): any {
           evidence_reason: S.String,
           expectation_matches: S.NullOr(S.Boolean),
           explanation: S.String,
-          evidence_refs: __S(5248, __c164, 0),
+          evidence_refs: __S(5632, __c176, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17734,7 +18367,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "SubmitMonitoringResultResponse" });
   }
 }
-function __c102(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17751,7 +18384,178 @@ function __c102(j: number): any {
       ).annotate({ identifier: "SyncSignalsScoutConfigRequest" });
   }
 }
-function __c103(j: number): any {
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          onboarding_origin: S.optional(S.String),
+          activation_mode: S.optional(S.String),
+          step: S.String,
+          setup_mode: S.optional(S.String),
+          sources: __S(3745, __c117, 1),
+          scanner_ids: __S(5632, __c176, 0),
+          suggestions: __S(3712, __c116, 0),
+          activation_scouts: S.optional(__S(5632, __c176, 0)),
+          automatic_implementation: S.Boolean,
+          implementation_priority: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/onboarding/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsOnboardingRequest" });
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          run_cron_schedule: S.optional(S.NullOr(S.String)),
+          run_interval_minutes: S.optional(S.NullOr(S.Number)),
+          emit: S.Boolean,
+        }),
+      ).annotate({ identifier: "ScoutSuggestionProposedConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          skill_name: S.String,
+          title: S.String,
+          why_here: S.String,
+          goal: S.optional(S.String),
+          description: S.String,
+          draft_body: S.String,
+          proposed_config: __S(3680, __c115, 0),
+          gap: S.Boolean,
+          confidence: S.String,
+        }),
+      ).annotate({ identifier: "ScoutSuggestionItem" });
+  }
+}
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(3681, __c115, 1));
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          source_product: S.String,
+          source_type: S.String,
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "InboxOnboardingSource" });
+    case 1:
+      return S.Array(__S(3744, __c117, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "SelfDrivingNoticeAction" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+          stopped: __S(3648, __c114, 0),
+          action: __S(3746, __c117, 2),
+          can_act: S.Boolean,
+        }),
+      ).annotate({ identifier: "SelfDrivingNotice" });
+    case 4:
+      return S.Array(__S(3747, __c117, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          source_product: S.String,
+          producer: S.String,
+          skill_name: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "InboxOnboardingSourceProducer" });
+    case 6:
+      return S.Array(__S(3749, __c117, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          scout_run_id: S.optional(S.String),
+          task_id: S.optional(S.String),
+          task_run_id: S.optional(S.String),
+          started_at: S.optional(S.String),
+          status: S.String,
+          report_id: S.optional(S.String),
+          checked_products: S.optional(__S(5632, __c176, 0)),
+          missing_data: S.optional(__S(5632, __c176, 0)),
+        }),
+      ).annotate({ identifier: "FirstReportState" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          show_prompt: S.Boolean,
+        }),
+      ).annotate({ identifier: "InboxOnboardingSlackPrompt" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          scout: S.String,
+          recommendations: S.String,
+        }),
+      ).annotate({ identifier: "InboxOnboardingJobs" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          onboarding_origin: S.optional(S.String),
+          activation_mode: S.optional(S.String),
+          step: S.String,
+          setup_mode: S.optional(S.String),
+          sources: __S(3745, __c117, 1),
+          scanner_ids: __S(5632, __c176, 0),
+          suggestions: __S(3712, __c116, 0),
+          activation_scouts: S.optional(__S(5632, __c176, 0)),
+          automatic_implementation: S.Boolean,
+          implementation_priority: S.String,
+        }),
+      ).annotate({ identifier: "InboxOnboardingDraft" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          can_confirm_github_disconnect: S.optional(S.Boolean),
+          github_disconnect_id: S.optional(S.NullOr(S.String)),
+          github_reconnect_url: S.optional(S.NullOr(S.String)),
+          notices: S.optional(__S(3748, __c117, 4)),
+          github_optional_available: S.optional(S.Boolean),
+          setup_default_skills: S.optional(__S(5632, __c176, 0)),
+          source_producers: S.optional(__S(3750, __c117, 6)),
+          first_report_completion_notification: S.optional(S.Boolean),
+          first_report_notification_email: S.optional(S.NullOr(S.String)),
+          first_report: S.optional(S.NullOr(__S(3751, __c117, 7))),
+          slack_prompt: S.optional(S.NullOr(__S(3752, __c117, 8))),
+          existing_org_slack_prompt_eligible: S.optional(S.Boolean),
+          jobs: S.optional(__S(3753, __c117, 9)),
+          draft: S.NullOr(__S(3754, __c117, 10)),
+          setup_state: S.optional(S.String),
+          completed_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "InboxOnboardingState" });
+  }
+}
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17776,15 +18580,15 @@ function __c103(j: number): any {
           now: S.String,
           interval_minutes: S.Number,
           row_count: S.Number,
-          columns: __S(5248, __c164, 0),
+          columns: __S(5632, __c176, 0),
           rows_text: S.String,
           error: S.NullOr(S.String),
-          acting_user: S.NullOr(__S(4896, __c153, 0)),
+          acting_user: S.NullOr(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "SignalScoutPrecheckTest" });
   }
 }
-function __c104(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17795,9 +18599,9 @@ function __c104(j: number): any {
           area: S.optional(S.String),
           brief: S.optional(S.String),
           expected_brief: S.optional(S.String),
-          priorities: S.optional(__S(5248, __c164, 0)),
+          priorities: S.optional(__S(5632, __c176, 0)),
           member_mode: S.optional(S.String),
-          member_ids: S.optional(__S(5248, __c164, 0)),
+          member_ids: S.optional(__S(5632, __c176, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17808,15 +18612,15 @@ function __c104(j: number): any {
       ).annotate({ identifier: "UpdateSignalsJobContextRequest" });
   }
 }
-function __c105(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          metrics: S.optional(__S(3393, __c106, 1)),
-          dashboard_ids: S.optional(__S(7680, __c240, 0)),
+          metrics: S.optional(__S(3873, __c121, 1)),
+          dashboard_ids: S.optional(__S(544, __c17, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17827,7 +18631,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "UpdateSignalsJobProgressRequest" });
   }
 }
-function __c106(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17843,33 +18647,33 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "JobMetricInput" });
     case 1:
-      return S.Array(__S(3392, __c106, 0));
+      return S.Array(__S(3872, __c121, 0));
   }
 }
-function __c107(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          scout_keys: S.optional(__S(5248, __c164, 0)),
-          priorities: S.optional(__S(5248, __c164, 0)),
+          scout_keys: S.optional(__S(5632, __c176, 0)),
+          priorities: S.optional(__S(5632, __c176, 0)),
           attach_scout: S.optional(S.String),
           detach_scout: S.optional(S.String),
           generate_scout: S.optional(S.String),
           retry_custom_scout: S.optional(S.Boolean),
           template_key: S.optional(S.String),
-          viewer_ids: S.optional(__S(5248, __c164, 0)),
+          viewer_ids: S.optional(__S(5632, __c176, 0)),
           member_mode: S.optional(S.String),
-          member_ids: S.optional(__S(5248, __c164, 0)),
+          member_ids: S.optional(__S(5632, __c176, 0)),
           goal: S.optional(S.String),
-          metrics: S.optional(__S(3393, __c106, 1)),
-          dashboard_ids: S.optional(__S(7680, __c240, 0)),
+          metrics: S.optional(__S(3873, __c121, 1)),
+          dashboard_ids: S.optional(__S(544, __c17, 0)),
           area: S.optional(S.String),
           brief: S.optional(S.String),
-          muted_scouts: S.optional(__S(5248, __c164, 0)),
-          excluded_reports: S.optional(__S(5248, __c164, 0)),
+          muted_scouts: S.optional(__S(5632, __c176, 0)),
+          excluded_reports: S.optional(__S(5632, __c176, 0)),
           collection_id: S.optional(S.NullOr(S.String)),
           paused: S.optional(S.Boolean),
           notify: S.optional(S.Boolean),
@@ -17884,24 +18688,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "UpdateSignalsJobsPartialRequest" });
   }
 }
-function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          disconnect_id: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/onboarding/continue_without_github/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSignalsOnboardingContinueWithoutGithubRequest" });
-  }
-}
-function __c109(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17918,7 +18705,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "UpdateSignalsProcessingPauseRequest" });
   }
 }
-function __c110(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17937,7 +18724,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "UpdateSignalsReportArtefactsPartialRequest" });
   }
 }
-function __c111(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17957,7 +18744,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UpdateSignalsReportPrReviewCommentRequest" });
   }
 }
-function __c112(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17976,7 +18763,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "UpdateSignalsReportsActionabilityRequest" });
   }
 }
-function __c113(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17998,7 +18785,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "UpdateSignalsReportsPartialRequest" });
   }
 }
-function __c114(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18006,7 +18793,7 @@ function __c114(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           step_id: S.String.pipe(T.Label()),
-          depends_on: __S(5248, __c164, 0),
+          depends_on: __S(5632, __c176, 0),
           reason: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -18018,7 +18805,33 @@ function __c114(j: number): any {
       ).annotate({ identifier: "UpdateSignalsReportsPlanStepsDependsOnRequest" });
   }
 }
-function __c115(j: number): any {
+function __c129(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          onboarding_origin: S.optional(S.String),
+          activation_mode: S.optional(S.String),
+          step: S.String,
+          setup_mode: S.optional(S.String),
+          sources: __S(3745, __c117, 1),
+          scanner_ids: __S(5632, __c176, 0),
+          suggestions: __S(3712, __c116, 0),
+          activation_scouts: S.optional(__S(5632, __c176, 0)),
+          automatic_implementation: S.Boolean,
+          implementation_priority: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/onboarding/complete/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsOnboardingCompleteRequest" });
+  }
+}
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18036,7 +18849,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "UpdateSignalsReportsPriorityRequest" });
   }
 }
-function __c116(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18054,7 +18867,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "UpdateSignalsReportsRepositoryRequest" });
   }
 }
-function __c117(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18066,16 +18879,16 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "SuggestedReviewerEntryWrite" });
     case 1:
-      return S.Array(__S(3744, __c117, 0));
+      return S.Array(__S(4224, __c132, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           action: S.optional(S.String),
-          expected_reviewers: S.optional(__S(7744, __c242, 0)),
-          content: __S(3745, __c117, 1),
-          targets: S.optional(__S(3745, __c117, 1)),
+          expected_reviewers: S.optional(__S(608, __c19, 0)),
+          content: __S(4225, __c132, 1),
+          targets: S.optional(__S(4225, __c132, 1)),
           removal_reason: S.optional(S.String),
           removal_note: S.optional(S.String),
         }).pipe(
@@ -18095,25 +18908,25 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "SuggestedReviewerCommit" });
     case 4:
-      return S.Array(__S(3747, __c117, 3));
+      return S.Array(__S(4227, __c132, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           github_login: S.NullOr(S.String),
           user_uuid: S.NullOr(S.String),
           github_name: S.NullOr(S.String),
-          relevant_commits: __S(3748, __c117, 4),
+          relevant_commits: __S(4228, __c132, 4),
           reason: S.NullOr(S.String),
           is_skill_owner: S.Boolean,
           is_default_owner: S.Boolean,
           source_skill: S.NullOr(S.String),
           source_label: S.String,
           explanation: S.NullOr(S.String),
-          user: S.NullOr(__S(7776, __c243, 0)),
+          user: S.NullOr(__S(640, __c20, 0)),
         }),
       ).annotate({ identifier: "SuggestedReviewerEntryRead" });
     case 6:
-      return S.Array(__S(3749, __c117, 5));
+      return S.Array(__S(4229, __c132, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -18121,18 +18934,18 @@ function __c117(j: number): any {
           pull_request_id: S.NullOr(S.String),
           id: S.String,
           type: S.String,
-          content: __S(3750, __c117, 6),
+          content: __S(4230, __c132, 6),
           created_at: S.String,
           updated_at: S.NullOr(S.String),
           actor_kind: S.String,
           actor_agent: S.NullOr(S.String),
-          created_by: S.NullOr(__S(7776, __c243, 0)),
+          created_by: S.NullOr(__S(640, __c20, 0)),
           task_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SignalReportSuggestedReviewersArtefact" });
   }
 }
-function __c118(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18152,24 +18965,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "UpdateSignalsReviewerExclusionsPartialRequest" });
   }
 }
-function __c119(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          onboarding_origin: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/onboarding/expose/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSignalsOnboardingExposeRequest" });
-  }
-}
-function __c120(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18181,18 +18977,18 @@ function __c120(j: number): any {
           emit: S.optional(S.Boolean),
           run_interval_minutes: S.optional(S.Number),
           run_cron_schedule: S.optional(S.NullOr(S.String)),
-          output_destinations: S.optional(__S(4936, __c154, 8)),
-          structured_output_schema: S.optional(S.NullOr(__S(1824, __c57, 0))),
+          output_destinations: S.optional(__S(5416, __c169, 8)),
+          structured_output_schema: S.optional(S.NullOr(__S(2816, __c88, 0))),
           network_access: S.optional(S.String),
           model: S.optional(S.NullOr(S.String)),
           custom_image_id: S.optional(S.NullOr(S.String)),
           auto_pause_exempt: S.optional(S.Boolean),
-          tags: S.optional(__S(5248, __c164, 0)),
-          mcp_gateway_server_ids: S.optional(__S(5248, __c164, 0)),
-          mcp_access_grants: S.optional(__S(4833, __c151, 1)),
-          repositories: S.optional(__S(5248, __c164, 0)),
-          write_scopes: S.optional(__S(5248, __c164, 0)),
-          report_actions: S.optional(__S(5248, __c164, 0)),
+          tags: S.optional(__S(5632, __c176, 0)),
+          mcp_gateway_server_ids: S.optional(__S(5632, __c176, 0)),
+          mcp_access_grants: S.optional(__S(5345, __c167, 1)),
+          repositories: S.optional(__S(5632, __c176, 0)),
+          write_scopes: S.optional(__S(5632, __c176, 0)),
+          report_actions: S.optional(__S(5632, __c176, 0)),
           max_report_actions_per_day: S.optional(S.Number),
           max_messages_per_day: S.optional(S.NullOr(S.Number)),
           combine_messages: S.optional(S.NullOr(S.Boolean)),
@@ -18202,7 +18998,7 @@ function __c120(j: number): any {
           precheck_disabled: S.optional(S.Boolean),
           suggestion_id: S.optional(S.String),
           lifecycle_locked: S.optional(S.Boolean),
-          allowed_mcp_tools: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          allowed_mcp_tools: S.optional(S.NullOr(__S(5632, __c176, 0))),
           tool_preset: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -18214,7 +19010,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "UpdateSignalsScoutConfigRequest" });
   }
 }
-function __c121(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18222,7 +19018,7 @@ function __c121(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           revision: S.Number,
-          criteria: __S(6945, __c217, 1),
+          criteria: __S(7489, __c234, 1),
           adopt_generation_id: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -18234,7 +19030,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "UpdateSignalsScoutRubricRequest" });
   }
 }
-function __c122(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18244,9 +19040,9 @@ function __c122(j: number): any {
           source_product: S.optional(S.String),
           source_type: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          config: S.optional(__S(1824, __c57, 0)),
-          config_set: S.optional(__S(1824, __c57, 0)),
-          config_remove: S.optional(__S(5248, __c164, 0)),
+          config: S.optional(__S(2816, __c88, 0)),
+          config_set: S.optional(__S(2816, __c88, 0)),
+          config_remove: S.optional(__S(5632, __c176, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -18257,7 +19053,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "UpdateSignalsSourceConfigRequest" });
   }
 }
-function __c123(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18267,9 +19063,9 @@ function __c123(j: number): any {
           source_product: S.optional(S.String),
           source_type: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          config: S.optional(__S(1824, __c57, 0)),
-          config_set: S.optional(__S(1824, __c57, 0)),
-          config_remove: S.optional(__S(5248, __c164, 0)),
+          config: S.optional(__S(2816, __c88, 0)),
+          config_set: S.optional(__S(2816, __c88, 0)),
+          config_remove: S.optional(__S(5632, __c176, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -18280,7 +19076,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "UpdateSignalsSourceConfigsPartialRequest" });
   }
 }
-function __c124(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18299,7 +19095,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "UpdateSignalsSourceSpendLimitRequest" });
   }
 }
-function __c125(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18311,7 +19107,59 @@ function __c125(j: number): any {
       ).annotate({ identifier: "GitHubInstallationUnavailableError" });
   }
 }
-function __c126(j: number): any {
+function __c140(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          disconnect_id: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/onboarding/continue_without_github/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsOnboardingContinueWithoutGithubRequest" });
+  }
+}
+function __c141(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          onboarding_origin: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/onboarding/expose/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsOnboardingExposeRequest" });
+  }
+}
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          automatic_implementation: S.Boolean,
+          suggestion_ids: S.optional(__S(5632, __c176, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/onboarding/quick_setup/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsOnboardingQuickSetupRequest" });
+  }
+}
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18322,21 +19170,21 @@ function __c126(j: number): any {
           measurement_plan: S.optional(S.NullOr(S.String)),
           title: S.String,
           summary: S.optional(S.String),
-          evidence: __S(4097, __c128, 1),
+          evidence: __S(4641, __c145, 1),
           actionability_explanation: S.String,
           actionability: S.String,
           already_addressed: S.optional(S.Boolean),
           repository: S.optional(S.NullOr(S.String)),
           priority: S.optional(S.NullOr(S.String)),
           priority_explanation: S.optional(S.NullOr(S.String)),
-          suggested_reviewers: S.optional(__S(4099, __c128, 3)),
-          charts: S.optional(__S(7713, __c241, 1)),
-          metrics: S.optional(__S(4102, __c128, 6)),
-          suggested_prompts: S.optional(__S(5248, __c164, 0)),
-          links: S.optional(__S(4104, __c128, 8)),
-          source_issues: S.optional(__S(4105, __c128, 9)),
-          recommended_action: S.optional(S.NullOr(__S(4107, __c128, 11))),
-          tags: S.optional(__S(5248, __c164, 0)),
+          suggested_reviewers: S.optional(__S(4643, __c145, 3)),
+          charts: S.optional(__S(577, __c18, 1)),
+          metrics: S.optional(__S(4646, __c145, 6)),
+          suggested_prompts: S.optional(__S(5632, __c176, 0)),
+          links: S.optional(__S(4648, __c145, 8)),
+          source_issues: S.optional(__S(4649, __c145, 9)),
+          recommended_action: S.optional(S.NullOr(__S(4651, __c145, 11))),
+          tags: S.optional(__S(5632, __c176, 0)),
           idempotency_key: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/projects/{project_id}/signals/reports/", code: 200 }),
@@ -18344,7 +19192,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "CreateSignalsReportRequest" });
   }
 }
-function __c127(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18356,12 +19204,12 @@ function __c127(j: number): any {
           safety_explanation: S.NullOr(S.String),
           remediation: S.NullOr(S.String),
           idempotent_replay: S.Boolean,
-          quality_hints: __S(4109, __c128, 13),
+          quality_hints: __S(4653, __c145, 13),
         }),
       ).annotate({ identifier: "EmitReportResponse" });
   }
 }
-function __c128(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18371,7 +19219,7 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "ReportEvidence" });
     case 1:
-      return S.Array(__S(4096, __c128, 0));
+      return S.Array(__S(4640, __c145, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18381,7 +19229,7 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "SuggestedReviewer" });
     case 3:
-      return S.Array(__S(4098, __c128, 2));
+      return S.Array(__S(4642, __c145, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -18398,16 +19246,16 @@ function __c128(j: number): any {
           role: S.optional(S.String),
           value: S.optional(S.NullOr(S.Number)),
           value_at: S.optional(S.NullOr(S.String)),
-          series: S.optional(S.NullOr(__S(7680, __c240, 0))),
+          series: S.optional(S.NullOr(__S(544, __c17, 0))),
           value_format: S.optional(S.String),
           unit: S.optional(S.NullOr(S.String)),
           query: S.Unknown,
           caption: S.optional(S.NullOr(S.String)),
-          comparison: S.optional(S.NullOr(__S(4100, __c128, 4))),
+          comparison: S.optional(S.NullOr(__S(4644, __c145, 4))),
         }),
       ).annotate({ identifier: "ReportMetricWrite" });
     case 6:
-      return S.Array(__S(4101, __c128, 5));
+      return S.Array(__S(4645, __c145, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -18417,9 +19265,9 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "ReportLinkWrite" });
     case 8:
-      return S.Array(__S(4103, __c128, 7));
+      return S.Array(__S(4647, __c145, 7));
     case 9:
-      return S.Array(__S(1408, __c44, 0));
+      return S.Array(__S(6624, __c207, 0));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -18432,7 +19280,7 @@ function __c128(j: number): any {
         S.Struct({
           kind: S.optional(S.NullOr(S.String)),
           prompt: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(4106, __c128, 10))),
+          target: S.optional(S.NullOr(__S(4650, __c145, 10))),
         }),
       ).annotate({ identifier: "RecommendedActionWrite" });
     case 12:
@@ -18445,17 +19293,17 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "ReportQualityHint" });
     case 13:
-      return S.Array(__S(4108, __c128, 12));
+      return S.Array(__S(4652, __c145, 12));
   }
 }
-function __c129(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           report_id: S.String.pipe(T.Label()),
-          expected_reviewers: S.optional(__S(7744, __c242, 0)),
+          expected_reviewers: S.optional(__S(608, __c19, 0)),
           reviewer_outcome: S.optional(S.String),
           reviewer_retry_reason: S.optional(S.String),
           claim_id: S.optional(S.String),
@@ -18471,7 +19319,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "CreateSignalsReportArtefactRequest" });
   }
 }
-function __c130(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18488,7 +19336,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "SignalReportArtefactWriteResponse" });
   }
 }
-function __c131(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18511,10 +19359,10 @@ function __c131(j: number): any {
       ).annotate({ identifier: "CreateSignalsReportPrReviewCommentRequest" });
   }
 }
-function __c132(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4288, __c134, 0));
+      return S.Array(__S(4832, __c151, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -18532,22 +19380,22 @@ function __c132(j: number): any {
           diff_hunk: S.NullOr(S.String),
           in_reply_to_id: S.NullOr(S.String),
           commit_id: S.NullOr(S.String),
-          reactions: __S(4224, __c132, 0),
+          reactions: __S(4768, __c149, 0),
         }),
       ).annotate({ identifier: "PullRequestComment" });
   }
 }
-function __c133(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          comment: __S(4225, __c132, 1),
+          comment: __S(4769, __c149, 1),
         }),
       ).annotate({ identifier: "PullRequestReviewCommentCreateResponse" });
   }
 }
-function __c134(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18559,7 +19407,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "PullRequestCommentReaction" });
   }
 }
-function __c135(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18580,12 +19428,12 @@ function __c135(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          reaction: __S(4288, __c134, 0),
+          reaction: __S(4832, __c151, 0),
         }),
       ).annotate({ identifier: "PullRequestReviewCommentReactionCreateResponse" });
   }
 }
-function __c136(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18615,7 +19463,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "SignalReportTaskActionRunResponse" });
   }
 }
-function __c137(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18640,14 +19488,14 @@ function __c137(j: number): any {
       ).annotate({ identifier: "SignalReportFeedbackResponse" });
   }
 }
-function __c138(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_report_ids: __S(5248, __c164, 0),
+          source_report_ids: __S(5632, __c176, 0),
           reason: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -18667,17 +19515,17 @@ function __c138(j: number): any {
         }),
       ).annotate({ identifier: "SignalReportMergeSourceResult" });
     case 2:
-      return S.Array(__S(4417, __c138, 1));
+      return S.Array(__S(4961, __c155, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          report: __S(7842, __c245, 2),
-          sources: __S(4418, __c138, 2),
+          report: __S(706, __c22, 2),
+          sources: __S(4962, __c155, 2),
         }),
       ).annotate({ identifier: "SignalReportMergeResponse" });
   }
 }
-function __c139(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18685,7 +19533,7 @@ function __c139(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           report_id: S.String,
-          depends_on: S.optional(__S(5248, __c164, 0)),
+          depends_on: S.optional(__S(5632, __c176, 0)),
           reason: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -18697,7 +19545,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "CreateSignalsReportsPlanStepRequest" });
   }
 }
-function __c140(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18732,7 +19580,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "SignalReportRefundResponse" });
   }
 }
-function __c141(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18749,7 +19597,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "CreateSignalsReportsReingestRequest" });
   }
 }
-function __c142(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18760,7 +19608,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "SignalReportReingestionStatus" });
   }
 }
-function __c143(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18779,21 +19627,13 @@ function __c143(j: number): any {
       ).annotate({ identifier: "CreateSignalsReportsReviewersMeRequest" });
   }
 }
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "CreateSignalsReportsReviewersMeResponse",
-      });
-  }
-}
-function __c145(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          report_ids: __S(5248, __c164, 0),
+          report_ids: __S(5632, __c176, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18806,21 +19646,21 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          source_products: __S(5248, __c164, 0),
+          source_products: __S(5632, __c176, 0),
           scout_name: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SignalReportSourceMetadata" });
     case 2:
-      return S.Array(__S(4641, __c145, 1));
+      return S.Array(__S(5153, __c161, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          reports: __S(4642, __c145, 2),
+          reports: __S(5154, __c161, 2),
         }),
       ).annotate({ identifier: "SignalReportSourceMetadataResponse" });
   }
 }
-function __c146(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18842,7 +19682,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "CreateSignalsReportsStateRequest" });
   }
 }
-function __c147(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18859,7 +19699,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "CreateSignalsReportsViewedRequest" });
   }
 }
-function __c148(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18882,13 +19722,13 @@ function __c148(j: number): any {
         S.Struct({
           instruction_saved: S.Boolean,
           report_removed: S.NullOr(S.Boolean),
-          exclusion: S.NullOr(__S(4768, __c149, 0)),
+          exclusion: S.NullOr(__S(5280, __c165, 0)),
           detail: S.String,
         }),
       ).annotate({ identifier: "ReviewerExclusionCreateResult" });
   }
 }
-function __c149(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18905,7 +19745,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "ReviewerExclusion" });
   }
 }
-function __c150(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18916,12 +19756,12 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "LLMSkillFileInput" });
     case 1:
-      return S.Array(__S(4800, __c150, 0));
+      return S.Array(__S(5312, __c166, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          slack: S.optional(S.NullOr(__S(4928, __c154, 0))),
-          webhook: S.optional(S.NullOr(__S(4929, __c154, 1))),
+          slack: S.optional(S.NullOr(__S(5408, __c169, 0))),
+          webhook: S.optional(S.NullOr(__S(5409, __c169, 1))),
           inbox: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SignalScoutOutputDestinations" });
@@ -18930,24 +19770,24 @@ function __c150(j: number): any {
         S.Struct({
           model: S.optional(S.NullOr(S.String)),
           custom_image_id: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(5248, __c164, 0)),
-          structured_output_schema: S.optional(S.NullOr(__S(1824, __c57, 0))),
-          mcp_gateway_server_ids: S.optional(__S(5248, __c164, 0)),
-          mcp_access_grants: S.optional(__S(4833, __c151, 1)),
-          repositories: S.optional(__S(5248, __c164, 0)),
-          write_scopes: S.optional(__S(5248, __c164, 0)),
-          report_actions: S.optional(__S(5248, __c164, 0)),
+          tags: S.optional(__S(5632, __c176, 0)),
+          structured_output_schema: S.optional(S.NullOr(__S(2816, __c88, 0))),
+          mcp_gateway_server_ids: S.optional(__S(5632, __c176, 0)),
+          mcp_access_grants: S.optional(__S(5345, __c167, 1)),
+          repositories: S.optional(__S(5632, __c176, 0)),
+          write_scopes: S.optional(__S(5632, __c176, 0)),
+          report_actions: S.optional(__S(5632, __c176, 0)),
           max_report_actions_per_day: S.optional(S.Number),
           max_messages_per_day: S.optional(S.NullOr(S.Number)),
           combine_messages: S.optional(S.NullOr(S.Boolean)),
           lifecycle_locked: S.optional(S.Boolean),
-          allowed_mcp_tools: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          allowed_mcp_tools: S.optional(S.NullOr(__S(5632, __c176, 0))),
           tool_preset: S.optional(S.String),
           precheck_query: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
           emit: S.optional(S.Boolean),
           run_interval_minutes: S.optional(S.Number),
-          output_destinations: S.optional(__S(4802, __c150, 2)),
+          output_destinations: S.optional(__S(5314, __c166, 2)),
           network_access: S.optional(S.String),
           auto_pause_exempt: S.optional(S.Boolean),
           run_cron_schedule: S.optional(S.NullOr(S.String)),
@@ -18961,8 +19801,8 @@ function __c150(j: number): any {
           name: S.optional(S.String),
           description: S.String,
           body: S.String,
-          files: S.optional(__S(4801, __c150, 1)),
-          config: S.optional(__S(4803, __c150, 3)),
+          files: S.optional(__S(5313, __c166, 1)),
+          config: S.optional(__S(5315, __c166, 3)),
           suggestion_id: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/projects/{project_id}/signals/scout/", code: 200 }),
@@ -18975,20 +19815,20 @@ function __c150(j: number): any {
           name: S.String,
           description: S.String,
           version: S.Number,
-          allowed_tools: __S(5248, __c164, 0),
+          allowed_tools: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "SignalScoutSkillSummary" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           created: S.Boolean,
-          skill: __S(4805, __c150, 5),
-          config: __S(4945, __c154, 17),
+          skill: __S(5317, __c166, 5),
+          config: __S(5425, __c169, 17),
         }),
       ).annotate({ identifier: "SignalScoutCreateResponse" });
   }
 }
-function __c151(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18999,16 +19839,10 @@ function __c151(j: number): any {
         }),
       ).annotate({ identifier: "SignalScoutMcpAccessGrant" });
     case 1:
-      return S.Array(__S(4832, __c151, 0));
+      return S.Array(__S(5344, __c167, 0));
   }
 }
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c153(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19021,20 +19855,20 @@ function __c153(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(1824, __c57, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(2816, __c88, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
   }
 }
-function __c154(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           integration_id: S.Number,
           channel: S.optional(S.NullOr(S.String)),
-          users: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          users: S.optional(S.NullOr(__S(5632, __c176, 0))),
           thread_reports: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SignalScoutSlackDestination" });
@@ -19054,7 +19888,7 @@ function __c154(j: number): any {
         }),
       ).annotate({ identifier: "ScoutDeprecation" });
     case 3:
-      return S.Array(__S(4896, __c153, 0));
+      return S.Array(__S(5376, __c168, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -19064,24 +19898,24 @@ function __c154(j: number): any {
         }),
       ).annotate({ identifier: "SignalScoutMessageTarget" });
     case 5:
-      return S.Array(__S(4932, __c154, 4));
+      return S.Array(__S(5412, __c169, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           when: S.String,
-          to: __S(4933, __c154, 5),
+          to: __S(5413, __c169, 5),
         }),
       ).annotate({ identifier: "SignalScoutMessageRoute" });
     case 7:
-      return S.Array(__S(4934, __c154, 6));
+      return S.Array(__S(5414, __c169, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          slack: S.optional(S.NullOr(__S(4928, __c154, 0))),
-          webhook: S.optional(S.NullOr(__S(4929, __c154, 1))),
+          slack: S.optional(S.NullOr(__S(5408, __c169, 0))),
+          webhook: S.optional(S.NullOr(__S(5409, __c169, 1))),
           inbox: S.optional(S.Boolean),
-          messages: S.optional(__S(4935, __c154, 7)),
+          messages: S.optional(__S(5415, __c169, 7)),
         }),
       ).annotate({ identifier: "SignalScoutRoutedOutputDestinations" });
     case 9:
@@ -19094,7 +19928,7 @@ function __c154(j: number): any {
         }),
       ).annotate({ identifier: "SignalScoutMcpConnection" });
     case 10:
-      return S.Array(__S(4937, __c154, 9));
+      return S.Array(__S(5417, __c169, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -19107,22 +19941,22 @@ function __c154(j: number): any {
         }),
       ).annotate({ identifier: "SignalScoutMcpToolAccess" });
     case 12:
-      return S.Array(__S(4939, __c154, 11));
+      return S.Array(__S(5419, __c169, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           gateway_server_id: S.String,
           server_name: S.NullOr(S.String),
-          connection: S.NullOr(__S(4937, __c154, 9)),
-          connection_choices: __S(4938, __c154, 10),
+          connection: S.NullOr(__S(5417, __c169, 9)),
+          connection_choices: __S(5418, __c169, 10),
           requested_mode: S.String,
           effective_mode: S.String,
-          restrictions: __S(4864, __c152, 0),
-          tools: __S(4940, __c154, 12),
+          restrictions: __S(3648, __c114, 0),
+          tools: __S(5420, __c169, 12),
         }),
       ).annotate({ identifier: "SignalScoutMcpAccess" });
     case 14:
-      return S.Array(__S(4941, __c154, 13));
+      return S.Array(__S(5421, __c169, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -19131,7 +19965,7 @@ function __c154(j: number): any {
         }),
       ).annotate({ identifier: "ScoutExperimentArm" });
     case 16:
-      return S.Array(__S(4943, __c154, 15));
+      return S.Array(__S(5423, __c169, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -19142,8 +19976,8 @@ function __c154(j: number): any {
           scout_origin: S.String,
           scout_role: S.String,
           run_billing: S.String,
-          deprecation: S.NullOr(__S(4930, __c154, 2)),
-          owners: __S(4931, __c154, 3),
+          deprecation: S.NullOr(__S(5410, __c169, 2)),
+          owners: __S(5411, __c169, 3),
           enabled: S.Boolean,
           status: S.String,
           pause_reason: S.NullOr(S.String),
@@ -19151,16 +19985,16 @@ function __c154(j: number): any {
           emit: S.Boolean,
           run_interval_minutes: S.Number,
           run_cron_schedule: S.NullOr(S.String),
-          output_destinations: __S(4936, __c154, 8),
-          structured_output_schema: S.NullOr(__S(1824, __c57, 0)),
+          output_destinations: __S(5416, __c169, 8),
+          structured_output_schema: S.NullOr(__S(2816, __c88, 0)),
           network_access: S.String,
           model: S.NullOr(S.String),
           custom_image_id: S.NullOr(S.String),
-          mcp_gateway_server_ids: __S(5248, __c164, 0),
-          mcp_access: __S(4942, __c154, 14),
-          repositories: S.optional(__S(5248, __c164, 0)),
-          write_scopes: __S(5248, __c164, 0),
-          report_actions: __S(5248, __c164, 0),
+          mcp_gateway_server_ids: __S(5632, __c176, 0),
+          mcp_access: __S(5422, __c169, 14),
+          repositories: S.optional(__S(5632, __c176, 0)),
+          write_scopes: __S(5632, __c176, 0),
+          report_actions: __S(5632, __c176, 0),
           max_report_actions_per_day: S.Number,
           max_messages_per_day: S.NullOr(S.Number),
           combine_messages: S.NullOr(S.Boolean),
@@ -19172,27 +20006,27 @@ function __c154(j: number): any {
           spend_in_window_usd: S.NullOr(S.Number),
           spend_limit_reached: S.Boolean,
           spend_limit_resumes_at: S.NullOr(S.String),
-          spend_by_window_usd: S.NullOr(__S(576, __c18, 0)),
+          spend_by_window_usd: S.NullOr(__S(1632, __c51, 0)),
           lifecycle_locked: S.Boolean,
-          allowed_mcp_tools: S.NullOr(__S(5248, __c164, 0)),
+          allowed_mcp_tools: S.NullOr(__S(5632, __c176, 0)),
           tool_preset: S.NullOr(S.String),
-          effective_allowed_mcp_tools: S.NullOr(__S(5248, __c164, 0)),
+          effective_allowed_mcp_tools: S.NullOr(__S(5632, __c176, 0)),
           allowed_mcp_tools_source: S.String,
           precheck_query: S.NullOr(S.String),
           precheck_disabled: S.Boolean,
           precheck_needs_author: S.Boolean,
           effective_precheck_query: S.NullOr(S.String),
           precheck_query_source: S.String,
-          experiment_arms: __S(4944, __c154, 16),
+          experiment_arms: __S(5424, __c169, 16),
           last_precheck_at: S.NullOr(S.String),
           last_precheck_outcome: S.NullOr(S.String),
           last_precheck_row_count: S.NullOr(S.Number),
           last_run_at: S.NullOr(S.String),
           consecutive_failure_count: S.Number,
           status_changed_at: S.NullOr(S.String),
-          status_changed_by: S.NullOr(__S(4896, __c153, 0)),
+          status_changed_by: S.NullOr(__S(5376, __c168, 0)),
           auto_pause_exempt: S.Boolean,
-          tags: S.optional(__S(5248, __c164, 0)),
+          tags: S.optional(__S(5632, __c176, 0)),
           source_product: S.NullOr(S.String),
           source_id: S.NullOr(S.String),
           created_at: S.String,
@@ -19201,13 +20035,13 @@ function __c154(j: number): any {
       ).annotate({ identifier: "SignalScoutConfig" });
   }
 }
-function __c155(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           source_id: S.String,
-          channel_ids: __S(5248, __c164, 0),
+          channel_ids: __S(5632, __c176, 0),
           steer: S.optional(S.String),
           display_name: S.optional(S.String),
           run_cron_schedule: S.optional(S.NullOr(S.String)),
@@ -19220,7 +20054,7 @@ function __c155(j: number): any {
           chat_type: S.String,
           suggestion_id: S.optional(S.String),
           user_prompt: S.optional(S.String),
-          slack_channels: S.optional(__S(4960, __c155, 0)),
+          slack_channels: S.optional(__S(5440, __c170, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19237,104 +20071,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "ScoutChatTask" });
   }
 }
-function __c156(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          model: S.optional(S.NullOr(S.String)),
-          custom_image_id: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(5248, __c164, 0)),
-          structured_output_schema: S.optional(S.NullOr(__S(1824, __c57, 0))),
-          mcp_gateway_server_ids: S.optional(__S(5248, __c164, 0)),
-          mcp_access_grants: S.optional(__S(4833, __c151, 1)),
-          repositories: S.optional(__S(5248, __c164, 0)),
-          write_scopes: S.optional(__S(5248, __c164, 0)),
-          report_actions: S.optional(__S(5248, __c164, 0)),
-          max_report_actions_per_day: S.optional(S.Number),
-          max_messages_per_day: S.optional(S.NullOr(S.Number)),
-          combine_messages: S.optional(S.NullOr(S.Boolean)),
-          lifecycle_locked: S.optional(S.Boolean),
-          allowed_mcp_tools: S.optional(S.NullOr(__S(5248, __c164, 0))),
-          tool_preset: S.optional(S.String),
-          precheck_query: S.optional(S.NullOr(S.String)),
-          enabled: S.optional(S.Boolean),
-          emit: S.optional(S.Boolean),
-          run_interval_minutes: S.optional(S.Number),
-          output_destinations: S.optional(__S(4936, __c154, 8)),
-          network_access: S.optional(S.String),
-          auto_pause_exempt: S.optional(S.Boolean),
-          run_cron_schedule: S.optional(S.NullOr(S.String)),
-          display_name: S.optional(S.String),
-          skill_name: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/scout/configs/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSignalsScoutConfigRequest" });
-  }
-}
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          label: S.String,
-          launch_ids: __S(5248, __c164, 0),
-          model: S.String,
-          reasoning_effort: S.String,
-          skill_body: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ScoutTrialComparisonVariantRequest" });
-    case 1:
-      return S.Array(__S(5024, __c157, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          comparison_id: S.String,
-          baseline_variant_id: S.String,
-          variants: __S(5025, __c157, 1),
-          note: S.optional(S.String),
-          expected_skill_version: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/scout/configs/{id}/trial_comparison/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSignalsScoutConfigTrialComparisonRequest" });
-  }
-}
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          evaluation_id: S.String,
-          baseline_variant_id: S.String,
-          variants: __S(5761, __c180, 1),
-          rubric_source: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/scout/configs/{id}/trial_evaluation/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSignalsScoutConfigTrialEvaluationRequest" });
-  }
-}
-function __c159(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19353,16 +20090,16 @@ function __c159(j: number): any {
       ).annotate({ identifier: "AddSignalsJobScoutRequest" });
   }
 }
-function __c160(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c161(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5216, __c163, 0));
+      return S.Array(__S(5600, __c175, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -19371,7 +20108,7 @@ function __c161(j: number): any {
         }),
       ).annotate({ identifier: "JobDashboard" });
     case 2:
-      return S.Array(__S(5153, __c161, 1));
+      return S.Array(__S(5537, __c173, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -19387,7 +20124,7 @@ function __c161(j: number): any {
         }),
       ).annotate({ identifier: "JobReport" });
     case 4:
-      return S.Array(__S(5155, __c161, 3));
+      return S.Array(__S(5539, __c173, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -19402,40 +20139,40 @@ function __c161(j: number): any {
         }),
       ).annotate({ identifier: "JobScout" });
     case 6:
-      return S.Array(__S(5157, __c161, 5));
+      return S.Array(__S(5541, __c173, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           setup_task_id: S.optional(S.NullOr(S.String)),
           setup_run_id: S.optional(S.NullOr(S.String)),
-          available_scouts: S.optional(__S(5120, __c160, 0)),
+          available_scouts: S.optional(__S(5504, __c172, 0)),
           custom_scout_status: S.optional(S.NullOr(S.String)),
-          scout_keys: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          scout_keys: S.optional(S.NullOr(__S(5632, __c176, 0))),
           template_key: S.optional(S.String),
           view_only: S.Boolean,
           request_id: S.String,
-          viewer_ids: __S(5248, __c164, 0),
+          viewer_ids: __S(5632, __c176, 0),
           member_mode: S.String,
-          members: __S(5185, __c162, 1),
+          members: __S(5569, __c174, 1),
           id: S.String,
           stage: S.String,
           area: S.String,
           brief: S.String,
           title: S.optional(S.String),
           goal: S.String,
-          priorities: S.optional(__S(5248, __c164, 0)),
-          metrics: __S(5152, __c161, 0),
-          dashboards: __S(5154, __c161, 2),
+          priorities: S.optional(__S(5632, __c176, 0)),
+          metrics: __S(5536, __c173, 0),
+          dashboards: __S(5538, __c173, 2),
           paused_at: S.optional(S.NullOr(S.String)),
           notify: S.optional(S.Boolean),
           dm_started_at: S.optional(S.NullOr(S.String)),
           dm_sent_at: S.optional(S.NullOr(S.String)),
-          reports: __S(5156, __c161, 4),
-          excluded: __S(5156, __c161, 4),
-          scouts: __S(5158, __c161, 6),
-          evidence: __S(5248, __c164, 0),
-          muted_scouts: __S(5248, __c164, 0),
-          excluded_reports: __S(5248, __c164, 0),
+          reports: __S(5540, __c173, 4),
+          excluded: __S(5540, __c173, 4),
+          scouts: __S(5542, __c173, 6),
+          evidence: __S(5632, __c176, 0),
+          muted_scouts: __S(5632, __c176, 0),
+          excluded_reports: __S(5632, __c176, 0),
           collection_id: S.NullOr(S.String),
           retryable: S.Boolean,
         }),
@@ -19443,15 +20180,15 @@ function __c161(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          activated_products: S.optional(__S(5248, __c164, 0)),
-          job: S.NullOr(__S(5159, __c161, 7)),
+          activated_products: S.optional(__S(5632, __c176, 0)),
+          job: S.NullOr(__S(5543, __c173, 7)),
           slack_available: S.Boolean,
           slack_connected: S.Boolean,
         }),
       ).annotate({ identifier: "JobState" });
   }
 }
-function __c162(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19462,10 +20199,10 @@ function __c162(j: number): any {
         }),
       ).annotate({ identifier: "JobMember" });
     case 1:
-      return S.Array(__S(5184, __c162, 0));
+      return S.Array(__S(5568, __c174, 0));
   }
 }
-function __c163(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19484,13 +20221,110 @@ function __c163(j: number): any {
       ).annotate({ identifier: "JobMetric" });
   }
 }
-function __c164(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c165(j: number): any {
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          model: S.optional(S.NullOr(S.String)),
+          custom_image_id: S.optional(S.NullOr(S.String)),
+          tags: S.optional(__S(5632, __c176, 0)),
+          structured_output_schema: S.optional(S.NullOr(__S(2816, __c88, 0))),
+          mcp_gateway_server_ids: S.optional(__S(5632, __c176, 0)),
+          mcp_access_grants: S.optional(__S(5345, __c167, 1)),
+          repositories: S.optional(__S(5632, __c176, 0)),
+          write_scopes: S.optional(__S(5632, __c176, 0)),
+          report_actions: S.optional(__S(5632, __c176, 0)),
+          max_report_actions_per_day: S.optional(S.Number),
+          max_messages_per_day: S.optional(S.NullOr(S.Number)),
+          combine_messages: S.optional(S.NullOr(S.Boolean)),
+          lifecycle_locked: S.optional(S.Boolean),
+          allowed_mcp_tools: S.optional(S.NullOr(__S(5632, __c176, 0))),
+          tool_preset: S.optional(S.String),
+          precheck_query: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.Boolean),
+          emit: S.optional(S.Boolean),
+          run_interval_minutes: S.optional(S.Number),
+          output_destinations: S.optional(__S(5416, __c169, 8)),
+          network_access: S.optional(S.String),
+          auto_pause_exempt: S.optional(S.Boolean),
+          run_cron_schedule: S.optional(S.NullOr(S.String)),
+          display_name: S.optional(S.String),
+          skill_name: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/scout/configs/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsScoutConfigRequest" });
+  }
+}
+function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          label: S.String,
+          launch_ids: __S(5632, __c176, 0),
+          model: S.String,
+          reasoning_effort: S.String,
+          skill_body: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScoutTrialComparisonVariantRequest" });
+    case 1:
+      return S.Array(__S(5696, __c178, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          comparison_id: S.String,
+          baseline_variant_id: S.String,
+          variants: __S(5697, __c178, 1),
+          note: S.optional(S.String),
+          expected_skill_version: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/scout/configs/{id}/trial_comparison/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsScoutConfigTrialComparisonRequest" });
+  }
+}
+function __c179(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          evaluation_id: S.String,
+          baseline_variant_id: S.String,
+          variants: __S(7041, __c220, 1),
+          rubric_source: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/scout/configs/{id}/trial_evaluation/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSignalsScoutConfigTrialEvaluationRequest" });
+  }
+}
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19510,7 +20344,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "CreateSignalsScoutNoteRequest" });
   }
 }
-function __c166(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19526,7 +20360,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "ScoutNote" });
   }
 }
-function __c167(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19552,7 +20386,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "CreateSignalsScoutReportCheckRequest" });
   }
 }
-function __c168(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19560,7 +20394,7 @@ function __c168(j: number): any {
           project_id: S.String.pipe(T.Label()),
           display_name: S.String,
           source_id: S.String,
-          channel_ids: __S(5248, __c164, 0),
+          channel_ids: __S(5632, __c176, 0),
           goal: S.optional(S.String),
           steer: S.optional(S.String),
           instructions: S.optional(S.String),
@@ -19583,7 +20417,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "SlackChannelScoutCreateResponse" });
   }
 }
-function __c169(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19592,9 +20426,9 @@ function __c169(j: number): any {
           source_product: S.optional(S.String),
           source_type: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          config: S.optional(__S(1824, __c57, 0)),
-          config_set: S.optional(__S(1824, __c57, 0)),
-          config_remove: S.optional(__S(5248, __c164, 0)),
+          config: S.optional(__S(2816, __c88, 0)),
+          config_set: S.optional(__S(2816, __c88, 0)),
+          config_remove: S.optional(__S(5632, __c176, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19605,7 +20439,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "CreateSignalsSourceConfigRequest" });
   }
 }
-function __c170(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19626,26 +20460,26 @@ function __c170(j: number): any {
           source_product: S.optional(S.String),
           source_type: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          config: S.optional(__S(1824, __c57, 0)),
+          config: S.optional(__S(2816, __c88, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
           steering_updated_at: S.NullOr(S.String),
           status: S.optional(S.NullOr(S.String)),
-          filter_status: S.NullOr(__S(5440, __c170, 0)),
+          filter_status: S.NullOr(__S(5920, __c185, 0)),
           producer: S.String,
           producer_skill_name: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SignalSourceConfigOutput" });
   }
 }
-function __c171(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          alert_allow_patterns: S.optional(__S(5248, __c164, 0)),
-          alert_block_patterns: S.optional(__S(5248, __c164, 0)),
+          alert_allow_patterns: S.optional(__S(5632, __c176, 0)),
+          alert_block_patterns: S.optional(__S(5632, __c176, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19665,19 +20499,19 @@ function __c171(j: number): any {
         }),
       ).annotate({ identifier: "AlertPatternPreviewAlert" });
     case 2:
-      return S.Array(__S(5473, __c171, 1));
+      return S.Array(__S(5953, __c186, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           alert_allow_patterns_error: S.NullOr(S.String),
           alert_block_patterns_error: S.NullOr(S.String),
-          alerts: __S(5474, __c171, 2),
+          alerts: __S(5954, __c186, 2),
           has_more: S.Boolean,
         }),
       ).annotate({ identifier: "AlertPatternPreviewResponse" });
   }
 }
-function __c172(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19686,7 +20520,7 @@ function __c172(j: number): any {
           source_product: S.String,
           source_type: S.String,
           expression: S.String,
-          scope_ids: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          scope_ids: S.optional(S.NullOr(__S(5632, __c176, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19706,12 +20540,12 @@ function __c172(j: number): any {
           url: S.NullOr(S.String),
           created_at: S.NullOr(S.String),
           malformed: S.Boolean,
-          field_values: __S(5505, __c172, 1),
-          failed_conditions: S.NullOr(__S(5248, __c164, 0)),
+          field_values: __S(5985, __c187, 1),
+          failed_conditions: S.NullOr(__S(5632, __c176, 0)),
         }),
       ).annotate({ identifier: "SourceFilterPreviewRecord" });
     case 3:
-      return S.Array(__S(5506, __c172, 2));
+      return S.Array(__S(5986, __c187, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -19726,14 +20560,14 @@ function __c172(j: number): any {
           passing_count: S.Number,
           excluded_count: S.Number,
           malformed_count: S.Number,
-          passing: __S(5507, __c172, 3),
-          excluded: __S(5507, __c172, 3),
+          passing: __S(5987, __c187, 3),
+          excluded: __S(5987, __c187, 3),
           skipped_table_count: S.Number,
         }),
       ).annotate({ identifier: "SourceFilterPreviewResponse" });
   }
 }
-function __c173(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19751,7 +20585,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "CreateSignalsSourceConfigsGithubRepositoriesPauseRequest" });
   }
 }
-function __c174(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19760,21 +20594,44 @@ function __c174(j: number): any {
           paused: S.Boolean,
           syncing: S.Boolean,
           sync_status: S.NullOr(S.String),
-          schema_ids: __S(5248, __c164, 0),
+          schema_ids: __S(5632, __c176, 0),
           visibility: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GithubIssuesRepository" });
     case 1:
-      return S.Array(__S(5568, __c174, 0));
+      return S.Array(__S(6048, __c189, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(5569, __c174, 1),
+          results: __S(6049, __c189, 1),
         }),
       ).annotate({ identifier: "GithubIssuesRepositoryList" });
   }
 }
-function __c175(j: number): any {
+function __c190(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/jobs/{id}/archive/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveSignalsJobRequest" });
+  }
+}
+function __c191(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "ArchiveSignalsJobResponse" });
+  }
+}
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19786,7 +20643,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "CreateSignalsTrialRequest" });
   }
 }
-function __c176(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19816,7 +20673,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "SelfDrivingTrialStatus" });
   }
 }
-function __c177(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19833,7 +20690,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "DismissSignalsScoutSuggestionRequest" });
   }
 }
-function __c178(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19843,7 +20700,7 @@ function __c178(j: number): any {
           context: S.optional(S.String),
           action_plan: S.optional(S.NullOr(S.String)),
           measurement_plan: S.optional(S.NullOr(S.String)),
-          expected_reviewers: S.optional(__S(7744, __c242, 0)),
+          expected_reviewers: S.optional(__S(608, __c19, 0)),
           reviewer_outcome: S.optional(S.String),
           reviewer_retry_reason: S.optional(S.String),
           reviewer_outcome_reason: S.optional(S.String),
@@ -19853,17 +20710,17 @@ function __c178(j: number): any {
           brief: S.optional(S.NullOr(S.String)),
           append_note: S.optional(S.NullOr(S.String)),
           corroboration_only: S.optional(S.Boolean),
-          append_evidence: S.optional(S.NullOr(__S(4097, __c128, 1))),
-          suggested_reviewers: S.optional(__S(4099, __c128, 3)),
+          append_evidence: S.optional(S.NullOr(__S(4641, __c145, 1))),
+          suggested_reviewers: S.optional(__S(4643, __c145, 3)),
           repository: S.optional(S.NullOr(S.String)),
-          charts: S.optional(S.NullOr(__S(7713, __c241, 1))),
-          metrics: S.optional(S.NullOr(__S(4102, __c128, 6))),
-          suggested_prompts: S.optional(S.NullOr(__S(5248, __c164, 0))),
-          recommended_action: S.optional(S.NullOr(__S(4107, __c128, 11))),
-          links: S.optional(__S(4104, __c128, 8)),
-          source_issues: S.optional(__S(4105, __c128, 9)),
-          pull_requests: S.optional(__S(5248, __c164, 0)),
-          tags: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          charts: S.optional(S.NullOr(__S(577, __c18, 1))),
+          metrics: S.optional(S.NullOr(__S(4646, __c145, 6))),
+          suggested_prompts: S.optional(S.NullOr(__S(5632, __c176, 0))),
+          recommended_action: S.optional(S.NullOr(__S(4651, __c145, 11))),
+          links: S.optional(__S(4648, __c145, 8)),
+          source_issues: S.optional(__S(4649, __c145, 9)),
+          pull_requests: S.optional(__S(5632, __c176, 0)),
+          tags: S.optional(S.NullOr(__S(5632, __c176, 0))),
           supersedes_implementation: S.optional(S.Boolean),
           actionability: S.optional(S.NullOr(S.String)),
           actionability_explanation: S.optional(S.NullOr(S.String)),
@@ -19886,12 +20743,12 @@ function __c178(j: number): any {
         }),
       ).annotate({ identifier: "EditReportWarning" });
     case 2:
-      return S.Array(__S(5697, __c178, 1));
+      return S.Array(__S(6241, __c195, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           report_id: S.String,
-          updated_fields: __S(5248, __c164, 0),
+          updated_fields: __S(5632, __c176, 0),
           note_appended: S.Boolean,
           evidence_appended: S.Number,
           links_appended: S.Number,
@@ -19908,305 +20765,15 @@ function __c178(j: number): any {
           is_content_revision: S.Boolean,
           content_revision_count: S.Number,
           supersedes_implementation: S.Boolean,
-          decision_fields_set: __S(5248, __c164, 0),
-          warnings: __S(5698, __c178, 2),
-          quality_hints: __S(4109, __c128, 13),
+          decision_fields_set: __S(5632, __c176, 0),
+          warnings: __S(6242, __c195, 2),
+          quality_hints: __S(4653, __c145, 13),
           corroboration_collapsed: S.Boolean,
         }),
       ).annotate({ identifier: "EditReportResponse" });
   }
 }
-function __c179(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          comparison_id: S.String,
-          archived: S.Boolean,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/scout/configs/{id}/trial_comparison_archive/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ArchiveSignalsScoutConfigTrialComparisonRequest" });
-  }
-}
-function __c180(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          label: S.String,
-          launch_ids: __S(5248, __c164, 0),
-        }),
-      ).annotate({ identifier: "ScoutTrialEvaluationVariant" });
-    case 1:
-      return S.Array(__S(5760, __c180, 0));
-  }
-}
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          label: S.String,
-          launch_ids: __S(5248, __c164, 0),
-          model: S.String,
-          reasoning_effort: S.String,
-          skill_body_sha256: S.String,
-        }),
-      ).annotate({ identifier: "ScoutTrialComparisonVariant" });
-    case 1:
-      return S.Array(__S(5792, __c181, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          comparison_id: S.String,
-          config_id: S.String,
-          context_id: S.String,
-          created_at: S.String,
-          baseline_variant_id: S.String,
-          rubric_revision: S.Number,
-          variants: __S(5793, __c181, 1),
-          status: S.String,
-          archived: S.Boolean,
-          error: S.NullOr(S.String),
-          evaluation: S.NullOr(__S(5846, __c182, 22)),
-        }),
-      ).annotate({ identifier: "ScoutTrialComparison" });
-  }
-}
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          evaluation_id: S.String,
-          baseline_variant_id: S.String,
-          variants: __S(5761, __c180, 1),
-          rubric_source: S.String,
-        }),
-      ).annotate({ identifier: "ScoutTrialEvaluationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.String,
-          variant_ids: S.optional(__S(5248, __c164, 0)),
-          summary: S.String,
-        }),
-      ).annotate({ identifier: "TrialComparisonOutcome" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          schema_version: S.optional(S.Number),
-          skill_id: S.String,
-          skill_name: S.String,
-          skill_version: S.Number,
-          description: S.String,
-          instructions: S.String,
-          instructions_truncated: S.Boolean,
-          report_channel: S.String,
-          report_disposition_instructions: S.String,
-          reference_files: __S(5248, __c164, 0),
-          reference_files_truncated: S.Boolean,
-          reference_texts: __S(5857, __c183, 1),
-          reference_limits: __S(5858, __c183, 2),
-        }),
-      ).annotate({ identifier: "ScoutRubricReferenceContext" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          title: S.String,
-          description: S.String,
-          pass_condition: S.String,
-          applicability: S.String,
-        }),
-      ).annotate({ identifier: "TrialEvaluationCriterion" });
-    case 4:
-      return S.Array(__S(5827, __c182, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          criterion_id: S.String,
-          passed: S.Number,
-          failed: S.Number,
-          unknown: S.Number,
-          not_applicable: S.Number,
-          pass_rate: S.NullOr(S.Number),
-          coverage: S.NullOr(S.Number),
-          baseline_delta: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "TrialCriterionAggregate" });
-    case 6:
-      return S.Array(__S(5829, __c182, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          variant_id: S.String,
-          label: S.String,
-          is_baseline: S.Boolean,
-          total_runs: S.Number,
-          judged_runs: S.Number,
-          excluded_runs: S.Number,
-          judge_errors: S.Number,
-          score: S.NullOr(S.Number),
-          coverage: S.NullOr(S.Number),
-          baseline_delta: S.optional(S.NullOr(S.Number)),
-          criteria: __S(5830, __c182, 6),
-        }),
-      ).annotate({ identifier: "TrialVariantAggregate" });
-    case 8:
-      return S.Array(__S(5831, __c182, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          source_id: S.String,
-          quote: S.String,
-        }),
-      ).annotate({ identifier: "TrialCriterionEvidence" });
-    case 10:
-      return S.Array(__S(5833, __c182, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          criterion_id: S.String,
-          verdict: S.String,
-          reason: S.String,
-          confidence: S.String,
-          evidence: __S(5834, __c182, 10),
-        }),
-      ).annotate({ identifier: "TrialCriterionVerdict" });
-    case 12:
-      return S.Array(__S(5835, __c182, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          launch_id: S.String,
-          variant_id: S.String,
-          status: S.String,
-          score: S.optional(S.NullOr(S.Number)),
-          coverage: S.optional(S.NullOr(S.Number)),
-          summary: S.String,
-          criteria: S.optional(__S(5836, __c182, 12)),
-          error: S.optional(S.NullOr(S.String)),
-          input_tokens: S.optional(S.NullOr(S.Number)),
-          output_tokens: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "TrialRunJudgment" });
-    case 14:
-      return S.Array(__S(5837, __c182, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          filename: S.String,
-          sha256: S.String,
-          size_bytes: S.Number,
-        }),
-      ).annotate({ identifier: "TrialEvidenceFile" });
-    case 16:
-      return S.Array(__S(5839, __c182, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          text: S.String,
-        }),
-      ).annotate({ identifier: "TrialEvidenceSource" });
-    case 18:
-      return S.Array(__S(5841, __c182, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          launch_id: S.String,
-          variant_id: S.String,
-          run_id: S.NullOr(S.String),
-          task_id: S.NullOr(S.String),
-          task_run_id: S.NullOr(S.String),
-          execution_status: S.String,
-          exclusion_reason: S.optional(S.NullOr(S.String)),
-          model: S.String,
-          runtime_adapter: S.String,
-          service_tier: S.optional(S.NullOr(S.String)),
-          reasoning_effort: S.String,
-          skill_body_sha256: S.String,
-          input_tokens: S.optional(S.NullOr(S.Number)),
-          output_tokens: S.optional(S.NullOr(S.Number)),
-          files: S.optional(__S(5840, __c182, 16)),
-          sources: S.optional(__S(5842, __c182, 18)),
-          limitations: S.optional(__S(5248, __c164, 0)),
-        }),
-      ).annotate({ identifier: "TrialRunEvidence" });
-    case 20:
-      return S.Array(__S(5843, __c182, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          version: S.optional(S.Number),
-          evaluation_id: S.String,
-          context_id: S.String,
-          created_at: S.String,
-          completed_at: S.String,
-          summary: S.String,
-          outcome: S.optional(S.NullOr(__S(5825, __c182, 1))),
-          rubric_source: S.String,
-          rubric_revision: S.Number,
-          rubric_reference_context: S.optional(S.NullOr(__S(5826, __c182, 2))),
-          rubric_reference_generation_id: S.optional(S.NullOr(S.String)),
-          criteria: __S(5828, __c182, 4),
-          baseline_variant_id: S.String,
-          judge_model: S.String,
-          judge_prompt_version: S.String,
-          variants: __S(5832, __c182, 8),
-          runs: __S(5838, __c182, 14),
-          evidence: __S(5844, __c182, 20),
-          limitations: __S(5248, __c164, 0),
-        }),
-      ).annotate({ identifier: "TrialComparisonReport" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          request: __S(5824, __c182, 0),
-          evaluation_id: S.String,
-          context_id: S.String,
-          status: S.String,
-          error: S.NullOr(S.String),
-          report: S.NullOr(__S(5845, __c182, 21)),
-        }),
-      ).annotate({ identifier: "ScoutTrialEvaluation" });
-  }
-}
-function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          content_type: S.String,
-          content: S.String,
-        }),
-      ).annotate({ identifier: "ScoutRubricReferenceText" });
-    case 1:
-      return S.Array(__S(5856, __c183, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          omitted_files: S.Number,
-          truncated_files: __S(5248, __c164, 0),
-        }),
-      ).annotate({ identifier: "ScoutRubricReferenceLimits" });
-  }
-}
-function __c184(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20224,7 +20791,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "GenerateSignalsScoutRubricRequest" });
   }
 }
-function __c185(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20248,21 +20815,21 @@ function __c185(j: number): any {
           prompt_version: S.Number,
           headline: S.NullOr(S.String),
           recent_shift: S.NullOr(S.String),
-          themes: __S(5985, __c187, 1),
-          modes: __S(4864, __c152, 0),
+          themes: __S(6369, __c199, 1),
+          modes: __S(3648, __c114, 0),
           profile: S.NullOr(S.String),
-          computed: S.NullOr(__S(5960, __c186, 8)),
+          computed: S.NullOr(__S(6344, __c198, 8)),
         }),
       ).annotate({ identifier: "ActivitySummaryVersion" });
     case 2:
-      return S.Array(__S(5921, __c185, 1));
+      return S.Array(__S(6305, __c197, 1));
     case 3:
-      return S.suspend(() => __S(5922, __c185, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6306, __c197, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSignalsActivitySummaryVersionResponse",
       });
   }
 }
-function __c186(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20277,7 +20844,7 @@ function __c186(j: number): any {
         }),
       ).annotate({ identifier: "ActivitySummaryOwnedObject" });
     case 1:
-      return S.Array(__S(5952, __c186, 0));
+      return S.Array(__S(6336, __c198, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20291,7 +20858,7 @@ function __c186(j: number): any {
         }),
       ).annotate({ identifier: "ActivitySummaryWatchedObject" });
     case 3:
-      return S.Array(__S(5954, __c186, 2));
+      return S.Array(__S(6338, __c198, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -20302,7 +20869,7 @@ function __c186(j: number): any {
         }),
       ).annotate({ identifier: "ActivitySummaryPageVisits" });
     case 5:
-      return S.Array(__S(5956, __c186, 4));
+      return S.Array(__S(6340, __c198, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -20311,23 +20878,23 @@ function __c186(j: number): any {
         }),
       ).annotate({ identifier: "ActivitySummaryLineRef" });
     case 7:
-      return S.Array(__S(5958, __c186, 6));
+      return S.Array(__S(6342, __c198, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           schema_version: S.Number,
-          owned: __S(5953, __c186, 1),
-          watched: __S(5955, __c186, 3),
-          pages: __S(5957, __c186, 5),
-          products: __S(5986, __c187, 2),
+          owned: __S(6337, __c198, 1),
+          watched: __S(6339, __c198, 3),
+          pages: __S(6341, __c198, 5),
+          products: __S(6370, __c199, 2),
           task_count: S.Number,
-          tasks: __S(5959, __c186, 7),
-          mcp_sessions: __S(5959, __c186, 7),
+          tasks: __S(6343, __c198, 7),
+          mcp_sessions: __S(6343, __c198, 7),
         }),
       ).annotate({ identifier: "ActivitySummaryComputed" });
   }
 }
-function __c187(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20335,22 +20902,22 @@ function __c187(j: number): any {
           label: S.String,
           mode: S.NullOr(S.String),
           strength: S.NullOr(S.String),
-          refs: __S(5248, __c164, 0),
+          refs: __S(5632, __c176, 0),
           last_seen: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ActivitySummaryTheme" });
     case 1:
-      return S.Array(__S(5984, __c187, 0));
+      return S.Array(__S(6368, __c199, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          works_in: __S(4864, __c152, 0),
-          visits: __S(4864, __c152, 0),
+          works_in: __S(3648, __c114, 0),
+          visits: __S(3648, __c114, 0),
         }),
       ).annotate({ identifier: "ActivitySummaryProductSplit" });
   }
 }
-function __c188(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20379,13 +20946,13 @@ function __c188(j: number): any {
           score: S.NullOr(S.Number),
           flag: S.NullOr(S.Boolean),
           scored_at: S.NullOr(S.String),
-          details: S.NullOr(__S(1824, __c57, 0)),
+          details: S.NullOr(__S(2816, __c88, 0)),
           anomaly_kind: S.NullOr(S.String),
           anomaly_reason: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AnomalyBucket" });
     case 2:
-      return S.Array(__S(6017, __c188, 1));
+      return S.Array(__S(6401, __c200, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20398,11 +20965,11 @@ function __c188(j: number): any {
           expected_buckets: S.Number,
           coverage: S.NullOr(S.Number),
           last_flagged_bucket: S.NullOr(S.String),
-          buckets: __S(6018, __c188, 2),
+          buckets: __S(6402, __c200, 2),
         }),
       ).annotate({ identifier: "AnomalyInsightSeries" });
     case 4:
-      return S.Array(__S(6019, __c188, 3));
+      return S.Array(__S(6403, __c200, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -20421,14 +20988,14 @@ function __c188(j: number): any {
           anomaly_rate: S.NullOr(S.Number),
           date_from: S.String,
           date_to: S.String,
-          series: __S(6020, __c188, 4),
+          series: __S(6404, __c200, 4),
           truncated: S.Boolean,
           message: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AnomalyInsightResponse" });
   }
 }
-function __c189(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20445,7 +21012,55 @@ function __c189(j: number): any {
       ).annotate({ identifier: "GetSignalsJobRequest" });
   }
 }
-function __c190(j: number): any {
+function __c202(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/signals/onboarding/quick_setup/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetSignalsOnboardingQuickSetupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          source_product: S.String,
+          source_type: S.String,
+          label: S.String,
+        }),
+      ).annotate({ identifier: "InboxQuickSetupSource" });
+    case 2:
+      return S.Array(__S(6465, __c202, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          skill_name: S.String,
+          display_name: S.String,
+        }),
+      ).annotate({ identifier: "InboxQuickSetupScout" });
+    case 4:
+      return S.Array(__S(6467, __c202, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          completed: S.Boolean,
+          github_repository: S.String,
+          ai_data_processing_approved: S.Boolean,
+          billing_pause_detail: S.NullOr(S.String),
+          sources: __S(6466, __c202, 2),
+          scouts: __S(6468, __c202, 4),
+          suggestions: __S(3712, __c116, 0),
+          automatic_implementation_default: S.Boolean,
+        }),
+      ).annotate({ identifier: "InboxQuickSetupPlan" });
+  }
+}
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20464,7 +21079,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "GetSignalsReportRequest" });
   }
 }
-function __c191(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20482,7 +21097,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "GetSignalsReportArtefactRequest" });
   }
 }
-function __c192(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20496,13 +21111,40 @@ function __c192(j: number): any {
           updated_at: S.NullOr(S.String),
           actor_kind: S.String,
           actor_agent: S.NullOr(S.String),
-          created_by: S.NullOr(__S(7776, __c243, 0)),
+          created_by: S.NullOr(__S(640, __c20, 0)),
           task_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SignalReportArtefact" });
   }
 }
-function __c193(j: number): any {
+function __c206(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/jobs/{id}/archive_confirmation/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveSignalsJobConfirmationRequest" });
+  }
+}
+function __c207(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+        }),
+      ).annotate({ identifier: "AgentJobLink" });
+  }
+}
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20520,7 +21162,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "GetSignalsReportCheckRequest" });
   }
 }
-function __c194(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20541,7 +21183,7 @@ function __c194(j: number): any {
           kind: S.String,
           status: S.String,
           config: S.Unknown,
-          monitoring_timing: S.optional(S.NullOr(__S(6208, __c194, 0))),
+          monitoring_timing: S.optional(S.NullOr(__S(6688, __c209, 0))),
           approved_at: S.NullOr(S.String),
           next_run_at: S.String,
           soak_minutes: S.NullOr(S.Number),
@@ -20559,7 +21201,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "SignalReportCheck" });
   }
 }
-function __c195(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20582,14 +21224,14 @@ function __c195(j: number): any {
         }),
       ).annotate({ identifier: "GetSignalsReportsAvailableReviewerResponseBodyValue" });
     case 2:
-      return S.Record(S.String, __S(6241, __c195, 1));
+      return S.Record(S.String, __S(6721, __c210, 1));
     case 3:
-      return S.suspend(() => __S(6242, __c195, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6722, __c210, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSignalsReportsAvailableReviewerResponse",
       });
   }
 }
-function __c196(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20613,7 +21255,7 @@ function __c196(j: number): any {
         }),
       ).annotate({ identifier: "ConfigFieldChange" });
     case 2:
-      return S.Array(__S(6273, __c196, 1));
+      return S.Array(__S(6753, __c211, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20621,14 +21263,14 @@ function __c196(j: number): any {
           key: S.String,
           position: S.Number,
           tool: S.String,
-          arguments: __S(1824, __c57, 0),
+          arguments: __S(2816, __c88, 0),
           object_kind: S.String,
           object_id: S.NullOr(S.String),
           object_name: S.String,
           base_version: S.NullOr(S.Number),
           summary: S.String,
           rationale: S.String,
-          changes: __S(6274, __c196, 2),
+          changes: __S(6754, __c211, 2),
           risk: S.String,
           reversible: S.Boolean,
           actor: S.String,
@@ -20637,12 +21279,12 @@ function __c196(j: number): any {
           status: S.String,
           status_detail: S.String,
           attempts: S.Number,
-          applied_by: S.NullOr(__S(4896, __c153, 0)),
+          applied_by: S.NullOr(__S(5376, __c168, 0)),
           applied_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SignalReportConfigStep" });
     case 4:
-      return S.Array(__S(6275, __c196, 3));
+      return S.Array(__S(6755, __c211, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -20650,23 +21292,23 @@ function __c196(j: number): any {
           status: S.String,
           rationale: S.String,
           revision_of: S.NullOr(S.String),
-          created_by: S.NullOr(__S(4896, __c153, 0)),
-          approved_by: S.NullOr(__S(4896, __c153, 0)),
+          created_by: S.NullOr(__S(5376, __c168, 0)),
+          approved_by: S.NullOr(__S(5376, __c168, 0)),
           approved_at: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
-          steps: __S(6276, __c196, 4),
+          steps: __S(6756, __c211, 4),
         }),
       ).annotate({ identifier: "SignalReportConfigPlan" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          plan: S.NullOr(__S(6277, __c196, 5)),
+          plan: S.NullOr(__S(6757, __c211, 5)),
         }),
       ).annotate({ identifier: "SignalReportConfigPlanResponse" });
   }
 }
-function __c197(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20690,44 +21332,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "SignalReportFeedbackState" });
   }
 }
-function __c198(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          ids: __S(5248, __c164, 0),
-          takeover_agent_claims: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/reports/bulk_claim/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BulkSignalsReportClaimRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          outcome: S.String,
-          detail: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SignalReportBulkClaimResult" });
-    case 2:
-      return S.Array(__S(6337, __c198, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          results: __S(6338, __c198, 2),
-          claimed_count: S.Number,
-          conflict_count: S.Number,
-          not_found_count: S.Number,
-        }),
-      ).annotate({ identifier: "SignalReportBulkClaimResponse" });
-  }
-}
-function __c199(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20750,7 +21355,7 @@ function __c199(j: number): any {
       return S.suspend(() =>
         S.Struct({
           theme: S.NullOr(S.String),
-          needs_you: __S(4864, __c152, 0),
+          needs_you: __S(3648, __c114, 0),
         }),
       ).annotate({ identifier: "PersonalRankingMatched" });
     case 2:
@@ -20761,7 +21366,7 @@ function __c199(j: number): any {
           status: S.String,
           priority: S.NullOr(S.String),
           implementation_pr_state: S.NullOr(S.String),
-          ranking: __S(7810, __c244, 2),
+          ranking: __S(674, __c21, 2),
         }),
       ).annotate({ identifier: "PersonalRankingReport" });
     case 3:
@@ -20771,13 +21376,13 @@ function __c199(j: number): any {
           tier: S.String,
           reason: S.String,
           next_step: S.NullOr(S.String),
-          matched: __S(6369, __c199, 1),
+          matched: __S(6817, __c213, 1),
           ranked_by: S.String,
-          report: __S(6370, __c199, 2),
+          report: __S(6818, __c213, 2),
         }),
       ).annotate({ identifier: "PersonalRankingEntry" });
     case 4:
-      return S.Array(__S(6371, __c199, 3));
+      return S.Array(__S(6819, __c213, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -20787,7 +21392,7 @@ function __c199(j: number): any {
         }),
       ).annotate({ identifier: "PersonalRankingFold" });
     case 6:
-      return S.Array(__S(6373, __c199, 5));
+      return S.Array(__S(6821, __c213, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -20805,13 +21410,13 @@ function __c199(j: number): any {
           activity_summary_version: S.NullOr(S.Number),
           candidates_considered: S.Number,
           ranked_count: S.Number,
-          results: __S(6372, __c199, 4),
-          folded: __S(6374, __c199, 6),
+          results: __S(6820, __c213, 4),
+          folded: __S(6822, __c213, 6),
         }),
       ).annotate({ identifier: "PersonalRanking" });
   }
 }
-function __c200(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20833,7 +21438,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "SignalReportForYouCount" });
   }
 }
-function __c201(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20858,7 +21463,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "SignalReportRefundSummaryResponse" });
   }
 }
-function __c202(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20871,7 +21476,7 @@ function __c202(j: number): any {
           connected: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
-          exclude: S.optional(__S(5248, __c164, 0).pipe(T.Query())),
+          exclude: S.optional(__S(5632, __c176, 0).pipe(T.Query())),
           include_unlisted: S.optional(S.Boolean.pipe(T.Query())),
           needs_you: S.optional(S.Boolean.pipe(T.Query())),
           pr_targets: S.optional(S.Boolean.pipe(T.Query())),
@@ -20885,7 +21490,7 @@ function __c202(j: number): any {
           source_id: S.optional(S.String.pipe(T.Query())),
           source_product: S.optional(S.String.pipe(T.Query())),
           suggested_reviewers: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(5248, __c164, 0).pipe(T.Query())),
+          tags: S.optional(__S(5632, __c176, 0).pipe(T.Query())),
           task_id: S.optional(S.String.pipe(T.Query())),
           teammate_uuid: S.optional(S.String.pipe(T.Query())),
           unclaimed: S.optional(S.Boolean.pipe(T.Query())),
@@ -20908,7 +21513,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "SignalReportSectionCounts" });
   }
 }
-function __c203(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20927,7 +21532,7 @@ function __c203(j: number): any {
       return S.suspend(() =>
         S.Struct({
           total_spend: S.NullOr(S.Number),
-          spend_accounting_failed_stages: __S(5248, __c164, 0),
+          spend_accounting_failed_stages: __S(5632, __c176, 0),
           signal_id: S.String,
           content: S.String,
           source_product: S.String,
@@ -20940,17 +21545,17 @@ function __c203(j: number): any {
         }),
       ).annotate({ identifier: "SignalNode" });
     case 2:
-      return S.Array(__S(6497, __c203, 1));
+      return S.Array(__S(6945, __c217, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          report: __S(7842, __c245, 2),
-          signals: __S(6498, __c203, 2),
+          report: __S(706, __c22, 2),
+          signals: __S(6946, __c217, 2),
         }),
       ).annotate({ identifier: "ReportSignalsResponse" });
   }
 }
-function __c204(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20967,12 +21572,302 @@ function __c204(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tags: __S(5248, __c164, 0),
+          tags: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "SignalReportTagOptions" });
   }
 }
-function __c205(j: number): any {
+function __c219(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          comparison_id: S.String,
+          archived: S.Boolean,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/scout/configs/{id}/trial_comparison_archive/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveSignalsScoutConfigTrialComparisonRequest" });
+  }
+}
+function __c220(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          label: S.String,
+          launch_ids: __S(5632, __c176, 0),
+        }),
+      ).annotate({ identifier: "ScoutTrialEvaluationVariant" });
+    case 1:
+      return S.Array(__S(7040, __c220, 0));
+  }
+}
+function __c221(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          label: S.String,
+          launch_ids: __S(5632, __c176, 0),
+          model: S.String,
+          reasoning_effort: S.String,
+          skill_body_sha256: S.String,
+        }),
+      ).annotate({ identifier: "ScoutTrialComparisonVariant" });
+    case 1:
+      return S.Array(__S(7072, __c221, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          comparison_id: S.String,
+          config_id: S.String,
+          context_id: S.String,
+          created_at: S.String,
+          baseline_variant_id: S.String,
+          rubric_revision: S.Number,
+          variants: __S(7073, __c221, 1),
+          status: S.String,
+          archived: S.Boolean,
+          error: S.NullOr(S.String),
+          evaluation: S.NullOr(__S(7126, __c222, 22)),
+        }),
+      ).annotate({ identifier: "ScoutTrialComparison" });
+  }
+}
+function __c222(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          evaluation_id: S.String,
+          baseline_variant_id: S.String,
+          variants: __S(7041, __c220, 1),
+          rubric_source: S.String,
+        }),
+      ).annotate({ identifier: "ScoutTrialEvaluationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          variant_ids: S.optional(__S(5632, __c176, 0)),
+          summary: S.String,
+        }),
+      ).annotate({ identifier: "TrialComparisonOutcome" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          schema_version: S.optional(S.Number),
+          skill_id: S.String,
+          skill_name: S.String,
+          skill_version: S.Number,
+          description: S.String,
+          instructions: S.String,
+          instructions_truncated: S.Boolean,
+          report_channel: S.String,
+          report_disposition_instructions: S.String,
+          reference_files: __S(5632, __c176, 0),
+          reference_files_truncated: S.Boolean,
+          reference_texts: __S(7137, __c223, 1),
+          reference_limits: __S(7138, __c223, 2),
+        }),
+      ).annotate({ identifier: "ScoutRubricReferenceContext" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.String,
+          description: S.String,
+          pass_condition: S.String,
+          applicability: S.String,
+        }),
+      ).annotate({ identifier: "TrialEvaluationCriterion" });
+    case 4:
+      return S.Array(__S(7107, __c222, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          criterion_id: S.String,
+          passed: S.Number,
+          failed: S.Number,
+          unknown: S.Number,
+          not_applicable: S.Number,
+          pass_rate: S.NullOr(S.Number),
+          coverage: S.NullOr(S.Number),
+          baseline_delta: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "TrialCriterionAggregate" });
+    case 6:
+      return S.Array(__S(7109, __c222, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          variant_id: S.String,
+          label: S.String,
+          is_baseline: S.Boolean,
+          total_runs: S.Number,
+          judged_runs: S.Number,
+          excluded_runs: S.Number,
+          judge_errors: S.Number,
+          score: S.NullOr(S.Number),
+          coverage: S.NullOr(S.Number),
+          baseline_delta: S.optional(S.NullOr(S.Number)),
+          criteria: __S(7110, __c222, 6),
+        }),
+      ).annotate({ identifier: "TrialVariantAggregate" });
+    case 8:
+      return S.Array(__S(7111, __c222, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          source_id: S.String,
+          quote: S.String,
+        }),
+      ).annotate({ identifier: "TrialCriterionEvidence" });
+    case 10:
+      return S.Array(__S(7113, __c222, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          criterion_id: S.String,
+          verdict: S.String,
+          reason: S.String,
+          confidence: S.String,
+          evidence: __S(7114, __c222, 10),
+        }),
+      ).annotate({ identifier: "TrialCriterionVerdict" });
+    case 12:
+      return S.Array(__S(7115, __c222, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          launch_id: S.String,
+          variant_id: S.String,
+          status: S.String,
+          score: S.optional(S.NullOr(S.Number)),
+          coverage: S.optional(S.NullOr(S.Number)),
+          summary: S.String,
+          criteria: S.optional(__S(7116, __c222, 12)),
+          error: S.optional(S.NullOr(S.String)),
+          input_tokens: S.optional(S.NullOr(S.Number)),
+          output_tokens: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "TrialRunJudgment" });
+    case 14:
+      return S.Array(__S(7117, __c222, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          filename: S.String,
+          sha256: S.String,
+          size_bytes: S.Number,
+        }),
+      ).annotate({ identifier: "TrialEvidenceFile" });
+    case 16:
+      return S.Array(__S(7119, __c222, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          text: S.String,
+        }),
+      ).annotate({ identifier: "TrialEvidenceSource" });
+    case 18:
+      return S.Array(__S(7121, __c222, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          launch_id: S.String,
+          variant_id: S.String,
+          run_id: S.NullOr(S.String),
+          task_id: S.NullOr(S.String),
+          task_run_id: S.NullOr(S.String),
+          execution_status: S.String,
+          exclusion_reason: S.optional(S.NullOr(S.String)),
+          model: S.String,
+          runtime_adapter: S.String,
+          service_tier: S.optional(S.NullOr(S.String)),
+          reasoning_effort: S.String,
+          skill_body_sha256: S.String,
+          input_tokens: S.optional(S.NullOr(S.Number)),
+          output_tokens: S.optional(S.NullOr(S.Number)),
+          files: S.optional(__S(7120, __c222, 16)),
+          sources: S.optional(__S(7122, __c222, 18)),
+          limitations: S.optional(__S(5632, __c176, 0)),
+        }),
+      ).annotate({ identifier: "TrialRunEvidence" });
+    case 20:
+      return S.Array(__S(7123, __c222, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.Number),
+          evaluation_id: S.String,
+          context_id: S.String,
+          created_at: S.String,
+          completed_at: S.String,
+          summary: S.String,
+          outcome: S.optional(S.NullOr(__S(7105, __c222, 1))),
+          rubric_source: S.String,
+          rubric_revision: S.Number,
+          rubric_reference_context: S.optional(S.NullOr(__S(7106, __c222, 2))),
+          rubric_reference_generation_id: S.optional(S.NullOr(S.String)),
+          criteria: __S(7108, __c222, 4),
+          baseline_variant_id: S.String,
+          judge_model: S.String,
+          judge_prompt_version: S.String,
+          variants: __S(7112, __c222, 8),
+          runs: __S(7118, __c222, 14),
+          evidence: __S(7124, __c222, 20),
+          limitations: __S(5632, __c176, 0),
+        }),
+      ).annotate({ identifier: "TrialComparisonReport" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          request: __S(7104, __c222, 0),
+          evaluation_id: S.String,
+          context_id: S.String,
+          status: S.String,
+          error: S.NullOr(S.String),
+          report: S.NullOr(__S(7125, __c222, 21)),
+        }),
+      ).annotate({ identifier: "ScoutTrialEvaluation" });
+  }
+}
+function __c223(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          content_type: S.String,
+          content: S.String,
+        }),
+      ).annotate({ identifier: "ScoutRubricReferenceText" });
+    case 1:
+      return S.Array(__S(7136, __c223, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          omitted_files: S.Number,
+          truncated_files: __S(5632, __c176, 0),
+        }),
+      ).annotate({ identifier: "ScoutRubricReferenceLimits" });
+  }
+}
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20989,7 +21884,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "GetSignalsReviewerExclusionRequest" });
   }
 }
-function __c206(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21006,7 +21901,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "GetSignalsScoutConfigRequest" });
   }
 }
-function __c207(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21024,7 +21919,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "GetSignalsScoutConfigTrialComparisonRequest" });
   }
 }
-function __c208(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21042,46 +21937,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "GetSignalsScoutConfigTrialEvaluationRequest" });
   }
 }
-function __c209(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          run_id: S.String.pipe(T.Label()),
-          check_id: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/scout/runs/{run_id}/report-check-cancel/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelSignalsScoutReportCheckRequest" });
-  }
-}
-function __c210(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          check_id: S.String,
-          report_id: S.String,
-          title: S.String,
-          kind: S.String,
-          status: S.String,
-          next_run_at: S.String,
-          last_outcome: S.NullOr(S.String),
-          last_outcome_reason: S.NullOr(S.String),
-          run_state: S.String,
-          waiting_on_run: S.Boolean,
-          dispatched_run_id: S.NullOr(S.String),
-          dispatched_at: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ScoutCheckSummary" });
-  }
-}
-function __c211(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21110,12 +21966,12 @@ function __c211(j: number): any {
         S.Struct({
           enrolled: S.Boolean,
           banner_message: S.NullOr(S.String),
-          limits: __S(6753, __c211, 1),
+          limits: __S(7297, __c228, 1),
         }),
       ).annotate({ identifier: "ScoutMetadata" });
   }
 }
-function __c212(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21123,7 +21979,7 @@ function __c212(j: number): any {
           project_id: S.String.pipe(T.Label()),
           force_refresh: S.optional(S.Boolean.pipe(T.Query())),
           run_id: S.optional(S.String.pipe(T.Query())),
-          sections: S.optional(__S(4864, __c152, 0).pipe(T.Query())),
+          sections: S.optional(__S(3648, __c114, 0).pipe(T.Query())),
           summary_only: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -21152,12 +22008,12 @@ function __c212(j: number): any {
         }),
       ).annotate({ identifier: "InboxReportStatusBucket" });
     case 3:
-      return S.Array(__S(6786, __c212, 2));
+      return S.Array(__S(7330, __c229, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
-          by_status: __S(6787, __c212, 3),
+          by_status: __S(7331, __c229, 3),
         }),
       ).annotate({ identifier: "ExistingInboxReports" });
     case 5:
@@ -21168,8 +22024,8 @@ function __c212(j: number): any {
           exposed_count: S.NullOr(S.Number),
           profiled_count: S.Number,
           with_skills_count: S.Number,
-          top_repositories: __S(5248, __c164, 0),
-          top_skill_repositories: __S(5248, __c164, 0),
+          top_repositories: __S(5632, __c176, 0),
+          top_skill_repositories: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "RepositoriesSummary" });
     case 6:
@@ -21181,22 +22037,22 @@ function __c212(j: number): any {
         }),
       ).annotate({ identifier: "ProfileSectionIndexEntry" });
     case 7:
-      return S.Array(__S(6790, __c212, 6));
+      return S.Array(__S(7334, __c229, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          products: S.optional(__S(6881, __c215, 1)),
-          emit_eligibility: S.NullOr(__S(6785, __c212, 1)),
-          existing_inbox_reports: S.NullOr(__S(6788, __c212, 4)),
-          repositories: S.NullOr(__S(6789, __c212, 5)),
-          sections: __S(6791, __c212, 7),
+          products: S.optional(__S(7425, __c232, 1)),
+          emit_eligibility: S.NullOr(__S(7329, __c229, 1)),
+          existing_inbox_reports: S.NullOr(__S(7332, __c229, 4)),
+          repositories: S.NullOr(__S(7333, __c229, 5)),
+          sections: __S(7335, __c229, 7),
         }),
       ).annotate({ identifier: "ProjectProfileSummary" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           product_description: S.NullOr(S.String),
-          app_urls: __S(5248, __c164, 0),
+          app_urls: __S(5632, __c176, 0),
         }),
       ).annotate({ identifier: "ProjectContext" });
     case 10:
@@ -21208,7 +22064,7 @@ function __c212(j: number): any {
         }),
       ).annotate({ identifier: "ProductIntentEntry" });
     case 11:
-      return S.Array(__S(6794, __c212, 10));
+      return S.Array(__S(7338, __c229, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -21217,7 +22073,7 @@ function __c212(j: number): any {
         }),
       ).annotate({ identifier: "IntegrationEntry" });
     case 13:
-      return S.Array(__S(6796, __c212, 12));
+      return S.Array(__S(7340, __c229, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -21230,7 +22086,7 @@ function __c212(j: number): any {
         }),
       ).annotate({ identifier: "ExternalDataSourceEntry" });
     case 15:
-      return S.Array(__S(6798, __c212, 14));
+      return S.Array(__S(7342, __c229, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -21239,12 +22095,12 @@ function __c212(j: number): any {
         }),
       ).annotate({ identifier: "SignalSourceConfigEntry" });
     case 17:
-      return S.Array(__S(6800, __c212, 16));
+      return S.Array(__S(7344, __c229, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          enabled: __S(6801, __c212, 17),
-          disabled: __S(6801, __c212, 17),
+          enabled: __S(7345, __c229, 17),
+          disabled: __S(7345, __c229, 17),
         }),
       ).annotate({ identifier: "SignalSourceConfigsBuckets" });
     case 19:
@@ -21261,12 +22117,12 @@ function __c212(j: number): any {
         }),
       ).annotate({ identifier: "ScoutFleetEntry" });
     case 20:
-      return S.Array(__S(6803, __c212, 19));
+      return S.Array(__S(7347, __c229, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          enabled: __S(6804, __c212, 20),
-          disabled: __S(6804, __c212, 20),
+          enabled: __S(7348, __c229, 20),
+          disabled: __S(7348, __c229, 20),
           emitted_lookback_days: S.Number,
         }),
       ).annotate({ identifier: "ScoutFleet" });
@@ -21280,12 +22136,12 @@ function __c212(j: number): any {
         }),
       ).annotate({ identifier: "ScopeActivityEntry" });
     case 23:
-      return S.Array(__S(6806, __c212, 22));
+      return S.Array(__S(7350, __c229, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
           window_days: S.Number,
-          by_scope: __S(6807, __c212, 23),
+          by_scope: __S(7351, __c229, 23),
         }),
       ).annotate({ identifier: "RecentActivity" });
     case 25:
@@ -21293,20 +22149,20 @@ function __c212(j: number): any {
         S.Struct({
           report_id: S.String,
           report_title: S.NullOr(S.String),
-          before: __S(5248, __c164, 0),
-          after: __S(5248, __c164, 0),
+          before: __S(5632, __c176, 0),
+          after: __S(5632, __c176, 0),
           removal_reason: S.optional(S.NullOr(S.String)),
-          removal_reason_reviewers: S.optional(__S(5248, __c164, 0)),
+          removal_reason_reviewers: S.optional(__S(5632, __c176, 0)),
           at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ReviewerCorrectionEntry" });
     case 26:
-      return S.Array(__S(6809, __c212, 25));
+      return S.Array(__S(7353, __c229, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
           window_days: S.Number,
-          corrections: __S(6810, __c212, 26),
+          corrections: __S(7354, __c229, 26),
         }),
       ).annotate({ identifier: "RecentReviewerCorrections" });
     case 28:
@@ -21320,7 +22176,7 @@ function __c212(j: number): any {
         }),
       ).annotate({ identifier: "RecentDashboardEntry" });
     case 29:
-      return S.Array(__S(6812, __c212, 28));
+      return S.Array(__S(7356, __c229, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
@@ -21332,17 +22188,17 @@ function __c212(j: number): any {
         }),
       ).annotate({ identifier: "RecentSurveyEntry" });
     case 31:
-      return S.Array(__S(6814, __c212, 30));
+      return S.Array(__S(7358, __c229, 30));
   }
 }
-function __c213(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
           active_count: S.Number,
-          recent: __S(6815, __c212, 31),
+          recent: __S(7359, __c229, 31),
         }),
       ).annotate({ identifier: "RecentSurveys" });
     case 1:
@@ -21356,13 +22212,13 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "RecentFeatureFlagEntry" });
     case 2:
-      return S.Array(__S(6817, __c213, 1));
+      return S.Array(__S(7361, __c230, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
           active_count: S.Number,
-          recent: __S(6818, __c213, 2),
+          recent: __S(7362, __c230, 2),
         }),
       ).annotate({ identifier: "RecentFeatureFlags" });
     case 4:
@@ -21376,13 +22232,13 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "RecentExperimentEntry" });
     case 5:
-      return S.Array(__S(6820, __c213, 4));
+      return S.Array(__S(7364, __c230, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
           running_count: S.Number,
-          recent: __S(6821, __c213, 5),
+          recent: __S(7365, __c230, 5),
         }),
       ).annotate({ identifier: "RecentExperiments" });
     case 7:
@@ -21398,13 +22254,13 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "RecentAlertEntry" });
     case 8:
-      return S.Array(__S(6823, __c213, 7));
+      return S.Array(__S(7367, __c230, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
           enabled_count: S.Number,
-          recent: __S(6824, __c213, 8),
+          recent: __S(7368, __c230, 8),
         }),
       ).annotate({ identifier: "RecentAlerts" });
     case 10:
@@ -21419,13 +22275,13 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "RecentHogFunctionEntry" });
     case 11:
-      return S.Array(__S(6826, __c213, 10));
+      return S.Array(__S(7370, __c230, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
           enabled_count: S.Number,
-          recent: __S(6827, __c213, 11),
+          recent: __S(7371, __c230, 11),
         }),
       ).annotate({ identifier: "RecentHogFunctions" });
     case 13:
@@ -21438,13 +22294,13 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "RecentHogFlowEntry" });
     case 14:
-      return S.Array(__S(6829, __c213, 13));
+      return S.Array(__S(7373, __c230, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
           active_count: S.Number,
-          recent: __S(6830, __c213, 14),
+          recent: __S(7374, __c230, 14),
         }),
       ).annotate({ identifier: "RecentHogFlows" });
     case 16:
@@ -21456,12 +22312,12 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "RecentNotebookEntry" });
     case 17:
-      return S.Array(__S(6832, __c213, 16));
+      return S.Array(__S(7376, __c230, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
-          recent: __S(6833, __c213, 17),
+          recent: __S(7377, __c230, 17),
         }),
       ).annotate({ identifier: "RecentNotebooks" });
     case 19:
@@ -21475,12 +22331,12 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "RecentCohortEntry" });
     case 20:
-      return S.Array(__S(6835, __c213, 19));
+      return S.Array(__S(7379, __c230, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
-          recent: __S(6836, __c213, 20),
+          recent: __S(7380, __c230, 20),
         }),
       ).annotate({ identifier: "RecentCohorts" });
     case 22:
@@ -21492,12 +22348,12 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "RecentActionEntry" });
     case 23:
-      return S.Array(__S(6838, __c213, 22));
+      return S.Array(__S(7382, __c230, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
-          recent: __S(6839, __c213, 23),
+          recent: __S(7383, __c230, 23),
         }),
       ).annotate({ identifier: "RecentActions" });
     case 25:
@@ -21514,7 +22370,7 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "TopEventEntry" });
     case 26:
-      return S.Array(__S(6841, __c213, 25));
+      return S.Array(__S(7385, __c230, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
@@ -21527,7 +22383,7 @@ function __c213(j: number): any {
           fork: S.Boolean,
           language: S.NullOr(S.String),
           file_count: S.NullOr(S.Number),
-          top_file_types: __S(5248, __c164, 0),
+          top_file_types: __S(5632, __c176, 0),
           tree_truncated: S.Boolean,
           commits_last_30_days: S.NullOr(S.Number),
           recent_author_count: S.NullOr(S.Number),
@@ -21540,12 +22396,12 @@ function __c213(j: number): any {
           open_report_count: S.Number,
           report_pull_requests_30d: S.Number,
           in_implementation_repositories: S.Boolean,
-          pinned_by_scouts: __S(5248, __c164, 0),
+          pinned_by_scouts: __S(5632, __c176, 0),
           synced_at: S.String,
         }),
       ).annotate({ identifier: "RepositoryEntry" });
     case 28:
-      return S.Array(__S(6843, __c213, 27));
+      return S.Array(__S(7387, __c230, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
@@ -21554,72 +22410,72 @@ function __c213(j: number): any {
           exposed_count: S.NullOr(S.Number),
           profiled_count: S.Number,
           with_skills_count: S.Number,
-          skill_repositories: __S(5248, __c164, 0),
+          skill_repositories: __S(5632, __c176, 0),
           truncated: S.Boolean,
-          entries: __S(6844, __c213, 28),
+          entries: __S(7388, __c230, 28),
         }),
       ).annotate({ identifier: "Repositories" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          project_context: __S(6793, __c212, 9),
-          products_in_use: __S(5248, __c164, 0),
-          product_intents: __S(6795, __c212, 11),
-          integrations: __S(6797, __c212, 13),
-          external_data_sources: __S(6799, __c212, 15),
-          signal_source_configs: __S(6802, __c212, 18),
-          emit_eligibility: __S(6785, __c212, 1),
-          scout_fleet: __S(6805, __c212, 21),
-          existing_inbox_reports: __S(6788, __c212, 4),
-          recent_activity: __S(6808, __c212, 24),
-          recent_reviewer_corrections: __S(6811, __c212, 27),
-          recent_dashboards: __S(6813, __c212, 29),
-          recent_surveys: __S(6816, __c213, 0),
-          recent_feature_flags: __S(6819, __c213, 3),
-          recent_experiments: __S(6822, __c213, 6),
-          recent_alerts: __S(6825, __c213, 9),
-          recent_hog_functions: __S(6828, __c213, 12),
-          recent_hog_flows: __S(6831, __c213, 15),
-          recent_notebooks: __S(6834, __c213, 18),
-          recent_cohorts: __S(6837, __c213, 21),
-          recent_actions: __S(6840, __c213, 24),
-          top_events: S.NullOr(__S(6842, __c213, 26)),
-          repositories: __S(6845, __c213, 29),
+          project_context: __S(7337, __c229, 9),
+          products_in_use: __S(5632, __c176, 0),
+          product_intents: __S(7339, __c229, 11),
+          integrations: __S(7341, __c229, 13),
+          external_data_sources: __S(7343, __c229, 15),
+          signal_source_configs: __S(7346, __c229, 18),
+          emit_eligibility: __S(7329, __c229, 1),
+          scout_fleet: __S(7349, __c229, 21),
+          existing_inbox_reports: __S(7332, __c229, 4),
+          recent_activity: __S(7352, __c229, 24),
+          recent_reviewer_corrections: __S(7355, __c229, 27),
+          recent_dashboards: __S(7357, __c229, 29),
+          recent_surveys: __S(7360, __c230, 0),
+          recent_feature_flags: __S(7363, __c230, 3),
+          recent_experiments: __S(7366, __c230, 6),
+          recent_alerts: __S(7369, __c230, 9),
+          recent_hog_functions: __S(7372, __c230, 12),
+          recent_hog_flows: __S(7375, __c230, 15),
+          recent_notebooks: __S(7378, __c230, 18),
+          recent_cohorts: __S(7381, __c230, 21),
+          recent_actions: __S(7384, __c230, 24),
+          top_events: S.NullOr(__S(7386, __c230, 26)),
+          repositories: __S(7389, __c230, 29),
         }),
       ).annotate({ identifier: "ProjectProfileInventory" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          inventory: __S(6846, __c213, 30),
+          inventory: __S(7390, __c230, 30),
         }),
       ).annotate({ identifier: "ProjectProfilePayload" });
   }
 }
-function __c214(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          summary: __S(6792, __c212, 8),
+          summary: __S(7336, __c229, 8),
           profile_id: S.String,
           computed_at: S.String,
           expires_at: S.String,
           stale: S.Boolean,
           source_version: S.String,
-          payload: S.optional(__S(6847, __c213, 31)),
+          payload: S.optional(__S(7391, __c230, 31)),
         }),
       ).annotate({ identifier: "ProjectProfile" });
   }
 }
-function __c215(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Boolean));
     case 1:
-      return S.Record(S.String, __S(6880, __c215, 0));
+      return S.Record(S.String, __S(7424, __c232, 0));
   }
 }
-function __c216(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21636,7 +22492,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "GetSignalsScoutRubricRequest" });
   }
 }
-function __c217(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21651,7 +22507,7 @@ function __c217(j: number): any {
         }),
       ).annotate({ identifier: "ScoutRubricCriterion" });
     case 1:
-      return S.Array(__S(6944, __c217, 0));
+      return S.Array(__S(7488, __c234, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21664,10 +22520,10 @@ function __c217(j: number): any {
           instructions_truncated: S.Boolean,
           report_channel: S.String,
           report_disposition_instructions: S.String,
-          reference_files: __S(5248, __c164, 0),
+          reference_files: __S(5632, __c176, 0),
           reference_files_truncated: S.Boolean,
-          reference_texts: __S(5857, __c183, 1),
-          reference_limits: __S(5858, __c183, 2),
+          reference_texts: __S(7137, __c223, 1),
+          reference_limits: __S(7138, __c223, 2),
         }),
       ).annotate({ identifier: "ScoutRubricReferenceContextDocument" });
     case 3:
@@ -21681,9 +22537,9 @@ function __c217(j: number): any {
           task_id: S.NullOr(S.String),
           task_run_id: S.NullOr(S.String),
           error: S.NullOr(S.String),
-          suggestions: __S(6945, __c217, 1),
+          suggestions: __S(7489, __c234, 1),
           summary: S.String,
-          reference_context: S.NullOr(__S(6946, __c217, 2)),
+          reference_context: S.NullOr(__S(7490, __c234, 2)),
         }),
       ).annotate({ identifier: "ScoutRubricGeneration" });
     case 4:
@@ -21692,15 +22548,15 @@ function __c217(j: number): any {
           config_id: S.String,
           skill_name: S.String,
           revision: S.Number,
-          criteria: __S(6945, __c217, 1),
-          generation: S.NullOr(__S(6947, __c217, 3)),
-          reference_context: S.NullOr(__S(6946, __c217, 2)),
+          criteria: __S(7489, __c234, 1),
+          generation: S.NullOr(__S(7491, __c234, 3)),
+          reference_context: S.NullOr(__S(7490, __c234, 2)),
           reference_generation_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ScoutRubricDocument" });
   }
 }
-function __c218(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21717,7 +22573,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "GetSignalsScoutRunRequest" });
   }
 }
-function __c219(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21728,7 +22584,7 @@ function __c219(j: number): any {
         }),
       ).annotate({ identifier: "SignalScoutRunDetailMetadataReportActionStartsItem" });
     case 1:
-      return S.Array(__S(7008, __c219, 0));
+      return S.Array(__S(7552, __c236, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21766,20 +22622,20 @@ function __c219(j: number): any {
             reasoning_effort: S.optional(S.String),
             service_tier: S.optional(S.String),
             network_access: S.optional(S.String),
-            write_scopes: S.optional(__S(5248, __c164, 0)),
-            report_actions: S.optional(__S(5248, __c164, 0)),
-            report_action_starts: S.optional(__S(7009, __c219, 1)),
+            write_scopes: S.optional(__S(5632, __c176, 0)),
+            report_actions: S.optional(__S(5632, __c176, 0)),
+            report_action_starts: S.optional(__S(7553, __c236, 1)),
             triggered_by: S.optional(S.String),
             run_note: S.optional(S.String),
-            blocker: S.optional(__S(7010, __c219, 2)),
-            derived: S.optional(__S(7011, __c219, 3)),
+            blocker: S.optional(__S(7554, __c236, 2)),
+            derived: S.optional(__S(7555, __c236, 3)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SignalScoutRunDetailMetadata" });
   }
 }
-function __c220(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21799,16 +22655,16 @@ function __c220(j: number): any {
           error: S.optional(S.NullOr(S.String)),
           failure_reason: S.optional(S.NullOr(S.String)),
           emitted_count: S.Number,
-          emitted_finding_ids: __S(5248, __c164, 0),
-          emitted_report_ids: __S(5248, __c164, 0),
-          edited_report_ids: __S(5248, __c164, 0),
+          emitted_finding_ids: __S(5632, __c176, 0),
+          emitted_report_ids: __S(5632, __c176, 0),
+          edited_report_ids: __S(5632, __c176, 0),
           sent_message_count: S.Number,
-          metadata: __S(7012, __c219, 4),
+          metadata: __S(7556, __c236, 4),
         }),
       ).annotate({ identifier: "SignalScoutRunDetail" });
   }
 }
-function __c221(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21831,26 +22687,26 @@ function __c221(j: number): any {
         }),
       ).annotate({ identifier: "SlackScoutChannel" });
     case 2:
-      return S.Array(__S(7073, __c221, 1));
+      return S.Array(__S(7617, __c238, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           label: S.String,
-          channels: __S(7074, __c221, 2),
+          channels: __S(7618, __c238, 2),
         }),
       ).annotate({ identifier: "SlackScoutChannelSource" });
     case 4:
-      return S.Array(__S(7075, __c221, 3));
+      return S.Array(__S(7619, __c238, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          sources: __S(7076, __c221, 4),
+          sources: __S(7620, __c238, 4),
         }),
       ).annotate({ identifier: "SlackScoutChannelSources" });
   }
 }
-function __c222(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21867,7 +22723,44 @@ function __c222(j: number): any {
       ).annotate({ identifier: "GetSignalsSourceConfigRequest" });
   }
 }
-function __c223(j: number): any {
+function __c240(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          ids: __S(5632, __c176, 0),
+          takeover_agent_claims: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/reports/bulk_claim/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BulkSignalsReportClaimRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outcome: S.String,
+          detail: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SignalReportBulkClaimResult" });
+    case 2:
+      return S.Array(__S(7681, __c240, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(7682, __c240, 2),
+          claimed_count: S.Number,
+          conflict_count: S.Number,
+          not_found_count: S.Number,
+        }),
+      ).annotate({ identifier: "SignalReportBulkClaimResponse" });
+  }
+}
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21890,29 +22783,29 @@ function __c223(j: number): any {
         }),
       ).annotate({ identifier: "SourceFilterCatalogField" });
     case 2:
-      return S.Array(__S(7137, __c223, 1));
+      return S.Array(__S(7713, __c241, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           source_product: S.String,
           source_type: S.String,
           catalog_version: S.Number,
-          filter_fields: __S(7138, __c223, 2),
-          starter_expressions: __S(5248, __c164, 0),
+          filter_fields: __S(7714, __c241, 2),
+          starter_expressions: __S(5632, __c176, 0),
           preview_supported: S.Boolean,
         }),
       ).annotate({ identifier: "SourceFilterCatalog" });
     case 4:
-      return S.Array(__S(7139, __c223, 3));
+      return S.Array(__S(7715, __c241, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          results: __S(7140, __c223, 4),
+          results: __S(7716, __c241, 4),
         }),
       ).annotate({ identifier: "SourceFilterCatalogList" });
   }
 }
-function __c224(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21928,7 +22821,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "GetSignalsSourceConfigsGithubRepositoryRequest" });
   }
 }
-function __c225(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21945,7 +22838,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "GetSignalsSourceSpendLimitRequest" });
   }
 }
-function __c226(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21961,7 +22854,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "SignalSourceSpendLimit" });
   }
 }
-function __c227(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21981,10 +22874,10 @@ function __c227(j: number): any {
           status: S.String,
           headline: S.NullOr(S.String),
           profile: S.NullOr(S.String),
-          themes: __S(5985, __c187, 1),
-          modes: __S(4864, __c152, 0),
+          themes: __S(6369, __c199, 1),
+          modes: __S(3648, __c114, 0),
           recent_shift: S.NullOr(S.String),
-          computed: S.NullOr(__S(5960, __c186, 8)),
+          computed: S.NullOr(__S(6344, __c198, 8)),
           generated_at: S.NullOr(S.String),
           version: S.Number,
           prompt_version: S.NullOr(S.Number),
@@ -21993,38 +22886,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "ActivitySummary" });
   }
 }
-function __c228(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          run_id: S.String.pipe(T.Label()),
-          check_id: S.String,
-          outcome: S.String,
-          reason: S.optional(S.NullOr(S.String)),
-          explanation: S.String,
-          observed_value: S.optional(S.NullOr(S.Number)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/scout/runs/{run_id}/check-result/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CheckSignalsScoutRecordResultRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          check_id: S.String,
-          outcome: S.String,
-          check_status: S.String,
-          runs_remaining: S.Number,
-        }),
-      ).annotate({ identifier: "RecordCheckResultResponse" });
-  }
-}
-function __c229(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22036,7 +22898,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "ListSignalsConfigRequest" });
   }
 }
-function __c230(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22061,7 +22923,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "InboxStatus" });
   }
 }
-function __c231(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22084,7 +22946,7 @@ function __c231(j: number): any {
         }),
       ).annotate({ identifier: "InboxSummaryPullRequest" });
     case 2:
-      return S.Array(__S(7393, __c231, 1));
+      return S.Array(__S(7937, __c248, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -22093,7 +22955,7 @@ function __c231(j: number): any {
         }),
       ).annotate({ identifier: "InboxSummaryPerson" });
     case 4:
-      return S.Array(__S(7395, __c231, 3));
+      return S.Array(__S(7939, __c248, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -22102,13 +22964,13 @@ function __c231(j: number): any {
           merged_pr_count: S.Number,
           people_count: S.NullOr(S.Number),
           participation_complete: S.Boolean,
-          pull_requests: __S(7394, __c231, 2),
-          people: S.NullOr(__S(7396, __c231, 4)),
+          pull_requests: __S(7938, __c248, 2),
+          people: S.NullOr(__S(7940, __c248, 4)),
         }),
       ).annotate({ identifier: "InboxSummary" });
   }
 }
-function __c232(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22121,7 +22983,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "ListSignalsJobsRequest" });
   }
 }
-function __c233(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22146,8 +23008,8 @@ function __c233(j: number): any {
           stage: S.String,
           retryable: S.Boolean,
           view_only: S.Boolean,
-          members: __S(5185, __c162, 1),
-          metric: S.NullOr(__S(5216, __c163, 0)),
+          members: __S(5569, __c174, 1),
+          metric: S.NullOr(__S(5600, __c175, 0)),
           report_title: S.String,
           open_reports: S.Number,
           scout_count: S.Number,
@@ -22156,14 +23018,14 @@ function __c233(j: number): any {
         }),
       ).annotate({ identifier: "JobSummary" });
     case 2:
-      return S.Array(__S(7457, __c233, 1));
+      return S.Array(__S(8001, __c250, 1));
     case 3:
-      return S.suspend(() => __S(7458, __c233, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(8002, __c250, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsJobsOverviewResponse",
       });
   }
 }
-function __c234(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22179,7 +23041,46 @@ function __c234(j: number): any {
       ).annotate({ identifier: "ListSignalsOnboardingRequest" });
   }
 }
-function __c235(j: number): any {
+function __c252(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          run_id: S.String.pipe(T.Label()),
+          check_id: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/signals/scout/runs/{run_id}/report-check-cancel/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelSignalsScoutReportCheckRequest" });
+  }
+}
+function __c253(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          check_id: S.String,
+          report_id: S.String,
+          title: S.String,
+          kind: S.String,
+          status: S.String,
+          next_run_at: S.String,
+          last_outcome: S.NullOr(S.String),
+          last_outcome_reason: S.NullOr(S.String),
+          run_state: S.String,
+          waiting_on_run: S.Boolean,
+          dispatched_run_id: S.NullOr(S.String),
+          dispatched_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ScoutCheckSummary" });
+  }
+}
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22202,19 +23103,19 @@ function __c235(j: number): any {
         }),
       ).annotate({ identifier: "PauseStateResponse" });
     case 2:
-      return S.Array(__S(7521, __c235, 1));
+      return S.Array(__S(8129, __c254, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(7522, __c235, 2)),
+          results: S.optional(__S(8130, __c254, 2)),
         }),
       ).annotate({ identifier: "PaginatedPauseStateResponseList" });
   }
 }
-function __c236(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22247,23 +23148,23 @@ function __c236(j: number): any {
           author: S.String,
           created_at: S.String,
           updated_at: S.String,
-          report: S.NullOr(__S(7553, __c236, 1)),
+          report: S.NullOr(__S(8161, __c255, 1)),
           monitoring_disabled_reason: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PRBrowserItem" });
     case 3:
-      return S.Array(__S(7554, __c236, 2));
+      return S.Array(__S(8162, __c255, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: __S(7555, __c236, 3),
+          results: __S(8163, __c255, 3),
           github_login: S.NullOr(S.String),
           has_integration: S.Boolean,
         }),
       ).annotate({ identifier: "PRBrowserPage" });
   }
 }
-function __c237(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22282,19 +23183,19 @@ function __c237(j: number): any {
         ),
       ).annotate({ identifier: "ListSignalsReportArtefactsRequest" });
     case 1:
-      return S.Array(__S(6144, __c192, 0));
+      return S.Array(__S(6560, __c205, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(7585, __c237, 1),
+          results: __S(8193, __c256, 1),
         }),
       ).annotate({ identifier: "PaginatedSignalReportArtefactList" });
   }
 }
-function __c238(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22312,487 +23213,19 @@ function __c238(j: number): any {
         ),
       ).annotate({ identifier: "ListSignalsReportChecksRequest" });
     case 1:
-      return S.Array(__S(6209, __c194, 1));
+      return S.Array(__S(6689, __c209, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(7617, __c238, 1),
+          results: __S(8225, __c257, 1),
         }),
       ).annotate({ identifier: "PaginatedSignalReportCheckList" });
   }
 }
-function __c239(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          claim_id: S.optional(S.String),
-          pull_requests: S.optional(__S(5248, __c164, 0)),
-          takeover: S.optional(S.Boolean),
-          takeover_claim_id: S.optional(S.String),
-          pr_url: S.optional(S.String),
-          release: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/signals/reports/{id}/claim/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ClaimSignalsReportRequest" });
-  }
-}
-function __c240(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
-function __c241(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          chart_id: S.String,
-          title: S.String,
-          query: S.Unknown,
-          caption: S.optional(S.NullOr(S.String)),
-          size: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ReportChart" });
-    case 1:
-      return S.Array(__S(7712, __c241, 0));
-  }
-}
-function __c242(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          reviewers_id: S.NullOr(S.String),
-          corrections_id: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ReviewerState" });
-  }
-}
-function __c243(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          uuid: S.optional(S.String),
-          first_name: S.optional(S.String),
-          last_name: S.optional(S.String),
-          email: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "User" });
-  }
-}
-function __c244(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          outcome: S.String,
-          probability: S.Number,
-          lift: S.NullOr(S.Number),
-          readable: S.Boolean,
-        }),
-      ).annotate({ identifier: "ReportRankingPrediction" });
-    case 1:
-      return S.Array(__S(7808, __c244, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.String,
-          model: S.NullOr(S.String),
-          scored_at: S.NullOr(S.String),
-          predictions: __S(7809, __c244, 1),
-        }),
-      ).annotate({ identifier: "ReportRanking" });
-  }
-}
-function __c245(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          metric_id: S.String,
-          title: S.String,
-          kind: S.String,
-          role: S.optional(S.String),
-          value: S.optional(S.NullOr(S.Number)),
-          value_at: S.optional(S.NullOr(S.String)),
-          series: S.optional(S.NullOr(__S(7680, __c240, 0))),
-          series_buckets: S.optional(S.NullOr(__S(5248, __c164, 0))),
-          value_format: S.optional(S.String),
-          unit: S.optional(S.NullOr(S.String)),
-          query: S.optional(S.Unknown),
-          caption: S.optional(S.NullOr(S.String)),
-          goal_value: S.optional(S.NullOr(S.Number)),
-          goal_direction: S.optional(S.NullOr(S.String)),
-          goal_grain: S.optional(S.String),
-          decision_window_days: S.optional(S.NullOr(S.Number)),
-          minimum_data_points: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "ReportMetric" });
-    case 1:
-      return S.Array(__S(7840, __c245, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          title: S.NullOr(S.String),
-          summary: S.NullOr(S.String),
-          context: S.NullOr(S.String),
-          action_plan: S.NullOr(S.String),
-          measurement_plan: S.NullOr(S.String),
-          summary_lead: S.String,
-          brief: S.NullOr(S.String),
-          reviewer_assignment: S.NullOr(__S(7872, __c246, 0)),
-          status: S.String,
-          monitoring_started_at: S.optional(S.NullOr(S.String)),
-          monitoring_ended_at: S.optional(S.NullOr(S.String)),
-          total_weight: S.Number,
-          signal_count: S.Number,
-          signals_at_run: S.Number,
-          collapsed_note_count: S.Number,
-          startup_failure: S.NullOr(__S(7873, __c246, 1)),
-          created_at: S.String,
-          updated_at: S.String,
-          artefact_count: S.Number,
-          charts: __S(7713, __c241, 1),
-          metrics: __S(7841, __c245, 1),
-          suggested_prompts: __S(5248, __c164, 0),
-          recommended_action: S.NullOr(__S(7874, __c246, 2)),
-          tags: __S(5248, __c164, 0),
-          source_suggestion: S.NullOr(__S(7875, __c246, 3)),
-          priority: S.NullOr(S.String),
-          actionability: S.NullOr(S.String),
-          already_addressed: S.NullOr(S.Boolean),
-          decisions: S.NullOr(__S(7880, __c246, 8)),
-          dismissal_reason: S.NullOr(S.String),
-          dismissal_note: S.NullOr(S.String),
-          suppression_source: S.NullOr(S.String),
-          suppression_explanation: S.NullOr(S.String),
-          repo_slug: S.NullOr(S.String),
-          is_self_improvement_report: S.Boolean,
-          research_context: S.NullOr(__S(7881, __c246, 9)),
-          is_suggested_reviewer: S.Boolean,
-          source_products: __S(5248, __c164, 0),
-          scout_name: S.NullOr(S.String),
-          implementation_pr_url: S.NullOr(S.String),
-          pull_requests: __S(7884, __c246, 12),
-          implementation_pr_state: S.NullOr(S.String),
-          implementation_pr_merged: S.Boolean,
-          tracker_issue_url: S.NullOr(S.String),
-          tracker_issue_reference: S.NullOr(S.String),
-          tracker_issue_error: S.NullOr(S.String),
-          source_issues: __S(5248, __c164, 0),
-          work_state: S.String,
-          assignee: S.NullOr(__S(7885, __c246, 13)),
-          implementation_in_flight: S.Boolean,
-          refund: S.NullOr(__S(7886, __c246, 14)),
-          refund_ineligibility_reason: S.NullOr(S.String),
-          billing_exempt_reason: S.NullOr(S.String),
-          channel_id: S.NullOr(S.String),
-          ranking: __S(7810, __c244, 2),
-          plan: S.NullOr(__S(7889, __c246, 17)),
-          open_checks: S.NullOr(__S(7891, __c246, 19)),
-          relationships: S.NullOr(__S(7897, __c246, 25)),
-          link_summary: S.NullOr(__S(7904, __c247, 0)),
-        }),
-      ).annotate({ identifier: "SignalReport" });
-  }
-}
-function __c246(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          state: __S(7744, __c242, 0),
-          pinned_user_uuids: __S(5248, __c164, 0),
-          excluded_user_uuids: __S(5248, __c164, 0),
-          confirmed: S.Boolean,
-          needs_review: S.Boolean,
-          enabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "ReviewerControlResponse" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          provider: S.String,
-          phase: S.String,
-          reason: S.NullOr(S.String),
-          retryability: S.String,
-          task_id: S.String,
-          run_id: S.String,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "ReportStartupFailure" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          prompt: S.String,
-          target: __S(7936, __c248, 0),
-        }),
-      ).annotate({ identifier: "SignalReportRecommendedAction" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          product: S.String,
-          reason: S.String,
-        }),
-      ).annotate({ identifier: "ReportSourceSuggestion" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          user: S.NullOr(__S(7776, __c243, 0)),
-          agent: S.NullOr(S.String),
-          task_id: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ReportDecisionSetBy" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.NullOr(S.String),
-          set_by: __S(7876, __c246, 4),
-          set_at: S.String,
-          value: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ReportRepositoryDecision" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.NullOr(S.String),
-          set_by: __S(7876, __c246, 4),
-          set_at: S.String,
-          value: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ReportPriorityDecision" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.NullOr(S.String),
-          set_by: __S(7876, __c246, 4),
-          set_at: S.String,
-          value: S.NullOr(S.Boolean),
-        }),
-      ).annotate({ identifier: "ReportAlreadyAddressedDecision" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          repository: S.NullOr(__S(7877, __c246, 5)),
-          priority: S.NullOr(__S(7878, __c246, 6)),
-          actionability: S.NullOr(__S(7877, __c246, 5)),
-          already_addressed: S.NullOr(__S(7879, __c246, 7)),
-        }),
-      ).annotate({ identifier: "ReportDecisions" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          repository_status: S.String,
-        }),
-      ).annotate({ identifier: "ReportResearchContext" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.NullOr(S.String),
-          user: S.NullOr(__S(7776, __c243, 0)),
-          agent: S.NullOr(S.String),
-          task_id: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "SignalReportPullRequestAttachedBy" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.NullOr(S.String),
-          url: S.String,
-          state: S.String,
-          merged: S.Boolean,
-          review_decision: S.NullOr(S.String),
-          merged_at: S.NullOr(S.String),
-          attached_by: S.NullOr(__S(7882, __c246, 10)),
-          claim_id: S.NullOr(S.String),
-          attached_at: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "SignalReportPullRequest" });
-    case 12:
-      return S.Array(__S(7883, __c246, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          claim_id: S.NullOr(S.String),
-          kind: S.String,
-          user: S.NullOr(__S(7776, __c243, 0)),
-          task_id: S.NullOr(S.String),
-          agent: S.NullOr(S.String),
-          claimed_at: S.NullOr(S.String),
-          responsible_user: S.NullOr(__S(7776, __c243, 0)),
-        }),
-      ).annotate({ identifier: "SignalReportAssignee" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          reason: S.String,
-          note: S.String,
-          billing_path: S.String,
-          credits: S.Number,
-          pr_url: S.String,
-          pr_run_created_at: S.String,
-          credit_amount_usd: S.NullOr(S.String),
-          billing_synced: S.Boolean,
-          created_at: S.String,
-        }),
-      ).annotate({ identifier: "SignalReportRefund" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          title: S.NullOr(S.String),
-          status: S.String,
-          depends_on: __S(5248, __c164, 0),
-          implementation_pr_url: S.NullOr(S.String),
-          implementation_pr_state: S.NullOr(S.String),
-          suppression_source: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ReportPlanStep" });
-    case 16:
-      return S.Array(__S(7887, __c246, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          title: S.NullOr(S.String),
-          status: S.String,
-          steps: __S(7888, __c246, 16),
-        }),
-      ).annotate({ identifier: "ReportPlan" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          title: S.String,
-          kind: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "ReportOpenCheck" });
-    case 19:
-      return S.Array(__S(7890, __c246, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          direction: S.String,
-          count: S.Number,
-        }),
-      ).annotate({ identifier: "RelationshipCount" });
-    case 21:
-      return S.Array(__S(7892, __c246, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          title: S.NullOr(S.String),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "RelatedReportRef" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          direction: S.String,
-          report: __S(7894, __c246, 22),
-          step_position: S.NullOr(S.Number),
-          reason: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ReportRelationship" });
-    case 24:
-      return S.Array(__S(7895, __c246, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          total: S.Number,
-          counts: __S(7893, __c246, 21),
-          relationships: __S(7896, __c246, 24),
-          next_offset: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "ReportRelationshipPage" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          title: S.NullOr(S.String),
-          status: S.String,
-          implementation_pr_url: S.NullOr(S.String),
-          implementation_pr_state: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "LinkedReportRef" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          title: S.NullOr(S.String),
-          state: S.String,
-        }),
-      ).annotate({ identifier: "LinkPlanStep" });
-    case 28:
-      return S.Array(__S(7899, __c246, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          title: S.NullOr(S.String),
-          steps: __S(7900, __c246, 28),
-          lead_step_id: S.String,
-        }),
-      ).annotate({ identifier: "LinkPlanSummary" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          report: __S(7898, __c246, 26),
-        }),
-      ).annotate({ identifier: "OtherReportLink" });
-    case 31:
-      return S.Array(__S(7902, __c246, 30));
-  }
-}
-function __c247(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          report: S.NullOr(__S(7898, __c246, 26)),
-          plan: S.NullOr(__S(7901, __c246, 29)),
-          other_links: __S(7903, __c246, 31),
-        }),
-      ).annotate({ identifier: "ReportLinkSummary" });
-  }
-}
-function __c248(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "SignalReportRecommendedActionTarget" });
-  }
-}
-function __c249(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22806,7 +23239,7 @@ function __c249(j: number): any {
           count_only: S.optional(S.Boolean.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
-          exclude: S.optional(__S(5248, __c164, 0).pipe(T.Query())),
+          exclude: S.optional(__S(5632, __c176, 0).pipe(T.Query())),
           for_you_first: S.optional(S.Boolean.pipe(T.Query())),
           has_implementation_pr: S.optional(S.Boolean.pipe(T.Query())),
           include_all_statuses: S.optional(S.Boolean.pipe(T.Query())),
@@ -22832,7 +23265,7 @@ function __c249(j: number): any {
           source_product: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           suggested_reviewers: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(5248, __c164, 0).pipe(T.Query())),
+          tags: S.optional(__S(5632, __c176, 0).pipe(T.Query())),
           task_id: S.optional(S.String.pipe(T.Query())),
           teammate_uuid: S.optional(S.String.pipe(T.Query())),
           unclaimed: S.optional(S.Boolean.pipe(T.Query())),
@@ -22853,7 +23286,7 @@ function __c249(j: number): any {
         }),
       ).annotate({ identifier: "MonitoringReading" });
     case 2:
-      return S.Array(__S(7969, __c249, 1));
+      return S.Array(__S(8257, __c258, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -22863,12 +23296,12 @@ function __c249(j: number): any {
           metric_kind: S.NullOr(S.String),
           value_format: S.NullOr(S.String),
           unit: S.NullOr(S.String),
-          comparison: __S(8002, __c250, 2),
-          monitoring: __S(8000, __c250, 0),
+          comparison: __S(8290, __c259, 2),
+          monitoring: __S(8288, __c259, 0),
           baseline_value: S.NullOr(S.Number),
           ends_at: S.String,
           next_measurement_at: S.NullOr(S.String),
-          readings: __S(7970, __c249, 2),
+          readings: __S(8258, __c258, 2),
         }),
       ).annotate({ identifier: "MonitoringLeadCheck" });
     case 4:
@@ -22882,15 +23315,15 @@ function __c249(j: number): any {
         }),
       ).annotate({ identifier: "MonitoringCheckSummary" });
     case 5:
-      return S.Array(__S(7972, __c249, 4));
+      return S.Array(__S(8260, __c258, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           state: S.String,
           started_at: S.String,
           ends_at: S.String,
-          lead_check: S.NullOr(__S(7971, __c249, 3)),
-          checks: __S(7973, __c249, 5),
+          lead_check: S.NullOr(__S(8259, __c258, 3)),
+          checks: __S(8261, __c258, 5),
         }),
       ).annotate({ identifier: "ReportMonitoringSummary" });
     case 7:
@@ -22906,7 +23339,7 @@ function __c249(j: number): any {
         S.Struct({
           kind: S.String,
           ended_at: S.String,
-          follow_up: S.NullOr(__S(7975, __c249, 7)),
+          follow_up: S.NullOr(__S(8263, __c258, 7)),
         }),
       ).annotate({ identifier: "ReportMonitoringOutcome" });
     case 9:
@@ -22914,18 +23347,18 @@ function __c249(j: number): any {
         S.Struct({
           kind: S.String,
           direction: S.String,
-          report: __S(7894, __c246, 22),
+          report: __S(758, __c23, 22),
           step_position: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "ReportRelationshipPreview" });
     case 10:
-      return S.Array(__S(7977, __c249, 9));
+      return S.Array(__S(8265, __c258, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
-          counts: __S(7893, __c246, 21),
-          preview: __S(7978, __c249, 10),
+          counts: __S(757, __c23, 21),
+          preview: __S(8266, __c258, 10),
           has_more: S.Boolean,
         }),
       ).annotate({ identifier: "ReportRelationshipSummary" });
@@ -22940,7 +23373,7 @@ function __c249(j: number): any {
           measurement_plan: S.NullOr(S.String),
           summary_lead: S.String,
           brief: S.NullOr(S.String),
-          reviewer_assignment: S.NullOr(__S(7872, __c246, 0)),
+          reviewer_assignment: S.NullOr(__S(736, __c23, 0)),
           status: S.String,
           monitoring_started_at: S.optional(S.NullOr(S.String)),
           monitoring_ended_at: S.optional(S.NullOr(S.String)),
@@ -22948,61 +23381,61 @@ function __c249(j: number): any {
           signal_count: S.Number,
           signals_at_run: S.Number,
           collapsed_note_count: S.Number,
-          startup_failure: S.NullOr(__S(7873, __c246, 1)),
+          startup_failure: S.NullOr(__S(737, __c23, 1)),
           created_at: S.String,
           updated_at: S.String,
           artefact_count: S.Number,
-          charts: __S(7713, __c241, 1),
-          metrics: __S(8033, __c251, 1),
-          suggested_prompts: __S(5248, __c164, 0),
-          recommended_action: S.NullOr(__S(7874, __c246, 2)),
-          tags: __S(5248, __c164, 0),
-          source_suggestion: S.NullOr(__S(7875, __c246, 3)),
+          charts: __S(577, __c18, 1),
+          metrics: __S(8321, __c260, 1),
+          suggested_prompts: __S(5632, __c176, 0),
+          recommended_action: S.NullOr(__S(738, __c23, 2)),
+          tags: __S(5632, __c176, 0),
+          source_suggestion: S.NullOr(__S(739, __c23, 3)),
           priority: S.NullOr(S.String),
           actionability: S.NullOr(S.String),
           already_addressed: S.NullOr(S.Boolean),
-          decisions: S.NullOr(__S(7880, __c246, 8)),
+          decisions: S.NullOr(__S(744, __c23, 8)),
           dismissal_reason: S.NullOr(S.String),
           dismissal_note: S.NullOr(S.String),
           suppression_source: S.NullOr(S.String),
           suppression_explanation: S.NullOr(S.String),
           repo_slug: S.NullOr(S.String),
           is_self_improvement_report: S.Boolean,
-          research_context: S.NullOr(__S(7881, __c246, 9)),
+          research_context: S.NullOr(__S(745, __c23, 9)),
           is_suggested_reviewer: S.Boolean,
-          source_products: __S(5248, __c164, 0),
+          source_products: __S(5632, __c176, 0),
           scout_name: S.NullOr(S.String),
           implementation_pr_url: S.NullOr(S.String),
-          pull_requests: __S(7884, __c246, 12),
+          pull_requests: __S(748, __c23, 12),
           implementation_pr_state: S.NullOr(S.String),
           implementation_pr_merged: S.Boolean,
           tracker_issue_url: S.NullOr(S.String),
           tracker_issue_reference: S.NullOr(S.String),
           tracker_issue_error: S.NullOr(S.String),
-          source_issues: __S(5248, __c164, 0),
+          source_issues: __S(5632, __c176, 0),
           work_state: S.String,
-          assignee: S.NullOr(__S(7885, __c246, 13)),
+          assignee: S.NullOr(__S(749, __c23, 13)),
           implementation_in_flight: S.Boolean,
-          refund: S.NullOr(__S(7886, __c246, 14)),
+          refund: S.NullOr(__S(750, __c23, 14)),
           refund_ineligibility_reason: S.NullOr(S.String),
           billing_exempt_reason: S.NullOr(S.String),
           channel_id: S.NullOr(S.String),
-          ranking: __S(7810, __c244, 2),
-          plan: S.NullOr(__S(7889, __c246, 17)),
-          open_checks: S.NullOr(__S(7891, __c246, 19)),
-          relationships: S.NullOr(__S(7897, __c246, 25)),
-          link_summary: S.NullOr(__S(7904, __c247, 0)),
+          ranking: __S(674, __c21, 2),
+          plan: S.NullOr(__S(753, __c23, 17)),
+          open_checks: S.NullOr(__S(755, __c23, 19)),
+          relationships: S.NullOr(__S(761, __c23, 25)),
+          link_summary: S.NullOr(__S(768, __c24, 0)),
           inbox_merge_key: S.NullOr(S.Number),
           personal_tier: S.NullOr(S.String),
           personal_reason: S.NullOr(S.String),
           suggested_reviewer_count: S.Number,
-          monitoring_summary: S.NullOr(__S(7974, __c249, 6)),
-          monitoring_outcome: S.NullOr(__S(7976, __c249, 8)),
-          relationship_summary: S.NullOr(__S(7979, __c249, 11)),
+          monitoring_summary: S.NullOr(__S(8262, __c258, 6)),
+          monitoring_outcome: S.NullOr(__S(8264, __c258, 8)),
+          relationship_summary: S.NullOr(__S(8267, __c258, 11)),
         }),
       ).annotate({ identifier: "SignalReportList" });
     case 13:
-      return S.Array(__S(7980, __c249, 12));
+      return S.Array(__S(8268, __c258, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -23020,11 +23453,11 @@ function __c249(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(7981, __c249, 13),
+          results: __S(8269, __c258, 13),
           ranker: S.optional(S.NullOr(S.String)),
           ranking_id: S.optional(S.NullOr(S.String)),
           list_id: S.optional(S.String),
-          personal_ranking_status: S.optional(S.NullOr(__S(7982, __c249, 14))),
+          personal_ranking_status: S.optional(S.NullOr(__S(8270, __c258, 14))),
           count_is_capped: S.optional(S.Boolean),
           ranking_pill: S.optional(S.NullOr(S.Boolean)),
           source_metadata_available: S.optional(S.Boolean),
@@ -23032,7 +23465,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "PaginatedSignalReportListList" });
   }
 }
-function __c250(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23055,12 +23488,12 @@ function __c250(j: number): any {
         S.Struct({
           operator: S.String,
           value: S.optional(S.NullOr(S.Number)),
-          bounds: S.optional(S.NullOr(__S(8001, __c250, 1))),
+          bounds: S.optional(S.NullOr(__S(8289, __c259, 1))),
         }),
       ).annotate({ identifier: "CheckComparison" });
   }
 }
-function __c251(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23071,8 +23504,8 @@ function __c251(j: number): any {
           role: S.optional(S.String),
           value: S.optional(S.NullOr(S.Number)),
           value_at: S.optional(S.NullOr(S.String)),
-          series: S.optional(S.NullOr(__S(7680, __c240, 0))),
-          series_buckets: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          series: S.optional(S.NullOr(__S(544, __c17, 0))),
+          series_buckets: S.optional(S.NullOr(__S(5632, __c176, 0))),
           value_format: S.optional(S.String),
           unit: S.optional(S.NullOr(S.String)),
           caption: S.optional(S.NullOr(S.String)),
@@ -23085,10 +23518,10 @@ function __c251(j: number): any {
         }),
       ).annotate({ identifier: "ReportMetricList" });
     case 1:
-      return S.Array(__S(8032, __c251, 0));
+      return S.Array(__S(8320, __c260, 0));
   }
 }
-function __c252(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23115,16 +23548,16 @@ function __c252(j: number): any {
         }),
       ).annotate({ identifier: "SignalReportTaskAction" });
     case 2:
-      return S.Array(__S(8065, __c252, 1));
+      return S.Array(__S(8353, __c261, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(8066, __c252, 2),
+          results: __S(8354, __c261, 2),
         }),
       ).annotate({ identifier: "SignalReportTaskActionListResponse" });
   }
 }
-function __c253(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23151,18 +23584,18 @@ function __c253(j: number): any {
         }),
       ).annotate({ identifier: "RankingOutcomeInfo" });
     case 2:
-      return S.Array(__S(8097, __c253, 1));
+      return S.Array(__S(8385, __c262, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           model: S.NullOr(S.String),
-          outcomes: __S(8098, __c253, 2),
+          outcomes: __S(8386, __c262, 2),
         }),
       ).annotate({ identifier: "RankingOutcomesResponse" });
   }
 }
-function __c254(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23177,14 +23610,14 @@ function __c254(j: number): any {
         ),
       ).annotate({ identifier: "ListSignalsReviewerExclusionsRequest" });
     case 1:
-      return S.Array(__S(4768, __c149, 0));
+      return S.Array(__S(5280, __c165, 0));
     case 2:
-      return S.suspend(() => __S(8129, __c254, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(8417, __c263, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsReviewerExclusionsResponse",
       });
   }
 }
-function __c255(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23203,17 +23636,17 @@ function __c255(j: number): any {
       ).annotate({ identifier: "ListSignalsScoutConfigRequest" });
   }
 }
-function __c256(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4945, __c154, 17));
+      return S.Array(__S(5425, __c169, 17));
     case 1:
-      return S.suspend(() => __S(8192, __c256, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(8480, __c265, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutConfigResponse",
       });
   }
 }
-function __c257(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23239,16 +23672,16 @@ function __c257(j: number): any {
         }),
       ).annotate({ identifier: "ScoutMemberTeam" });
     case 2:
-      return S.Array(__S(8225, __c257, 1));
+      return S.Array(__S(8513, __c266, 1));
     case 3:
-      return S.Array(__S(7936, __c248, 0));
+      return S.Array(__S(800, __c25, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
           headline: S.NullOr(S.String),
-          themes: __S(5248, __c164, 0),
-          owned: __S(8227, __c257, 3),
-          watched: __S(8227, __c257, 3),
+          themes: __S(5632, __c176, 0),
+          owned: __S(8515, __c266, 3),
+          watched: __S(8515, __c266, 3),
           generated_at: S.NullOr(S.String),
           stale: S.Boolean,
         }),
@@ -23261,153 +23694,16 @@ function __c257(j: number): any {
           first_name: S.String,
           last_name: S.String,
           github_login: S.NullOr(S.String),
-          teams: __S(8226, __c257, 2),
-          activity: S.optional(S.NullOr(__S(8228, __c257, 4))),
+          teams: __S(8514, __c266, 2),
+          activity: S.optional(S.NullOr(__S(8516, __c266, 4))),
         }),
       ).annotate({ identifier: "ScoutMember" });
     case 6:
-      return S.Array(__S(8229, __c257, 5));
+      return S.Array(__S(8517, __c266, 5));
     case 7:
-      return S.suspend(() => __S(8230, __c257, 6).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(8518, __c266, 6).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutMembersResponse",
       });
-  }
-}
-function __c258(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          date_from: S.optional(S.String.pipe(T.Query())),
-          date_to: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          report_id: S.optional(S.String.pipe(T.Query())),
-          route: S.optional(S.String.pipe(T.Query())),
-          run_id: S.optional(S.String.pipe(T.Query())),
-          skill_name: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          text: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/signals/scout/messages/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSignalsScoutMessagesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          target_type: S.String,
-          target_id: S.String,
-          status: S.String,
-          error_code: S.NullOr(S.String),
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "ScoutMessageDelivery" });
-    case 2:
-      return S.Array(__S(8257, __c258, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          message_id: S.String,
-          run_id: S.String,
-          skill_name: S.String,
-          report_id: S.NullOr(S.String),
-          route: S.String,
-          dedupe_key: S.NullOr(S.String),
-          title: S.NullOr(S.String),
-          body: S.NullOr(S.String),
-          status: S.String,
-          drop_reason: S.NullOr(S.String),
-          created_at: S.String,
-          sent_at: S.NullOr(S.String),
-          deliveries: __S(8258, __c258, 2),
-        }),
-      ).annotate({ identifier: "ScoutMessage" });
-    case 4:
-      return S.Array(__S(8259, __c258, 3));
-    case 5:
-      return S.suspend(() => __S(8260, __c258, 4).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListSignalsScoutMessagesResponse",
-      });
-  }
-}
-function __c259(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          content_max_chars: S.optional(S.Number.pipe(T.Query())),
-          date_from: S.optional(S.String.pipe(T.Query())),
-          date_to: S.optional(S.String.pipe(T.Query())),
-          include_expired: S.optional(S.Boolean.pipe(T.Query())),
-          include_general: S.optional(S.Boolean.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          only_without_expiry: S.optional(S.Boolean.pipe(T.Query())),
-          skill_name: S.optional(S.String.pipe(T.Query())),
-          text: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/signals/scout/notes/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSignalsScoutNotesRequest" });
-    case 1:
-      return S.Array(__S(5312, __c166, 0));
-    case 2:
-      return S.suspend(() => __S(8289, __c259, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListSignalsScoutNotesResponse",
-      });
-  }
-}
-function __c260(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          report_id: S.String.pipe(T.Query()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/signals/scout/runs/report-checks/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSignalsScoutReportCheckRequest" });
-  }
-}
-function __c261(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(6720, __c210, 0));
-    case 1:
-      return S.suspend(() => __S(8352, __c261, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListSignalsScoutReportCheckResponse",
-      });
-  }
-}
-function __c262(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          run_id: S.String.pipe(T.Label()),
-          report_id: S.String.pipe(T.Query()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/signals/scout/runs/{run_id}/report-checks/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSignalsScoutReportChecksRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
