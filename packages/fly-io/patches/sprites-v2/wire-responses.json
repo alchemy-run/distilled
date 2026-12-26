@@ -1,0 +1,593 @@
+{
+  "description": "Add live-observed wire fields and nullability missing from the 2026-12-01 OpenAPI spec (observed 2026-12-21 against https://api.sprites.dev/v1 with Sprites-Api-Version: 2026-12-01 on a Sprites 2.0 org): OrganizationSettings.settings returns new_sprite_backend and macaroon_tokens; ServiceStatusRuntime.circuit_open returns null; ExecStatusEvent returns accepted and cluster_id and ExecResultEvent returns cluster_id; Sprite, SpriteResponse, and SpriteEvent return runtime metadata (cluster_id, org_id, vm_id, rootfs_volume_id, runtime_kind, fork_depth, fork_root_compute_id, identity, secret_env_names, last_start, service_manifest, vm_snapshot, and type on Sprite/SpriteResponse); and ForkEvent returns forks and rootfs_volume_id.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#OrganizationSettingsSettings/members/new_sprite_backend",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#OrganizationSettingsSettings/members/macaroon_tokens",
+      "value": {
+        "target": "smithy.api#Boolean"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ServiceStatusRuntime/members/circuit_open/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ExecStatusEvent/members/accepted",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ExecStatusEvent/members/cluster_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ExecResultEvent/members/cluster_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteSecretEnvNamesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteLastStart",
+      "value": {
+        "type": "structure",
+        "members": {
+          "at_ms": {
+            "target": "smithy.api#Integer"
+          },
+          "from": {
+            "target": "smithy.api#String"
+          },
+          "reason": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "resumed": {
+            "target": "smithy.api#Boolean"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteServiceManifestMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "com.flyio.spritesV2#ServiceDefinition"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteServiceManifest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "generation": {
+            "target": "smithy.api#String"
+          },
+          "services": {
+            "target": "com.flyio.spritesV2#SpriteServiceManifestMap"
+          },
+          "updated_at": {
+            "target": "smithy.api#Integer"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteVmSnapshotMachine",
+      "value": {
+        "type": "structure",
+        "members": {
+          "mem_size_mib": {
+            "target": "smithy.api#Integer"
+          },
+          "vcpu_count": {
+            "target": "smithy.api#Integer"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteVmSnapshotResources",
+      "value": {
+        "type": "structure",
+        "members": {
+          "max_cpus": {
+            "target": "smithy.api#Integer"
+          },
+          "max_disk_gb": {
+            "target": "smithy.api#Double"
+          },
+          "max_ram_gb": {
+            "target": "smithy.api#Double"
+          },
+          "memory_mode": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteVmSnapshot",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String"
+          },
+          "machine": {
+            "target": "com.flyio.spritesV2#SpriteVmSnapshotMachine"
+          },
+          "resources": {
+            "target": "com.flyio.spritesV2#SpriteVmSnapshotResources"
+          },
+          "started_at": {
+            "target": "smithy.api#Integer"
+          },
+          "status": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ForkPin",
+      "value": {
+        "type": "structure",
+        "members": {
+          "checkpoint_id": {
+            "target": "smithy.api#String"
+          },
+          "kind": {
+            "target": "smithy.api#String"
+          },
+          "pin_id": {
+            "target": "smithy.api#String"
+          },
+          "source_volume_id": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ForkEventForks",
+      "value": {
+        "type": "structure",
+        "members": {
+          "pin": {
+            "target": "com.flyio.spritesV2#ForkPin"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ForkEvent/members/forks",
+      "value": {
+        "target": "com.flyio.spritesV2#ForkEventForks"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ForkEvent/members/rootfs_volume_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/cluster_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/fork_depth",
+      "value": {
+        "target": "smithy.api#Integer"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/fork_root_compute_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/identity",
+      "value": {
+        "target": "smithy.api#Document"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/last_start",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteLastStart"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/org_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/rootfs_volume_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/runtime_kind",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/secret_env_names",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteSecretEnvNamesList"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/service_manifest",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteServiceManifest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/type",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/vm_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/vm_snapshot",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteVmSnapshot"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/cluster_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/fork_depth",
+      "value": {
+        "target": "smithy.api#Integer"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/fork_root_compute_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/identity",
+      "value": {
+        "target": "smithy.api#Document"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/last_start",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteLastStart"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/org_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/rootfs_volume_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/runtime_kind",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/secret_env_names",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteSecretEnvNamesList"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/service_manifest",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteServiceManifest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/vm_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/vm_snapshot",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteVmSnapshot"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/backend",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteBackend"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/cluster_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/environment_version",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/fork_depth",
+      "value": {
+        "target": "smithy.api#Integer"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/fork_root_compute_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/identity",
+      "value": {
+        "target": "smithy.api#Document"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/last_running_at",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/last_start",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteLastStart"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/last_warming_at",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/org_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/rootfs_volume_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/runtime_kind",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/secret_env_names",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteSecretEnvNamesList"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/service_manifest",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteServiceManifest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/spend_limit",
+      "value": {
+        "target": "com.flyio.spritesV2#SpendLimit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/type",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/version",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/vm_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteForkOrigin",
+      "value": {
+        "type": "structure",
+        "members": {
+          "checkpoint_id": {
+            "target": "smithy.api#String"
+          },
+          "source_compute_ref": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/id/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/environment_version/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/version/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/last_running_at/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/last_warming_at/traits/smithy.api#required"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteResponse/members/fork_origin",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteForkOrigin"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteEvent/members/fork_origin",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteForkOrigin"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/fork_origin",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteForkOrigin"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#Sprite/members/vm_snapshot",
+      "value": {
+        "target": "com.flyio.spritesV2#SpriteVmSnapshot"
+      }
+    }
+  ]
+}
