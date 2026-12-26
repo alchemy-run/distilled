@@ -1,0 +1,35 @@
+{
+  "description": "The pinned Doppler OpenAPI declares security: [] for /v3/auth/oidc and /v3/auth/revoke. The official CLI GenerateAuthCode, GetAuthToken, RollAuthToken and RevokeAuthToken also send no bearer header (https://github.com/DopplerHQ/cli/blob/4af248f8626b13da8fef4e307c6e2377d124a287/pkg/http/api.go). Preserve anonymous authentication in the converted Smithy model; the generator selects the public protocol from this trait rather than maintaining a list of operation names.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#AuthOidc/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#AuthRevoke/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GenerateCliAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#AuthorizeCliAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#RollCliAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#RevokeCliAuth/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}

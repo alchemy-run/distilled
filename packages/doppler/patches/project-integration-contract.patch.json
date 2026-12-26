@@ -1,0 +1,94 @@
+{
+  "description": "Official Doppler Terraform provider at f42855182d0d695ffdd3011da7a8134d498239b1 (https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/api.go and doppler/models.go). CreateProject explicitly sends create_default_environments; UpdateIntegration reads the same IntegrationResponse as CreateIntegration. Preserve these contracts omitted by the mirror.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectsCreateRequest/members/create_default_environments",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "Whether to create the default environments when creating a project."
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.doppler.api#IntegrationsUpdateResponse/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#IntegrationsUpdateResponse/members/integration",
+      "value": {
+        "target": "com.doppler.api#IntegrationsCreateResponseIntegration",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#CreateIntegrationExternalIdRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#CreateIntegrationExternalIdResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "pendingExternalId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#Doppler/operations/-",
+      "value": {
+        "target": "com.doppler.api#CreateIntegrationExternalId"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#CreateIntegrationExternalId",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.doppler.api#CreateIntegrationExternalIdRequest"
+        },
+        "output": {
+          "target": "com.doppler.api#CreateIntegrationExternalIdResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/v3/integrations/generate_external_id",
+            "code": 200
+          },
+          "smithy.api#documentation": "Generate the pending external ID for an integration before configuring its trust policy."
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    }
+  ]
+}

@@ -59,7 +59,12 @@ const dopplerSpec: SdkSpec = {
       strategy: "paginateCursor",
       itemsFallback: "items",
     },
+    page: {
+      strategy: "paginatePageNumber",
+      itemsFallback: "items",
+    },
   },
+  paginationProfileFor: (trait) => (trait.mode === "page" ? "page" : "cursor"),
 
   operationDecl: {
     contextType: "DopplerOpContext",

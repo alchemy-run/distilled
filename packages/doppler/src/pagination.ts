@@ -1,7 +1,7 @@
 /**
  * Doppler pagination -- hand-written.
  *
- * Most Doppler lists are page/per_page. Generated operations that the
- * converter stamps as cursor-mode pass core's {@link paginateCursor}.
+ * Doppler lists use page/per_page and may return only an array of results.
+ * Reuse the core strategies for both page-number and cursor pagination.
  */
-export { paginateCursor } from "@distilled.cloud/core/pagination";
+export { paginateCursor, paginatePageNumber } from "@distilled.cloud/core/pagination";

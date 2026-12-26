@@ -1,0 +1,74 @@
+{
+  "description": "The official Doppler CLI at 4af248f8626b13da8fef4e307c6e2377d124a287 (https://github.com/DopplerHQ/cli/blob/4af248f8626b13da8fef4e307c6e2377d124a287/pkg/http/api.go). RollAuthToken posts the existing token in the JSON body without a bearer header. pkg/cmd/login.go reads response.token as the replacement token. Mark both tokens sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#RollCliAuthRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#RollCliAuthResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#Doppler/operations/-",
+      "value": {
+        "target": "com.doppler.api#RollCliAuth"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#RollCliAuth",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.doppler.api#RollCliAuthRequest"
+        },
+        "output": {
+          "target": "com.doppler.api#RollCliAuthResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/v3/auth/cli/roll",
+            "code": 200
+          },
+          "smithy.api#documentation": "Roll a CLI authentication token. The returned replacement token must be retained; do not retry this operation blindly."
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    }
+  ]
+}

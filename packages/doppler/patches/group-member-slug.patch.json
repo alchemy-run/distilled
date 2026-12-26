@@ -1,0 +1,17 @@
+{
+  "description": "The POST /v3/workplace/groups/group/{slug}/members path label and JSON body both use slug. The converter drops the body member. The pinned OpenAPI request requires type and slug, and DopplerHQ/terraform-provider-doppler doppler/api.go CreateGroupMember sends {type, slug}. Keep the existing group path label and expose the member slug separately, encoded as JSON slug.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsAddMemberRequest/members/member_slug",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#required": {},
+          "smithy.api#jsonName": "slug",
+          "smithy.api#documentation": "The member's slug"
+        }
+      }
+    }
+  ]
+}

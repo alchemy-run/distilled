@@ -1,0 +1,26 @@
+{
+  "description": "The official share API response examples (https://docs.doppler.com/reference/share-secret and https://docs.doppler.com/reference/share-secret-encrypted) show authenticated_url and encrypted share URLs carrying the decryption password in the fragment. Even a URL without the fragment identifies the private share. Mark share links sensitive alongside the existing password field, using core's sensitive schema handling.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ShareSecretResponse/members/url/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ShareSecretResponse/members/authenticated_url/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ShareSecretEncryptedResponse/members/url/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}

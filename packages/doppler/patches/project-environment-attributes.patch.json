@@ -1,0 +1,93 @@
+{
+  "description": "DopplerHQ/terraform-provider-doppler doppler/models.go Project and Environment structs decode slug; Environment also decodes personal_configs. The create/get/update endpoints return these structures (doppler/api.go). Expose the wire fields omitted by the OpenAPI response schemas.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectsCreateResponseProject/members/slug",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectsGetResponseProject/members/slug",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectsUpdateResponseProject/members/slug",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#EnvironmentsCreateResponseEnvironment/members/slug",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#EnvironmentsCreateResponseEnvironment/members/personal_configs",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#EnvironmentsGetResponseEnvironment/members/slug",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#EnvironmentsGetResponseEnvironment/members/personal_configs",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#EnvironmentsRenameResponseEnvironment/members/slug",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#EnvironmentsRenameResponseEnvironment/members/personal_configs",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#EnvironmentsListResponseEnvironmentsItem/members/slug",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#EnvironmentsListResponseEnvironmentsItem/members/personal_configs",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {}
+      }
+    }
+  ]
+}

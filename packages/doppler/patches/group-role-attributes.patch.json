@@ -1,0 +1,86 @@
+{
+  "description": "DopplerHQ/terraform-provider-doppler at f42855182d0d695ffdd3011da7a8134d498239b1 (https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/api.go and models.go). CreateGroup/UpdateGroup send workplace_role; Group reads a workplace role identifier. UpdateGroup explicitly sends null to clear default_project_role and inherit the workplace setting (resource_group.go). Expose the observed fields and nullable clearing semantics.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsCreateRequest/members/workplace_role",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Workplace role identifier assigned to members of the group."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsUpdateRequest/members/workplace_role",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Workplace role identifier assigned to members of the group."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsUpdateRequest/members/default_project_role/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsCreateResponseGroup/members/workplace_role",
+      "value": {
+        "target": "com.doppler.api#GroupsGetResponseGroupDefaultProjectRole"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsCreateResponseGroup/members/default_project_role/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsGetResponseGroup/members/workplace_role",
+      "value": {
+        "target": "com.doppler.api#GroupsGetResponseGroupDefaultProjectRole"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsGetResponseGroup/members/default_project_role/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsUpdateResponseGroup/members/workplace_role",
+      "value": {
+        "target": "com.doppler.api#GroupsGetResponseGroupDefaultProjectRole"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsUpdateResponseGroup/members/default_project_role/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsListResponseGroupsItem/members/workplace_role",
+      "value": {
+        "target": "com.doppler.api#GroupsGetResponseGroupDefaultProjectRole"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsListResponseGroupsItem/members/default_project_role/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    }
+  ]
+}

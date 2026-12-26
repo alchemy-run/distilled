@@ -1,0 +1,15 @@
+{
+  "description": "Official Doppler Terraform provider at f42855182d0d695ffdd3011da7a8134d498239b1 (https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/api.go and doppler/models.go). Integration create/update data is provider-specific authentication material. Mark the JSON document as sensitive so the core REST protocol redacts it from telemetry and accepts redacted values.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#IntegrationsCreateRequest/members/data/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#IntegrationsUpdateRequest/members/data/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}
