@@ -4739,6 +4739,7 @@ export interface HogQLMetadataResponse {
   table_names?: HogQLMetadataResponseTableNamesList | null | undefined;
   warnings?: HogQLMetadataResponseWarningsList | undefined;
 }
+export type HogQLQueryResponseModelsComputedLiveList = Array<string>;
 export type HogQLQueryResponseResultsList = Array<unknown>;
 export type HogQLQueryResponseTimingsList = Array<QueryTiming>;
 export type HogQLQueryResponseTypesList = Array<unknown>;
@@ -4767,6 +4768,8 @@ export interface HogQLQueryResponse {
   limit?: number | null | undefined;
   /** Query metadata output */
   metadata?: HogQLMetadataResponse | null | undefined;
+  /** The models this query read from the data modeling branch's SQL, computed live, in `models.` form. */
+  modelsComputedLive?: HogQLQueryResponseModelsComputedLiveList | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Rows skipped before the default row limit applied. */
@@ -4810,6 +4813,8 @@ export interface HogQLQuery {
   kind?: string | undefined;
   /** Rows to return in place of the default row limit, capped at the maximum for the query's context. Ignored when the query sets its own LIMIT, uses UNION, or runs as raw SQL. */
   limit?: number | null | undefined;
+  /** The data modeling branch the query reads. Models the branch changes resolve to the branch's SQL, computed live. Only the SQL editor sets it. Insights, dashboards and endpoints read Production. */
+  modelBranchId?: string | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Client provided name of the query */
@@ -6189,6 +6194,23 @@ export type MarketingAnalyticsSearchQueryResponseWarningsItem =
   | BreakdownNotAppliedWarning;
 export type MarketingAnalyticsSearchQueryResponseWarningsList =
   Array<MarketingAnalyticsSearchQueryResponseWarningsItem>;
+export type MarketingAnalyticsSearchWeeklyComparisonReason =
+  | "not_full_weeks"
+  | "latest_week_unpublished"
+  | "before_history";
+export interface MarketingAnalyticsSearchWeeklyComparison {
+  /** When false, the platform's rows carry no `previous` metrics. */
+  compared: boolean;
+  /** ISO date of the first week with rows from every source of the platform and from every site that has rows in the date range, or from every site of a source that has none in it. Null when a source has no rows. */
+  earliestDate: string | null;
+  /** ISO date of the last week every source of the platform has rows for. Null when a source has no rows. */
+  latestDate: string | null;
+  platform: MarketingAnalyticsSearchPlatform | (string & {});
+  /** Why the platform was not compared, or null when it was. `not_full_weeks`: the date range is not a whole number of weeks, or the comparison range has a different length. `latest_week_unpublished`: the date range reaches a week the platform has not published yet. `before_history`: the comparison range starts a week or more before `earliestDate`, or a source has no rows, which is reported whatever the date range. */
+  reason: MarketingAnalyticsSearchWeeklyComparisonReason | (string & {}) | null;
+}
+export type MarketingAnalyticsSearchQueryResponseWeeklyComparisonsList =
+  Array<MarketingAnalyticsSearchWeeklyComparison>;
 export interface MarketingAnalyticsSearchQueryResponse {
   /** Query error. Returned only if 'explain' or `modifiers.debug` is true. Throws an error otherwise. */
   error?: string | null | undefined;
@@ -6224,6 +6246,8 @@ export interface MarketingAnalyticsSearchQueryResponse {
     | undefined;
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: MarketingAnalyticsSearchQueryResponseWarningsList | null | undefined;
+  /** One entry per weekly platform among the sources, set only when a comparison was requested. */
+  weeklyComparisons?: MarketingAnalyticsSearchQueryResponseWeeklyComparisonsList | null | undefined;
 }
 export interface MarketingAnalyticsSearchSource {
   keywordTable?: string | null | undefined;
@@ -13696,6 +13720,7 @@ export type Response3ColumnDescriptionsList = Array<string | null>;
 export type Response3ColumnFormatsList = Array<string | null>;
 export type Response3ColumnsList = Array<unknown>;
 export type Response3ExplainList = Array<string>;
+export type Response3ModelsComputedLiveList = Array<string>;
 export type Response3ResultsList = Array<unknown>;
 export type Response3TimingsList = Array<QueryTiming>;
 export type Response3TypesList = Array<unknown>;
@@ -13724,6 +13749,8 @@ export interface Response3 {
   limit?: number | null | undefined;
   /** Query metadata output */
   metadata?: HogQLMetadataResponse | null | undefined;
+  /** The models this query read from the data modeling branch's SQL, computed live, in `models.` form. */
+  modelsComputedLive?: Response3ModelsComputedLiveList | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Rows skipped before the default row limit applied. */
@@ -15597,6 +15624,7 @@ export type QueryResponseAlternative8ColumnDescriptionsList = Array<string | nul
 export type QueryResponseAlternative8ColumnFormatsList = Array<string | null>;
 export type QueryResponseAlternative8ColumnsList = Array<unknown>;
 export type QueryResponseAlternative8ExplainList = Array<string>;
+export type QueryResponseAlternative8ModelsComputedLiveList = Array<string>;
 export type QueryResponseAlternative8ResultsList = Array<unknown>;
 export type QueryResponseAlternative8TimingsList = Array<QueryTiming>;
 export type QueryResponseAlternative8TypesList = Array<unknown>;
@@ -15627,6 +15655,8 @@ export interface QueryResponseAlternative8 {
   limit?: number | null | undefined;
   /** Query metadata output */
   metadata?: HogQLMetadataResponse | null | undefined;
+  /** The models this query read from the data modeling branch's SQL, computed live, in `models.` form. */
+  modelsComputedLive?: QueryResponseAlternative8ModelsComputedLiveList | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Rows skipped before the default row limit applied. */
@@ -16781,6 +16811,8 @@ export type QueryResponseAlternative38WarningsItem =
   | AccessControlFilterWarning
   | BreakdownNotAppliedWarning;
 export type QueryResponseAlternative38WarningsList = Array<QueryResponseAlternative38WarningsItem>;
+export type QueryResponseAlternative38WeeklyComparisonsList =
+  Array<MarketingAnalyticsSearchWeeklyComparison>;
 export interface QueryResponseAlternative38 {
   /** Query error. Returned only if 'explain' or `modifiers.debug` is true. Throws an error otherwise. */
   error?: string | null | undefined;
@@ -16810,6 +16842,8 @@ export interface QueryResponseAlternative38 {
   warehouse_suggestions?: QueryResponseAlternative38WarehouseSuggestionsList | null | undefined;
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: QueryResponseAlternative38WarningsList | null | undefined;
+  /** One entry per weekly platform among the sources, set only when a comparison was requested. */
+  weeklyComparisons?: QueryResponseAlternative38WeeklyComparisonsList | null | undefined;
 }
 export type QueryResponseAlternative39DataGapsList =
   Array<MarketingAnalyticsRecommendationsDataGap>;
@@ -17002,6 +17036,7 @@ export type QueryResponseAlternative43ColumnDescriptionsList = Array<string | nu
 export type QueryResponseAlternative43ColumnFormatsList = Array<string | null>;
 export type QueryResponseAlternative43ColumnsList = Array<unknown>;
 export type QueryResponseAlternative43ExplainList = Array<string>;
+export type QueryResponseAlternative43ModelsComputedLiveList = Array<string>;
 export type QueryResponseAlternative43ResultsList = Array<unknown>;
 export type QueryResponseAlternative43TimingsList = Array<QueryTiming>;
 export type QueryResponseAlternative43TypesList = Array<unknown>;
@@ -17033,6 +17068,8 @@ export interface QueryResponseAlternative43 {
   limit?: number | null | undefined;
   /** Query metadata output */
   metadata?: HogQLMetadataResponse | null | undefined;
+  /** The models this query read from the data modeling branch's SQL, computed live, in `models.` form. */
+  modelsComputedLive?: QueryResponseAlternative43ModelsComputedLiveList | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Rows skipped before the default row limit applied. */

@@ -361,6 +361,8 @@ export interface GetTransactionalEmailLogStatsOverTimeRequest {
 /** * `minute` - Minute * `hour` - Hour * `day` - Day */
 export type EmailStatsIntervalEnum = "minute" | "hour" | "day";
 export interface TransactionalEmailStatsCounts {
+  /** Emails still waiting to go out, including scheduled ones. No other count includes them. */
+  queued: number;
   /** Emails that reached the email provider. */
   sent: number;
   /** Emails the recipient's mail server accepted. */
@@ -1197,6 +1199,7 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          queued: S.Number,
           sent: S.Number,
           delivered: S.Number,
           bounced: S.Number,

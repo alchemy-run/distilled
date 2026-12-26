@@ -42,6 +42,23 @@ export class BadRequest
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class NotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ status: 404 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export interface CreateMcpAnalyticsCustomHarnessRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -179,7 +196,6 @@ export interface MCPMissingCapabilityIssue {
 export interface GenerateMcpAnalyticsSessionIntentRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** A UUID string identifying this mcp analytics submission. */
   id: string;
   /** Absolute ISO timestamp lower bound for the intent scan -- pass the session's start so older sessions resolve. Defaults to a 7-day lookback when omitted. */
   date_from?: string | undefined;
@@ -452,6 +468,41 @@ export interface MCPIntentClusterSnapshot {
 }
 export type GetMcpAnalyticsIntentClusterResponseBodyList = Array<MCPIntentClusterSnapshot>;
 export type GetMcpAnalyticsIntentClusterResponse = GetMcpAnalyticsIntentClusterResponseBodyList;
+export interface GetMcpAnalyticsSessionRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  id: string;
+  /** Absolute ISO timestamp of any moment during the session, such as its session_start. It narrows the event scan, so pass it when you have it. A missing, unparseable or wrong value only makes the lookup slower. */
+  timestamp?: string | undefined;
+}
+/** Distinct $mcp_tool_name values seen in the session. */
+export type MCPSessionToolsUsedList = Array<string>;
+export interface MCPSession {
+  /** $mcp_session_id grouping all $mcp_tool_call events in the session. */
+  session_id: string;
+  /** Total number of $mcp_tool_call events in the session. */
+  tool_calls: number;
+  /** Number of the session's $mcp_tool_call events with $mcp_is_error true, counted over the same properties / filter_test_accounts matches as tool_calls. */
+  error_calls: number;
+  /** Timestamp of the first $mcp_tool_call event in the session. */
+  session_start: string;
+  /** Timestamp of the most recent $mcp_tool_call event in the session. */
+  session_end: string;
+  /** Number of distinct PostHog distinct_ids that produced events in the session. */
+  distinct_id_count: number;
+  /** Distinct $mcp_tool_name values seen in the session. */
+  tools_used: MCPSessionToolsUsedList;
+  /** Most recent $mcp_client_name observed in the session. */
+  mcp_client_name: string;
+  /** Most recent distinct_id observed for the session. Stable identifier the SDK tagged the events with. */
+  distinct_id: string;
+  /** email property of the Person resolved from distinct_id; empty when no Person is mapped. */
+  person_email: string;
+  /** name property of the Person resolved from distinct_id; empty when no Person is mapped. */
+  person_name: string;
+  /** LLM-generated summary (at most two sentences) of the agent's overall goal for the session. Empty until generated on demand via the generate_intent endpoint. */
+  intent: string;
+}
 export interface GetMcpAnalyticsWrappedRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -656,34 +707,6 @@ export interface ListMcpAnalyticsSessionsRequest {
   /** Case-insensitive substring filter matched against session_id, distinct_id, mcp_client_name, and tools_used. */
   search?: string | undefined;
 }
-/** Distinct $mcp_tool_name values seen in the session. */
-export type MCPSessionToolsUsedList = Array<string>;
-export interface MCPSession {
-  /** $mcp_session_id grouping all $mcp_tool_call events in the session. */
-  session_id: string;
-  /** Total number of $mcp_tool_call events in the session. */
-  tool_calls: number;
-  /** Number of the session's $mcp_tool_call events with $mcp_is_error true, counted over the same properties / filter_test_accounts matches as tool_calls. */
-  error_calls: number;
-  /** Timestamp of the first $mcp_tool_call event in the session. */
-  session_start: string;
-  /** Timestamp of the most recent $mcp_tool_call event in the session. */
-  session_end: string;
-  /** Number of distinct PostHog distinct_ids that produced events in the session. */
-  distinct_id_count: number;
-  /** Distinct $mcp_tool_name values seen in the session. */
-  tools_used: MCPSessionToolsUsedList;
-  /** Most recent $mcp_client_name observed in the session. */
-  mcp_client_name: string;
-  /** Most recent distinct_id observed for the session. Stable identifier the SDK tagged the events with. */
-  distinct_id: string;
-  /** email property of the Person resolved from distinct_id; empty when no Person is mapped. */
-  person_email: string;
-  /** name property of the Person resolved from distinct_id; empty when no Person is mapped. */
-  person_name: string;
-  /** LLM-generated summary (at most two sentences) of the agent's overall goal for the session. Empty until generated on demand via the generate_intent endpoint. */
-  intent: string;
-}
 export type PaginatedMCPSessionListResultsList = Array<MCPSession>;
 export interface PaginatedMCPSessionList {
   /** URL of the next page, or null on the last page. */
@@ -809,7 +832,6 @@ export interface MCPIntentDigest {
 export interface McpAnalyticsSessionsToolCallsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** A UUID string identifying this mcp analytics submission. */
   id: string;
   /** Absolute ISO timestamp lower bound for the event scan -- pass the session's start so older sessions resolve. Defaults to a 7-day lookback when omitted or unparseable. */
   date_from?: string | undefined;
@@ -904,8 +926,8 @@ export const createMcpAnalyticsCustomHarness: API.OperationMethod<
   CreateMcpAnalyticsCustomHarnessError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateMcpAnalyticsCustomHarnessRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<MCPCustomHarness>,
+  input: __S(384, __c12, 0) as any as S.Schema<CreateMcpAnalyticsCustomHarnessRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<MCPCustomHarness>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -922,8 +944,8 @@ export const createMcpAnalyticsFeedback: API.OperationMethod<
   CreateMcpAnalyticsFeedbackError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<CreateMcpAnalyticsFeedbackRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<MCPAnalyticsSubmission>,
+  input: __S(512, __c16, 0) as any as S.Schema<CreateMcpAnalyticsFeedbackRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<MCPAnalyticsSubmission>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -940,8 +962,8 @@ export const createMcpAnalyticsMissingCapability: API.OperationMethod<
   CreateMcpAnalyticsMissingCapabilityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<CreateMcpAnalyticsMissingCapabilityRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<MCPAnalyticsSubmission>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateMcpAnalyticsMissingCapabilityRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<MCPAnalyticsSubmission>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -958,8 +980,8 @@ export const createMcpAnalyticsMissingCapabilityIssue: API.OperationMethod<
   CreateMcpAnalyticsMissingCapabilityIssueError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<CreateMcpAnalyticsMissingCapabilityIssueRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<MCPMissingCapabilityIssue>,
+  input: __S(608, __c19, 0) as any as S.Schema<CreateMcpAnalyticsMissingCapabilityIssueRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<MCPMissingCapabilityIssue>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -976,8 +998,8 @@ export const generateMcpAnalyticsSessionIntent: API.OperationMethod<
   GenerateMcpAnalyticsSessionIntentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GenerateMcpAnalyticsSessionIntentRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<MCPSessionIntent>,
+  input: __S(640, __c20, 0) as any as S.Schema<GenerateMcpAnalyticsSessionIntentRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<MCPSessionIntent>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -994,8 +1016,8 @@ export const getMcpAnalyticsCustomHarness: API.OperationMethod<
   GetMcpAnalyticsCustomHarnessError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetMcpAnalyticsCustomHarnessRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<MCPCustomHarness>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetMcpAnalyticsCustomHarnessRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<MCPCustomHarness>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1012,14 +1034,32 @@ export const getMcpAnalyticsIntentCluster: API.OperationMethod<
   GetMcpAnalyticsIntentClusterError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetMcpAnalyticsIntentClusterRequest>,
-  output: __S(666, __c20, 26) as any as S.Schema<GetMcpAnalyticsIntentClusterResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetMcpAnalyticsIntentClusterRequest>,
+  output: __S(730, __c22, 26) as any as S.Schema<GetMcpAnalyticsIntentClusterResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMcpAnalyticsIntentCluster",
+}));
+
+export type GetMcpAnalyticsSessionError = NotFound | PosthogOpError;
+/** Get one MCP session by its exact ID, whatever its age. Sessions whose events are past the project's data retention return a 404. */
+export const getMcpAnalyticsSession: API.OperationMethod<
+  GetMcpAnalyticsSessionRequest,
+  MCPSession,
+  GetMcpAnalyticsSessionError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c24, 0) as any as S.Schema<GetMcpAnalyticsSessionRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<MCPSession>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMcpAnalyticsSession",
 }));
 
 export type GetMcpAnalyticsWrappedError = PosthogOpError;
@@ -1030,8 +1070,8 @@ export const getMcpAnalyticsWrapped: API.OperationMethod<
   GetMcpAnalyticsWrappedError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetMcpAnalyticsWrappedRequest>,
-  output: __S(724, __c22, 20) as any as S.Schema<MCPWrappedResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetMcpAnalyticsWrappedRequest>,
+  output: __S(20, __c0, 20) as any as S.Schema<MCPWrappedResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1048,8 +1088,8 @@ export const listMcpAnalyticsCustomHarnesses: API.OperationMethod<
   ListMcpAnalyticsCustomHarnessesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ListMcpAnalyticsCustomHarnessesRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<ListMcpAnalyticsCustomHarnessesResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<ListMcpAnalyticsCustomHarnessesRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<ListMcpAnalyticsCustomHarnessesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1103,7 +1143,7 @@ export const listMcpAnalyticsSessions: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<ListMcpAnalyticsSessionsRequest>,
-  output: __S(163, __c5, 3) as any as S.Schema<PaginatedMCPSessionList>,
+  output: __S(162, __c5, 2) as any as S.Schema<PaginatedMCPSessionList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1210,8 +1250,8 @@ export const updateMcpAnalyticsCustomHarness: API.OperationMethod<
   UpdateMcpAnalyticsCustomHarnessError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<UpdateMcpAnalyticsCustomHarnessRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<MCPCustomHarness>,
+  input: __S(448, __c14, 0) as any as S.Schema<UpdateMcpAnalyticsCustomHarnessRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<MCPCustomHarness>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1228,8 +1268,8 @@ export const updateMcpAnalyticsCustomHarnessesPartial: API.OperationMethod<
   UpdateMcpAnalyticsCustomHarnessesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<UpdateMcpAnalyticsCustomHarnessesPartialRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<MCPCustomHarness>,
+  input: __S(480, __c15, 0) as any as S.Schema<UpdateMcpAnalyticsCustomHarnessesPartialRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<MCPCustomHarness>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1245,17 +1285,150 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          name: S.String,
-          match_pattern: S.String,
-          icon: S.optional(S.String),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/mcp_analytics/custom_harnesses/",
+            method: "GET",
+            uri: "/api/projects/{project_id}/mcp_analytics/wrapped/current/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CreateMcpAnalyticsCustomHarnessRequest" });
+      ).annotate({ identifier: "GetMcpAnalyticsWrappedRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          tracked_since: S.String,
+          server_count: S.Number,
+        }),
+      ).annotate({ identifier: "MCPWrappedIntroCard" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          month: S.String,
+          calls: S.Number,
+        }),
+      ).annotate({ identifier: "MCPWrappedMonth" });
+    case 3:
+      return S.Array(__S(2, __c0, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          total_calls: S.Number,
+          months: __S(3, __c0, 3),
+          growth_multiple: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "MCPWrappedToolCallsCard" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          tool: S.String,
+          calls: S.Number,
+        }),
+      ).annotate({ identifier: "MCPWrappedToolCount" });
+    case 6:
+      return S.Array(__S(5, __c0, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          tools: __S(6, __c0, 6),
+        }),
+      ).annotate({ identifier: "MCPWrappedTopToolsCard" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          share: S.Number,
+        }),
+      ).annotate({ identifier: "MCPWrappedShare" });
+    case 9:
+      return S.Array(__S(8, __c0, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          shares: __S(9, __c0, 9),
+        }),
+      ).annotate({ identifier: "MCPWrappedSharesCard" });
+    case 11:
+      return S.Array(S.Number);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          weekday: S.Number,
+          hour: S.Number,
+          timezone: S.String,
+          heat: __S(11, __c0, 11),
+          quiet_weekends: S.Boolean,
+          night_shift: S.Boolean,
+        }),
+      ).annotate({ identifier: "MCPWrappedRushHourCard" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          tool: S.String,
+          error_rate: S.Number,
+          calls: S.Number,
+        }),
+      ).annotate({ identifier: "MCPWrappedToolErrorRate" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          success_rate: S.Number,
+          most_reliable_tool: S.NullOr(__S(13, __c0, 13)),
+          struggling_tool: S.NullOr(__S(13, __c0, 13)),
+        }),
+      ).annotate({ identifier: "MCPWrappedReliabilityCard" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          tool: S.String,
+          p95_duration_ms: S.Number,
+        }),
+      ).annotate({ identifier: "MCPWrappedToolLatency" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          p95_duration_ms: S.Number,
+          quickest_busy_tool: S.NullOr(__S(15, __c0, 15)),
+          slowest_tool: S.NullOr(__S(15, __c0, 15)),
+        }),
+      ).annotate({ identifier: "MCPWrappedSpeedCard" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          archetype: S.String,
+          evidence: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "MCPWrappedArchetypeCard" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          intro: __S(1, __c0, 1),
+          tool_calls: __S(4, __c0, 4),
+          top_tools: __S(7, __c0, 7),
+          apps: S.NullOr(__S(10, __c0, 10)),
+          labs: S.NullOr(__S(10, __c0, 10)),
+          models: S.NullOr(__S(10, __c0, 10)),
+          rush_hour: S.NullOr(__S(12, __c0, 12)),
+          reliability: __S(14, __c0, 14),
+          speed: S.NullOr(__S(16, __c0, 16)),
+          archetype: __S(17, __c0, 17),
+        }),
+      ).annotate({ identifier: "MCPWrappedCards" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          year: S.Number,
+          generated_at: S.String,
+          expires_at: S.String,
+          pop_up_until: S.String,
+          cards: __S(18, __c0, 18),
+        }),
+      ).annotate({ identifier: "MCPWrapped" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          wrapped: S.NullOr(__S(19, __c0, 19)),
+        }),
+      ).annotate({ identifier: "MCPWrappedResponse" });
   }
 }
 function __c1(j: number): any {
@@ -1263,14 +1436,21 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          match_pattern: S.String,
-          icon: S.optional(S.String),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "MCPCustomHarness" });
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/mcp_analytics/custom_harnesses/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListMcpAnalyticsCustomHarnessesRequest" });
+    case 1:
+      return S.Array(__S(416, __c13, 0));
+    case 2:
+      return S.suspend(() => __S(33, __c1, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListMcpAnalyticsCustomHarnessesResponse",
+      });
   }
 }
 function __c2(j: number): any {
@@ -1294,7 +1474,7 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(544, __c17, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1349,30 +1529,13 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListMcpAnalyticsSessionsRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String,
-          tool_calls: S.Number,
-          error_calls: S.Number,
-          session_start: S.String,
-          session_end: S.String,
-          distinct_id_count: S.Number,
-          tools_used: __S(672, __c21, 0),
-          mcp_client_name: S.String,
-          distinct_id: S.String,
-          person_email: S.String,
-          person_name: S.String,
-          intent: S.String,
-        }),
-      ).annotate({ identifier: "MCPSession" });
+      return S.Array(__S(800, __c25, 0));
     case 2:
-      return S.Array(__S(161, __c5, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           next: S.NullOr(S.String),
           previous: S.NullOr(S.String),
-          results: __S(162, __c5, 2),
+          results: __S(161, __c5, 1),
           has_next: S.Boolean,
         }),
       ).annotate({ identifier: "PaginatedMCPSessionList" });
@@ -1513,7 +1676,7 @@ function __c10(j: number): any {
           description: S.String,
           intent_count: S.Number,
           example_intent: S.String,
-          tools: __S(672, __c21, 0),
+          tools: __S(736, __c23, 0),
         }),
       ).annotate({ identifier: "MCPIntentTheme" });
     case 2:
@@ -1565,7 +1728,7 @@ function __c11(j: number): any {
           error_status: S.String,
           exec_verb: S.String,
           exec_target_tool: S.String,
-          input_keys: __S(672, __c21, 0),
+          input_keys: __S(736, __c23, 0),
           error_code: S.String,
           error_field: S.String,
           llm_model: S.String,
@@ -1590,6 +1753,40 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          name: S.String,
+          match_pattern: S.String,
+          icon: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/mcp_analytics/custom_harnesses/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateMcpAnalyticsCustomHarnessRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          match_pattern: S.String,
+          icon: S.optional(S.String),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "MCPCustomHarness" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.String,
           match_pattern: S.String,
@@ -1604,7 +1801,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "UpdateMcpAnalyticsCustomHarnessRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1624,7 +1821,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "UpdateMcpAnalyticsCustomHarnessesPartialRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1650,7 +1847,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateMcpAnalyticsFeedbackRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1674,7 +1871,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "MCPAnalyticsSubmission" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1700,7 +1897,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateMcpAnalyticsMissingCapabilityRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1730,7 +1927,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "MCPMissingCapabilityIssue" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1755,7 +1952,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "MCPSessionIntent" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1772,7 +1969,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetMcpAnalyticsCustomHarnessRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1798,25 +1995,25 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "MCPIntentClusterToolEntry" });
     case 2:
-      return S.Array(__S(641, __c20, 1));
+      return S.Array(__S(705, __c22, 1));
     case 3:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          steps: __S(643, __c20, 3),
+          steps: __S(707, __c22, 3),
           outcome: S.String,
           count: S.Number,
         }),
       ).annotate({ identifier: "MCPIntentClusterJourneyPath" });
     case 5:
-      return S.Array(__S(644, __c20, 4));
+      return S.Array(__S(708, __c22, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          paths: __S(645, __c20, 5),
+          paths: __S(709, __c22, 5),
           total_sessions: S.Number,
-          leak: S.NullOr(__S(644, __c20, 4)),
+          leak: S.NullOr(__S(708, __c22, 4)),
         }),
       ).annotate({ identifier: "MCPIntentClusterJourney" });
     case 7:
@@ -1828,7 +2025,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "MCPClusterSwitch" });
     case 8:
-      return S.Array(__S(647, __c20, 7));
+      return S.Array(__S(711, __c22, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -1837,7 +2034,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "MCPClusterSelfRetry" });
     case 10:
-      return S.Array(__S(649, __c20, 9));
+      return S.Array(__S(713, __c22, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -1849,15 +2046,15 @@ function __c20(j: number): any {
           error_count: S.Number,
           error_rate_pct: S.Number,
           routing_entropy: S.Number,
-          tool_distribution: __S(642, __c20, 2),
-          sample_intents: __S(672, __c21, 0),
-          journey: S.NullOr(__S(646, __c20, 6)),
-          switches: __S(648, __c20, 8),
-          self_retries: __S(650, __c20, 10),
+          tool_distribution: __S(706, __c22, 2),
+          sample_intents: __S(736, __c23, 0),
+          journey: S.NullOr(__S(710, __c22, 6)),
+          switches: __S(712, __c22, 8),
+          self_retries: __S(714, __c22, 10),
         }),
       ).annotate({ identifier: "MCPIntentCluster" });
     case 12:
-      return S.Array(__S(651, __c20, 11));
+      return S.Array(__S(715, __c22, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -1866,7 +2063,7 @@ function __c20(j: number): any {
           call_count: S.Number,
           error_count: S.Number,
           error_rate_pct: S.Number,
-          sample_intents: __S(672, __c21, 0),
+          sample_intents: __S(736, __c23, 0),
         }),
       ).annotate({ identifier: "MCPIntentClusterLongTail" });
     case 14:
@@ -1878,11 +2075,11 @@ function __c20(j: number): any {
           error_count: S.Number,
           error_rate_pct: S.Number,
           variant_count: S.Number,
-          sample_variants: __S(672, __c21, 0),
+          sample_variants: __S(736, __c23, 0),
         }),
       ).annotate({ identifier: "MCPRecurringIntent" });
     case 15:
-      return S.Array(__S(654, __c20, 14));
+      return S.Array(__S(718, __c22, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -1898,11 +2095,11 @@ function __c20(j: number): any {
           capture_pct: S.Number,
           rank: S.Number,
           description_fit: S.NullOr(S.Number),
-          top_competitor: S.NullOr(__S(656, __c20, 16)),
+          top_competitor: S.NullOr(__S(720, __c22, 16)),
         }),
       ).annotate({ identifier: "MCPToolPivotClusterEntry" });
     case 18:
-      return S.Array(__S(657, __c20, 17));
+      return S.Array(__S(721, __c22, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -1916,11 +2113,11 @@ function __c20(j: number): any {
           discovery_rate_pct: S.NullOr(S.Number),
           description: S.NullOr(S.String),
           n_clusters_served: S.Number,
-          clusters: __S(658, __c20, 18),
+          clusters: __S(722, __c22, 18),
         }),
       ).annotate({ identifier: "MCPToolPivot" });
     case 20:
-      return S.Array(__S(659, __c20, 19));
+      return S.Array(__S(723, __c22, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
@@ -1933,7 +2130,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "MCPToolOverlap" });
     case 22:
-      return S.Array(__S(661, __c20, 21));
+      return S.Array(__S(725, __c22, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
@@ -1963,201 +2160,66 @@ function __c20(j: number): any {
           error_message: S.String,
           last_computed_at: S.NullOr(S.String),
           last_computed_by_email: S.String,
-          clusters: __S(652, __c20, 12),
-          long_tail: S.NullOr(__S(653, __c20, 13)),
-          recurring: __S(655, __c20, 15),
+          clusters: __S(716, __c22, 12),
+          long_tail: S.NullOr(__S(717, __c22, 13)),
+          recurring: __S(719, __c22, 15),
           intent_text_redacted: S.Boolean,
-          tools: __S(660, __c20, 20),
-          tool_overlaps: __S(662, __c20, 22),
-          computed_with: S.NullOr(__S(663, __c20, 23)),
+          tools: __S(724, __c22, 20),
+          tool_overlaps: __S(726, __c22, 22),
+          computed_with: S.NullOr(__S(727, __c22, 23)),
         }),
       ).annotate({ identifier: "MCPIntentClusterSnapshot" });
     case 25:
-      return S.Array(__S(664, __c20, 24));
+      return S.Array(__S(728, __c22, 24));
     case 26:
-      return S.suspend(() => __S(665, __c20, 25).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(729, __c22, 25).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetMcpAnalyticsIntentClusterResponse",
       });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/mcp_analytics/wrapped/current/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetMcpAnalyticsWrappedRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          tracked_since: S.String,
-          server_count: S.Number,
-        }),
-      ).annotate({ identifier: "MCPWrappedIntroCard" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          month: S.String,
-          calls: S.Number,
-        }),
-      ).annotate({ identifier: "MCPWrappedMonth" });
-    case 3:
-      return S.Array(__S(706, __c22, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          total_calls: S.Number,
-          months: __S(707, __c22, 3),
-          growth_multiple: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "MCPWrappedToolCallsCard" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          tool: S.String,
-          calls: S.Number,
-        }),
-      ).annotate({ identifier: "MCPWrappedToolCount" });
-    case 6:
-      return S.Array(__S(709, __c22, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          tools: __S(710, __c22, 6),
-        }),
-      ).annotate({ identifier: "MCPWrappedTopToolsCard" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          share: S.Number,
-        }),
-      ).annotate({ identifier: "MCPWrappedShare" });
-    case 9:
-      return S.Array(__S(712, __c22, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          shares: __S(713, __c22, 9),
-        }),
-      ).annotate({ identifier: "MCPWrappedSharesCard" });
-    case 11:
-      return S.Array(S.Number);
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          weekday: S.Number,
-          hour: S.Number,
-          timezone: S.String,
-          heat: __S(715, __c22, 11),
-          quiet_weekends: S.Boolean,
-          night_shift: S.Boolean,
-        }),
-      ).annotate({ identifier: "MCPWrappedRushHourCard" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          tool: S.String,
-          error_rate: S.Number,
-          calls: S.Number,
-        }),
-      ).annotate({ identifier: "MCPWrappedToolErrorRate" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          success_rate: S.Number,
-          most_reliable_tool: S.NullOr(__S(717, __c22, 13)),
-          struggling_tool: S.NullOr(__S(717, __c22, 13)),
-        }),
-      ).annotate({ identifier: "MCPWrappedReliabilityCard" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          tool: S.String,
-          p95_duration_ms: S.Number,
-        }),
-      ).annotate({ identifier: "MCPWrappedToolLatency" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          p95_duration_ms: S.Number,
-          quickest_busy_tool: S.NullOr(__S(719, __c22, 15)),
-          slowest_tool: S.NullOr(__S(719, __c22, 15)),
-        }),
-      ).annotate({ identifier: "MCPWrappedSpeedCard" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          archetype: S.String,
-          evidence: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "MCPWrappedArchetypeCard" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          intro: __S(705, __c22, 1),
-          tool_calls: __S(708, __c22, 4),
-          top_tools: __S(711, __c22, 7),
-          apps: S.NullOr(__S(714, __c22, 10)),
-          labs: S.NullOr(__S(714, __c22, 10)),
-          models: S.NullOr(__S(714, __c22, 10)),
-          rush_hour: S.NullOr(__S(716, __c22, 12)),
-          reliability: __S(718, __c22, 14),
-          speed: S.NullOr(__S(720, __c22, 16)),
-          archetype: __S(721, __c22, 17),
-        }),
-      ).annotate({ identifier: "MCPWrappedCards" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          year: S.Number,
-          generated_at: S.String,
-          expires_at: S.String,
-          pop_up_until: S.String,
-          cards: __S(722, __c22, 18),
-        }),
-      ).annotate({ identifier: "MCPWrapped" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          wrapped: S.NullOr(__S(723, __c22, 19)),
-        }),
-      ).annotate({ identifier: "MCPWrappedResponse" });
   }
 }
 function __c23(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          timestamp: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/api/projects/{project_id}/mcp_analytics/custom_harnesses/",
+            uri: "/api/projects/{project_id}/mcp_analytics/sessions/{id}/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListMcpAnalyticsCustomHarnessesRequest" });
-    case 1:
-      return S.Array(__S(32, __c1, 0));
-    case 2:
-      return S.suspend(() => __S(737, __c23, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListMcpAnalyticsCustomHarnessesResponse",
-      });
+      ).annotate({ identifier: "GetMcpAnalyticsSessionRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String,
+          tool_calls: S.Number,
+          error_calls: S.Number,
+          session_start: S.String,
+          session_end: S.String,
+          distinct_id_count: S.Number,
+          tools_used: __S(736, __c23, 0),
+          mcp_client_name: S.String,
+          distinct_id: S.String,
+          person_email: S.String,
+          person_name: S.String,
+          intent: S.String,
+        }),
+      ).annotate({ identifier: "MCPSession" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

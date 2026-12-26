@@ -126,11 +126,14 @@ export interface GetMessagingCategoryRequest {
   /** A UUID string identifying this message category. */
   id: string;
 }
+export type GetMessagingPreferencesOptOutRequestIdentifiersList = Array<string>;
 export interface GetMessagingPreferencesOptOutRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Message category key to list opt-outs for. If omitted, lists recipients opted out of all marketing messages. */
   category_key?: string | undefined;
+  /** Only these recipients, at most 50, repeated once per identifier, such as `identifiers=a@example.com&identifiers=b@example.com`. Matched exactly, without regard to case. */
+  identifiers?: GetMessagingPreferencesOptOutRequestIdentifiersList | undefined;
   page?: number | undefined;
   page_size?: number | undefined;
   /** Case-insensitive substring match on the recipient identifier. */
@@ -165,9 +168,12 @@ export interface WebhookUrl {
   /** URL to register in Customer.io so it posts subscription changes to PostHog. */
   url: string;
 }
+export type GetMessagingSuppressionsSuppressionRequestIdentifiersList = Array<string>;
 export interface GetMessagingSuppressionsSuppressionRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** Only these email addresses, at most 50, repeated once per address, such as `identifiers=a@example.com&identifiers=b@example.com`. Matched exactly, without regard to case. */
+  identifiers?: GetMessagingSuppressionsSuppressionRequestIdentifiersList | undefined;
   page?: number | undefined;
   page_size?: number | undefined;
   /** Case-insensitive substring match on the recipient email address. */
@@ -233,22 +239,6 @@ export interface MessagingCategoriesDestroyRequest {
 }
 export interface MessagingCategoriesDestroyResponse {}
 export interface MessagingCategoriesImportFromCustomerioCreateRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** Stable identifier for the category, unique within the project, for example `newsletter`. Opt-out lists and preference imports refer to categories by key. You can't change the key after creation. */
-  key: string;
-  /** Display name of the category, shown in the PostHog app. */
-  name: string;
-  /** Internal notes about which messages belong to this category. Recipients don't see it. */
-  description?: string | undefined;
-  /** Description that recipients see next to the category on the preferences page. */
-  public_description?: string | undefined;
-  /** `marketing` (the default): recipients can opt out of it, and sends skip recipients who did. `transactional`: for messages a recipient must get, such as receipts or password resets. Sends ignore opt-outs, and the category doesn't appear on the preferences page. Set `message_category_type` on a workflow message step to the type of its category. * `marketing` - Marketing * `transactional` - Transactional */
-  category_type?: MessageCategoryTypeEnum | (string & {}) | undefined;
-  /** Set to true to archive the category. Archived categories don't appear in lists. */
-  deleted?: boolean | undefined;
-}
-export interface MessagingCategoriesImportPreferencesCsvCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Stable identifier for the category, unique within the project, for example `newsletter`. Opt-out lists and preference imports refer to categories by key. You can't change the key after creation. */
@@ -466,7 +456,7 @@ export const createMessagingCategoriesSaveWebhookConfig: API.OperationMethod<
   CreateMessagingCategoriesSaveWebhookConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<CreateMessagingCategoriesSaveWebhookConfigRequest>,
+  input: __S(56, __c14, 0) as any as S.Schema<CreateMessagingCategoriesSaveWebhookConfigRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<MessageCategory>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -483,7 +473,7 @@ export const createMessagingCategory: API.OperationMethod<
   CreateMessagingCategoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<CreateMessagingCategoryRequest>,
+  input: __S(84, __c21, 0) as any as S.Schema<CreateMessagingCategoryRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<MessageCategory>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -501,7 +491,7 @@ export const getMessagingCategoriesOptoutSyncConfig: API.OperationMethod<
   GetMessagingCategoriesOptoutSyncConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<GetMessagingCategoriesOptoutSyncConfigRequest>,
+  input: __S(88, __c22, 0) as any as S.Schema<GetMessagingCategoriesOptoutSyncConfigRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<MessageCategory>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -518,7 +508,7 @@ export const getMessagingCategory: API.OperationMethod<
   GetMessagingCategoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<GetMessagingCategoryRequest>,
+  input: __S(92, __c23, 0) as any as S.Schema<GetMessagingCategoryRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<MessageCategory>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -536,8 +526,8 @@ export const getMessagingPreferencesOptOut: API.OperationMethod<
   GetMessagingPreferencesOptOutError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<GetMessagingPreferencesOptOutRequest>,
-  output: __S(106, __c26, 2) as any as S.Schema<PaginatedOptOuts>,
+  input: __S(96, __c24, 0) as any as S.Schema<GetMessagingPreferencesOptOutRequest>,
+  output: __S(98, __c24, 2) as any as S.Schema<PaginatedOptOuts>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -554,8 +544,8 @@ export const getMessagingPreferencesWebhookUrl: API.OperationMethod<
   GetMessagingPreferencesWebhookUrlError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<GetMessagingPreferencesWebhookUrlRequest>,
-  output: __S(113, __c28, 1) as any as S.Schema<WebhookUrl>,
+  input: __S(108, __c27, 0) as any as S.Schema<GetMessagingPreferencesWebhookUrlRequest>,
+  output: __S(109, __c27, 1) as any as S.Schema<WebhookUrl>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -572,8 +562,8 @@ export const getMessagingSuppressionsSuppression: API.OperationMethod<
   GetMessagingSuppressionsSuppressionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<GetMessagingSuppressionsSuppressionRequest>,
-  output: __S(118, __c29, 2) as any as S.Schema<PaginatedMessageSuppression>,
+  input: __S(112, __c28, 0) as any as S.Schema<GetMessagingSuppressionsSuppressionRequest>,
+  output: __S(114, __c28, 2) as any as S.Schema<PaginatedMessageSuppression>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -589,8 +579,8 @@ export const listMessagingCategories: API.OperationMethod<
   ListMessagingCategoriesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<ListMessagingCategoriesRequest>,
-  output: __S(126, __c31, 2) as any as S.Schema<PaginatedMessageCategoryList>,
+  input: __S(120, __c30, 0) as any as S.Schema<ListMessagingCategoriesRequest>,
+  output: __S(122, __c30, 2) as any as S.Schema<PaginatedMessageCategoryList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -635,24 +625,6 @@ export const messagingCategoriesImportFromCustomerioCreate: API.OperationMethod<
   span: "MessagingCategoriesImportFromCustomerioCreate",
 }));
 
-export type MessagingCategoriesImportPreferencesCsvCreateError = PosthogOpError;
-/** Import customer preferences from CSV file Expected CSV columns: id, email, unsubscribed, cio_subscription_preferences */
-export const messagingCategoriesImportPreferencesCsvCreate: API.OperationMethod<
-  MessagingCategoriesImportPreferencesCsvCreateRequest,
-  MessageCategory,
-  MessagingCategoriesImportPreferencesCsvCreateError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<MessagingCategoriesImportPreferencesCsvCreateRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<MessageCategory>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "MessagingCategoriesImportPreferencesCsvCreate",
-}));
-
 export type MessagingPreferencesAddOptOutCreateError = PosthogOpError;
 /** Manually add a recipient to the opt-out list Manually add a recipient to the opt-out list for a specific category or all marketing messages. */
 export const messagingPreferencesAddOptOutCreate: API.OperationMethod<
@@ -661,8 +633,8 @@ export const messagingPreferencesAddOptOutCreate: API.OperationMethod<
   MessagingPreferencesAddOptOutCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<MessagingPreferencesAddOptOutCreateRequest>,
-  output: __S(108, __c27, 0) as any as S.Schema<MessagePreferences>,
+  input: __S(24, __c6, 0) as any as S.Schema<MessagingPreferencesAddOptOutCreateRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<MessagePreferences>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -679,8 +651,8 @@ export const messagingPreferencesBulkAddOptOutsCreate: API.OperationMethod<
   MessagingPreferencesBulkAddOptOutsCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(34, __c8, 2) as any as S.Schema<MessagingPreferencesBulkAddOptOutsCreateRequest>,
-  output: __S(35, __c8, 3) as any as S.Schema<BulkAddOptOutsResult>,
+  input: __S(30, __c7, 2) as any as S.Schema<MessagingPreferencesBulkAddOptOutsCreateRequest>,
+  output: __S(31, __c7, 3) as any as S.Schema<BulkAddOptOutsResult>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -697,7 +669,7 @@ export const messagingPreferencesExportOptOutsCsvRetrieve: API.OperationMethod<
   MessagingPreferencesExportOptOutsCsvRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<MessagingPreferencesExportOptOutsCsvRetrieveRequest>,
+  input: __S(32, __c8, 0) as any as S.Schema<MessagingPreferencesExportOptOutsCsvRetrieveRequest>,
   output: __S(16, __c4, 0) as any as S.Schema<MessagingPreferencesExportOptOutsCsvRetrieveResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -715,8 +687,8 @@ export const messagingPreferencesGenerateLinkCreate: API.OperationMethod<
   MessagingPreferencesGenerateLinkCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<MessagingPreferencesGenerateLinkCreateRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<PreferencesLink>,
+  input: __S(36, __c9, 0) as any as S.Schema<MessagingPreferencesGenerateLinkCreateRequest>,
+  output: __S(37, __c9, 1) as any as S.Schema<PreferencesLink>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -733,8 +705,8 @@ export const messagingPreferencesRemoveOptOutCreate: API.OperationMethod<
   MessagingPreferencesRemoveOptOutCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<MessagingPreferencesRemoveOptOutCreateRequest>,
-  output: __S(108, __c27, 0) as any as S.Schema<MessagePreferences>,
+  input: __S(40, __c10, 0) as any as S.Schema<MessagingPreferencesRemoveOptOutCreateRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<MessagePreferences>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -751,8 +723,8 @@ export const messagingSuppressionsAddSuppressionCreate: API.OperationMethod<
   MessagingSuppressionsAddSuppressionCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<MessagingSuppressionsAddSuppressionCreateRequest>,
-  output: __S(120, __c30, 0) as any as S.Schema<MessageSuppression>,
+  input: __S(44, __c11, 0) as any as S.Schema<MessagingSuppressionsAddSuppressionCreateRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<MessageSuppression>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -770,11 +742,11 @@ export const messagingSuppressionsBulkAddSuppressionsCreate: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    58,
-    __c14,
+    50,
+    __c12,
     2,
   ) as any as S.Schema<MessagingSuppressionsBulkAddSuppressionsCreateRequest>,
-  output: __S(59, __c14, 3) as any as S.Schema<BulkAddSuppressionsResult>,
+  output: __S(51, __c12, 3) as any as S.Schema<BulkAddSuppressionsResult>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -792,11 +764,11 @@ export const messagingSuppressionsBulkRemoveSuppressionsCreate: API.OperationMet
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    64,
-    __c16,
+    52,
+    __c13,
     0,
   ) as any as S.Schema<MessagingSuppressionsBulkRemoveSuppressionsCreateRequest>,
-  output: __S(65, __c16, 1) as any as S.Schema<BulkRemoveSuppressionsResponse>,
+  output: __S(53, __c13, 1) as any as S.Schema<BulkRemoveSuppressionsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -813,7 +785,7 @@ export const messagingSuppressionsRemoveSuppressionCreate: API.OperationMethod<
   MessagingSuppressionsRemoveSuppressionCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<MessagingSuppressionsRemoveSuppressionCreateRequest>,
+  input: __S(60, __c15, 0) as any as S.Schema<MessagingSuppressionsRemoveSuppressionCreateRequest>,
   output: __S(16, __c4, 0) as any as S.Schema<MessagingSuppressionsRemoveSuppressionCreateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -832,8 +804,8 @@ export const removeMessagingCategoryCustomerioAppConfigDestroy: API.OperationMet
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    72,
-    __c18,
+    64,
+    __c16,
     0,
   ) as any as S.Schema<RemoveMessagingCategoryCustomerioAppConfigDestroyRequest>,
   output: __S(
@@ -857,7 +829,7 @@ export const removeMessagingCategoryTrackConfigDestroy: API.OperationMethod<
   RemoveMessagingCategoryTrackConfigDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<RemoveMessagingCategoryTrackConfigDestroyRequest>,
+  input: __S(68, __c17, 0) as any as S.Schema<RemoveMessagingCategoryTrackConfigDestroyRequest>,
   output: __S(16, __c4, 0) as any as S.Schema<RemoveMessagingCategoryTrackConfigDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -875,7 +847,7 @@ export const removeMessagingCategoryWebhookConfigDestroy: API.OperationMethod<
   RemoveMessagingCategoryWebhookConfigDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<RemoveMessagingCategoryWebhookConfigDestroyRequest>,
+  input: __S(72, __c18, 0) as any as S.Schema<RemoveMessagingCategoryWebhookConfigDestroyRequest>,
   output: __S(16, __c4, 0) as any as S.Schema<RemoveMessagingCategoryWebhookConfigDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -892,7 +864,7 @@ export const updateMessagingCategoriesPartial: API.OperationMethod<
   UpdateMessagingCategoriesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<UpdateMessagingCategoriesPartialRequest>,
+  input: __S(76, __c19, 0) as any as S.Schema<UpdateMessagingCategoriesPartialRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<MessageCategory>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -909,7 +881,7 @@ export const updateMessagingCategory: API.OperationMethod<
   UpdateMessagingCategoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<UpdateMessagingCategoryRequest>,
+  input: __S(80, __c20, 0) as any as S.Schema<UpdateMessagingCategoryRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<MessageCategory>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -1024,29 +996,6 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          key: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-          public_description: S.optional(S.String),
-          category_type: S.optional(S.String),
-          deleted: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/messaging_categories/import_preferences_csv/",
-            code: 200,
-            contentType: "form-urlencoded",
-          }),
-        ),
-      ).annotate({ identifier: "MessagingCategoriesImportPreferencesCsvCreateRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
           identifier: S.String,
           category_key: S.optional(S.String),
         }).pipe(
@@ -1059,7 +1008,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "MessagingPreferencesAddOptOutCreateRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1069,12 +1018,12 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "BulkOptOutEntry" });
     case 1:
-      return S.Array(__S(32, __c8, 0));
+      return S.Array(__S(28, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          opt_outs: __S(33, __c8, 1),
+          opt_outs: __S(29, __c7, 1),
           category_key: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1090,18 +1039,12 @@ function __c8(j: number): any {
           total: S.Number,
           opted_out: S.Number,
           skipped: S.Number,
-          errors: __S(36, __c9, 0),
+          errors: __S(104, __c26, 0),
         }),
       ).annotate({ identifier: "BulkAddOptOutsResult" });
   }
 }
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c10(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1118,7 +1061,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "MessagingPreferencesExportOptOutsCsvRetrieveRequest" });
   }
 }
-function __c11(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1141,7 +1084,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PreferencesLink" });
   }
 }
-function __c12(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1159,7 +1102,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "MessagingPreferencesRemoveOptOutCreateRequest" });
   }
 }
-function __c13(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1176,7 +1119,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "MessagingSuppressionsAddSuppressionCreateRequest" });
   }
 }
-function __c14(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1186,12 +1129,12 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "BulkSuppressionEntry" });
     case 1:
-      return S.Array(__S(56, __c14, 0));
+      return S.Array(__S(48, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          suppressions: __S(57, __c14, 1),
+          suppressions: __S(49, __c12, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1210,7 +1153,32 @@ function __c14(j: number): any {
       ).annotate({ identifier: "BulkAddSuppressionsResult" });
   }
 }
-function __c15(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          identifiers: __S(104, __c26, 0),
+          confirm_complaints: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/messaging_suppressions/bulk_remove_suppressions/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "MessagingSuppressionsBulkRemoveSuppressionsCreateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          removed: __S(104, __c26, 0),
+          not_found: __S(104, __c26, 0),
+        }),
+      ).annotate({ identifier: "BulkRemoveSuppressionsResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1232,32 +1200,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateMessagingCategoriesSaveWebhookConfigRequest" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          identifiers: __S(36, __c9, 0),
-          confirm_complaints: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/messaging_suppressions/bulk_remove_suppressions/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "MessagingSuppressionsBulkRemoveSuppressionsCreateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          removed: __S(36, __c9, 0),
-          not_found: __S(36, __c9, 0),
-        }),
-      ).annotate({ identifier: "BulkRemoveSuppressionsResponse" });
-  }
-}
-function __c17(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1275,7 +1218,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "MessagingSuppressionsRemoveSuppressionCreateRequest" });
   }
 }
-function __c18(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1291,7 +1234,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "RemoveMessagingCategoryCustomerioAppConfigDestroyRequest" });
   }
 }
-function __c19(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1307,7 +1250,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "RemoveMessagingCategoryTrackConfigDestroyRequest" });
   }
 }
-function __c20(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1323,7 +1266,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "RemoveMessagingCategoryWebhookConfigDestroyRequest" });
   }
 }
-function __c21(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1346,7 +1289,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "UpdateMessagingCategoriesPartialRequest" });
   }
 }
-function __c22(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1369,7 +1312,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "UpdateMessagingCategoryRequest" });
   }
 }
-function __c23(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1391,7 +1334,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateMessagingCategoryRequest" });
   }
 }
-function __c24(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1407,7 +1350,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetMessagingCategoriesOptoutSyncConfigRequest" });
   }
 }
-function __c25(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1424,13 +1367,14 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetMessagingCategoryRequest" });
   }
 }
-function __c26(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           category_key: S.optional(S.String.pipe(T.Query())),
+          identifiers: S.optional(__S(104, __c26, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
@@ -1443,19 +1387,19 @@ function __c26(j: number): any {
         ),
       ).annotate({ identifier: "GetMessagingPreferencesOptOutRequest" });
     case 1:
-      return S.Array(__S(108, __c27, 0));
+      return S.Array(__S(100, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.NullOr(S.String),
           previous: S.NullOr(S.String),
-          results: __S(105, __c26, 1),
+          results: __S(97, __c24, 1),
         }),
       ).annotate({ identifier: "PaginatedOptOuts" });
   }
 }
-function __c27(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1468,7 +1412,13 @@ function __c27(j: number): any {
       ).annotate({ identifier: "MessagePreferences" });
   }
 }
-function __c28(j: number): any {
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1490,12 +1440,13 @@ function __c28(j: number): any {
       ).annotate({ identifier: "WebhookUrl" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          identifiers: S.optional(__S(104, __c26, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
@@ -1508,19 +1459,19 @@ function __c29(j: number): any {
         ),
       ).annotate({ identifier: "GetMessagingSuppressionsSuppressionRequest" });
     case 1:
-      return S.Array(__S(120, __c30, 0));
+      return S.Array(__S(116, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.NullOr(S.String),
           previous: S.NullOr(S.String),
-          results: __S(117, __c29, 1),
+          results: __S(113, __c28, 1),
         }),
       ).annotate({ identifier: "PaginatedMessageSuppression" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1540,7 +1491,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "MessageSuppression" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1564,7 +1515,7 @@ function __c31(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(125, __c31, 1),
+          results: __S(121, __c30, 1),
         }),
       ).annotate({ identifier: "PaginatedMessageCategoryList" });
   }
