@@ -1,0 +1,68 @@
+{
+  "description": "Library element conflicts, observed on Grafana 13.4.0 (OSS) on 2026-12-18. `POST /api/library-elements` under a taken uid answers 400 `{\"message\":\"library element with that name or UID already exists\"}`, the same status as a bad uid (`uid contains illegal characters`) or a missing folder (`failed to get folder`), so it gets its own class, `LibraryElementAlreadyExists`. `PATCH /api/library-elements/{library_element_uid}` with a stale `version` answers 412 `{\"message\":\"the library element has been changed by someone else\"}`, a status the spec does not list: `LibraryElementVersionMismatch`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#LibraryElementAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "distilled.errors#categories": ["AlreadyExistsError"],
+          "smithy.api#documentation": "A library element with this uid or name already exists.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "already exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#LibraryElementVersionMismatch",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 412,
+          "distilled.errors#categories": ["ConflictError"],
+          "smithy.api#documentation": "The library element changed since the `version` sent; read it again and retry with its current version.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 412
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#CreateLibraryElement/errors/-",
+      "value": {
+        "target": "com.grafana.api#LibraryElementAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#UpdateLibraryElement/errors/-",
+      "value": {
+        "target": "com.grafana.api#LibraryElementVersionMismatch"
+      }
+    }
+  ]
+}

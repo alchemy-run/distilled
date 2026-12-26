@@ -1,0 +1,29 @@
+{
+  "description": "`GET /api/teams/{team_id}/preferences` lists no error and `PUT` lists only 400. On Grafana 13.4.0 (OSS, 2026-12-18) a missing team answers 404 `{\"message\":\"Team not found\"}` to both, and `PUT` with `{\"theme\":\"blue\"}` answers 422 `spec.theme: Invalid value: \"blue\": must match a configured theme`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#GetTeamPreferences/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.api#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#UpdateTeamPreferences/errors/-",
+      "value": {
+        "target": "com.grafana.api#NotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#UpdateTeamPreferences/errors/-",
+      "value": {
+        "target": "com.grafana.api#UnprocessableEntity"
+      }
+    }
+  ]
+}

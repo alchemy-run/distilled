@@ -1,0 +1,10 @@
+{
+  "description": "An `external` correlation has no target data source, and Grafana answers its `targetUID` as `null`, which the spec types as a plain string. `POST /api/datasources/uid/{sourceUID}/correlations` with `{\"label\":\"ext\",\"type\":\"external\",\"config\":{\"field\":\"job\",\"target\":{\"url\":\"https://example.com/${job}\"}}}` answers `{\"result\":{\"uid\":\"…\",\"sourceUID\":\"src\",\"orgId\":1,\"targetUID\":null,…,\"type\":\"external\"}}`, and `GET` of it answers the same (Grafana 13.4.0, 2026-12-18).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#Correlation/members/targetUID/traits/com.distilled.openapi#nullable",
+      "value": {}
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description": "The alert rule export (`GET /api/v1/provisioning/folder/{FolderUID}/rule-groups/{Group}/export`, and the other `.../export` routes that answer `AlertingFileExport`) writes a group's `interval` and a rule's `for` and `keepFiringFor` as duration strings, but the spec types them as integers, so decoding a JSON export failed. Grafana 13.4.0 (2026-12-18), `?format=json`: `{\"groups\":[{\"name\":\"kf\",\"folder\":\"KF\",\"interval\":\"1m\",\"rules\":[{\"title\":\"A\",\"for\":\"1m\",\"keepFiringFor\":\"2m\",\"isPaused\":false,...}]}]}`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#AlertRuleGroupExport/members/interval/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#AlertRuleExport/members/for/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#AlertRuleExport/members/keepFiringFor/target",
+      "value": "smithy.api#String"
+    }
+  ]
+}

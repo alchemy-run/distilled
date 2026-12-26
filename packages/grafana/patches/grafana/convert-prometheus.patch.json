@@ -1,0 +1,301 @@
+{
+  "description": "The Prometheus rule import API declares its rule group bodies and answers as `application/yaml` only, so the SDK sent no body and decoded nothing. (Its headers are header parameters, which `headerParams` in `scripts/convert.ts` turns into members.) Grafana 13.4.0 (2026-12-18, rechecked 2026-12-20) also takes and answers JSON, and answers the same on `/api/convert/prometheus/config/v1/rules/...` and on its Cortex alias `/api/convert/api/prom/rules/...`: `POST .../rules/{NamespaceTitle}` with `Content-Type: application/json` and a `PrometheusRuleGroup` body answers 202 `{\"status\":\"success\",\"errorType\":\"\",\"error\":\"\"}`, `GET .../rules/{NamespaceTitle}/{Group}` with `Accept: application/json` (which the protocol sends) answers 200 `{\"name\":\"g1\",\"interval\":\"1m\",\"rules\":[{\"alert\":\"HighErr\",\"expr\":\"up == 0\",\"for\":\"5m\",\"labels\":{...},\"annotations\":{...}},{\"expr\":\"sum(up)\",\"record\":\"job:up:sum\"}]}`, with `interval` a duration string, not the integer the spec's `Duration` says, and `DELETE .../rules/{NamespaceTitle}/{Group}` answers 202 `{\"status\":\"success\",\"errorType\":\"\",\"error\":\"\"}`. The rule group members follow Prometheus's rule file format (https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/#rule_group). The POST answers 400 `alerting.datasourceUIDHeaderMissing` without `X-Grafana-Alerting-Datasource-UID`, which the spec does not mark required. GET and DELETE also read `X-Grafana-Alerting-Folder-UID`, which the spec declares only on the POST: a group in a nested namespace is 404 without it and 200/202 with it. So the three rule group operations on both paths change the same way; the namespace routes and `POST .../rules` keep the spec's shapes. The error statuses the spec leaves out on these routes are in `convert-prometheus-errors.patch.json`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#PrometheusStringMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#PrometheusRule",
+      "value": {
+        "type": "structure",
+        "members": {
+          "alert": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The alert's name; set it or `record`."
+            }
+          },
+          "record": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The series a recording rule writes; set it or `alert`."
+            }
+          },
+          "expr": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "for": {
+            "target": "smithy.api#String"
+          },
+          "keep_firing_for": {
+            "target": "smithy.api#String"
+          },
+          "labels": {
+            "target": "com.grafana.api#PrometheusStringMap"
+          },
+          "annotations": {
+            "target": "com.grafana.api#PrometheusStringMap"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#PrometheusRuleList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.grafana.api#PrometheusRule"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#PrometheusRuleGroup",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "interval": {
+            "target": "smithy.api#String"
+          },
+          "query_offset": {
+            "target": "smithy.api#String"
+          },
+          "limit": {
+            "target": "smithy.api#Long"
+          },
+          "labels": {
+            "target": "com.grafana.api#PrometheusStringMap"
+          },
+          "rules": {
+            "target": "com.grafana.api#PrometheusRuleList"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#ConvertPrometheusResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "status": {
+            "target": "smithy.api#String"
+          },
+          "errorType": {
+            "target": "smithy.api#String"
+          },
+          "error": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusPostRuleGroupRequest/members/xGrafanaAlertingDatasourceUid/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusPostRuleGroupRequest/members/name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusPostRuleGroupRequest/members/interval",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusPostRuleGroupRequest/members/query_offset",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusPostRuleGroupRequest/members/limit",
+      "value": {
+        "target": "smithy.api#Long"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusPostRuleGroupRequest/members/labels",
+      "value": {
+        "target": "com.grafana.api#PrometheusStringMap"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusPostRuleGroupRequest/members/rules",
+      "value": {
+        "target": "com.grafana.api#PrometheusRuleList"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusPostRuleGroup/output",
+      "value": {
+        "target": "com.grafana.api#ConvertPrometheusResponse"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusGetRuleGroupRequest/members/xGrafanaAlertingFolderUid",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "x-grafana-alerting-folder-uid",
+          "smithy.api#documentation": "The folder the namespace folder is in; the root when absent. A group in a nested namespace is not found without it."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusGetRuleGroup/output",
+      "value": {
+        "target": "com.grafana.api#PrometheusRuleGroup"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusDeleteRuleGroupRequest/members/xGrafanaAlertingFolderUid",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "x-grafana-alerting-folder-uid",
+          "smithy.api#documentation": "The folder the namespace folder is in; the root when absent. A group in a nested namespace is not found without it."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusDeleteRuleGroup/output",
+      "value": {
+        "target": "com.grafana.api#ConvertPrometheusResponse"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexPostRuleGroupRequest/members/xGrafanaAlertingDatasourceUid/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexPostRuleGroupRequest/members/name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexPostRuleGroupRequest/members/interval",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexPostRuleGroupRequest/members/query_offset",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexPostRuleGroupRequest/members/limit",
+      "value": {
+        "target": "smithy.api#Long"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexPostRuleGroupRequest/members/labels",
+      "value": {
+        "target": "com.grafana.api#PrometheusStringMap"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexPostRuleGroupRequest/members/rules",
+      "value": {
+        "target": "com.grafana.api#PrometheusRuleList"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexPostRuleGroup/output",
+      "value": {
+        "target": "com.grafana.api#ConvertPrometheusResponse"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexGetRuleGroupRequest/members/xGrafanaAlertingFolderUid",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "x-grafana-alerting-folder-uid",
+          "smithy.api#documentation": "The folder the namespace folder is in; the root when absent. A group in a nested namespace is not found without it."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexGetRuleGroup/output",
+      "value": {
+        "target": "com.grafana.api#PrometheusRuleGroup"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexDeleteRuleGroupRequest/members/xGrafanaAlertingFolderUid",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "x-grafana-alerting-folder-uid",
+          "smithy.api#documentation": "The folder the namespace folder is in; the root when absent. A group in a nested namespace is not found without it."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexDeleteRuleGroup/output",
+      "value": {
+        "target": "com.grafana.api#ConvertPrometheusResponse"
+      }
+    }
+  ]
+}
