@@ -4,9 +4,10 @@
  * The web application flow
  * (https://docs.github.com/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#web-application-flow)
  * ends with a `POST {web host}/login/oauth/access_token` that trades the
- * `code` GitHub redirected back with for a user access token. The endpoint
- * lives on the web host, not the API host, so the REST description has no
- * operation for it. GitHub Apps that expire user tokens refresh them at the
+ * `code` GitHub redirected back with for a user access token. The REST
+ * description leaves the endpoint out (it lives on the web host), so
+ * patches/apps/oauthAccessToken.json adds it as `Apps.createOauthAccessToken`,
+ * which these helpers call. GitHub Apps that expire user tokens refresh them at the
  * same endpoint
  * (https://docs.github.com/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens).
  *
@@ -28,14 +29,16 @@
  */
 
 import * as Category from "@distilled.cloud/core/category";
+import { lenient } from "@distilled.cloud/core/response-validation";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
-import * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { DEFAULT_USER_AGENT } from "./credentials.ts";
+import { Credentials, DEFAULT_API_BASE_URL, DEFAULT_USER_AGENT } from "./credentials.ts";
 import { GithubParseError } from "./errors.ts";
+import type { GithubOpError } from "./protocol.ts";
+import * as Retry from "./retry.ts";
 
 /** github.com's web host. GHES uses `https://HOSTNAME`. */
 export const DEFAULT_WEB_BASE_URL = "https://github.com";
@@ -119,7 +122,7 @@ export type OAuthExchangeError =
   | BadRefreshToken
   | GithubOAuthError
   | GithubParseError
-  | HttpClientError.HttpClientError;
+  | GithubOpError;
 
 interface Endpoint {
   /** Defaults to `https://github.com`; GHES uses `https://HOSTNAME`. */
@@ -144,57 +147,73 @@ export interface RefreshUserAccessTokenRequest extends Endpoint {
   readonly refresh_token: Redacted.Redacted<string>;
 }
 
-const optionalNumber = (value: unknown): number | undefined =>
-  typeof value === "number" ? value : undefined;
+const reveal = (value: string | Redacted.Redacted<string> | undefined): string | undefined =>
+  value === undefined || typeof value === "string" ? value : Redacted.value(value);
 
 const exchange = (
   endpoint: Endpoint,
-  params: Record<string, string | undefined>,
+  params: {
+    readonly client_id: string;
+    readonly client_secret: Redacted.Redacted<string>;
+    readonly code?: string;
+    readonly redirect_uri?: string;
+    readonly code_verifier?: string;
+    readonly grant_type?: string;
+    readonly refresh_token?: Redacted.Redacted<string>;
+  },
 ): Effect.Effect<UserAccessToken, OAuthExchangeError, HttpClient.HttpClient> =>
-  Effect.gen(function* () {
-    const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
-    const response = yield* client.execute(
-      HttpClientRequest.post(
-        `${endpoint.webBaseUrl ?? DEFAULT_WEB_BASE_URL}/login/oauth/access_token`,
-      ).pipe(
-        HttpClientRequest.setHeaders({
-          Accept: "application/json",
-          "User-Agent": endpoint.userAgent ?? DEFAULT_USER_AGENT,
-        }),
-        HttpClientRequest.bodyUrlParams(
-          Object.fromEntries(
-            Object.entries(params).filter((entry): entry is [string, string] => !!entry[1]),
-          ),
+  loadModule(() => import("./oauth-operation.ts")).pipe(
+    Effect.flatMap(({ createOauthAccessToken }) =>
+      createOauthAccessToken({
+        client_id: params.client_id,
+        client_secret: params.client_secret,
+        ...(params.code ? { code: Redacted.make(params.code) } : {}),
+        ...(params.redirect_uri ? { redirect_uri: params.redirect_uri } : {}),
+        ...(params.code_verifier ? { code_verifier: Redacted.make(params.code_verifier) } : {}),
+        ...(params.grant_type ? { grant_type: params.grant_type } : {}),
+        ...(params.refresh_token ? { refresh_token: params.refresh_token } : {}),
+      }).pipe(
+        // The exchange takes no bearer token; the client secret is in the form.
+        Effect.provideService(
+          Credentials,
+          Effect.succeed({
+            token: Redacted.make(""),
+            apiBaseUrl: DEFAULT_API_BASE_URL,
+            webBaseUrl: endpoint.webBaseUrl ?? DEFAULT_WEB_BASE_URL,
+            userAgent: endpoint.userAgent ?? DEFAULT_USER_AGENT,
+          }),
         ),
+        // A code and a rotating refresh token work once: never send them twice.
+        Retry.none,
+        Effect.provide(lenient),
       ),
-    );
-    const body = yield* response.json;
-    const fields: Record<string, unknown> =
-      body !== null && typeof body === "object" ? (body as Record<string, unknown>) : {};
-    if (typeof fields.error === "string") {
-      const message =
-        typeof fields.error_description === "string" ? fields.error_description : fields.error;
-      const error_uri = typeof fields.error_uri === "string" ? fields.error_uri : undefined;
-      const ErrorClass = ERRORS[fields.error as keyof typeof ERRORS];
-      return yield* ErrorClass
-        ? Effect.fail(new ErrorClass({ message, error_uri }))
-        : Effect.fail(new GithubOAuthError({ message, error_uri, error: fields.error }));
-    }
-    if (typeof fields.access_token !== "string") {
-      return yield* Effect.fail(
-        new GithubParseError({ body: "[REDACTED]", cause: "No access_token in the response" }),
-      );
-    }
-    return {
-      access_token: Redacted.make(fields.access_token),
-      token_type: typeof fields.token_type === "string" ? fields.token_type : "bearer",
-      scope: typeof fields.scope === "string" ? fields.scope : "",
-      expires_in: optionalNumber(fields.expires_in),
-      refresh_token:
-        typeof fields.refresh_token === "string" ? Redacted.make(fields.refresh_token) : undefined,
-      refresh_token_expires_in: optionalNumber(fields.refresh_token_expires_in),
-    };
-  });
+    ),
+    Effect.flatMap((body): Effect.Effect<UserAccessToken, OAuthExchangeError> => {
+      if (typeof body.error === "string") {
+        const message = body.error_description ?? body.error;
+        const error_uri = body.error_uri;
+        const ErrorClass = ERRORS[body.error as keyof typeof ERRORS];
+        return ErrorClass
+          ? Effect.fail(new ErrorClass({ message, error_uri }))
+          : Effect.fail(new GithubOAuthError({ message, error_uri, error: body.error }));
+      }
+      const accessToken = reveal(body.access_token);
+      if (typeof accessToken !== "string" || accessToken === "") {
+        return Effect.fail(
+          new GithubParseError({ body: "[REDACTED]", cause: "No access_token in the response" }),
+        );
+      }
+      const refreshToken = reveal(body.refresh_token);
+      return Effect.succeed({
+        access_token: Redacted.make(accessToken),
+        token_type: body.token_type ?? "bearer",
+        scope: body.scope ?? "",
+        expires_in: body.expires_in,
+        refresh_token: refreshToken ? Redacted.make(refreshToken) : undefined,
+        refresh_token_expires_in: body.refresh_token_expires_in,
+      });
+    }),
+  );
 
 /**
  * Trade the `code` from the web application flow's redirect for a user
@@ -207,7 +226,7 @@ export const exchangeWebFlowCode = (
 ): Effect.Effect<UserAccessToken, OAuthExchangeError, HttpClient.HttpClient> =>
   exchange(request, {
     client_id: request.client_id,
-    client_secret: Redacted.value(request.client_secret),
+    client_secret: request.client_secret,
     code: request.code,
     redirect_uri: request.redirect_uri,
     code_verifier: request.code_verifier,
@@ -223,7 +242,7 @@ export const refreshUserAccessToken = (
 ): Effect.Effect<UserAccessToken, OAuthExchangeError, HttpClient.HttpClient> =>
   exchange(request, {
     client_id: request.client_id,
-    client_secret: Redacted.value(request.client_secret),
+    client_secret: request.client_secret,
     grant_type: "refresh_token",
-    refresh_token: Redacted.value(request.refresh_token),
+    refresh_token: request.refresh_token,
   });

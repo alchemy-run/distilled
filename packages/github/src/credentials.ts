@@ -33,6 +33,13 @@ export const DEFAULT_USER_AGENT = "distilled.cloud-github";
 export interface Config {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl: string;
+  /**
+   * The web host, for the operations GitHub serves there (the OAuth token
+   * exchange). Leave it out to derive it from `apiBaseUrl`:
+   * `https://github.com` for github.com, `https://HOSTNAME` for GHES's
+   * `https://HOSTNAME/api/v3`.
+   */
+  readonly webBaseUrl?: string;
   readonly userAgent: string;
   /**
    * When `token` was minted, in epoch milliseconds. GitHub can refuse a
