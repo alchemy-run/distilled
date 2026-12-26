@@ -147,16 +147,19 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
       ...http?.headers,
     };
 
-    // The next page: GET its `nextLink` as-is with the same auth. The link
-    // already carries `api-version` and the skip token; a version is added
-    // only when the link has none.
+    // The next page: follow its `nextLink` as-is with the same auth and HTTP
+    // method (`POST` list APIs like `Microsoft.Management/getEntities` fail
+    // with 403 if downgraded to `GET`). The link already carries `api-version`
+    // and the skip token; a version is added only when the link has none.
     if (nextUrl !== undefined) {
       const url =
         http?.apiVersion && !/[?&]api-version=/.test(nextUrl)
           ? // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `apiVersion` is the SDK's own data: the version the generator put in the operation's Http trait
             withQuery(nextUrl, `api-version=${encodeURIComponent(http.apiVersion)}`)
           : nextUrl;
-      return HttpClientRequest.setHeaders(HttpClientRequest.get(url), headers);
+      const request =
+        http?.method === "POST" ? HttpClientRequest.post(url) : HttpClientRequest.get(url);
+      return HttpClientRequest.setHeaders(request, headers);
     }
 
     let request = yield* buildRequest({ input: fields, inputAst, baseUrl, headers });
