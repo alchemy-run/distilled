@@ -2597,7 +2597,7 @@ export interface GetEventRequest {
   /** The id of the event */
   id: string;
 }
-export interface EventCase0 {
+export interface WebsetCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2608,10 +2608,10 @@ export interface EventCase0 {
   /** The type of event */
   type: string;
 }
-export type EventCase1 = EventCase0;
-export type EventCase2 = EventCase0;
-export type EventCase3 = EventCase0;
-export interface EventCase4 {
+export type WebsetDeletedEvent = WebsetCreatedEvent;
+export type WebsetIdleEvent = WebsetCreatedEvent;
+export type WebsetPausedEvent = WebsetCreatedEvent;
+export interface WebsetItemCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2622,8 +2622,8 @@ export interface EventCase4 {
   /** The type of event */
   type: string;
 }
-export type EventCase5 = EventCase4;
-export interface EventCase6 {
+export type WebsetItemEnrichedEvent = WebsetItemCreatedEvent;
+export interface WebsetSearchCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2634,10 +2634,10 @@ export interface EventCase6 {
   /** The type of event */
   type: string;
 }
-export type EventCase7 = EventCase6;
-export type EventCase8 = EventCase6;
-export type EventCase9 = EventCase6;
-export interface EventCase10 {
+export type WebsetSearchUpdatedEvent = WebsetSearchCreatedEvent;
+export type WebsetSearchCanceledEvent = WebsetSearchCreatedEvent;
+export type WebsetSearchCompletedEvent = WebsetSearchCreatedEvent;
+export interface ImportCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2648,8 +2648,8 @@ export interface EventCase10 {
   /** The type of event */
   type: string;
 }
-export type EventCase11 = EventCase10;
-export interface EventCase12 {
+export type ImportCompletedEvent = ImportCreatedEvent;
+export interface MonitorCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2660,9 +2660,9 @@ export interface EventCase12 {
   /** The type of event */
   type: string;
 }
-export type EventCase13 = EventCase12;
-export type EventCase14 = EventCase12;
-export interface EventCase15 {
+export type MonitorUpdatedEvent = MonitorCreatedEvent;
+export type MonitorDeletedEvent = MonitorCreatedEvent;
+export interface MonitorRunCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2673,25 +2673,25 @@ export interface EventCase15 {
   /** The type of event */
   type: string;
 }
-export type EventCase16 = EventCase15;
+export type MonitorRunCompletedEvent = MonitorRunCreatedEvent;
 export type Event =
-  | EventCase0
-  | EventCase0
-  | EventCase0
-  | EventCase0
-  | EventCase4
-  | EventCase4
-  | EventCase6
-  | EventCase6
-  | EventCase6
-  | EventCase6
-  | EventCase10
-  | EventCase10
-  | EventCase12
-  | EventCase12
-  | EventCase12
-  | EventCase15
-  | EventCase15;
+  | WebsetCreatedEvent
+  | WebsetCreatedEvent
+  | WebsetCreatedEvent
+  | WebsetCreatedEvent
+  | WebsetItemCreatedEvent
+  | WebsetItemCreatedEvent
+  | WebsetSearchCreatedEvent
+  | WebsetSearchCreatedEvent
+  | WebsetSearchCreatedEvent
+  | WebsetSearchCreatedEvent
+  | ImportCreatedEvent
+  | ImportCreatedEvent
+  | MonitorCreatedEvent
+  | MonitorCreatedEvent
+  | MonitorCreatedEvent
+  | MonitorRunCreatedEvent
+  | MonitorRunCreatedEvent;
 export type GetEventResponse = Event;
 export interface GetImportRequest {
   /** The id of the Import */
@@ -4216,7 +4216,7 @@ export const createWebset: API.OperationMethod<
 }));
 
 export type CreateWebsetMonitorError = ExaOpError;
-/** Create a Monitor To run a recurring Exa search and send new results to your webhook, use the [Monitors API](https://exa.ai/docs/reference/monitors/create-a-monitor). This endpoint creates a Monitor that searches for new Items for a Webset on a `cron` schedule in the given `timezone`. */
+/** Create a Monitor To run a recurring Exa search as often as every hour and send new results to your webhook, use the [Monitors API](https://exa.ai/docs/reference/monitors/create-a-monitor). This endpoint creates a Monitor that searches for new Items for a Webset on a `cron` schedule in the given `timezone`, at most once per day. */
 export const createWebsetMonitor: API.OperationMethod<
   CreateWebsetMonitorRequest,
   Monitor,
@@ -4432,7 +4432,7 @@ export const getAgentRun: API.OperationMethod<
 }));
 
 export type GetContentsError = BadRequest | PaymentRequired | Forbidden | ExaOpError;
-/** Contents */
+/** Contents Extract text, highlights, summaries, and metadata from a list of URLs, including PDFs. Returns cached content when available and fetches uncached URLs live. */
 export const getContents: API.OperationMethod<
   GetContentsRequest,
   ContentsResponse,
