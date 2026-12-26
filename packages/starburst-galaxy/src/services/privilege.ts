@@ -109,7 +109,8 @@ export type EntityKind =
   | "Policy"
   | "RowFilter"
   | "DataProduct"
-  | "DataDomain";
+  | "DataDomain"
+  | "ContextConnection";
 export type PrivilegeEnum =
   | "ManageSecurity"
   | "CreateRole"
