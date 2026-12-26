@@ -1,0 +1,14 @@
+{
+  "description": "Type the missing-pipeline error on updatePipelineTables",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pipelines#UpdatePipelineTables/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pipelines#PipelineNotExists"
+        }
+      ]
+    }
+  ]
+}
