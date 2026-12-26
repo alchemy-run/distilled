@@ -1,14 +1,12 @@
 /**
  * Toolbox calls the REST protocol can't make -- hand-written.
  *
- * The Daytona v2 toolbox (`toolbox-openapi.json`) speaks three things
- * besides JSON over HTTP:
+ * The Daytona v2 toolbox (`toolbox-openapi.json`) speaks these besides JSON
+ * over HTTP and the attach WebSocket (`Pty`):
  *
  *   * Server-sent events: followed process logs
  *     (`GET /processes/{id}/logs?follow=true`, {@link streamProcessLogs}) and
  *     directory watches (`GET /files/watch`, {@link watchFiles}).
- *   * A WebSocket: a process's live output and stdin, raw bytes both ways
- *     (`GET /processes/{id}/attach`, {@link attachPty}).
  *   * multipart/form-data: bulk upload (`POST /files/bulk-upload`,
  *     {@link uploadFiles}) and bulk download (`POST /files/bulk-download`,
  *     {@link downloadFiles}), whose 200 carries a file or an error part per
@@ -17,9 +15,7 @@
  * Every function here is sandbox-scoped like the generated toolbox
  * operations: configure `sandboxId` on the credentials, or provide
  * `withSandbox` / {@link withSandboxToken}. A toolbox call with no sandbox
- * fails with `ConfigError`. {@link attachPty} also needs a
- * `Socket.WebSocketConstructor` (`Socket.layerWebSocketConstructorGlobal` on
- * any runtime with a global `WebSocket`).
+ * fails with `ConfigError`.
  */
 
 import * as Category from "@distilled.cloud/core/category";
@@ -39,11 +35,8 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as Queue from "effect/Queue";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
-import type * as Scope from "effect/Scope";
-import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import {
   applySandboxScope,
@@ -55,25 +48,12 @@ import {
 } from "./credentials.ts";
 import { DaytonaParseError, TokenRequestFailed } from "./errors.ts";
 import { requestHeaders, toolboxRoot, withCallSandbox } from "./protocol.ts";
-import { resizeProcess, type ProcessDto, type ResizeProcessError } from "./services/processes.ts";
+import type { ProcessDto } from "./services/processes.ts";
 import { mintSandboxAccessToken } from "./services/sandboxes.ts";
-import { closeCodeOf, openWebSocket, toWebSocketUrl } from "./websocket.ts";
 
 // ---------------------------------------------------------------------------
 // Errors
 // ---------------------------------------------------------------------------
-
-/**
- * A toolbox WebSocket failed: the handshake was refused, the connection
- * dropped, or the daemon closed it with an error code (`1008`: the attach
- * cursor is invalid or expired).
- */
-export class ToolboxSocketError
-  extends /*@__PURE__*/ Lite.TaggedError<ToolboxSocketError>()("ToolboxSocketError", {
-    message: Lite.String,
-    /** The WebSocket close code, when the daemon closed the socket. */
-    closeCode: /*@__PURE__*/ Lite.optional(Lite.Number),
-  }).pipe(Category.withServerError) {}
 
 /**
  * A toolbox event stream (SSE) failed: the daemon refused it (`status` and
@@ -585,155 +565,10 @@ export const watchFiles = (
   );
 
 // ---------------------------------------------------------------------------
-// Process attach (WebSocket)
-// ---------------------------------------------------------------------------
-
-export interface AttachPtyRequest {
-  /** Process id or live alias. */
-  readonly id: string;
-  /** Replay the logs after this cursor, through the connection time, before live output. */
-  readonly cursor?: string;
-  /** The sandbox this call acts on, in place of the credentials' sandbox. */
-  readonly sandboxId?: string;
-  /**
-   * A sandbox access token to attach with, in place of the credentials'
-   * token. Pass one only from `Sandboxes.mintSandboxAccessToken`: with
-   * `query` auth it travels in the URL.
-   */
-  readonly token?: Redacted.Redacted<string>;
-  /**
-   * How the token travels: `query` sends it as `?daytona_token=`, which
-   * every `WebSocket` (browsers and workerd included) can do; `header`
-   * sends `Authorization: Bearer`, which needs a Node or Bun
-   * `WebSocketConstructor`. `?daytona_token=` is for sandbox access tokens
-   * only: `query` needs `token`, or credentials from `withSandbox({
-   * sandboxToken })` / {@link withSandboxToken}, and fails with
-   * `InvalidInput` otherwise, so an API key or platform token never goes in
-   * a URL. @default "query" for a sandbox access token, else "header"
-   */
-  readonly auth?: "query" | "header";
-}
-
-/**
- * A live attachment to a process: its output and stdin as raw bytes. It
- * closes with the scope it was opened in; the process keeps running.
- */
-export interface PtyAttachment {
-  /**
-   * Output bytes until the process exits or the socket closes. A close
-   * other than `1000` fails it with {@link ToolboxSocketError} carrying the
-   * close code (`1008`: the cursor is invalid or expired). Consume it once.
-   */
-  readonly output: Stream.Stream<Uint8Array, ToolboxSocketError>;
-  /** Write to the process's stdin (keystrokes, commands with `\n`, control bytes). */
-  readonly write: (data: string | Uint8Array) => Effect.Effect<void, ToolboxSocketError>;
-  /** Resize the PTY (`POST /processes/{id}/resize`). */
-  readonly resize: (
-    cols: number,
-    rows: number,
-  ) => Effect.Effect<void, ResizeProcessError | ToolboxSetupError>;
-  /** Close the attachment (1000) now, before the scope does. */
-  readonly close: Effect.Effect<void, ToolboxSocketError>;
-}
-
-const textEncoder = /*@__PURE__*/ new TextEncoder();
-
-const bytesOf = (frame: Uint8Array | string): Uint8Array =>
-  typeof frame === "string" ? textEncoder.encode(frame) : frame;
-
-const socketFailure = (error: Socket.SocketError, what: string): ToolboxSocketError => {
-  const closeCode = closeCodeOf(error);
-  return new ToolboxSocketError({
-    message:
-      closeCode === 1008
-        ? `${what} closed by policy (1008): the cursor is invalid or expired`
-        : `${what} failed: ${error.message}`,
-    ...(closeCode !== undefined ? { closeCode } : {}),
-  });
-};
-
-/**
- * Attach to a process over a WebSocket (`GET /processes/{id}/attach`): its
- * live output and stdin, raw bytes both ways, with no framing. With
- * `cursor`, the logs after it are replayed first. The socket opens before
- * this succeeds, so a refused handshake fails here.
- */
-export const attachPty = (
-  request: AttachPtyRequest,
-): Effect.Effect<
-  PtyAttachment,
-  ToolboxSocketError | ToolboxSetupError | InvalidInput,
-  Credentials | HttpClient.HttpClient | Socket.WebSocketConstructor | Scope.Scope
-> =>
-  Effect.gen(function* () {
-    const id = yield* encodeLabel("id", request.id);
-    const services = yield* Effect.context<Credentials | HttpClient.HttpClient>();
-    const creds = yield* credentialsFor(request.sandboxId);
-    const root = yield* toolboxRoot(creds);
-    const token = request.token ?? creds.token;
-    // Only a sandbox access token may go in the URL.
-    const sandboxToken = request.token !== undefined || creds.isSandboxToken === true;
-    if (request.auth === "query" && !sandboxToken) {
-      return yield* new InvalidInput({
-        member: "auth",
-        message:
-          "attachPty auth `query` sends the token as ?daytona_token=, which is for sandbox access tokens only: pass `token`, provide withSandbox({ sandboxToken }) or withSandboxToken, or use auth `header`",
-      });
-    }
-    const auth = request.auth ?? (sandboxToken ? "query" : "header");
-    const params = new URLSearchParams(queryOf({ cursor: request.cursor }));
-    if (auth === "query") params.set("daytona_token", Redacted.value(token));
-    const query = params.toString();
-    const what = `Daytona process ${request.id} attachment`;
-    const socket = yield* openWebSocket(
-      `${toWebSocketUrl(root)}/processes/${id}/attach${query === "" ? "" : `?${query}`}`,
-      auth === "header" ? { headers: requestHeaders({ ...creds, token }) } : {},
-    );
-    // The reader dials, and waits for the socket to open.
-    const reader = yield* Effect.mapError(socket.reader, (error) => socketFailure(error, what));
-    const writer = yield* socket.writer;
-    const output = Stream.callback<Uint8Array, ToolboxSocketError>((queue) =>
-      Effect.gen(function* () {
-        while (true) {
-          const pulled = yield* Effect.result(reader.pull);
-          if (pulled._tag === "Failure") {
-            const code = closeCodeOf(pulled.failure);
-            // The daemon closes an attach socket with an empty close frame
-            // (RFC 6455 1005) or 1000 when the PTY process exits cleanly.
-            return yield* code === 1000 || code === 1005
-              ? Queue.end(queue)
-              : Queue.fail(queue, socketFailure(pulled.failure, what));
-          }
-          yield* Queue.offerAll(queue, pulled.success.map(bytesOf));
-        }
-      }),
-    );
-    return {
-      output,
-      write: (data: string | Uint8Array) =>
-        writer.write(bytesOf(data)).pipe(Effect.mapError((error) => socketFailure(error, what))),
-      resize: (cols: number, rows: number) =>
-        resizeProcess({ id: request.id, cols, rows, sandboxId: request.sandboxId }).pipe(
-          Effect.asVoid,
-          // An explicit attach token authorizes the resize too; otherwise the
-          // layer's credentials resolve (and refresh) as for any call.
-          request.token === undefined
-            ? (effect) => effect
-            : Effect.provideService(
-                Credentials,
-                Effect.succeed({ ...creds, token: request.token, isSandboxToken: true }),
-              ),
-          Effect.provideContext(services),
-        ),
-      close: writer
-        .write(new Socket.CloseEvent(1000))
-        .pipe(Effect.mapError((error) => socketFailure(error, what))),
-    } satisfies PtyAttachment;
-  });
-
-// ---------------------------------------------------------------------------
 // Bulk file transfer
 // ---------------------------------------------------------------------------
+
+const textEncoder = /*@__PURE__*/ new TextEncoder();
 
 /** One file to upload. */
 export interface UploadFileEntry {

@@ -23,6 +23,8 @@ Each module is its own import path, `@distilled.cloud/core/<module>`.
 | `pagination` | Paginated operations as a `Stream` |
 | `telemetry`, `telemetry-metrics` | A span for each call, and opt-in call metrics |
 | `crypto` | HMAC and hashing for request signing |
+| `duplex` | A connection on which both sides send messages, and either may ask the other for a reply |
+| `websocket` | Opens one WebSocket, with every failure typed |
 | `protocol-rest`, `protocol-http`, `protocol-grpc`, `xml`, `query`, `protobuf`, `graphql` | The wire protocols the generated SDKs use |
 
 The generated SDKs call these modules. Most programs use them only through an

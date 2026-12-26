@@ -13,47 +13,46 @@
  *   3. send `subscribe` / `unsubscribe` frames, and read a `snapshot` per
  *      subscribed id, then `event`s, and `error`s.
  *
- * {@link connectSandboxEvents} answers the server's `ping`s with `pong`
- * itself, and applies the protocol's version rule: a `snapshot` or `event`
- * whose `version` is below the one held for its id is dropped.
+ * {@link connect} is the socket, as a layer; {@link sandboxEvents},
+ * {@link subscribe}, {@link unsubscribe} and {@link ping} are operations on
+ * it. The connection answers the server's `ping`s with `pong` itself, and
+ * applies the protocol's version rule: a `snapshot` or `event` whose
+ * `version` is below the one held for its id is dropped.
  *
  * @example
  * ```ts
  * import * as Events from "@distilled.cloud/daytona/v2/Events";
  *
- * const program = Effect.scoped(
- *   Effect.gen(function* () {
- *     const events = yield* Events.connectSandboxEvents({
- *       initialSubscriptions: [{ id: sandbox.id }],
- *     });
- *     yield* events.events.pipe(
- *       Stream.takeUntil((f) => f.type !== "error" && f.status === "running"),
- *       Stream.runDrain,
- *     );
- *   }),
+ * const program = Events.sandboxEvents().pipe(
+ *   Stream.takeUntil((f) => f.type === "event" && f.status === "running"),
+ *   Stream.runDrain,
+ *   Effect.provide(Events.connect({ initialSubscriptions: [{ id: sandbox.id }] })),
  * );
  * ```
  */
 
 import * as Category from "@distilled.cloud/core/category";
+import * as Duplex from "@distilled.cloud/core/duplex";
 import type { ConfigError } from "@distilled.cloud/core/errors";
 import { checkLabel } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import * as Lite from "@distilled.cloud/core/schema-lite-typed";
-import type * as Cause from "effect/Cause";
+import { closeOf, openWebSocket, toWebSocketUrl } from "@distilled.cloud/core/websocket";
+import * as Cause from "effect/Cause";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Exit from "effect/Exit";
 import type * as HttpClient from "effect/http/HttpClient";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as Queue from "effect/Queue";
+import * as Rpc from "effect/rpc/Rpc";
+import * as RpcGroup from "effect/rpc/RpcGroup";
 import * as Schema from "effect/Schema";
-import * as Scope from "effect/Scope";
-import * as Socket from "effect/socket/Socket";
+import type * as Scope from "effect/Scope";
+import type * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { Credentials } from "./credentials.ts";
 import type { TokenRequestFailed } from "./errors.ts";
 import { mintSandboxEventTicket, type MintSandboxEventTicketError } from "./services/sandboxes.ts";
-import { closeCodeOf, openWebSocket, toWebSocketUrl } from "./websocket.ts";
 
 //#region Errors
 
@@ -91,8 +90,8 @@ export const MAX_IDS_PER_FRAME = 1000;
 export const MAX_FRAME_BYTES = 65_536;
 
 /**
- * Frames {@link SandboxEventsConnection.events} holds before its reader
- * catches up; one more fails the stream with `BUFFER_OVERFLOW`.
+ * Frames {@link sandboxEvents} holds before its reader catches up; one more
+ * fails the stream with `BUFFER_OVERFLOW` and closes the socket.
  */
 export const EVENTS_BUFFER_SIZE = 1024;
 
@@ -443,37 +442,6 @@ export interface ConnectSandboxEventsOptions {
   readonly initialSubscriptions?: ReadonlyArray<SubscribeId>;
 }
 
-/** An open sandbox events socket. It closes with the scope it was opened in. */
-export interface SandboxEventsConnection {
-  /** The region tag the socket was opened with. */
-  readonly region: string;
-  /**
-   * `snapshot`, `event`, `error` and `pong` frames, in arrival order, with
-   * stale versions dropped; server `ping`s are answered as they arrive,
-   * read or not, and not emitted. Up to {@link EVENTS_BUFFER_SIZE} frames
-   * wait for a reader; one more fails it with `BUFFER_OVERFLOW`. It ends on
-   * a 1000 close (or {@link close}) and fails with {@link SandboxEventsError}
-   * on any other. Consume it once.
-   */
-  readonly events: Stream.Stream<ServerFrame, SandboxEventsError>;
-  /**
-   * Subscribe to `ids`, in frames of at most {@link MAX_IDS_PER_FRAME} ids
-   * and {@link MAX_FRAME_BYTES} bytes (`FRAME_TOO_LARGE` for an id that fits
-   * no frame). An
-   * id's `known` defaults to whether this connection applied a snapshot or
-   * event for it.
-   */
-  readonly subscribe: (
-    ids: ReadonlyArray<string | SubscribeId>,
-  ) => Effect.Effect<void, SandboxEventsError>;
-  /** Unsubscribe from `ids`, batched as {@link subscribe} does; no reply. */
-  readonly unsubscribe: (ids: ReadonlyArray<string>) => Effect.Effect<void, SandboxEventsError>;
-  /** Send a `ping`; the server answers `pong`. */
-  readonly ping: Effect.Effect<void, SandboxEventsError>;
-  /** Close the socket (1000) now, before the scope does. */
-  readonly close: Effect.Effect<void, SandboxEventsError>;
-}
-
 export type ConnectSandboxEventsError =
   | SandboxEventsError
   | MintSandboxEventTicketError
@@ -484,7 +452,7 @@ const textDecoder = /*@__PURE__*/ new TextDecoder();
 const textEncoder = /*@__PURE__*/ new TextEncoder();
 
 const socketFailure = (error: Socket.SocketError): SandboxEventsError => {
-  const closeCode = closeCodeOf(error);
+  const closeCode = closeOf(error)?.code;
   const meaning =
     closeCode !== undefined && Object.hasOwn(CLOSE_CODES, closeCode)
       ? `: ${CLOSE_CODES[closeCode as keyof typeof CLOSE_CODES]}`
@@ -551,16 +519,61 @@ const hasControl = (value: string): boolean => {
   return false;
 };
 
-/**
- * Open a sandbox events socket: mint a ticket for `region`, open
- * `/events/{region}` with it, and subscribe to `initialSubscriptions`. The
- * socket is open when this succeeds, so a refused ticket fails here; it
- * closes with the scope. Needs a `Socket.WebSocketConstructor`.
- */
-export const connectSandboxEvents = (
-  options: ConnectSandboxEventsOptions = {},
+const protocol = {
+  notifications: /*@__PURE__*/ RpcGroup.make(
+    Rpc.make("subscribe", { payload: SubscribeFrame }),
+    Rpc.make("unsubscribe", { payload: UnsubscribeFrame }),
+    Rpc.make("ping", { payload: PingFrame }),
+  ),
+  events: /*@__PURE__*/ RpcGroup.make(Rpc.make("frame", { payload: ServerFrame })),
+  asks: /*@__PURE__*/ RpcGroup.make(Rpc.make("ping")),
+};
+
+/** `accept` drops a frame that is older than one already seen. */
+const wire = (accept: (frame: ServerFrame) => boolean): Duplex.Wire<SandboxEventsError> => {
+  let pings = 0;
+  return {
+    encode: (message) =>
+      encodeClientFrame(
+        message._tag === "Notification" ? (message.payload as ClientFrame) : { type: "pong" },
+      ),
+    decode: (message) =>
+      Effect.map(
+        decodeServerFrame(typeof message === "string" ? message : textDecoder.decode(message)),
+        (decoded) => {
+          if (Option.isNone(decoded)) return [];
+          const frame = decoded.value;
+          if (frame.type === "ping") {
+            pings += 1;
+            return [{ _tag: "Request", id: pings, method: "ping", payload: null }];
+          }
+          return accept(frame) ? [{ _tag: "Notification", method: "frame", payload: frame }] : [];
+        },
+      ),
+  };
+};
+
+/** An open sandbox events socket; {@link connect} opens it. */
+export class SandboxEventsConnection
+  extends /*@__PURE__*/ Context.Service<
+    SandboxEventsConnection,
+    {
+      /** The region tag the socket was opened with. */
+      readonly region: string;
+      readonly events: Stream.Stream<ServerFrame, SandboxEventsError>;
+      readonly subscribe: (
+        ids: ReadonlyArray<string | SubscribeId>,
+      ) => Effect.Effect<void, SandboxEventsError>;
+      readonly unsubscribe: (ids: ReadonlyArray<string>) => Effect.Effect<void, SandboxEventsError>;
+      readonly ping: Effect.Effect<void, SandboxEventsError>;
+      readonly close: Effect.Effect<void, SandboxEventsError>;
+    }
+  >()("DaytonaSandboxEventsConnection") {}
+
+const openSandboxEvents = (
+  options: ConnectSandboxEventsOptions,
 ): Effect.Effect<
-  SandboxEventsConnection,
+  SandboxEventsConnection["Service"],
   ConnectSandboxEventsError,
   Credentials | HttpClient.HttpClient | Socket.WebSocketConstructor | Scope.Scope
 > =>
@@ -581,29 +594,36 @@ export const connectSandboxEvents = (
       Effect.provideService(Credentials, Effect.succeed(creds)),
     );
     const ticketValue = reveal(ticket.ticket);
-    // Acquire the socket in a child scope so that when the reader terminates
-    // (e.g. on BUFFER_OVERFLOW or a protocol error) the WebSocket closes at
-    // once instead of staying open until the caller's outer scope ends.
-    const parentScope = yield* Effect.scope;
-    const socketScope = yield* Scope.fork(parentScope);
-    const { reader, writer } = yield* Scope.provide(
-      Effect.gen(function* () {
-        const socket = yield* openWebSocket(sandboxEventsUrl(creds.apiBaseUrl, region), {
-          protocols: [ticket.subprotocol, `${TICKET_SUBPROTOCOL_PREFIX}${ticketValue}`],
-        });
-        // The reader dials, and waits for the socket to open.
-        const r = yield* Effect.mapError(socket.reader, socketFailure);
-        const w = yield* socket.writer;
-        return { reader: r, writer: w };
-      }),
-      socketScope,
-    ).pipe(Effect.onError(() => Scope.close(socketScope, Exit.void)));
+    const socket = yield* openWebSocket(sandboxEventsUrl(creds.apiBaseUrl, region), {
+      protocols: [ticket.subprotocol, `${TICKET_SUBPROTOCOL_PREFIX}${ticketValue}`],
+    }).pipe(Effect.mapError(socketFailure));
     const filter = makeVersionFilter();
-
-    const send = (frame: ClientFrame) =>
-      Effect.flatMap(encodeClientFrame(frame), (text) =>
-        Effect.mapError(writer.write(text), socketFailure),
-      );
+    const connection = yield* Duplex.open({
+      protocol,
+      wire: wire(filter.accept),
+      transport: {
+        pull: Effect.mapError(socket.pull, (error) =>
+          closeOf(error)?.code === 1000 ? Cause.Done() : socketFailure(error),
+        ),
+        write: (frame) => Effect.mapError(socket.write(frame), socketFailure),
+        close: Effect.ignore(socket.close, { log: "Debug" }),
+      },
+      handlers: { ping: () => Effect.void },
+      eventBuffer: EVENTS_BUFFER_SIZE,
+      closeOnOverflow: true,
+      onInvalid: ({ method, cause }) =>
+        new SandboxEventsError({
+          message: `A sandbox events \`${method}\` frame does not match its schema: ${String(cause)}`,
+          code: "INVALID_FRAME",
+        }),
+      onClosed: () =>
+        new SandboxEventsError({ message: "The sandbox events socket is closed", closeCode: 1000 }),
+      onOverflow: () =>
+        new SandboxEventsError({
+          message: `The sandbox events stream fell ${EVENTS_BUFFER_SIZE} frames behind; read \`sandboxEvents\` as they arrive`,
+          code: "BUFFER_OVERFLOW",
+        }),
+    });
 
     const subscribe = (ids: ReadonlyArray<string | SubscribeId>) =>
       Effect.flatMap(
@@ -616,9 +636,11 @@ export const connectSandboxEvents = (
           (batch) => ({ type: "subscribe", ids: batch }),
         ),
         (frames) =>
-          Effect.forEach(frames, (frame) => send({ type: "subscribe", ids: frame }), {
-            discard: true,
-          }),
+          Effect.forEach(
+            frames,
+            (frame) => connection.notify("subscribe", { type: "subscribe", ids: frame }),
+            { discard: true },
+          ),
       );
 
     const unsubscribe = (ids: ReadonlyArray<string>) =>
@@ -628,54 +650,13 @@ export const connectSandboxEvents = (
           Effect.forEach(
             frames,
             (frame) =>
-              Effect.tap(send({ type: "unsubscribe", ids: frame }), () =>
-                Effect.sync(() => frame.forEach(filter.forget)),
+              Effect.tap(
+                connection.notify("unsubscribe", { type: "unsubscribe", ids: frame }),
+                () => Effect.sync(() => frame.forEach(filter.forget)),
               ),
             { discard: true },
           ),
       );
-
-    // The reader runs from now until the scope closes, whether or not
-    // `events` is read: a `ping` is answered at once, so an idle connection
-    // keeps its pong deadline. The other frames wait in a bounded queue.
-    const queue = yield* Queue.bounded<ServerFrame, SandboxEventsError | Cause.Done>(
-      EVENTS_BUFFER_SIZE,
-    );
-    const read = Effect.gen(function* () {
-      while (true) {
-        const pulled = yield* Effect.result(reader.pull);
-        if (pulled._tag === "Failure") {
-          return yield* closeCodeOf(pulled.failure) === 1000
-            ? Queue.end(queue)
-            : Queue.fail(queue, socketFailure(pulled.failure));
-        }
-        for (const message of pulled.success) {
-          const text = typeof message === "string" ? message : textDecoder.decode(message);
-          const decoded = yield* Effect.result(decodeServerFrame(text));
-          if (decoded._tag === "Failure") return yield* Queue.fail(queue, decoded.failure);
-          if (Option.isNone(decoded.success)) continue;
-          const frame = decoded.success.value;
-          if (frame.type === "ping") {
-            const pong = yield* Effect.result(send({ type: "pong" }));
-            if (pong._tag === "Failure") return yield* Queue.fail(queue, pong.failure);
-            continue;
-          }
-          if (!filter.accept(frame)) continue;
-          if (Queue.isFullUnsafe(queue)) {
-            return yield* Queue.fail(
-              queue,
-              new SandboxEventsError({
-                message: `The sandbox events stream fell ${EVENTS_BUFFER_SIZE} frames behind; read \`events\` as they arrive`,
-                code: "BUFFER_OVERFLOW",
-              }),
-            );
-          }
-          yield* Queue.offer(queue, frame);
-        }
-      }
-    });
-    yield* Effect.forkScoped(Effect.ensuring(read, Scope.close(socketScope, Exit.void)));
-    const events: Stream.Stream<ServerFrame, SandboxEventsError> = Stream.fromQueue(queue);
 
     if (options.initialSubscriptions !== undefined && options.initialSubscriptions.length > 0) {
       yield* subscribe(options.initialSubscriptions);
@@ -683,12 +664,69 @@ export const connectSandboxEvents = (
 
     return {
       region,
-      events,
+      events: connection.events("frame"),
       subscribe,
       unsubscribe,
-      ping: send({ type: "ping" }),
-      close: Effect.mapError(writer.write(new Socket.CloseEvent(1000)), socketFailure),
-    } satisfies SandboxEventsConnection;
+      ping: connection.notify("ping", { type: "ping" }),
+      close: Effect.mapError(socket.close, socketFailure),
+    };
   });
+
+/**
+ * A sandbox events socket: it mints a ticket for `region`, opens
+ * `/events/{region}` with it, and subscribes to `initialSubscriptions`. The
+ * socket is open when the layer is built, so a refused ticket fails there; it
+ * closes with the layer's scope. Needs a `Socket.WebSocketConstructor`.
+ */
+export const connect = (
+  options: ConnectSandboxEventsOptions = {},
+): Layer.Layer<
+  SandboxEventsConnection,
+  ConnectSandboxEventsError,
+  Credentials | HttpClient.HttpClient | Socket.WebSocketConstructor
+> => Layer.effect(SandboxEventsConnection, openSandboxEvents(options));
+
+//#endregion
+
+//#region Operations
+
+/**
+ * `snapshot`, `event`, `error` and `pong` frames, in arrival order, with
+ * stale versions dropped; server `ping`s are answered as they arrive,
+ * read or not, and not emitted. Up to {@link EVENTS_BUFFER_SIZE} frames
+ * wait for a reader; one more fails it with `BUFFER_OVERFLOW`. It ends on
+ * a 1000 close (or {@link close}) and fails with {@link SandboxEventsError}
+ * on any other. Consume it once.
+ */
+export const sandboxEvents = (): Stream.Stream<
+  ServerFrame,
+  SandboxEventsError,
+  SandboxEventsConnection
+> => Stream.unwrap(SandboxEventsConnection.use((connection) => Effect.succeed(connection.events)));
+
+/**
+ * Subscribe to `ids`, in frames of at most {@link MAX_IDS_PER_FRAME} ids
+ * and {@link MAX_FRAME_BYTES} bytes (`FRAME_TOO_LARGE` for an id that fits
+ * no frame). An id's `known` defaults to whether this connection applied a
+ * snapshot or event for it.
+ */
+export const subscribe = (input: {
+  readonly ids: ReadonlyArray<string | SubscribeId>;
+}): Effect.Effect<void, SandboxEventsError, SandboxEventsConnection> =>
+  SandboxEventsConnection.use((connection) => connection.subscribe(input.ids));
+
+/** Unsubscribe from `ids`, batched as {@link subscribe} does; no reply. */
+export const unsubscribe = (input: {
+  readonly ids: ReadonlyArray<string>;
+}): Effect.Effect<void, SandboxEventsError, SandboxEventsConnection> =>
+  SandboxEventsConnection.use((connection) => connection.unsubscribe(input.ids));
+
+/** Send a `ping`; the server answers `pong`. */
+export const ping = (): Effect.Effect<void, SandboxEventsError, SandboxEventsConnection> =>
+  SandboxEventsConnection.use((connection) => connection.ping);
+
+/** Close the socket (1000) now, before the layer's scope does. */
+export const close = (): Effect.Effect<void, SandboxEventsError, SandboxEventsConnection> =>
+  SandboxEventsConnection.use((connection) => connection.close);
 
 //#endregion
