@@ -121,6 +121,8 @@ export interface OrganizationTeam {
   /** The child team's billing profile within the organization. Optional: links created before this attribute existed have no stored value. */
   billingPlan?: OrganizationTeamBillingPlan | undefined;
   createdAt: string;
+  /** When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes. */
+  dsyncExitStartedAt?: string | undefined;
   /** Whether the organization's Directory Sync manages the team's memberships. */
   dsyncMode: OrganizationTeamDsyncMode;
   organizationId: string;
@@ -332,6 +334,8 @@ export interface OrganizationTeamListItem {
   billingPlan?: OrganizationTeamListItemBillingPlan | undefined;
   /** ISO timestamp of when the team was linked to the organization. */
   createdAt: string;
+  /** When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes. */
+  dsyncExitStartedAt?: string | undefined;
   /** Whether the organization's Directory Sync manages the team's memberships. */
   dsyncMode: OrganizationTeamListItemDsyncMode;
   /** Present only when the request sets `includeMemberCount=true`. Number of members on the Team, including pending memberships and organization Directory Sync grants. Excludes suppressed memberships and email invitations that do not have a membership record. */
@@ -427,9 +431,12 @@ export interface PutOrganizationTeamDsyncRequest {
   dsyncMode: PutOrganizationTeamDsyncRequestDsyncMode | (string & {});
   /** Change the root team's mode even if it would leave it without an owner or an Organization Admin. */
   overrideLockout?: boolean | undefined;
+  /** Remove the team's own Directory Sync connection when moving it to the Organization's Directory Sync. Its members stay as manually managed members. */
+  replaceLocalDirectory?: boolean | undefined;
 }
 export type PutOrganizationTeamDsyncResponseDsyncMode = "organization" | "team";
 export interface PutOrganizationTeamDsyncResponse {
+  dsyncExitStartedAt?: string | undefined;
   dsyncMode: PutOrganizationTeamDsyncResponseDsyncMode;
   organizationId: string;
   teamId: string;
@@ -455,7 +462,7 @@ export interface UpdateOrganizationRequest {
   slug?: string | undefined;
 }
 export type AddOrganizationTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
-/** Create or Add Team to Organization Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access. */
+/** Create or Add Team to Organization Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). When the organization requires MFA, the team must already enforce MFA locally or the request fails with `409` (`team_mfa_enforcement_required`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access. */
 export const addOrganizationTeam: API.OperationMethod<
   AddOrganizationTeamRequest,
   OrganizationTeam,
@@ -632,7 +639,7 @@ export type PutOrganizationTeamDsyncError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Update Organization Team Directory Sync Mode Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. */
+/** Update Organization Team Directory Sync Mode Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. When `organizations-dsync-exclusive` is on, a team that has its own directory connection can be moved to the Organization's Directory Sync only with `replaceLocalDirectory`. That removes the connection and keeps its members as manually managed members. Without it, the request fails with `local_directory_exists`. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. Moving a team back to `team` while the Organization's directory is syncing keeps the members that directory grants, as direct members. The response then still has `dsyncMode: organization` and adds `dsyncExitStartedAt`. The mode changes once those memberships are written. Until then, other mode changes are refused with `dsync_exit_in_progress`, and repeating the move to `team` resumes the work. */
 export const putOrganizationTeamDsync: API.OperationMethod<
   PutOrganizationTeamDsyncRequest,
   PutOrganizationTeamDsyncResponse,
@@ -750,6 +757,7 @@ function __c1(j: number): any {
           avatar: S.NullOr(S.String),
           billingPlan: S.optional(S.String),
           createdAt: S.String,
+          dsyncExitStartedAt: S.optional(S.String),
           dsyncMode: S.String,
           memberCount: S.optional(S.Number),
           name: S.NullOr(S.String),
@@ -815,6 +823,7 @@ function __c3(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           dsyncMode: S.String,
           overrideLockout: S.optional(S.Boolean),
+          replaceLocalDirectory: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -826,6 +835,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          dsyncExitStartedAt: S.optional(S.String),
           dsyncMode: S.String,
           organizationId: S.String,
           teamId: S.String,
@@ -890,6 +900,7 @@ function __c6(j: number): any {
         S.Struct({
           billingPlan: S.optional(S.String),
           createdAt: S.String,
+          dsyncExitStartedAt: S.optional(S.String),
           dsyncMode: S.String,
           organizationId: S.String,
           ssoMode: S.String,

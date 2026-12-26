@@ -315,6 +315,8 @@ export interface AuthToken {
   leakedUrl?: string | undefined;
   /** The human-readable name of the token. */
   name: string;
+  /** The identifier of the Organization that the token belongs to. Only present on Organization tokens. */
+  organizationId?: string | undefined;
   /** The origin of how the token was created. */
   origin?: string | undefined;
   /** The token's prefix, for identification purposes. */
@@ -687,6 +689,7 @@ function __c3(j: number): any {
           leakedAt: S.optional(S.Number),
           leakedUrl: S.optional(S.String),
           name: S.String,
+          organizationId: S.optional(S.String),
           origin: S.optional(S.String),
           prefix: S.optional(S.String),
           revokedAt: S.optional(S.Number),
