@@ -46,6 +46,26 @@ export interface SpindleTokenMetricsLogRequest {
   cachedPromptTokens?: string | undefined;
 }
 export interface SpindleTokenMetricsLogResponse {}
+export interface SpindleTokenMetricsLogRequest2 {
+  workspaceId?: string | undefined;
+  environmentId?: string | undefined;
+  /** Resolved base model, independent of the trainer spec. */
+  modelId?: string | undefined;
+  /** Stable UUID of the tenant, owner and sequence. */
+  operationId?: string | undefined;
+  completedAtMs?: string | undefined;
+  kind?: SpindleTokenMetricsLogRequestKind | undefined;
+  trainingTokens?: string | undefined;
+  promptTokens?: string | undefined;
+  completionTokens?: string | undefined;
+  /** Portion of prompt_tokens served from cache. */
+  cachedPromptTokens?: string | undefined;
+}
+export type SpindleTokenMetricsLogRequest2List = Array<SpindleTokenMetricsLogRequest2>;
+export interface SpindleTokenMetricsLogBatchRequest {
+  records?: SpindleTokenMetricsLogRequest2List | undefined;
+}
+export interface SpindleTokenMetricsLogBatchResponse {}
 export type SpindleTokenMetricsLogError = ModalOpError;
 /** Spindle */
 export const spindleTokenMetricsLog: API.OperationMethod<
@@ -55,13 +75,30 @@ export const spindleTokenMetricsLog: API.OperationMethod<
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<SpindleTokenMetricsLogRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<SpindleTokenMetricsLogResponse>,
+  output: __S(4, __c1, 0) as any as S.Schema<SpindleTokenMetricsLogResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SpindleTokenMetricsLog",
+}));
+
+export type SpindleTokenMetricsLogBatchError = ModalOpError;
+export const spindleTokenMetricsLogBatch: API.OperationMethod<
+  SpindleTokenMetricsLogBatchRequest & MaxMessageBytesInput,
+  SpindleTokenMetricsLogBatchResponse,
+  SpindleTokenMetricsLogBatchError,
+  ModalOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(10, __c2, 2) as any as S.Schema<SpindleTokenMetricsLogBatchRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<SpindleTokenMetricsLogBatchResponse>,
+  errors: [],
+  serviceErrors: ModalServiceErrors,
+  protocol: ModalProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SpindleTokenMetricsLogBatch",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -88,10 +125,47 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SpindleTokenMetricsLogRequest" });
-    case 1:
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "SpindleTokenMetricsLogResponse",
       });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workspaceId: S.optional(S.String),
+          environmentId: S.optional(S.String),
+          modelId: S.optional(S.String),
+          operationId: S.optional(S.String),
+          completedAtMs: S.optional(S.String),
+          kind: S.optional(S.String),
+          trainingTokens: S.optional(S.String),
+          promptTokens: S.optional(S.String),
+          completionTokens: S.optional(S.String),
+          cachedPromptTokens: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SpindleTokenMetricsLogRequest2" });
+    case 1:
+      return S.Array(__S(8, __c2, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          records: S.optional(__S(9, __c2, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/modal.client.ModalClient/SpindleTokenMetricsLogBatch",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SpindleTokenMetricsLogBatchRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
