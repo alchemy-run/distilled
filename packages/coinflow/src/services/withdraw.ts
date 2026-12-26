@@ -981,6 +981,8 @@ export interface CrbMerchantSettings {
   environment?: CrbEnvironment | undefined;
   mcc?: string | undefined;
   businessType?: CrbBusinessType | undefined;
+  p2cVisaEnabled?: boolean | undefined;
+  p2cMastercardEnabled?: boolean | undefined;
 }
 export interface HighnoteMerchantSettings {
   businessId: string;
@@ -2700,23 +2702,23 @@ export interface PickIEftAccountExcludeKeyofIEftAccountVendorData {
 }
 export type IWithdrawerWithAccountsEftsList =
   Array<PickIEftAccountExcludeKeyofIEftAccountVendorData>;
-export type PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorDataKind =
+export type PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorDataOrBorderlessPayeesKind =
   "localBank";
 /** From T, pick a set of properties whose keys are in the union K */
-export interface PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorData {
+export interface PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorDataOrBorderlessPayees {
   country: Country;
   isDeleted?: boolean | undefined;
   token: Redacted.Redacted<string>;
   currency: Currency;
   createdAt?: string | undefined;
   mask: string;
-  kind: PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorDataKind;
+  kind: PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorDataOrBorderlessPayeesKind;
   accountHolderName: string;
   bankName: string;
   fields: unknown;
 }
 export type IWithdrawerWithAccountsLocalBankAccountsList =
-  Array<PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorData>;
+  Array<PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorDataOrBorderlessPayees>;
 export type PickIVenmoExcludeKeyofIVenmoVendorDataType = "venmo";
 /** From T, pick a set of properties whose keys are in the union K */
 export interface PickIVenmoExcludeKeyofIVenmoVendorData {
@@ -3968,7 +3970,7 @@ export type CreateLocalBankAccountError = CoinflowOpError;
 /** Create Local Bank Account Adds a domestic bank account in the withdrawer's country for local bank transfer payouts (`speed: local_bank`). Australia (BSB + account number) is supported for individuals. Returns the saved account without the full account number. Invalid input returns 400 with `code: local_bank_field_invalid` and the offending `field` (`bsb`, `accountNumber`, `accountHolderName`, `address` or `country`). */
 export const createLocalBankAccount: API.OperationMethod<
   CreateLocalBankAccountRequest,
-  PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorData,
+  PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorDataOrBorderlessPayees,
   CreateLocalBankAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -3977,7 +3979,7 @@ export const createLocalBankAccount: API.OperationMethod<
     64,
     __c2,
     0,
-  ) as any as S.Schema<PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorData>,
+  ) as any as S.Schema<PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorDataOrBorderlessPayees>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4530,7 +4532,8 @@ function __c2(j: number): any {
           fields: S.Unknown,
         }),
       ).annotate({
-        identifier: "PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorData",
+        identifier:
+          "PickILocalBankAccountExcludeKeyofILocalBankAccountAccountHashOrVendorDataOrBorderlessPayees",
       });
   }
 }

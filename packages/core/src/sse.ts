@@ -17,7 +17,7 @@
 import * as Effect from "effect/Effect";
 import * as Sse from "effect/encoding/Sse";
 import * as Stream from "effect/Stream";
-import type { CollectedBody, FramedBody, StreamFraming } from "./protocol-rest.ts";
+import type { FramedBody, StreamFraming } from "./protocol-rest.ts";
 
 export interface SseOptions {
   /** A `data` value that ends the stream, e.g. OpenAI's `[DONE]`. */
@@ -42,9 +42,6 @@ export interface SseOptions {
    */
   readonly envelope?: boolean;
 }
-
-const isEventStream = (contentType: string | undefined): boolean =>
-  (contentType?.split(";")[0] ?? "").trim().toLowerCase() === "text/event-stream";
 
 /** The data as JSON, or `undefined` when it is not JSON. */
 const parse = (data: string): { readonly json: unknown } | undefined => {
@@ -93,21 +90,6 @@ export const make = (options: SseOptions = {}): StreamFraming => {
     };
   return {
     mediaType: "text/event-stream",
-    collect: (text, contentType): CollectedBody | undefined => {
-      if (!isEventStream(contentType)) return undefined;
-      const p = parser();
-      if (p.feed(text) !== undefined) return { json: undefined, nonJson: true };
-      const items: unknown[] = [];
-      for (const event of p.pending) {
-        if (!kept(event)) continue;
-        if (event.data === done) break;
-        const framed = toFrame(event);
-        if (framed === undefined) return { json: undefined, nonJson: true };
-        items.push(framed.json);
-        if (last.includes(event.event)) break;
-      }
-      return { json: { items }, nonJson: false };
-    },
     stream: (open) =>
       Stream.unwrap(
         Effect.map(open, (framed) =>

@@ -173,7 +173,7 @@ export class ResourceNotFoundException
       ResourceName: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TooManyTagsException
   extends /*@__PURE__*/ S.TaggedError<TooManyTagsException>()(
     "TooManyTagsException",

@@ -1,0 +1,15 @@
+{
+  "description": "Operation names two GETs would share. Since 2026-12-19 the spec adds `/zones/{zone_id}/session_identifier` (group `api-security.session-identifier`, method `get`), and its name collides with `GET /zones/{zone_id}/api_gateway/configuration` (group `api-security.session-identifiers`, method `get`): both are `getSessionIdentifier`, so convert names neither and falls back to PascalCase(operationId). These moves keep the existing name on the old route and name the new route after what it returns (the session fields and their ETag). Runs before the other patches, which target the final names. Source: Cloudflare's openapi.json (spec mirror), 2026-12-23.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.api_security#ApiShieldSettingsRetrieveInformationAboutSpecificConfigurationProperties",
+      "path": "/shapes/com.cloudflare.api_security#GetSessionIdentifier"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.api_security#ApiShieldSessionIdentifierGet",
+      "path": "/shapes/com.cloudflare.api_security#GetSessionIdentifierFields"
+    }
+  ]
+}

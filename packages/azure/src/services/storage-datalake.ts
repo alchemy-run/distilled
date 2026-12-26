@@ -78,7 +78,7 @@ export class FilesystemNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ headers: { "x-ms-error-code": "FilesystemNotFound" } }],
   )
 {
@@ -96,7 +96,7 @@ export class ParentNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ headers: { "x-ms-error-code": "ParentNotFound" } }],
   )
 {
@@ -132,7 +132,7 @@ export class PathNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ headers: { "x-ms-error-code": "PathNotFound" } }],
   )
 {

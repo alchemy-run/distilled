@@ -69,6 +69,20 @@ export interface RepoSecretsListOutputBody {
   items: RepoSecretsListOutputBodyItemsList | null;
   nextPageToken?: string | undefined;
 }
+export interface RepoDreamingSettingsRequest {
+  repo_id: string;
+  /** Whether dreaming (the nightly memory reconciliation pass) runs on this repository. */
+  dreaming_enabled?: boolean | undefined;
+}
+export interface DreamingSettingsOutputBodySettings {
+  /** Whether dreaming (the nightly memory reconciliation pass) runs on this repository. */
+  dreaming_enabled: boolean;
+}
+export interface DreamingSettingsOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  settings: DreamingSettingsOutputBodySettings;
+}
 export interface SetRepoSecretRequest {
   repo_id: string;
   secretKey: string;
@@ -114,6 +128,7 @@ export interface TrailSettingsOutputBody {
 export interface ApiError {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  ack?: number | undefined;
   blocking_trail?: number | undefined;
   code?: string | undefined;
   detail?: string | undefined;
@@ -167,6 +182,24 @@ export const listRepoSecrets: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type RepoDreamingSettingsError = EntireOpError;
+/** Update a repository's dreaming settings */
+export const repoDreamingSettings: API.OperationMethod<
+  RepoDreamingSettingsRequest,
+  DreamingSettingsOutputBody,
+  RepoDreamingSettingsError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<RepoDreamingSettingsRequest>,
+  output: __S(18, __c4, 2) as any as S.Schema<DreamingSettingsOutputBody>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RepoDreamingSettings",
+}));
+
 export type SetRepoSecretError = RepoNotInRegion | EntireOpError;
 /** Set or rotate a repository secret Stores a repository secret (a customer-supplied model provider API key) encrypted at rest. Write-only: no endpoint ever returns the stored value -- it can only be rotated (by setting it again) or deleted. The runner reads it in the repository's own cell, never over the API. Setting an existing key rotates it. Requires repo-admin (manage_settings), and on a GitHub mirror a live GitHub admin: the stored key decides which account pays for the repository's model calls. */
 export const setRepoSecret: API.OperationMethod<
@@ -175,7 +208,7 @@ export const setRepoSecret: API.OperationMethod<
   SetRepoSecretError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<SetRepoSecretRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<SetRepoSecretRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<SetRepoSecretResponse>,
   errors: [RepoNotInRegion],
   serviceErrors: EntireServiceErrors,
@@ -193,8 +226,8 @@ export const updateRepoPublicSharing: API.OperationMethod<
   UpdateRepoPublicSharingError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<UpdateRepoPublicSharingRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<PublicSharingOutputBody>,
+  input: __S(24, __c6, 0) as any as S.Schema<UpdateRepoPublicSharingRequest>,
+  output: __S(25, __c6, 1) as any as S.Schema<PublicSharingOutputBody>,
   errors: [RepoNotInRegion],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -211,8 +244,8 @@ export const updateRepoRunnerSettings: API.OperationMethod<
   UpdateRepoRunnerSettingsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateRepoRunnerSettingsRequest>,
-  output: __S(26, __c6, 2) as any as S.Schema<RunnerSettingsOutputBody>,
+  input: __S(28, __c7, 0) as any as S.Schema<UpdateRepoRunnerSettingsRequest>,
+  output: __S(30, __c7, 2) as any as S.Schema<RunnerSettingsOutputBody>,
   errors: [RepoNotInRegion],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -229,8 +262,8 @@ export const updateRepoTrailSettings: API.OperationMethod<
   UpdateRepoTrailSettingsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<UpdateRepoTrailSettingsRequest>,
-  output: __S(30, __c7, 2) as any as S.Schema<TrailSettingsOutputBody>,
+  input: __S(32, __c8, 0) as any as S.Schema<UpdateRepoTrailSettingsRequest>,
+  output: __S(34, __c8, 2) as any as S.Schema<TrailSettingsOutputBody>,
   errors: [RepoNotInRegion],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -246,6 +279,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          ack: S.optional(S.Number),
           blocking_trail: S.optional(S.Number),
           code: S.optional(S.String),
           detail: S.optional(S.String),
@@ -314,6 +348,32 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String.pipe(T.Label()),
+          dreaming_enabled: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/api/v1/repos/{repo_id}/dreaming-settings", code: 200 }),
+        ),
+      ).annotate({ identifier: "RepoDreamingSettingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          dreaming_enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "DreamingSettingsOutputBodySettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          settings: __S(17, __c4, 1),
+        }),
+      ).annotate({ identifier: "DreamingSettingsOutputBody" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repo_id: S.String.pipe(T.Label()),
           secretKey: S.String.pipe(T.Label()),
           value: S.String.pipe(T.SensitiveValue({})),
         }).pipe(
@@ -322,7 +382,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "SetRepoSecretRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -346,7 +406,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "PublicSharingOutputBody" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -369,12 +429,12 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          settings: __S(25, __c6, 1),
+          settings: __S(29, __c7, 1),
         }),
       ).annotate({ identifier: "RunnerSettingsOutputBody" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -395,7 +455,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          settings: __S(29, __c7, 1),
+          settings: __S(33, __c8, 1),
         }),
       ).annotate({ identifier: "TrailSettingsOutputBody" });
   }

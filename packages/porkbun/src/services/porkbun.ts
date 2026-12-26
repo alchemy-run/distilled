@@ -92,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -8041,7 +8041,7 @@ export const updateWebhook: API.OperationMethod<
 }));
 
 export type WebhookDeliveriesError = BadRequest | NotFound | PorkbunOpError;
-/** List webhook deliveries List recent delivery attempts across the account (newest first), optionally filtered by endpoint or status. The bulky payload is omitted -- use GET /webhook/delivery/{id} for it. History is retained about 30 days. Read-only; supports GET (header auth) or POST (body or header auth). */
+/** List webhook deliveries List recent delivery attempts across the account (newest first), optionally filtered by endpoint or status. The bulky payload is omitted -- use GET /webhook/delivery/{id} for it. History is retained about 30 days. A connected app with limited access sees only the webhooks it created (`INSUFFICIENT_SCOPE` for another one's). Read-only; supports GET (header auth) or POST (body or header auth). */
 export const webhookDeliveries: API.OperationMethod<
   WebhookDeliveriesRequest,
   WebhookDeliveryListResponse,
@@ -8059,7 +8059,7 @@ export const webhookDeliveries: API.OperationMethod<
 }));
 
 export type WebhookDelivery2Error = NotFound | PorkbunOpError;
-/** Get a webhook delivery Fetch a single delivery including the full event payload that was (or will be) sent and its delivery status. Read-only; supports GET (header auth) or POST (body or header auth). */
+/** Get a webhook delivery Fetch a single delivery including the full event payload that was (or will be) sent and its delivery status. A connected app with limited access sees only the webhooks it created (`INSUFFICIENT_SCOPE` for another one's). Read-only; supports GET (header auth) or POST (body or header auth). */
 export const webhookDelivery2: API.OperationMethod<
   WebhookDeliveryRequest,
   WebhookDeliveryResponse,

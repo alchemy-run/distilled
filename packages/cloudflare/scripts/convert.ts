@@ -1471,6 +1471,10 @@ const typeNames = (model: any, origins: ShapeOrigins): Map<string, string> => {
     ...Object.keys(shapes)
       .filter((id) => !renamable(id))
       .map((id) => opName.get(id) ?? nameOf(id)),
+    // generate.ts exports `<Op>Error`, the union of an operation's errors.
+    ...Object.keys(shapes)
+      .filter((id) => shapes[id].type === "operation")
+      .map((id) => `${opName.get(id)}Error`),
   ]);
   const paths = new Map<string, string[]>();
   /** A component's other names, if its short name is taken. */

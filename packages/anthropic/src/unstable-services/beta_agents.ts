@@ -81,10 +81,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
   | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ArchiveAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveAgentRequest {
   /** Unique identifier of the agent to archive. */
@@ -470,7 +470,6 @@ export interface BetaManagedAgentsAgent {
   /** Execution principal for runs of this agent. Always present; `{"type": "service_account"}` when runs carry no customer-named principal. */
   execution_identity: BetaManagedAgentsExecutionIdentity;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type CreateAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** How hard Claude works on each turn. Higher levels favor reasoning depth over latency. Not all models accept every level; invalid combinations are rejected at create time. */
 export type BetaManagedAgentsEffortLevel = "low" | "medium" | "high" | "xhigh" | "max";
@@ -867,7 +866,6 @@ export interface CreateAgentRequest {
   /** Execution principal for runs of this agent. Omitting it, sending null, or sending `{"type": "service_account"}` stores the default. */
   execution_identity?: BetaManagedAgentsExecutionIdentityParams | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type GetAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetAgentRequest {
   /** Unique identifier of the agent to retrieve. */
@@ -881,7 +879,6 @@ export interface GetAgentRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListAgentsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListAgentsRequest {
   /** Maximum results per page. Default 20, maximum 100. */
@@ -910,7 +907,6 @@ export interface BetaManagedAgentsListAgents {
   /** Opaque cursor for the next page. Null when no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListAgentVersionsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListAgentVersionsRequest {
   /** Agent ID to list versions for. */
@@ -935,7 +931,6 @@ export interface BetaManagedAgentsListAgentVersions {
   /** Opaque cursor for the next page. Null when no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type UpdateAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateAgentRequestToolsList = Array<BetaManagedAgentsAgentToolParams>;
 export type UpdateAgentRequestMcpServersList = Array<BetaManagedAgentsURLMCPServerParams>;

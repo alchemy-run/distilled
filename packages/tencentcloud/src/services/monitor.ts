@@ -456,6 +456,7 @@ export interface CreateGrafanaNotificationChannelResponse {
 }
 export interface StaffInfo {
   StaffIDs?: StringList | null | undefined;
+  ShiftDays?: number | null | undefined;
 }
 export type StaffInfoList = Array<StaffInfo>;
 export interface CoverStaffInfo {
@@ -9517,6 +9518,7 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           StaffIDs: S.optional(S.NullOr(__S(2704, __c169, 0))),
+          ShiftDays: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "StaffInfo" });
     case 1:

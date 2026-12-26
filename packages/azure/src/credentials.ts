@@ -37,6 +37,7 @@ import { encodeLabel } from "@distilled.cloud/core/protocol-http";
 import * as Send from "@distilled.cloud/core/send";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
@@ -56,6 +57,7 @@ import {
   ManagedIdentityUnavailable,
   TokenRequestFailed,
 } from "./credentials-service.ts";
+import { atLeastServerWait, azureRetryAfter } from "./retry-after.ts";
 
 export * from "./credentials-service.ts";
 
@@ -151,6 +153,8 @@ interface TokenResponse {
   readonly status: number;
   /** The parsed JSON body, or `undefined` when the body is not JSON. */
   readonly body: Record<string, unknown> | undefined;
+  /** The server's wait before a retry (`Retry-After` and Azure's ms headers). */
+  readonly retryAfter: Duration.Duration | undefined;
 }
 
 /** A transport failure (connection refused, DNS, timeout); never a response. */
@@ -166,7 +170,11 @@ const send = (
 ): Effect.Effect<TokenResponse, Unreachable> =>
   Effect.flatMap(HttpClient.HttpClient, (client) => Send.execute(client, request)).pipe(
     Effect.flatMap((response) =>
-      Effect.map(response.text, (text) => ({ status: response.status, body: parseJson(text) })),
+      Effect.map(response.text, (text) => ({
+        status: response.status,
+        body: parseJson(text),
+        retryAfter: azureRetryAfter(response.headers),
+      })),
     ),
     Effect.timeout(timeoutMs),
     Effect.mapError((cause): Unreachable => ({
@@ -190,6 +198,12 @@ const parseJson = (text: string): Record<string, unknown> | undefined => {
   }
 };
 
+/** A transient status, retried; the last one is returned when retries run out. */
+interface Transient {
+  readonly _tag: "Transient";
+  readonly response: TokenResponse;
+}
+
 /** Statuses a token endpoint answers transiently (IMDS also uses 404 and 410 while starting). */
 const isTransientStatus = (status: number, imds: boolean) =>
   status === 429 || status >= 500 || (imds && (status === 404 || status === 410));
@@ -197,7 +211,8 @@ const isTransientStatus = (status: number, imds: boolean) =>
 /**
  * Send with bounded retries: transport failures briefly ({@link TOKEN_RETRY};
  * a host with no identity endpoint fails fast), transient statuses on the
- * endpoint's own schedule ({@link IMDS_RETRY} for IMDS). Returns the last
+ * endpoint's own schedule ({@link IMDS_RETRY} for IMDS), waiting at least
+ * the server's `Retry-After`. Returns the last
  * response, or the transport failure once retries run out.
  */
 const sendWithRetry = (
@@ -208,11 +223,16 @@ const sendWithRetry = (
     Effect.retry(TOKEN_RETRY),
     Effect.flatMap((response) =>
       isTransientStatus(response.status, options.imds)
-        ? Effect.fail({ _tag: "Transient" as const, response })
+        ? Effect.fail<Transient>({ _tag: "Transient", response })
         : Effect.succeed(response),
     ),
     Effect.retry({
-      ...(options.imds ? IMDS_RETRY : TOKEN_RETRY),
+      times: (options.imds ? IMDS_RETRY : TOKEN_RETRY).times,
+      schedule: atLeastServerWait(
+        (options.imds ? IMDS_RETRY : TOKEN_RETRY).schedule,
+        (e: Unreachable | Transient) =>
+          e._tag === "Transient" ? e.response.retryAfter : undefined,
+      ),
       while: (e) => e._tag === "Transient",
     }),
     // Out of retries on a transient status: the caller reports that response.
@@ -738,7 +758,7 @@ export const fromWorkloadIdentity = (
               options.subscriptionId !== undefined
                 ? Effect.succeed(options.subscriptionId)
                 : subscriptionFromEnv,
-            tenantId: options.tenantId,
+            tenantId: options.tenantId ?? resolved?.tenantId,
             apiBaseUrl: options.apiBaseUrl,
           },
         );
@@ -844,7 +864,7 @@ const managedIdentityConfig = (options: ManagedIdentityOptions) =>
         options.subscriptionId !== undefined
           ? Effect.succeed(options.subscriptionId)
           : subscriptionFromEnv,
-      tenantId: options.tenantId,
+      tenantId: options.tenantId ?? host.workload?.tenantId,
       apiBaseUrl: options.apiBaseUrl,
     }),
   );

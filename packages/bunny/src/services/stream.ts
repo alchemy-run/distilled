@@ -64,7 +64,7 @@ export class CollectionNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }, { status: 400, message: "Collection does not exist" }],
   )
 {
@@ -142,7 +142,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -232,7 +232,7 @@ export class VideoLibraryNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: "The requested video library was not found." }],
   )
 {
@@ -250,7 +250,7 @@ export class VideoNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {

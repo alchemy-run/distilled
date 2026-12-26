@@ -74,7 +74,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -2343,6 +2343,8 @@ export interface Database {
   branches_count?: number | undefined;
   /** The total number of schema recommendations */
   open_schema_recommendations_count?: number | undefined;
+  /** The number of open deploy requests. Always 0 for PostgreSQL and Neki databases. */
+  open_deploy_requests_count: number;
   /** The total number of database development branches */
   development_branches_count?: number | undefined;
   /** The current maximum number of development branches. Change it with development_branches_limit on the database PATCH endpoint, up to 5000. */
@@ -2529,6 +2531,13 @@ export interface CreateDedicatedReadReplicaRequest {
 }
 /** The state of the dedicated read replica */
 export type PostgresReadOnlyReplicaState = "pending" | "ready" | "deleting";
+/** Direct read access over network peering, or null when the branch is not ready or peering is not reported */
+export interface PostgresReadOnlyReplicaNetworkPeering {
+  /** Whether the dedicated replica is configured for direct reads, not a live DNS or health check */
+  ready: boolean;
+  /** The dedicated read replica's direct PostgreSQL hostname on port 5433 */
+  hostname: string | null;
+}
 /** The storage type */
 export type PostgresReadOnlyReplicaStorageType =
   | "gp3"
@@ -2667,6 +2676,8 @@ export interface PostgresReadOnlyReplica {
   private_access_host_url: string;
   /** The service name to set up private connectivity for the dedicated read replica */
   private_connection_service_name: string | null;
+  /** Direct read access over network peering, or null when the branch is not ready or peering is not reported */
+  network_peering: PostgresReadOnlyReplicaNetworkPeering | null;
   /** The minimum storage size in bytes */
   minimum_storage_bytes: number | null;
   /** The maximum storage size in bytes */
@@ -14051,7 +14062,7 @@ export const createDedicatedReadReplica: API.OperationMethod<
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5952, __c372, 0) as any as S.Schema<CreateDedicatedReadReplicaRequest>,
-  output: __S(5968, __c373, 0) as any as S.Schema<PostgresReadOnlyReplica>,
+  output: __S(5969, __c373, 1) as any as S.Schema<PostgresReadOnlyReplica>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14273,7 +14284,7 @@ export type CreateOrganizationSecurityGroupError =
   | NotFound
   | UnprocessableEntity
   | PlanetScaleOpError;
-/** Register a security group Register an AWS security group for an organization in a region */
+/** Register a security group Register an AWS security group for an organization in a region. Repeating the request with the same region, group ID, and owner ID returns the existing security group. If the repeated request includes `description`, it replaces the stored one. Pass `null` to clear it. */
 export const createOrganizationSecurityGroup: API.OperationMethod<
   CreateOrganizationSecurityGroupRequest,
   SecurityGroup,
@@ -16319,7 +16330,7 @@ export const getDedicatedReadReplica: API.OperationMethod<
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c74, 0) as any as S.Schema<GetDedicatedReadReplicaRequest>,
-  output: __S(5968, __c373, 0) as any as S.Schema<PostgresReadOnlyReplica>,
+  output: __S(5969, __c373, 1) as any as S.Schema<PostgresReadOnlyReplica>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -21047,7 +21058,7 @@ export const updateDedicatedReadReplica: API.OperationMethod<
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5280, __c330, 0) as any as S.Schema<UpdateDedicatedReadReplicaRequest>,
-  output: __S(5968, __c373, 0) as any as S.Schema<PostgresReadOnlyReplica>,
+  output: __S(5969, __c373, 1) as any as S.Schema<PostgresReadOnlyReplica>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -27167,7 +27178,7 @@ function __c196(j: number): any {
         ),
       ).annotate({ identifier: "ListDedicatedReadReplicasRequest" });
     case 1:
-      return S.Array(__S(5968, __c373, 0));
+      return S.Array(__S(5969, __c373, 1));
     case 2:
       return S.suspend(() => __S(3137, __c196, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDedicatedReadReplicasResponse",
@@ -31359,6 +31370,7 @@ function __c362(j: number): any {
           branches_url: S.String,
           branches_count: S.optional(S.Number),
           open_schema_recommendations_count: S.optional(S.Number),
+          open_deploy_requests_count: S.Number,
           development_branches_count: S.optional(S.Number),
           development_branches_limit: S.optional(S.Number),
           production_branches_count: S.optional(S.Number),
@@ -31609,6 +31621,13 @@ function __c373(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ready: S.Boolean,
+          hostname: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "PostgresReadOnlyReplicaNetworkPeering" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           name: S.String,
           state: S.String,
@@ -31618,6 +31637,7 @@ function __c373(j: number): any {
           access_host_url: S.String,
           private_access_host_url: S.String,
           private_connection_service_name: S.NullOr(S.String),
+          network_peering: S.NullOr(__S(5968, __c373, 0)),
           minimum_storage_bytes: S.NullOr(S.Number),
           maximum_storage_bytes: S.NullOr(S.Number),
           storage_autoscaling: S.NullOr(S.Boolean),

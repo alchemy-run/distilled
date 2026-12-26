@@ -122,7 +122,7 @@ export class ContactFlowNotPublishedException
     "ContactFlowNotPublishedException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ContactNotFoundException
   extends /*@__PURE__*/ S.TaggedError<ContactNotFoundException>()(
     "ContactNotFoundException",
@@ -131,7 +131,7 @@ export class ContactNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ContactNotFoundException", httpResponseCode: 410 }),
       /*@__PURE__*/ T.HttpError(410),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ContactNotTerminatedException
   extends /*@__PURE__*/ S.TaggedError<ContactNotTerminatedException>()(
     "ContactNotTerminatedException",
@@ -179,7 +179,7 @@ export class InvalidContactFlowException
     "InvalidContactFlowException",
     {
       problems: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(385, __c12, 1)).annotate({ identifier: "Problems" }),
+        /*@__PURE__*/ S.suspend(() => __S(513, __c16, 1)).annotate({ identifier: "Problems" }),
       ),
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
@@ -190,7 +190,7 @@ export class InvalidContactFlowModuleException
     "InvalidContactFlowModuleException",
     {
       Problems: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(385, __c12, 1)).annotate({ identifier: "Problems" }),
+        /*@__PURE__*/ S.suspend(() => __S(513, __c16, 1)).annotate({ identifier: "Problems" }),
       ),
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
@@ -208,7 +208,7 @@ export class InvalidRequestException
     {
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
       Reason: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(1408, __c44, 0)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(1536, __c48, 0)).annotate({
           identifier: "InvalidRequestExceptionReason",
         }),
       ),
@@ -220,7 +220,7 @@ export class InvalidTestCaseException
     "InvalidTestCaseException",
     {
       Problems: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(385, __c12, 1)).annotate({ identifier: "Problems" }),
+        /*@__PURE__*/ S.suspend(() => __S(513, __c16, 1)).annotate({ identifier: "Problems" }),
       ),
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
@@ -258,14 +258,14 @@ export class OutputTypeNotFoundException
     "OutputTypeNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class PropertyValidationException
   extends /*@__PURE__*/ S.TaggedError<PropertyValidationException>()(
     "PropertyValidationException",
     {
       message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()),
       PropertyList: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(4257, __c133, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(4449, __c139, 1)).annotate({
           identifier: "PropertyValidationExceptionPropertyList",
         }),
       ),
@@ -295,7 +295,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceNotReadyException
   extends /*@__PURE__*/ S.TaggedError<ResourceNotReadyException>()(
     "ResourceNotReadyException",
@@ -308,7 +308,7 @@ export class ServiceQuotaExceededException
     {
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
       Reason: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(6016, __c188, 0)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(6208, __c194, 0)).annotate({
           identifier: "ServiceQuotaExceededExceptionReason",
         }),
       ),
@@ -335,7 +335,7 @@ export class UserNotFoundException
     "UserNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export type InstanceId = string;
 export type ResourceId = string;
 export type VersionNumber = number;
@@ -912,7 +912,7 @@ export interface Endpoint {
   Type?: EndpointType | undefined;
   Address?: string | undefined;
 }
-const Endpoint = /*@__PURE__*/ __L.at(__c236, 0) as any as S.Schema<Endpoint>;
+const Endpoint = /*@__PURE__*/ __L.at(__c243, 0) as any as S.Schema<Endpoint>;
 export type RequestIdentifier = string;
 export type AttributeName = string;
 export type AttributeValue = string;
@@ -1042,6 +1042,232 @@ export type AgentStatusId = string;
 export interface CreateAgentStatusResponse {
   AgentStatusARN?: string | undefined;
   AgentStatusId?: string | undefined;
+}
+export type AnalyticsDashboardName = string;
+export type AnalyticsDashboardDescription = string;
+export type AnalyticsDashboardStatus = "PUBLISHED" | "SAVED" | (string & {});
+export type AnalyticsDashboardOwnerId = string;
+export type AnalyticsSegmentId = string;
+export type AnalyticsWidgetTimeRangeValue = string;
+export type AnalyticsWidgetTimezone = string;
+export interface AnalyticsTimeRangeSegment {
+  Start: string;
+  End?: string | undefined;
+  Timezone?: string | undefined;
+}
+export type AnalyticsFilterSearchCriteriaList = AnalyticsFilterSearchCriteria[];
+export type AnalyticsNumberConditionComparison =
+  | "LESSER"
+  | "LESSER_OR_EQUAL"
+  | "GREATER"
+  | "GREATER_OR_EQUAL"
+  | "BETWEEN"
+  | "EQUAL"
+  | (string & {});
+export type AnalyticsWidgetDoubleList = number[];
+export type AnalyticsFilterKeyType = string;
+export type AnalyticsWidgetUnit = "SECONDS" | "MINUTES" | "HOURS" | "DAYS" | (string & {});
+export interface AnalyticsNumberFilterCondition {
+  Key: string;
+  Comparison: AnalyticsNumberConditionComparison;
+  Values: number[];
+  FilterKeyType?: string | undefined;
+  Unit?: AnalyticsWidgetUnit | undefined;
+}
+export type AnalyticsStringConditionComparison = "MATCHES_ANY" | "NOT_EXISTS" | (string & {});
+export type AnalyticsWidgetStringList = string[];
+export interface AnalyticsStringFilterCondition {
+  Key: string;
+  Comparison: AnalyticsStringConditionComparison;
+  Values?: string[] | undefined;
+  FilterKeyType?: string | undefined;
+}
+export type AnalyticsBooleanConditionComparison = "IS_TRUE" | "IS_FALSE" | (string & {});
+export interface AnalyticsBooleanFilterCondition {
+  Key: string;
+  Comparison: AnalyticsBooleanConditionComparison;
+}
+export type MetricAlias = string;
+export type AnalyticsMetricConditionComparison =
+  | "LESSER"
+  | "LESSER_OR_EQUAL"
+  | "GREATER"
+  | "GREATER_OR_EQUAL"
+  | "EQUAL"
+  | "NOT_APPLICABLE"
+  | (string & {});
+export interface AnalyticsMetricFilterCondition {
+  MetricAlias: string;
+  Comparison: AnalyticsMetricConditionComparison;
+  Values?: number[] | undefined;
+}
+export interface AnalyticsTagFilterValue {
+  Key: string;
+  Value: string;
+}
+export type AnalyticsTagFilterValueList = AnalyticsTagFilterValue[];
+export interface AnalyticsTagFilterCondition {
+  ResourceType: string;
+  Values?: AnalyticsTagFilterValue[] | undefined;
+}
+export interface AnalyticsFilterSearchCriteria {
+  OrConditions?: AnalyticsFilterSearchCriteria[] | undefined;
+  AndConditions?: AnalyticsFilterSearchCriteria[] | undefined;
+  NumberCondition?: AnalyticsNumberFilterCondition | undefined;
+  StringCondition?: AnalyticsStringFilterCondition | undefined;
+  BooleanCondition?: AnalyticsBooleanFilterCondition | undefined;
+  MetricCondition?: AnalyticsMetricFilterCondition | undefined;
+  TagCondition?: AnalyticsTagFilterCondition | undefined;
+}
+export interface AnalyticsDataSegment {
+  Id?: string | undefined;
+  TimeRange?: AnalyticsTimeRangeSegment | undefined;
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+}
+export type AnalyticsDataSegmentList = AnalyticsDataSegment[];
+export interface AnalyticsFilterOption {
+  Id?: string | undefined;
+}
+export type AnalyticsFilterOptionList = AnalyticsFilterOption[];
+export type AnalyticsDashboardTemplateType = string;
+export type AnalyticsDashboardTemplateVersion = number;
+export type AnalyticsWidgetId = string;
+export type AnalyticsWidgetName = string;
+export type AnalyticsWidgetDescription = string;
+export type AnalyticsWidgetPresentation = string;
+export type AnalyticsWidgetGroupingDisplayProperties = string;
+export interface AnalyticsWidgetGrouping {
+  Id?: string | undefined;
+  DisplayProperties?: string | undefined;
+}
+export type AnalyticsWidgetGroupingList = AnalyticsWidgetGrouping[];
+export type MetricId = string;
+export type MetricExpression = string;
+export type MetricThresholdComparison = "LESSER" | "LESSER_OR_EQUAL" | "GREATER" | (string & {});
+export type ThresholdValue = number;
+export interface MetricThreshold {
+  Comparison: MetricThresholdComparison;
+  ThresholdValue: number;
+  Unit?: AnalyticsWidgetUnit | undefined;
+}
+export type MetricThresholdList = MetricThreshold[];
+export type MetricFilterValueList = string[];
+export interface MetricFilterV2 {
+  MetricFilterKey?: string | undefined;
+  MetricFilterValues?: string[] | undefined;
+  Negate?: boolean | undefined;
+}
+export type MetricFiltersV2List = MetricFilterV2[];
+export interface AnalyticsMetricExpressionComponent {
+  MetricId?: string | undefined;
+  SegmentId?: string | undefined;
+  Alias?: string | undefined;
+  Thresholds?: MetricThreshold[] | undefined;
+  MetricFilters?: MetricFilterV2[] | undefined;
+  DropLastGrouping?: boolean | undefined;
+}
+export type AnalyticsMetricExpressionComponentsList = AnalyticsMetricExpressionComponent[];
+export interface AnalyticsMetricDefinition {
+  MetricId?: string | undefined;
+  MetricExpression?: string | undefined;
+  MetricExpressionComponents?: AnalyticsMetricExpressionComponent[] | undefined;
+  SegmentId?: string | undefined;
+  Alias?: string | undefined;
+  MetricFilters?: MetricFilterV2[] | undefined;
+  Thresholds?: MetricThreshold[] | undefined;
+}
+export type AnalyticsWidgetMetricDisplayProperties = string;
+export interface AnalyticsWidgetMetricOverrides {
+  Name?: string | undefined;
+}
+export type AnalyticsWidgetMetricVisibility = string;
+export interface AnalyticsWidgetMetric {
+  MetricDefinition: AnalyticsMetricDefinition;
+  DisplayProperties?: string | undefined;
+  Overrides?: AnalyticsWidgetMetricOverrides | undefined;
+  Visibility?: string | undefined;
+}
+export type AnalyticsWidgetMetricList = AnalyticsWidgetMetric[];
+export type AnalyticsWidgetSortDirection = "ASC" | "DESC" | (string & {});
+export interface AnalyticsWidgetSortOrder {
+  MetricAlias?: string | undefined;
+  Direction?: AnalyticsWidgetSortDirection | undefined;
+}
+export type AnalyticsWidgetDefaultResourceType = string;
+export interface AnalyticsMetricConfigurationOverrides {
+  SortOrder?: AnalyticsWidgetSortOrder | undefined;
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+}
+export interface AnalyticsDashboardMetricConfiguration {
+  DataSegments?: AnalyticsDataSegment[] | undefined;
+  Groupings?: AnalyticsWidgetGrouping[] | undefined;
+  Metrics?: AnalyticsWidgetMetric[] | undefined;
+  SortOrder?: AnalyticsWidgetSortOrder | undefined;
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+  DefaultResourceType?: string | undefined;
+  Overrides?: AnalyticsMetricConfigurationOverrides | undefined;
+}
+export type AnalyticsWidgetTemplateType = string;
+export type AnalyticsWidgetTemplateVersion = number;
+export type AnalyticsWidgetRefId = string;
+export type AnalyticsWidgetOverrides = string;
+export interface AnalyticsDashboardWidget {
+  Id?: string | undefined;
+  Name?: string | undefined;
+  Description?: string | undefined;
+  Presentation?: string | undefined;
+  FilterOptions?: AnalyticsFilterOption[] | undefined;
+  MetricConfiguration?: AnalyticsDashboardMetricConfiguration | undefined;
+  TemplateType?: string | undefined;
+  TemplateVersion?: number | undefined;
+  RefId?: string | undefined;
+  Overrides?: string | undefined;
+}
+export type AnalyticsDashboardWidgetList = AnalyticsDashboardWidget[];
+export interface CreateAnalyticsDashboardRequest {
+  InstanceId: string;
+  Name: string;
+  Description?: string | undefined;
+  Status: AnalyticsDashboardStatus;
+  OwnerId?: string | undefined;
+  DataSegments?: AnalyticsDataSegment[] | undefined;
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+  FilterOptions?: AnalyticsFilterOption[] | undefined;
+  TemplateType?: string | undefined;
+  TemplateVersion?: number | undefined;
+  Tags?: { [key: string]: string | undefined } | undefined;
+  Widgets?: AnalyticsDashboardWidget[] | undefined;
+  ClientToken?: string | undefined;
+}
+export type AnalyticsDashboardId = string;
+export interface CreateAnalyticsDashboardResponse {
+  DashboardArn: string;
+  DashboardId: string;
+}
+export type AnalyticsWidgetStatus = "PUBLISHED" | "SAVED" | (string & {});
+export interface AnalyticsWidgetMetricConfiguration {
+  Metrics: AnalyticsWidgetMetric[];
+  DataSegments?: AnalyticsDataSegment[] | undefined;
+  Groupings?: AnalyticsWidgetGrouping[] | undefined;
+  SortOrder?: AnalyticsWidgetSortOrder | undefined;
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+  DefaultResourceType?: string | undefined;
+}
+export interface CreateAnalyticsWidgetRequest {
+  InstanceId: string;
+  Name: string;
+  Description?: string | undefined;
+  Status: AnalyticsWidgetStatus;
+  Presentation: string;
+  MetricConfiguration: AnalyticsWidgetMetricConfiguration;
+  Tags?: { [key: string]: string | undefined } | undefined;
+  TemplateType?: string | undefined;
+  TemplateVersion?: number | undefined;
+  ClientToken?: string | undefined;
+}
+export interface CreateAnalyticsWidgetResponse {
+  WidgetArn: string;
+  WidgetId: string;
 }
 export type FileSourceUri = string;
 export interface CreateAttachedFileRequest {
@@ -2050,7 +2276,6 @@ export interface CreateIntegrationAssociationResponse {
 }
 export type MetricName = string;
 export type ComponentAlias = string;
-export type MetricId = string;
 export type MetricFilterKey = string;
 export type MetricFilterNumberConditionComparison =
   | "LESSER"
@@ -3098,6 +3323,16 @@ export interface DeleteAllEntitySessionsRequest {
   EntityType: SessionEntityType;
 }
 export interface DeleteAllEntitySessionsResponse {}
+export interface DeleteAnalyticsDashboardRequest {
+  InstanceId: string;
+  DashboardId: string;
+}
+export interface DeleteAnalyticsDashboardResponse {}
+export interface DeleteAnalyticsWidgetRequest {
+  InstanceId: string;
+  WidgetId: string;
+}
+export interface DeleteAnalyticsWidgetResponse {}
 export interface DeleteAttachedFileRequest {
   InstanceId: string;
   FileId: string;
@@ -3353,6 +3588,63 @@ export interface AgentStatus {
 }
 export interface DescribeAgentStatusResponse {
   AgentStatus?: AgentStatus | undefined;
+}
+export interface DescribeAnalyticsDashboardRequest {
+  InstanceId: string;
+  DashboardId: string;
+}
+export type AnalyticsDashboardType = "CUSTOMER_MANAGED" | "AWS_MANAGED" | (string & {});
+export interface AnalyticsDashboardDefinition {
+  Arn: string;
+  Id: string;
+  Name: string;
+  Description?: string | undefined;
+  Status: AnalyticsDashboardStatus;
+  OwnerId?: string | undefined;
+  Type: AnalyticsDashboardType;
+  TemplateType?: string | undefined;
+  TemplateVersion?: number | undefined;
+  DataSegments: AnalyticsDataSegment[];
+  FilterOptions?: AnalyticsFilterOption[] | undefined;
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+  Widgets: AnalyticsDashboardWidget[];
+  CreatedTime?: Date | undefined;
+  CreatedUser?: CreatedByInfo | undefined;
+  LastModifiedRegion?: string | undefined;
+  LastModifiedTime?: Date | undefined;
+  LastModifiedUser?: CreatedByInfo | undefined;
+  Tags?: { [key: string]: string | undefined } | undefined;
+}
+export interface DescribeAnalyticsDashboardResponse {
+  Dashboard: AnalyticsDashboardDefinition;
+}
+export interface DescribeAnalyticsWidgetRequest {
+  InstanceId: string;
+  WidgetId: string;
+}
+export type AnalyticsWidgetType = "CUSTOMER_MANAGED" | "AWS_MANAGED" | (string & {});
+export type AnalyticsWidgetCategory = string;
+export interface AnalyticsWidgetDefinition {
+  Arn: string;
+  Id: string;
+  Name: string;
+  Description?: string | undefined;
+  Status: AnalyticsWidgetStatus;
+  Type: AnalyticsWidgetType;
+  Category?: string | undefined;
+  Presentation: string;
+  MetricConfiguration: AnalyticsWidgetMetricConfiguration;
+  CreatedTime?: Date | undefined;
+  CreatedUser?: CreatedByInfo | undefined;
+  LastModifiedRegion?: string | undefined;
+  LastModifiedTime?: Date | undefined;
+  LastModifiedUser?: CreatedByInfo | undefined;
+  TemplateType?: string | undefined;
+  TemplateVersion?: number | undefined;
+  Tags?: { [key: string]: string | undefined } | undefined;
+}
+export interface DescribeAnalyticsWidgetResponse {
+  Widget: AnalyticsWidgetDefinition;
 }
 export type AttachmentScope = "EMAIL" | "CHAT" | "CASE" | "TASK" | (string & {});
 export interface DescribeAttachedFilesConfigurationRequest {
@@ -5554,7 +5846,6 @@ export type HistoricalMetricName =
   | "SERVICE_LEVEL"
   | (string & {});
 export type Comparison = "LT" | (string & {});
-export type ThresholdValue = number;
 export interface Threshold {
   Comparison?: Comparison | undefined;
   ThresholdValue?: number | undefined;
@@ -5623,13 +5914,6 @@ export interface ThresholdV2 {
   ThresholdValue?: number | undefined;
 }
 export type ThresholdCollections = ThresholdV2[];
-export type MetricFilterValueList = string[];
-export interface MetricFilterV2 {
-  MetricFilterKey?: string | undefined;
-  MetricFilterValues?: string[] | undefined;
-  Negate?: boolean | undefined;
-}
-export type MetricFiltersV2List = MetricFilterV2[];
 export interface MetricV2 {
   Name?: string | undefined;
   Threshold?: ThresholdV2[] | undefined;
@@ -5809,6 +6093,26 @@ export interface ListAgentStatusResponse {
   NextToken?: string | undefined;
   AgentStatusSummaryList?: AgentStatusSummary[] | undefined;
 }
+export interface ListAnalyticsDashboardsRequest {
+  InstanceId: string;
+  Type?: AnalyticsDashboardType | undefined;
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export interface AnalyticsDashboardSummary {
+  Arn: string;
+  Id: string;
+  Name: string;
+  Status: AnalyticsDashboardStatus;
+  Type: AnalyticsDashboardType;
+  LastModifiedRegion?: string | undefined;
+  LastModifiedTime?: Date | undefined;
+}
+export type AnalyticsDashboardSummaryList = AnalyticsDashboardSummary[];
+export interface ListAnalyticsDashboardsResponse {
+  DashboardSummaryList: AnalyticsDashboardSummary[];
+  NextToken?: string | undefined;
+}
 export interface ListAnalyticsDataAssociationsRequest {
   InstanceId: string;
   DataSetId?: string | undefined;
@@ -5831,6 +6135,26 @@ export interface AnalyticsDataSetsResult {
 export type AnalyticsDataSetsResults = AnalyticsDataSetsResult[];
 export interface ListAnalyticsDataLakeDataSetsResponse {
   Results?: AnalyticsDataSetsResult[] | undefined;
+  NextToken?: string | undefined;
+}
+export interface ListAnalyticsWidgetsRequest {
+  InstanceId: string;
+  Type?: AnalyticsWidgetType | undefined;
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export interface AnalyticsWidgetSummary {
+  Arn: string;
+  Id: string;
+  Name: string;
+  Status: AnalyticsWidgetStatus;
+  Type: AnalyticsWidgetType;
+  LastModifiedRegion?: string | undefined;
+  LastModifiedTime?: Date | undefined;
+}
+export type AnalyticsWidgetSummaryList = AnalyticsWidgetSummary[];
+export interface ListAnalyticsWidgetsResponse {
+  WidgetSummaryList: AnalyticsWidgetSummary[];
   NextToken?: string | undefined;
 }
 export type MaxResult25 = number;
@@ -7746,6 +8070,73 @@ export interface SearchAgentStatusesResponse {
   NextToken?: string | undefined;
   ApproximateTotalCount?: number | undefined;
 }
+export type TagOrConditionList = TagCondition[][];
+export interface ControlPlaneTagFilter {
+  OrConditions?: TagCondition[][] | undefined;
+  AndConditions?: TagCondition[] | undefined;
+  TagCondition?: TagCondition | undefined;
+}
+export interface AnalyticsDashboardSearchFilter {
+  TagFilter?: ControlPlaneTagFilter | undefined;
+}
+export type AnalyticsDashboardSearchCriteriaList = AnalyticsDashboardSearchCriteria[];
+export type DateTimeFormat = string;
+export type DateTimeComparisonType =
+  | "GREATER_THAN"
+  | "LESS_THAN"
+  | "GREATER_THAN_OR_EQUAL_TO"
+  | "LESS_THAN_OR_EQUAL_TO"
+  | "EQUAL_TO"
+  | "RANGE"
+  | (string & {});
+export interface DateTimeCondition {
+  FieldName?: string | undefined;
+  MinValue?: string | undefined;
+  MaxValue?: string | undefined;
+  ComparisonType?: DateTimeComparisonType | undefined;
+}
+export interface AnalyticsDashboardSearchCriteria {
+  OrConditions?: AnalyticsDashboardSearchCriteria[] | undefined;
+  AndConditions?: AnalyticsDashboardSearchCriteria[] | undefined;
+  StringCondition?: StringCondition | undefined;
+  DateTimeCondition?: DateTimeCondition | undefined;
+}
+export interface SearchAnalyticsDashboardsRequest {
+  InstanceId: string;
+  NextToken?: string | undefined;
+  MaxResults?: number | undefined;
+  SearchFilter?: AnalyticsDashboardSearchFilter | undefined;
+  SearchCriteria?: AnalyticsDashboardSearchCriteria | undefined;
+}
+export type AnalyticsDashboardDefinitionList = AnalyticsDashboardDefinition[];
+export interface SearchAnalyticsDashboardsResponse {
+  Dashboards: AnalyticsDashboardDefinition[];
+  NextToken?: string | undefined;
+  ApproximateTotalCount?: number | undefined;
+}
+export interface AnalyticsWidgetSearchFilter {
+  TagFilter?: ControlPlaneTagFilter | undefined;
+}
+export type AnalyticsWidgetSearchCriteriaList = AnalyticsWidgetSearchCriteria[];
+export interface AnalyticsWidgetSearchCriteria {
+  OrConditions?: AnalyticsWidgetSearchCriteria[] | undefined;
+  AndConditions?: AnalyticsWidgetSearchCriteria[] | undefined;
+  StringCondition?: StringCondition | undefined;
+  DateTimeCondition?: DateTimeCondition | undefined;
+}
+export interface SearchAnalyticsWidgetsRequest {
+  InstanceId: string;
+  NextToken?: string | undefined;
+  MaxResults?: number | undefined;
+  SearchFilter?: AnalyticsWidgetSearchFilter | undefined;
+  SearchCriteria?: AnalyticsWidgetSearchCriteria | undefined;
+}
+export type AnalyticsWidgetDefinitionList = AnalyticsWidgetDefinition[];
+export interface SearchAnalyticsWidgetsResponse {
+  Widgets: AnalyticsWidgetDefinition[];
+  NextToken?: string | undefined;
+  ApproximateTotalCount?: number | undefined;
+}
 export interface SearchAvailablePhoneNumbersRequest {
   TargetArn?: string | undefined;
   InstanceId?: string | undefined;
@@ -7786,21 +8177,6 @@ export type BooleanComparisonType = "IS_TRUE" | "IS_FALSE" | (string & {});
 export interface BooleanCondition {
   FieldName?: string | undefined;
   ComparisonType?: BooleanComparisonType | undefined;
-}
-export type DateTimeFormat = string;
-export type DateTimeComparisonType =
-  | "GREATER_THAN"
-  | "LESS_THAN"
-  | "GREATER_THAN_OR_EQUAL_TO"
-  | "LESS_THAN_OR_EQUAL_TO"
-  | "EQUAL_TO"
-  | "RANGE"
-  | (string & {});
-export interface DateTimeCondition {
-  FieldName?: string | undefined;
-  MinValue?: string | undefined;
-  MaxValue?: string | undefined;
-  ComparisonType?: DateTimeComparisonType | undefined;
 }
 export type DecimalComparisonType =
   | "GREATER_OR_EQUAL"
@@ -7898,12 +8274,6 @@ export interface SearchContactEvaluationsResponse {
   EvaluationSearchSummaryList?: EvaluationSearchSummary[] | undefined;
   NextToken?: string | undefined;
   ApproximateTotalCount?: number | undefined;
-}
-export type TagOrConditionList = TagCondition[][];
-export interface ControlPlaneTagFilter {
-  OrConditions?: TagCondition[][] | undefined;
-  AndConditions?: TagCondition[] | undefined;
-  TagCondition?: TagCondition | undefined;
 }
 export interface ContactFlowModuleSearchFilter {
   TagFilter?: ControlPlaneTagFilter | undefined;
@@ -9462,6 +9832,43 @@ export interface UpdateAgentStatusRequest {
   ResetOrderNumber?: boolean | undefined;
 }
 export interface UpdateAgentStatusResponse {}
+export interface UpdateAnalyticsDashboardContentRequest {
+  InstanceId: string;
+  DashboardId: string;
+  DataSegments?: AnalyticsDataSegment[] | undefined;
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+  FilterOptions?: AnalyticsFilterOption[] | undefined;
+  TemplateType?: string | undefined;
+  TemplateVersion?: number | undefined;
+  Widgets?: AnalyticsDashboardWidget[] | undefined;
+}
+export interface UpdateAnalyticsDashboardContentResponse {}
+export interface UpdateAnalyticsDashboardMetadataRequest {
+  InstanceId: string;
+  DashboardId: string;
+  Name?: string | undefined;
+  Description?: string | undefined;
+  Status?: AnalyticsDashboardStatus | undefined;
+  OwnerId?: string | undefined;
+}
+export interface UpdateAnalyticsDashboardMetadataResponse {}
+export interface UpdateAnalyticsWidgetContentRequest {
+  InstanceId: string;
+  WidgetId: string;
+  Presentation?: string | undefined;
+  MetricConfiguration?: AnalyticsWidgetMetricConfiguration | undefined;
+  TemplateType?: string | undefined;
+  TemplateVersion?: number | undefined;
+}
+export interface UpdateAnalyticsWidgetContentResponse {}
+export interface UpdateAnalyticsWidgetMetadataRequest {
+  InstanceId: string;
+  WidgetId: string;
+  Name?: string | undefined;
+  Description?: string | undefined;
+  Status?: AnalyticsWidgetStatus | undefined;
+}
+export interface UpdateAnalyticsWidgetMetadataResponse {}
 export interface UpdateAttachedFilesConfigurationRequest {
   InstanceId: string;
   AttachmentScope: AttachmentScope;
@@ -10183,8 +10590,8 @@ export const activateEvaluationForm: API.OperationMethod<
   ActivateEvaluationFormError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<ActivateEvaluationFormRequest>,
-  output: __S(7520, __c235, 0) as any as S.Schema<ActivateEvaluationFormResponse>,
+  input: __S(7712, __c241, 0) as any as S.Schema<ActivateEvaluationFormRequest>,
+  output: __S(7744, __c242, 0) as any as S.Schema<ActivateEvaluationFormResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -10217,8 +10624,8 @@ export const associateAnalyticsDataSet: API.OperationMethod<
   AssociateAnalyticsDataSetError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<AssociateAnalyticsDataSetRequest>,
-  output: __S(7905, __c247, 1) as any as S.Schema<AssociateAnalyticsDataSetResponse>,
+  input: __S(8128, __c254, 0) as any as S.Schema<AssociateAnalyticsDataSetRequest>,
+  output: __S(8129, __c254, 1) as any as S.Schema<AssociateAnalyticsDataSetResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -10246,7 +10653,7 @@ export type AssociateApprovedOriginError =
 /**
  * This API is in preview release for Connect Customer and is subject to change.
  *
- * Associates an approved origin to an Connect Customer instance.
+ * Associates an approved origin to a Connect Customer instance.
  */
 export const associateApprovedOrigin: API.OperationMethod<
   AssociateApprovedOriginRequest & RegionInput,
@@ -10294,7 +10701,7 @@ export const associateBot: API.OperationMethod<
   AssociateBotError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<AssociateBotRequest>,
+  input: __S(9088, __c284, 0) as any as S.Schema<AssociateBotRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateBotResponse>,
   errors: [
     InternalServiceException,
@@ -10362,7 +10769,7 @@ export const associateContactWithUser: API.OperationMethod<
   AssociateContactWithUserError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<AssociateContactWithUserRequest>,
+  input: __S(9504, __c297, 0) as any as S.Schema<AssociateContactWithUserRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateContactWithUserResponse>,
   errors: [
     AccessDeniedException,
@@ -10397,7 +10804,7 @@ export const associateDefaultVocabulary: API.OperationMethod<
   AssociateDefaultVocabularyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<AssociateDefaultVocabularyRequest>,
+  input: __S(9856, __c308, 0) as any as S.Schema<AssociateDefaultVocabularyRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateDefaultVocabularyResponse>,
   errors: [
     AccessDeniedException,
@@ -10425,7 +10832,7 @@ export type AssociateEmailAddressAliasError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Associates an email address alias with an existing email address in an Connect Customer instance. This creates
+ * Associates an email address alias with an existing email address in a Connect Customer instance. This creates
  * a forwarding relationship where emails sent to the alias email address are automatically forwarded to the primary
  * email address.
  *
@@ -10466,7 +10873,7 @@ export type AssociateEmailAddressAliasError =
  *
  * **Related operations**
  *
- * - DisassociateEmailAddressAlias: Removes the alias association between two email addresses in an Connect Customer instance.
+ * - DisassociateEmailAddressAlias: Removes the alias association between two email addresses in a Connect Customer instance.
  *
  * - DescribeEmailAddress: View current alias configurations for an email address.
  *
@@ -10484,7 +10891,7 @@ export const associateEmailAddressAlias: API.OperationMethod<
   AssociateEmailAddressAliasError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10368, __c324, 0) as any as S.Schema<AssociateEmailAddressAliasRequest>,
+  input: __S(10528, __c329, 0) as any as S.Schema<AssociateEmailAddressAliasRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateEmailAddressAliasResponse>,
   errors: [
     AccessDeniedException,
@@ -10521,7 +10928,7 @@ export const associateFlow: API.OperationMethod<
   AssociateFlowError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<AssociateFlowRequest>,
+  input: __S(10976, __c343, 0) as any as S.Schema<AssociateFlowRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateFlowResponse>,
   errors: [
     AccessDeniedException,
@@ -10557,7 +10964,7 @@ export const associateHoursOfOperations: API.OperationMethod<
   AssociateHoursOfOperationsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11136, __c348, 0) as any as S.Schema<AssociateHoursOfOperationsRequest>,
+  input: __S(11360, __c355, 0) as any as S.Schema<AssociateHoursOfOperationsRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateHoursOfOperationsResponse>,
   errors: [
     ConditionalOperationFailedException,
@@ -10601,8 +11008,8 @@ export const associateInstanceStorageConfig: API.OperationMethod<
   AssociateInstanceStorageConfigError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11520, __c360, 0) as any as S.Schema<AssociateInstanceStorageConfigRequest>,
-  output: __S(11584, __c362, 0) as any as S.Schema<AssociateInstanceStorageConfigResponse>,
+  input: __S(11744, __c367, 0) as any as S.Schema<AssociateInstanceStorageConfigRequest>,
+  output: __S(11808, __c369, 0) as any as S.Schema<AssociateInstanceStorageConfigResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -10639,7 +11046,7 @@ export const associateLambdaFunction: API.OperationMethod<
   AssociateLambdaFunctionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11936, __c373, 0) as any as S.Schema<AssociateLambdaFunctionRequest>,
+  input: __S(12160, __c380, 0) as any as S.Schema<AssociateLambdaFunctionRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateLambdaFunctionResponse>,
   errors: [
     InternalServiceException,
@@ -10679,7 +11086,7 @@ export const associateLexBot: API.OperationMethod<
   AssociateLexBotError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12288, __c384, 0) as any as S.Schema<AssociateLexBotRequest>,
+  input: __S(12512, __c391, 0) as any as S.Schema<AssociateLexBotRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateLexBotResponse>,
   errors: [
     InternalServiceException,
@@ -10721,7 +11128,7 @@ export const associatePhoneNumberContactFlow: API.OperationMethod<
   AssociatePhoneNumberContactFlowError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12640, __c395, 0) as any as S.Schema<AssociatePhoneNumberContactFlowRequest>,
+  input: __S(12864, __c402, 0) as any as S.Schema<AssociatePhoneNumberContactFlowRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociatePhoneNumberContactFlowResponse>,
   errors: [
     AccessDeniedException,
@@ -10768,7 +11175,7 @@ export const associateQueueEmailAddresses: API.OperationMethod<
   AssociateQueueEmailAddressesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12992, __c406, 0) as any as S.Schema<AssociateQueueEmailAddressesRequest>,
+  input: __S(13216, __c413, 0) as any as S.Schema<AssociateQueueEmailAddressesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateQueueEmailAddressesResponse>,
   errors: [
     AccessDeniedException,
@@ -10804,7 +11211,7 @@ export const associateQueueQuickConnects: API.OperationMethod<
   AssociateQueueQuickConnectsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13376, __c418, 0) as any as S.Schema<AssociateQueueQuickConnectsRequest>,
+  input: __S(13600, __c425, 0) as any as S.Schema<AssociateQueueQuickConnectsRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateQueueQuickConnectsResponse>,
   errors: [
     InternalServiceException,
@@ -10838,7 +11245,7 @@ export const associateRoutingProfileQueues: API.OperationMethod<
   AssociateRoutingProfileQueuesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13568, __c424, 0) as any as S.Schema<AssociateRoutingProfileQueuesRequest>,
+  input: __S(13984, __c437, 0) as any as S.Schema<AssociateRoutingProfileQueuesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateRoutingProfileQueuesResponse>,
   errors: [
     InternalServiceException,
@@ -10875,8 +11282,8 @@ export const associateSecurityKey: API.OperationMethod<
   AssociateSecurityKeyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13696, __c428, 0) as any as S.Schema<AssociateSecurityKeyRequest>,
-  output: __S(11584, __c362, 0) as any as S.Schema<AssociateSecurityKeyResponse>,
+  input: __S(14368, __c449, 0) as any as S.Schema<AssociateSecurityKeyRequest>,
+  output: __S(11808, __c369, 0) as any as S.Schema<AssociateSecurityKeyResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -10912,7 +11319,7 @@ export const associateSecurityProfiles: API.OperationMethod<
   AssociateSecurityProfilesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13728, __c429, 0) as any as S.Schema<AssociateSecurityProfilesRequest>,
+  input: __S(14400, __c450, 0) as any as S.Schema<AssociateSecurityProfilesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateSecurityProfilesResponse>,
   errors: [
     AccessDeniedException,
@@ -10949,7 +11356,7 @@ export const associateTrafficDistributionGroupUser: API.OperationMethod<
   AssociateTrafficDistributionGroupUserError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13824, __c432, 0) as any as S.Schema<AssociateTrafficDistributionGroupUserRequest>,
+  input: __S(14496, __c453, 0) as any as S.Schema<AssociateTrafficDistributionGroupUserRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateTrafficDistributionGroupUserResponse>,
   errors: [
     AccessDeniedException,
@@ -10983,7 +11390,7 @@ export const associateUserProficiencies: API.OperationMethod<
   AssociateUserProficienciesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13856, __c433, 0) as any as S.Schema<AssociateUserProficienciesRequest>,
+  input: __S(14528, __c454, 0) as any as S.Schema<AssociateUserProficienciesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<AssociateUserProficienciesResponse>,
   errors: [
     InternalServiceException,
@@ -11019,8 +11426,8 @@ export const associateWorkspace: API.OperationMethod<
   AssociateWorkspaceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13920, __c435, 0) as any as S.Schema<AssociateWorkspaceRequest>,
-  output: __S(13956, __c436, 4) as any as S.Schema<AssociateWorkspaceResponse>,
+  input: __S(14592, __c456, 0) as any as S.Schema<AssociateWorkspaceRequest>,
+  output: __S(14628, __c457, 4) as any as S.Schema<AssociateWorkspaceResponse>,
   errors: [
     AccessDeniedException,
     DuplicateResourceException,
@@ -11055,8 +11462,8 @@ export const batchAssociateAnalyticsDataSet: API.OperationMethod<
   BatchAssociateAnalyticsDataSetError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13984, __c437, 0) as any as S.Schema<BatchAssociateAnalyticsDataSetRequest>,
-  output: __S(13985, __c437, 1) as any as S.Schema<BatchAssociateAnalyticsDataSetResponse>,
+  input: __S(14656, __c458, 0) as any as S.Schema<BatchAssociateAnalyticsDataSetRequest>,
+  output: __S(14657, __c458, 1) as any as S.Schema<BatchAssociateAnalyticsDataSetResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -11097,8 +11504,8 @@ export const batchCreateDataTableValue: API.OperationMethod<
   BatchCreateDataTableValueError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14080, __c440, 0) as any as S.Schema<BatchCreateDataTableValueRequest>,
-  output: __S(14083, __c440, 3) as any as S.Schema<BatchCreateDataTableValueResponse>,
+  input: __S(14752, __c461, 0) as any as S.Schema<BatchCreateDataTableValueRequest>,
+  output: __S(14755, __c461, 3) as any as S.Schema<BatchCreateDataTableValueResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -11138,8 +11545,8 @@ export const batchDeleteDataTableValue: API.OperationMethod<
   BatchDeleteDataTableValueError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14242, __c445, 2) as any as S.Schema<BatchDeleteDataTableValueRequest>,
-  output: __S(14274, __c446, 2) as any as S.Schema<BatchDeleteDataTableValueResponse>,
+  input: __S(14914, __c466, 2) as any as S.Schema<BatchDeleteDataTableValueRequest>,
+  output: __S(14946, __c467, 2) as any as S.Schema<BatchDeleteDataTableValueResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -11176,8 +11583,8 @@ export const batchDescribeDataTableValue: API.OperationMethod<
   BatchDescribeDataTableValueError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14306, __c447, 2) as any as S.Schema<BatchDescribeDataTableValueRequest>,
-  output: __S(14309, __c447, 5) as any as S.Schema<BatchDescribeDataTableValueResponse>,
+  input: __S(14978, __c468, 2) as any as S.Schema<BatchDescribeDataTableValueRequest>,
+  output: __S(14981, __c468, 5) as any as S.Schema<BatchDescribeDataTableValueResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -11211,8 +11618,8 @@ export const batchDisassociateAnalyticsDataSet: API.OperationMethod<
   BatchDisassociateAnalyticsDataSetError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14368, __c449, 0) as any as S.Schema<BatchDisassociateAnalyticsDataSetRequest>,
-  output: __S(14369, __c449, 1) as any as S.Schema<BatchDisassociateAnalyticsDataSetResponse>,
+  input: __S(15040, __c470, 0) as any as S.Schema<BatchDisassociateAnalyticsDataSetRequest>,
+  output: __S(15041, __c470, 1) as any as S.Schema<BatchDisassociateAnalyticsDataSetResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -11245,8 +11652,8 @@ export const batchGetAttachedFileMetadata: API.OperationMethod<
   BatchGetAttachedFileMetadataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14400, __c450, 0) as any as S.Schema<BatchGetAttachedFileMetadataRequest>,
-  output: __S(14405, __c450, 5) as any as S.Schema<BatchGetAttachedFileMetadataResponse>,
+  input: __S(15072, __c471, 0) as any as S.Schema<BatchGetAttachedFileMetadataRequest>,
+  output: __S(15077, __c471, 5) as any as S.Schema<BatchGetAttachedFileMetadataResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -11279,8 +11686,8 @@ export const batchGetFlowAssociation: API.OperationMethod<
   BatchGetFlowAssociationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14496, __c453, 0) as any as S.Schema<BatchGetFlowAssociationRequest>,
-  output: __S(14497, __c453, 1) as any as S.Schema<BatchGetFlowAssociationResponse>,
+  input: __S(15168, __c474, 0) as any as S.Schema<BatchGetFlowAssociationRequest>,
+  output: __S(15169, __c474, 1) as any as S.Schema<BatchGetFlowAssociationResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -11320,8 +11727,8 @@ export const batchPutContact: API.OperationMethod<
   BatchPutContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14594, __c456, 2) as any as S.Schema<BatchPutContactRequest>,
-  output: __S(14599, __c456, 7) as any as S.Schema<BatchPutContactResponse>,
+  input: __S(15266, __c477, 2) as any as S.Schema<BatchPutContactRequest>,
+  output: __S(15271, __c477, 7) as any as S.Schema<BatchPutContactResponse>,
   errors: [
     AccessDeniedException,
     IdempotencyException,
@@ -11358,8 +11765,8 @@ export const batchUpdateDataTableValue: API.OperationMethod<
   BatchUpdateDataTableValueError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14720, __c460, 0) as any as S.Schema<BatchUpdateDataTableValueRequest>,
-  output: __S(14274, __c446, 2) as any as S.Schema<BatchUpdateDataTableValueResponse>,
+  input: __S(15392, __c481, 0) as any as S.Schema<BatchUpdateDataTableValueRequest>,
+  output: __S(14946, __c467, 2) as any as S.Schema<BatchUpdateDataTableValueResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -11420,8 +11827,8 @@ export const claimPhoneNumber: API.OperationMethod<
   ClaimPhoneNumberError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14752, __c461, 0) as any as S.Schema<ClaimPhoneNumberRequest>,
-  output: __S(14784, __c462, 0) as any as S.Schema<ClaimPhoneNumberResponse>,
+  input: __S(15424, __c482, 0) as any as S.Schema<ClaimPhoneNumberRequest>,
+  output: __S(15456, __c483, 0) as any as S.Schema<ClaimPhoneNumberResponse>,
   errors: [
     AccessDeniedException,
     IdempotencyException,
@@ -11455,7 +11862,7 @@ export const completeAttachedFileUpload: API.OperationMethod<
   CompleteAttachedFileUploadError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14816, __c463, 0) as any as S.Schema<CompleteAttachedFileUploadRequest>,
+  input: __S(15488, __c484, 0) as any as S.Schema<CompleteAttachedFileUploadRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<CompleteAttachedFileUploadResponse>,
   errors: [
     AccessDeniedException,
@@ -11490,8 +11897,8 @@ export const createAgentStatus: API.OperationMethod<
   CreateAgentStatusError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14848, __c464, 0) as any as S.Schema<CreateAgentStatusRequest>,
-  output: __S(14849, __c464, 1) as any as S.Schema<CreateAgentStatusResponse>,
+  input: __S(15520, __c485, 0) as any as S.Schema<CreateAgentStatusRequest>,
+  output: __S(15521, __c485, 1) as any as S.Schema<CreateAgentStatusResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -11507,6 +11914,82 @@ export const createAgentStatus: API.OperationMethod<
   operationName: "CreateAgentStatus",
   telemetry: TELEMETRY,
   span: "CreateAgentStatus",
+}));
+
+export type CreateAnalyticsDashboardError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidParameterException
+  | InvalidRequestException
+  | LimitExceededException
+  | ResourceConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Creates an analytics dashboard for the specified Connect Customer instance. A dashboard contains data segments, optional filters and filter options, and a list of widgets. Each widget is either a link to a saved analytics widget or an inline widget that is defined in the dashboard itself.
+ */
+export const createAnalyticsDashboard: API.OperationMethod<
+  CreateAnalyticsDashboardRequest & RegionInput,
+  CreateAnalyticsDashboardResponse,
+  CreateAnalyticsDashboardError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(15552, __c486, 0) as any as S.Schema<CreateAnalyticsDashboardRequest>,
+  output: __S(15553, __c486, 1) as any as S.Schema<CreateAnalyticsDashboardResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidParameterException,
+    InvalidRequestException,
+    LimitExceededException,
+    ResourceConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateAnalyticsDashboard",
+  telemetry: TELEMETRY,
+  span: "CreateAnalyticsDashboard",
+}));
+
+export type CreateAnalyticsWidgetError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidRequestException
+  | LimitExceededException
+  | ResourceConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Creates an analytics widget for the specified Connect Customer instance. A widget defines the metrics, groupings, data segments, filters, and presentation of a visualization. You can link a saved widget from one or more dashboards.
+ */
+export const createAnalyticsWidget: API.OperationMethod<
+  CreateAnalyticsWidgetRequest & RegionInput,
+  CreateAnalyticsWidgetResponse,
+  CreateAnalyticsWidgetError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(15744, __c492, 0) as any as S.Schema<CreateAnalyticsWidgetRequest>,
+  output: __S(15745, __c492, 1) as any as S.Schema<CreateAnalyticsWidgetResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidRequestException,
+    LimitExceededException,
+    ResourceConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateAnalyticsWidget",
+  telemetry: TELEMETRY,
+  span: "CreateAnalyticsWidget",
 }));
 
 export type CreateAttachedFileError =
@@ -11535,8 +12018,8 @@ export const createAttachedFile: API.OperationMethod<
   CreateAttachedFileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14880, __c465, 0) as any as S.Schema<CreateAttachedFileRequest>,
-  output: __S(14881, __c465, 1) as any as S.Schema<CreateAttachedFileResponse>,
+  input: __S(15808, __c494, 0) as any as S.Schema<CreateAttachedFileRequest>,
+  output: __S(15809, __c494, 1) as any as S.Schema<CreateAttachedFileResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -11571,8 +12054,8 @@ export const createAuthCode: API.OperationMethod<
   CreateAuthCodeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14913, __c466, 1) as any as S.Schema<CreateAuthCodeRequest>,
-  output: __S(14914, __c466, 2) as any as S.Schema<CreateAuthCodeResponse>,
+  input: __S(15841, __c495, 1) as any as S.Schema<CreateAuthCodeRequest>,
+  output: __S(15842, __c495, 2) as any as S.Schema<CreateAuthCodeResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -11624,8 +12107,8 @@ export const createContact: API.OperationMethod<
   CreateContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14944, __c467, 0) as any as S.Schema<CreateContactRequest>,
-  output: __S(15040, __c470, 0) as any as S.Schema<CreateContactResponse>,
+  input: __S(15872, __c496, 0) as any as S.Schema<CreateContactRequest>,
+  output: __S(15968, __c499, 0) as any as S.Schema<CreateContactResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -11667,8 +12150,8 @@ export const createContactFlow: API.OperationMethod<
   CreateContactFlowError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15136, __c473, 0) as any as S.Schema<CreateContactFlowRequest>,
-  output: __S(15137, __c473, 1) as any as S.Schema<CreateContactFlowResponse>,
+  input: __S(16064, __c502, 0) as any as S.Schema<CreateContactFlowRequest>,
+  output: __S(16065, __c502, 1) as any as S.Schema<CreateContactFlowResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -11706,8 +12189,8 @@ export const createContactFlowAlias: API.OperationMethod<
   CreateContactFlowAliasError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15168, __c474, 0) as any as S.Schema<CreateContactFlowAliasRequest>,
-  output: __S(15169, __c474, 1) as any as S.Schema<CreateContactFlowAliasResponse>,
+  input: __S(16096, __c503, 0) as any as S.Schema<CreateContactFlowAliasRequest>,
+  output: __S(16097, __c503, 1) as any as S.Schema<CreateContactFlowAliasResponse>,
   errors: [
     AccessDeniedException,
     DuplicateResourceException,
@@ -11747,8 +12230,8 @@ export const createContactFlowModule: API.OperationMethod<
   CreateContactFlowModuleError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15200, __c475, 0) as any as S.Schema<CreateContactFlowModuleRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<CreateContactFlowModuleResponse>,
+  input: __S(16128, __c504, 0) as any as S.Schema<CreateContactFlowModuleRequest>,
+  output: __S(16192, __c506, 0) as any as S.Schema<CreateContactFlowModuleResponse>,
   errors: [
     AccessDeniedException,
     DuplicateResourceException,
@@ -11788,8 +12271,8 @@ export const createContactFlowModuleAlias: API.OperationMethod<
   CreateContactFlowModuleAliasError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15296, __c478, 0) as any as S.Schema<CreateContactFlowModuleAliasRequest>,
-  output: __S(15297, __c478, 1) as any as S.Schema<CreateContactFlowModuleAliasResponse>,
+  input: __S(16224, __c507, 0) as any as S.Schema<CreateContactFlowModuleAliasRequest>,
+  output: __S(16225, __c507, 1) as any as S.Schema<CreateContactFlowModuleAliasResponse>,
   errors: [
     AccessDeniedException,
     DuplicateResourceException,
@@ -11827,8 +12310,8 @@ export const createContactFlowModuleVersion: API.OperationMethod<
   CreateContactFlowModuleVersionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15328, __c479, 0) as any as S.Schema<CreateContactFlowModuleVersionRequest>,
-  output: __S(15329, __c479, 1) as any as S.Schema<CreateContactFlowModuleVersionResponse>,
+  input: __S(16256, __c508, 0) as any as S.Schema<CreateContactFlowModuleVersionRequest>,
+  output: __S(16257, __c508, 1) as any as S.Schema<CreateContactFlowModuleVersionResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -11866,8 +12349,8 @@ export const createContactFlowVersion: API.OperationMethod<
   CreateContactFlowVersionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15360, __c480, 0) as any as S.Schema<CreateContactFlowVersionRequest>,
-  output: __S(15361, __c480, 1) as any as S.Schema<CreateContactFlowVersionResponse>,
+  input: __S(16288, __c509, 0) as any as S.Schema<CreateContactFlowVersionRequest>,
+  output: __S(16289, __c509, 1) as any as S.Schema<CreateContactFlowVersionResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -11907,8 +12390,8 @@ export const createDataTable: API.OperationMethod<
   CreateDataTableError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15392, __c481, 0) as any as S.Schema<CreateDataTableRequest>,
-  output: __S(15393, __c481, 1) as any as S.Schema<CreateDataTableResponse>,
+  input: __S(16320, __c510, 0) as any as S.Schema<CreateDataTableRequest>,
+  output: __S(16321, __c510, 1) as any as S.Schema<CreateDataTableResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -11951,8 +12434,8 @@ export const createDataTableAttribute: API.OperationMethod<
   CreateDataTableAttributeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15424, __c482, 0) as any as S.Schema<CreateDataTableAttributeRequest>,
-  output: __S(15425, __c482, 1) as any as S.Schema<CreateDataTableAttributeResponse>,
+  input: __S(16352, __c511, 0) as any as S.Schema<CreateDataTableAttributeRequest>,
+  output: __S(16353, __c511, 1) as any as S.Schema<CreateDataTableAttributeResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -11995,8 +12478,8 @@ export const createEmailAddress: API.OperationMethod<
   CreateEmailAddressError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15488, __c484, 0) as any as S.Schema<CreateEmailAddressRequest>,
-  output: __S(15520, __c485, 0) as any as S.Schema<CreateEmailAddressResponse>,
+  input: __S(16416, __c513, 0) as any as S.Schema<CreateEmailAddressRequest>,
+  output: __S(16448, __c514, 0) as any as S.Schema<CreateEmailAddressResponse>,
   errors: [
     AccessDeniedException,
     DuplicateResourceException,
@@ -12036,8 +12519,8 @@ export const createEvaluationForm: API.OperationMethod<
   CreateEvaluationFormError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15552, __c486, 0) as any as S.Schema<CreateEvaluationFormRequest>,
-  output: __S(15553, __c486, 1) as any as S.Schema<CreateEvaluationFormResponse>,
+  input: __S(16480, __c515, 0) as any as S.Schema<CreateEvaluationFormRequest>,
+  output: __S(16481, __c515, 1) as any as S.Schema<CreateEvaluationFormResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -12075,8 +12558,8 @@ export const createExtractionDefinition: API.OperationMethod<
   CreateExtractionDefinitionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15680, __c490, 0) as any as S.Schema<CreateExtractionDefinitionRequest>,
-  output: __S(15681, __c490, 1) as any as S.Schema<CreateExtractionDefinitionResponse>,
+  input: __S(16608, __c519, 0) as any as S.Schema<CreateExtractionDefinitionRequest>,
+  output: __S(16609, __c519, 1) as any as S.Schema<CreateExtractionDefinitionResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -12113,8 +12596,8 @@ export const createHoursOfOperation: API.OperationMethod<
   CreateHoursOfOperationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15744, __c492, 0) as any as S.Schema<CreateHoursOfOperationRequest>,
-  output: __S(15745, __c492, 1) as any as S.Schema<CreateHoursOfOperationResponse>,
+  input: __S(16672, __c521, 0) as any as S.Schema<CreateHoursOfOperationRequest>,
+  output: __S(16673, __c521, 1) as any as S.Schema<CreateHoursOfOperationResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -12143,7 +12626,7 @@ export type CreateHoursOfOperationOverrideError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Creates an hours of operation override in an Connect Customer hours of operation resource.
+ * Creates an hours of operation override in a Connect Customer hours of operation resource.
  */
 export const createHoursOfOperationOverride: API.OperationMethod<
   CreateHoursOfOperationOverrideRequest & RegionInput,
@@ -12151,8 +12634,8 @@ export const createHoursOfOperationOverride: API.OperationMethod<
   CreateHoursOfOperationOverrideError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15840, __c495, 0) as any as S.Schema<CreateHoursOfOperationOverrideRequest>,
-  output: __S(15841, __c495, 1) as any as S.Schema<CreateHoursOfOperationOverrideResponse>,
+  input: __S(16768, __c524, 0) as any as S.Schema<CreateHoursOfOperationOverrideRequest>,
+  output: __S(16769, __c524, 1) as any as S.Schema<CreateHoursOfOperationOverrideResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -12180,11 +12663,11 @@ export type CreateInstanceError =
 /**
  * This API is in preview release for Connect Customer and is subject to change.
  *
- * Initiates an Connect Customer instance with all the supported channels enabled. It does not attach any
+ * Initiates a Connect Customer instance with all the supported channels enabled. It does not attach any
  * storage, such as Amazon Simple Storage Service (Amazon S3) or Amazon Kinesis. It also does not allow for any
  * configurations on features, such as Contact Lens for Connect Customer.
  *
- * For more information, see Create an Connect Customer instance in the
+ * For more information, see Create a Connect Customer instance in the
  * *Connect Customer Administrator Guide*.
  *
  * Connect Customer enforces a limit on the total number of instances that you can create or delete in 30 days.
@@ -12197,8 +12680,8 @@ export const createInstance: API.OperationMethod<
   CreateInstanceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15936, __c498, 0) as any as S.Schema<CreateInstanceRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<CreateInstanceResponse>,
+  input: __S(16832, __c526, 0) as any as S.Schema<CreateInstanceRequest>,
+  output: __S(16192, __c506, 0) as any as S.Schema<CreateInstanceResponse>,
   errors: [
     InternalServiceException,
     InvalidRequestException,
@@ -12222,7 +12705,7 @@ export type CreateIntegrationAssociationError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Creates an Amazon Web Services resource association with an Connect Customer instance.
+ * Creates an Amazon Web Services resource association with a Connect Customer instance.
  */
 export const createIntegrationAssociation: API.OperationMethod<
   CreateIntegrationAssociationRequest & RegionInput,
@@ -12230,8 +12713,8 @@ export const createIntegrationAssociation: API.OperationMethod<
   CreateIntegrationAssociationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15968, __c499, 0) as any as S.Schema<CreateIntegrationAssociationRequest>,
-  output: __S(15969, __c499, 1) as any as S.Schema<CreateIntegrationAssociationResponse>,
+  input: __S(16864, __c527, 0) as any as S.Schema<CreateIntegrationAssociationRequest>,
+  output: __S(16865, __c527, 1) as any as S.Schema<CreateIntegrationAssociationResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -12267,8 +12750,8 @@ export const createMetric: API.OperationMethod<
   CreateMetricError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16000, __c500, 0) as any as S.Schema<CreateMetricRequest>,
-  output: __S(16001, __c500, 1) as any as S.Schema<CreateMetricResponse>,
+  input: __S(16896, __c528, 0) as any as S.Schema<CreateMetricRequest>,
+  output: __S(16897, __c528, 1) as any as S.Schema<CreateMetricResponse>,
   errors: [
     AccessDeniedException,
     DuplicateResourceException,
@@ -12305,8 +12788,8 @@ export const createNotification: API.OperationMethod<
   CreateNotificationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16064, __c502, 0) as any as S.Schema<CreateNotificationRequest>,
-  output: __S(16065, __c502, 1) as any as S.Schema<CreateNotificationResponse>,
+  input: __S(16960, __c530, 0) as any as S.Schema<CreateNotificationRequest>,
+  output: __S(16961, __c530, 1) as any as S.Schema<CreateNotificationResponse>,
   errors: [
     AccessDeniedException,
     DuplicateResourceException,
@@ -12343,8 +12826,8 @@ export const createParticipant: API.OperationMethod<
   CreateParticipantError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16129, __c504, 1) as any as S.Schema<CreateParticipantRequest>,
-  output: __S(16131, __c504, 3) as any as S.Schema<CreateParticipantResponse>,
+  input: __S(17025, __c532, 1) as any as S.Schema<CreateParticipantRequest>,
+  output: __S(17027, __c532, 3) as any as S.Schema<CreateParticipantResponse>,
   errors: [
     ConflictException,
     InternalServiceException,
@@ -12380,8 +12863,8 @@ export const createPersistentContactAssociation: API.OperationMethod<
   CreatePersistentContactAssociationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16192, __c506, 0) as any as S.Schema<CreatePersistentContactAssociationRequest>,
-  output: __S(16193, __c506, 1) as any as S.Schema<CreatePersistentContactAssociationResponse>,
+  input: __S(17088, __c534, 0) as any as S.Schema<CreatePersistentContactAssociationRequest>,
+  output: __S(17089, __c534, 1) as any as S.Schema<CreatePersistentContactAssociationResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -12434,7 +12917,7 @@ export const createPredefinedAttribute: API.OperationMethod<
   CreatePredefinedAttributeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16224, __c507, 0) as any as S.Schema<CreatePredefinedAttributeRequest>,
+  input: __S(17120, __c535, 0) as any as S.Schema<CreatePredefinedAttributeRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<CreatePredefinedAttributeResponse>,
   errors: [
     DuplicateResourceException,
@@ -12472,8 +12955,8 @@ export const createPrompt: API.OperationMethod<
   CreatePromptError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16320, __c510, 0) as any as S.Schema<CreatePromptRequest>,
-  output: __S(16352, __c511, 0) as any as S.Schema<CreatePromptResponse>,
+  input: __S(17216, __c538, 0) as any as S.Schema<CreatePromptRequest>,
+  output: __S(17248, __c539, 0) as any as S.Schema<CreatePromptResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -12508,8 +12991,8 @@ export const createPushNotificationRegistration: API.OperationMethod<
   CreatePushNotificationRegistrationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16385, __c512, 1) as any as S.Schema<CreatePushNotificationRegistrationRequest>,
-  output: __S(16386, __c512, 2) as any as S.Schema<CreatePushNotificationRegistrationResponse>,
+  input: __S(17281, __c540, 1) as any as S.Schema<CreatePushNotificationRegistrationRequest>,
+  output: __S(17282, __c540, 2) as any as S.Schema<CreatePushNotificationRegistrationResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -12558,8 +13041,8 @@ export const createQueue: API.OperationMethod<
   CreateQueueError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16416, __c513, 0) as any as S.Schema<CreateQueueRequest>,
-  output: __S(16417, __c513, 1) as any as S.Schema<CreateQueueResponse>,
+  input: __S(17312, __c541, 0) as any as S.Schema<CreateQueueRequest>,
+  output: __S(17313, __c541, 1) as any as S.Schema<CreateQueueResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -12595,8 +13078,8 @@ export const createQuickConnect: API.OperationMethod<
   CreateQuickConnectError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16512, __c516, 0) as any as S.Schema<CreateQuickConnectRequest>,
-  output: __S(16513, __c516, 1) as any as S.Schema<CreateQuickConnectResponse>,
+  input: __S(17408, __c544, 0) as any as S.Schema<CreateQuickConnectRequest>,
+  output: __S(17409, __c544, 1) as any as S.Schema<CreateQuickConnectResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -12632,8 +13115,8 @@ export const createRoutingProfile: API.OperationMethod<
   CreateRoutingProfileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16576, __c518, 0) as any as S.Schema<CreateRoutingProfileRequest>,
-  output: __S(16577, __c518, 1) as any as S.Schema<CreateRoutingProfileResponse>,
+  input: __S(17472, __c546, 0) as any as S.Schema<CreateRoutingProfileRequest>,
+  output: __S(17473, __c546, 1) as any as S.Schema<CreateRoutingProfileResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -12672,8 +13155,8 @@ export const createRule: API.OperationMethod<
   CreateRuleError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16640, __c520, 0) as any as S.Schema<CreateRuleRequest>,
-  output: __S(16641, __c520, 1) as any as S.Schema<CreateRuleResponse>,
+  input: __S(17536, __c548, 0) as any as S.Schema<CreateRuleRequest>,
+  output: __S(17537, __c548, 1) as any as S.Schema<CreateRuleResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -12713,8 +13196,8 @@ export const createSecurityProfile: API.OperationMethod<
   CreateSecurityProfileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16800, __c525, 0) as any as S.Schema<CreateSecurityProfileRequest>,
-  output: __S(16801, __c525, 1) as any as S.Schema<CreateSecurityProfileResponse>,
+  input: __S(17696, __c553, 0) as any as S.Schema<CreateSecurityProfileRequest>,
+  output: __S(17697, __c553, 1) as any as S.Schema<CreateSecurityProfileResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -12749,8 +13232,8 @@ export const createTaskTemplate: API.OperationMethod<
   CreateTaskTemplateError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16960, __c530, 0) as any as S.Schema<CreateTaskTemplateRequest>,
-  output: __S(16961, __c530, 1) as any as S.Schema<CreateTaskTemplateResponse>,
+  input: __S(17856, __c558, 0) as any as S.Schema<CreateTaskTemplateRequest>,
+  output: __S(17857, __c558, 1) as any as S.Schema<CreateTaskTemplateResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -12789,8 +13272,8 @@ export const createTestCase: API.OperationMethod<
   CreateTestCaseError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17024, __c532, 0) as any as S.Schema<CreateTestCaseRequest>,
-  output: __S(17025, __c532, 1) as any as S.Schema<CreateTestCaseResponse>,
+  input: __S(17920, __c560, 0) as any as S.Schema<CreateTestCaseRequest>,
+  output: __S(17921, __c560, 1) as any as S.Schema<CreateTestCaseResponse>,
   errors: [
     AccessDeniedException,
     DuplicateResourceException,
@@ -12823,7 +13306,7 @@ export type CreateTrafficDistributionGroupError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Creates a traffic distribution group given an Connect Customer instance that has been replicated.
+ * Creates a traffic distribution group given a Connect Customer instance that has been replicated.
  *
  * The `SignInConfig` distribution is available only on a
  * default `TrafficDistributionGroup` (see the `IsDefault` parameter in the
@@ -12841,8 +13324,8 @@ export const createTrafficDistributionGroup: API.OperationMethod<
   CreateTrafficDistributionGroupError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17088, __c534, 0) as any as S.Schema<CreateTrafficDistributionGroupRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<CreateTrafficDistributionGroupResponse>,
+  input: __S(17984, __c562, 0) as any as S.Schema<CreateTrafficDistributionGroupRequest>,
+  output: __S(16192, __c506, 0) as any as S.Schema<CreateTrafficDistributionGroupResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -12877,8 +13360,8 @@ export const createUseCase: API.OperationMethod<
   CreateUseCaseError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17120, __c535, 0) as any as S.Schema<CreateUseCaseRequest>,
-  output: __S(17121, __c535, 1) as any as S.Schema<CreateUseCaseResponse>,
+  input: __S(18016, __c563, 0) as any as S.Schema<CreateUseCaseRequest>,
+  output: __S(18017, __c563, 1) as any as S.Schema<CreateUseCaseResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -12931,8 +13414,8 @@ export const createUser: API.OperationMethod<
   CreateUserError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17152, __c536, 0) as any as S.Schema<CreateUserRequest>,
-  output: __S(17153, __c536, 1) as any as S.Schema<CreateUserResponse>,
+  input: __S(18048, __c564, 0) as any as S.Schema<CreateUserRequest>,
+  output: __S(18049, __c564, 1) as any as S.Schema<CreateUserResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -12968,8 +13451,8 @@ export const createUserHierarchyGroup: API.OperationMethod<
   CreateUserHierarchyGroupError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17280, __c540, 0) as any as S.Schema<CreateUserHierarchyGroupRequest>,
-  output: __S(17281, __c540, 1) as any as S.Schema<CreateUserHierarchyGroupResponse>,
+  input: __S(18176, __c568, 0) as any as S.Schema<CreateUserHierarchyGroupRequest>,
+  output: __S(18177, __c568, 1) as any as S.Schema<CreateUserHierarchyGroupResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -13014,8 +13497,8 @@ export const createView: API.OperationMethod<
   CreateViewError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17312, __c541, 0) as any as S.Schema<CreateViewRequest>,
-  output: __S(17440, __c545, 0) as any as S.Schema<CreateViewResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateViewRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<CreateViewResponse>,
   errors: [
     AccessDeniedException,
     DuplicateResourceException,
@@ -13059,8 +13542,8 @@ export const createViewVersion: API.OperationMethod<
   CreateViewVersionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17472, __c546, 0) as any as S.Schema<CreateViewVersionRequest>,
-  output: __S(17440, __c545, 0) as any as S.Schema<CreateViewVersionResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<CreateViewVersionRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<CreateViewVersionResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -13099,8 +13582,8 @@ export const createVocabulary: API.OperationMethod<
   CreateVocabularyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateVocabularyRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<CreateVocabularyResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<CreateVocabularyRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<CreateVocabularyResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -13139,8 +13622,8 @@ export const createWorkspace: API.OperationMethod<
   CreateWorkspaceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<CreateWorkspaceRequest>,
-  output: __S(65, __c2, 1) as any as S.Schema<CreateWorkspaceResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<CreateWorkspaceRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<CreateWorkspaceResponse>,
   errors: [
     AccessDeniedException,
     DuplicateResourceException,
@@ -13181,7 +13664,7 @@ export const createWorkspacePage: API.OperationMethod<
   CreateWorkspacePageError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<CreateWorkspacePageRequest>,
+  input: __S(320, __c10, 0) as any as S.Schema<CreateWorkspacePageRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<CreateWorkspacePageResponse>,
   errors: [
     AccessDeniedException,
@@ -13220,8 +13703,8 @@ export const deactivateEvaluationForm: API.OperationMethod<
   DeactivateEvaluationFormError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<DeactivateEvaluationFormRequest>,
-  output: __S(7520, __c235, 0) as any as S.Schema<DeactivateEvaluationFormResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<DeactivateEvaluationFormRequest>,
+  output: __S(7744, __c242, 0) as any as S.Schema<DeactivateEvaluationFormResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -13257,7 +13740,7 @@ export const deleteAllEntitySessions: API.OperationMethod<
   DeleteAllEntitySessionsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<DeleteAllEntitySessionsRequest>,
+  input: __S(384, __c12, 0) as any as S.Schema<DeleteAllEntitySessionsRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteAllEntitySessionsResponse>,
   errors: [
     AccessDeniedException,
@@ -13273,6 +13756,78 @@ export const deleteAllEntitySessions: API.OperationMethod<
   operationName: "DeleteAllEntitySessions",
   telemetry: TELEMETRY,
   span: "DeleteAllEntitySessions",
+}));
+
+export type DeleteAnalyticsDashboardError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidParameterException
+  | InvalidRequestException
+  | ResourceConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Deletes an analytics dashboard from the specified Connect Customer instance.
+ */
+export const deleteAnalyticsDashboard: API.OperationMethod<
+  DeleteAnalyticsDashboardRequest & RegionInput,
+  DeleteAnalyticsDashboardResponse,
+  DeleteAnalyticsDashboardError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(416, __c13, 0) as any as S.Schema<DeleteAnalyticsDashboardRequest>,
+  output: __S(8512, __c266, 0) as any as S.Schema<DeleteAnalyticsDashboardResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidParameterException,
+    InvalidRequestException,
+    ResourceConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteAnalyticsDashboard",
+  telemetry: TELEMETRY,
+  span: "DeleteAnalyticsDashboard",
+}));
+
+export type DeleteAnalyticsWidgetError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidRequestException
+  | ResourceInUseException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Deletes an analytics widget from the specified Connect Customer instance. This operation fails with `ResourceInUseException` if the widget is linked from a dashboard.
+ */
+export const deleteAnalyticsWidget: API.OperationMethod<
+  DeleteAnalyticsWidgetRequest & RegionInput,
+  DeleteAnalyticsWidgetResponse,
+  DeleteAnalyticsWidgetError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c14, 0) as any as S.Schema<DeleteAnalyticsWidgetRequest>,
+  output: __S(8512, __c266, 0) as any as S.Schema<DeleteAnalyticsWidgetResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidRequestException,
+    ResourceInUseException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteAnalyticsWidget",
+  telemetry: TELEMETRY,
+  span: "DeleteAnalyticsWidget",
 }));
 
 export type DeleteAttachedFileError =
@@ -13294,7 +13849,7 @@ export const deleteAttachedFile: API.OperationMethod<
   DeleteAttachedFileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<DeleteAttachedFileRequest>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteAttachedFileRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteAttachedFileResponse>,
   errors: [
     AccessDeniedException,
@@ -13337,7 +13892,7 @@ export const deleteContactData: API.OperationMethod<
   DeleteContactDataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<DeleteContactDataRequest>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteContactDataRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteContactDataResponse>,
   errors: [
     ContactNotTerminatedException,
@@ -13371,7 +13926,7 @@ export const deleteContactEvaluation: API.OperationMethod<
   DeleteContactEvaluationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<DeleteContactEvaluationRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteContactEvaluationRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteContactEvaluationResponse>,
   errors: [
     InternalServiceException,
@@ -13405,7 +13960,7 @@ export const deleteContactFlow: API.OperationMethod<
   DeleteContactFlowError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<DeleteContactFlowRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteContactFlowRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteContactFlowResponse>,
   errors: [
     AccessDeniedException,
@@ -13440,7 +13995,7 @@ export const deleteContactFlowAlias: API.OperationMethod<
   DeleteContactFlowAliasError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<DeleteContactFlowAliasRequest>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteContactFlowAliasRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteContactFlowAliasResponse>,
   errors: [
     AccessDeniedException,
@@ -13475,7 +14030,7 @@ export const deleteContactFlowModule: API.OperationMethod<
   DeleteContactFlowModuleError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<DeleteContactFlowModuleRequest>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteContactFlowModuleRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteContactFlowModuleResponse>,
   errors: [
     AccessDeniedException,
@@ -13511,7 +14066,7 @@ export const deleteContactFlowModuleAlias: API.OperationMethod<
   DeleteContactFlowModuleAliasError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<DeleteContactFlowModuleAliasRequest>,
+  input: __S(704, __c22, 0) as any as S.Schema<DeleteContactFlowModuleAliasRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteContactFlowModuleAliasResponse>,
   errors: [
     AccessDeniedException,
@@ -13546,7 +14101,7 @@ export const deleteContactFlowModuleVersion: API.OperationMethod<
   DeleteContactFlowModuleVersionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<DeleteContactFlowModuleVersionRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<DeleteContactFlowModuleVersionRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteContactFlowModuleVersionResponse>,
   errors: [
     AccessDeniedException,
@@ -13581,7 +14136,7 @@ export const deleteContactFlowVersion: API.OperationMethod<
   DeleteContactFlowVersionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DeleteContactFlowVersionRequest>,
+  input: __S(768, __c24, 0) as any as S.Schema<DeleteContactFlowVersionRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteContactFlowVersionResponse>,
   errors: [
     AccessDeniedException,
@@ -13621,7 +14176,7 @@ export const deleteDataTable: API.OperationMethod<
   DeleteDataTableError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<DeleteDataTableRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteDataTableRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteDataTableResponse>,
   errors: [
     AccessDeniedException,
@@ -13658,8 +14213,8 @@ export const deleteDataTableAttribute: API.OperationMethod<
   DeleteDataTableAttributeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DeleteDataTableAttributeRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<DeleteDataTableAttributeResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<DeleteDataTableAttributeRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<DeleteDataTableAttributeResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -13695,7 +14250,7 @@ export const deleteEmailAddress: API.OperationMethod<
   DeleteEmailAddressError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<DeleteEmailAddressRequest>,
+  input: __S(896, __c28, 0) as any as S.Schema<DeleteEmailAddressRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteEmailAddressResponse>,
   errors: [
     AccessDeniedException,
@@ -13734,7 +14289,7 @@ export const deleteEvaluationForm: API.OperationMethod<
   DeleteEvaluationFormError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<DeleteEvaluationFormRequest>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteEvaluationFormRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteEvaluationFormResponse>,
   errors: [
     InternalServiceException,
@@ -13767,7 +14322,7 @@ export const deleteExtractionDefinition: API.OperationMethod<
   DeleteExtractionDefinitionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DeleteExtractionDefinitionRequest>,
+  input: __S(960, __c30, 0) as any as S.Schema<DeleteExtractionDefinitionRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteExtractionDefinitionResponse>,
   errors: [
     AccessDeniedException,
@@ -13800,7 +14355,7 @@ export const deleteHoursOfOperation: API.OperationMethod<
   DeleteHoursOfOperationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<DeleteHoursOfOperationRequest>,
+  input: __S(992, __c31, 0) as any as S.Schema<DeleteHoursOfOperationRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteHoursOfOperationResponse>,
   errors: [
     InternalServiceException,
@@ -13825,7 +14380,7 @@ export type DeleteHoursOfOperationOverrideError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Deletes an hours of operation override in an Connect Customer hours of operation resource.
+ * Deletes an hours of operation override in a Connect Customer hours of operation resource.
  */
 export const deleteHoursOfOperationOverride: API.OperationMethod<
   DeleteHoursOfOperationOverrideRequest & RegionInput,
@@ -13833,7 +14388,7 @@ export const deleteHoursOfOperationOverride: API.OperationMethod<
   DeleteHoursOfOperationOverrideError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteHoursOfOperationOverrideRequest>,
+  input: __S(1024, __c32, 0) as any as S.Schema<DeleteHoursOfOperationOverrideRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteHoursOfOperationOverrideResponse>,
   errors: [
     InternalServiceException,
@@ -13871,7 +14426,7 @@ export const deleteInstance: API.OperationMethod<
   DeleteInstanceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteInstanceRequest>,
+  input: __S(1056, __c33, 0) as any as S.Schema<DeleteInstanceRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteInstanceResponse>,
   errors: [InternalServiceException, InvalidRequestException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -13889,7 +14444,7 @@ export type DeleteIntegrationAssociationError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Deletes an Amazon Web Services resource association from an Connect Customer instance. The association must not
+ * Deletes an Amazon Web Services resource association from a Connect Customer instance. The association must not
  * have any use cases associated with it.
  */
 export const deleteIntegrationAssociation: API.OperationMethod<
@@ -13898,7 +14453,7 @@ export const deleteIntegrationAssociation: API.OperationMethod<
   DeleteIntegrationAssociationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeleteIntegrationAssociationRequest>,
+  input: __S(1088, __c34, 0) as any as S.Schema<DeleteIntegrationAssociationRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteIntegrationAssociationResponse>,
   errors: [
     InternalServiceException,
@@ -13932,7 +14487,7 @@ export const deleteMetric: API.OperationMethod<
   DeleteMetricError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<DeleteMetricRequest>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteMetricRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteMetricResponse>,
   errors: [
     AccessDeniedException,
@@ -13968,7 +14523,7 @@ export const deleteNotification: API.OperationMethod<
   DeleteNotificationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteNotificationRequest>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DeleteNotificationRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteNotificationResponse>,
   errors: [
     AccessDeniedException,
@@ -14003,7 +14558,7 @@ export const deletePredefinedAttribute: API.OperationMethod<
   DeletePredefinedAttributeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeletePredefinedAttributeRequest>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DeletePredefinedAttributeRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeletePredefinedAttributeResponse>,
   errors: [
     InternalServiceException,
@@ -14037,7 +14592,7 @@ export const deletePrompt: API.OperationMethod<
   DeletePromptError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeletePromptRequest>,
+  input: __S(1216, __c38, 0) as any as S.Schema<DeletePromptRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeletePromptResponse>,
   errors: [
     InternalServiceException,
@@ -14070,7 +14625,7 @@ export const deletePushNotificationRegistration: API.OperationMethod<
   DeletePushNotificationRegistrationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<DeletePushNotificationRegistrationRequest>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeletePushNotificationRegistrationRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeletePushNotificationRegistrationResponse>,
   errors: [
     AccessDeniedException,
@@ -14104,7 +14659,7 @@ export const deleteQueue: API.OperationMethod<
   DeleteQueueError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteQueueRequest>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteQueueRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteQueueResponse>,
   errors: [
     InternalServiceException,
@@ -14148,7 +14703,7 @@ export const deleteQuickConnect: API.OperationMethod<
   DeleteQuickConnectError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeleteQuickConnectRequest>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DeleteQuickConnectRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteQuickConnectResponse>,
   errors: [
     InternalServiceException,
@@ -14182,7 +14737,7 @@ export const deleteRoutingProfile: API.OperationMethod<
   DeleteRoutingProfileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteRoutingProfileRequest>,
+  input: __S(1344, __c42, 0) as any as S.Schema<DeleteRoutingProfileRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteRoutingProfileResponse>,
   errors: [
     InternalServiceException,
@@ -14216,7 +14771,7 @@ export const deleteRule: API.OperationMethod<
   DeleteRuleError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteRuleRequest>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DeleteRuleRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteRuleResponse>,
   errors: [
     AccessDeniedException,
@@ -14251,7 +14806,7 @@ export const deleteSecurityProfile: API.OperationMethod<
   DeleteSecurityProfileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DeleteSecurityProfileRequest>,
+  input: __S(1408, __c44, 0) as any as S.Schema<DeleteSecurityProfileRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteSecurityProfileResponse>,
   errors: [
     AccessDeniedException,
@@ -14287,7 +14842,7 @@ export const deleteSession: API.OperationMethod<
   DeleteSessionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<DeleteSessionRequest>,
+  input: __S(1440, __c45, 0) as any as S.Schema<DeleteSessionRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteSessionResponse>,
   errors: [
     AccessDeniedException,
@@ -14321,7 +14876,7 @@ export const deleteTaskTemplate: API.OperationMethod<
   DeleteTaskTemplateError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<DeleteTaskTemplateRequest>,
+  input: __S(1472, __c46, 0) as any as S.Schema<DeleteTaskTemplateRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteTaskTemplateResponse>,
   errors: [
     InternalServiceException,
@@ -14355,7 +14910,7 @@ export const deleteTestCase: API.OperationMethod<
   DeleteTestCaseError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DeleteTestCaseRequest>,
+  input: __S(1504, __c47, 0) as any as S.Schema<DeleteTestCaseRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteTestCaseResponse>,
   errors: [
     AccessDeniedException,
@@ -14392,7 +14947,7 @@ export const deleteTrafficDistributionGroup: API.OperationMethod<
   DeleteTrafficDistributionGroupError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DeleteTrafficDistributionGroupRequest>,
+  input: __S(1568, __c49, 0) as any as S.Schema<DeleteTrafficDistributionGroupRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteTrafficDistributionGroupResponse>,
   errors: [
     AccessDeniedException,
@@ -14424,7 +14979,7 @@ export const deleteUseCase: API.OperationMethod<
   DeleteUseCaseError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DeleteUseCaseRequest>,
+  input: __S(1600, __c50, 0) as any as S.Schema<DeleteUseCaseRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteUseCaseResponse>,
   errors: [
     InternalServiceException,
@@ -14469,7 +15024,7 @@ export const deleteUser: API.OperationMethod<
   DeleteUserError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<DeleteUserRequest>,
+  input: __S(1632, __c51, 0) as any as S.Schema<DeleteUserRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteUserResponse>,
   errors: [
     InternalServiceException,
@@ -14504,7 +15059,7 @@ export const deleteUserHierarchyGroup: API.OperationMethod<
   DeleteUserHierarchyGroupError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<DeleteUserHierarchyGroupRequest>,
+  input: __S(1664, __c52, 0) as any as S.Schema<DeleteUserHierarchyGroupRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteUserHierarchyGroupResponse>,
   errors: [
     InternalServiceException,
@@ -14540,7 +15095,7 @@ export const deleteView: API.OperationMethod<
   DeleteViewError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<DeleteViewRequest>,
+  input: __S(1696, __c53, 0) as any as S.Schema<DeleteViewRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteViewResponse>,
   errors: [
     AccessDeniedException,
@@ -14577,7 +15132,7 @@ export const deleteViewVersion: API.OperationMethod<
   DeleteViewVersionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<DeleteViewVersionRequest>,
+  input: __S(1728, __c54, 0) as any as S.Schema<DeleteViewVersionRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteViewVersionResponse>,
   errors: [
     AccessDeniedException,
@@ -14613,8 +15168,8 @@ export const deleteVocabulary: API.OperationMethod<
   DeleteVocabularyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<DeleteVocabularyRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<DeleteVocabularyResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<DeleteVocabularyRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<DeleteVocabularyResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -14648,7 +15203,7 @@ export const deleteWorkspace: API.OperationMethod<
   DeleteWorkspaceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<DeleteWorkspaceRequest>,
+  input: __S(1792, __c56, 0) as any as S.Schema<DeleteWorkspaceRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteWorkspaceResponse>,
   errors: [
     AccessDeniedException,
@@ -14682,7 +15237,7 @@ export const deleteWorkspaceMedia: API.OperationMethod<
   DeleteWorkspaceMediaError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<DeleteWorkspaceMediaRequest>,
+  input: __S(1824, __c57, 0) as any as S.Schema<DeleteWorkspaceMediaRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteWorkspaceMediaResponse>,
   errors: [
     InternalServiceException,
@@ -14718,7 +15273,7 @@ export const deleteWorkspacePage: API.OperationMethod<
   DeleteWorkspacePageError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<DeleteWorkspacePageRequest>,
+  input: __S(1856, __c58, 0) as any as S.Schema<DeleteWorkspacePageRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DeleteWorkspacePageResponse>,
   errors: [
     AccessDeniedException,
@@ -14753,8 +15308,8 @@ export const describeAgentStatus: API.OperationMethod<
   DescribeAgentStatusError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<DescribeAgentStatusRequest>,
-  output: __S(1633, __c51, 1) as any as S.Schema<DescribeAgentStatusResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<DescribeAgentStatusRequest>,
+  output: __S(1889, __c59, 1) as any as S.Schema<DescribeAgentStatusResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -14768,6 +15323,72 @@ export const describeAgentStatus: API.OperationMethod<
   operationName: "DescribeAgentStatus",
   telemetry: TELEMETRY,
   span: "DescribeAgentStatus",
+}));
+
+export type DescribeAnalyticsDashboardError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidRequestException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Retrieves the full definition of an analytics dashboard in the specified Connect Customer instance.
+ */
+export const describeAnalyticsDashboard: API.OperationMethod<
+  DescribeAnalyticsDashboardRequest & RegionInput,
+  DescribeAnalyticsDashboardResponse,
+  DescribeAnalyticsDashboardError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1952, __c61, 0) as any as S.Schema<DescribeAnalyticsDashboardRequest>,
+  output: __S(1953, __c61, 1) as any as S.Schema<DescribeAnalyticsDashboardResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidRequestException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DescribeAnalyticsDashboard",
+  telemetry: TELEMETRY,
+  span: "DescribeAnalyticsDashboard",
+}));
+
+export type DescribeAnalyticsWidgetError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidRequestException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Retrieves the full definition of an analytics widget in the specified Connect Customer instance.
+ */
+export const describeAnalyticsWidget: API.OperationMethod<
+  DescribeAnalyticsWidgetRequest & RegionInput,
+  DescribeAnalyticsWidgetResponse,
+  DescribeAnalyticsWidgetError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2016, __c63, 0) as any as S.Schema<DescribeAnalyticsWidgetRequest>,
+  output: __S(2017, __c63, 1) as any as S.Schema<DescribeAnalyticsWidgetResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidRequestException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DescribeAnalyticsWidget",
+  telemetry: TELEMETRY,
+  span: "DescribeAnalyticsWidget",
 }));
 
 export type DescribeAttachedFilesConfigurationError =
@@ -14788,8 +15409,8 @@ export const describeAttachedFilesConfiguration: API.OperationMethod<
   DescribeAttachedFilesConfigurationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<DescribeAttachedFilesConfigurationRequest>,
-  output: __S(1697, __c53, 1) as any as S.Schema<DescribeAttachedFilesConfigurationResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<DescribeAttachedFilesConfigurationRequest>,
+  output: __S(2081, __c65, 1) as any as S.Schema<DescribeAttachedFilesConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -14824,8 +15445,8 @@ export const describeAuthenticationProfile: API.OperationMethod<
   DescribeAuthenticationProfileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<DescribeAuthenticationProfileRequest>,
-  output: __S(1794, __c56, 2) as any as S.Schema<DescribeAuthenticationProfileResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<DescribeAuthenticationProfileRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<DescribeAuthenticationProfileResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -14884,8 +15505,8 @@ export const describeContact: API.OperationMethod<
   DescribeContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<DescribeContactRequest>,
-  output: __S(1869, __c58, 13) as any as S.Schema<DescribeContactResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<DescribeContactRequest>,
+  output: __S(2253, __c70, 13) as any as S.Schema<DescribeContactResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -14916,8 +15537,8 @@ export const describeContactEvaluation: API.OperationMethod<
   DescribeContactEvaluationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<DescribeContactEvaluationRequest>,
-  output: __S(1978, __c61, 26) as any as S.Schema<DescribeContactEvaluationResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<DescribeContactEvaluationRequest>,
+  output: __S(2362, __c73, 26) as any as S.Schema<DescribeContactEvaluationResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -14963,8 +15584,8 @@ export const describeContactFlow: API.OperationMethod<
   DescribeContactFlowError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<DescribeContactFlowRequest>,
-  output: __S(2081, __c65, 1) as any as S.Schema<DescribeContactFlowResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<DescribeContactFlowRequest>,
+  output: __S(2465, __c77, 1) as any as S.Schema<DescribeContactFlowResponse>,
   errors: [
     ContactFlowNotPublishedException,
     InternalServiceException,
@@ -14998,8 +15619,8 @@ export const describeContactFlowAlias: API.OperationMethod<
   DescribeContactFlowAliasError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<DescribeContactFlowAliasRequest>,
-  output: __S(2146, __c67, 2) as any as S.Schema<DescribeContactFlowAliasResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<DescribeContactFlowAliasRequest>,
+  output: __S(2530, __c79, 2) as any as S.Schema<DescribeContactFlowAliasResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15037,8 +15658,8 @@ export const describeContactFlowModule: API.OperationMethod<
   DescribeContactFlowModuleError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<DescribeContactFlowModuleRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<DescribeContactFlowModuleResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<DescribeContactFlowModuleRequest>,
+  output: __S(2561, __c80, 1) as any as S.Schema<DescribeContactFlowModuleResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15073,8 +15694,8 @@ export const describeContactFlowModuleAlias: API.OperationMethod<
   DescribeContactFlowModuleAliasError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<DescribeContactFlowModuleAliasRequest>,
-  output: __S(2242, __c70, 2) as any as S.Schema<DescribeContactFlowModuleAliasResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<DescribeContactFlowModuleAliasRequest>,
+  output: __S(2626, __c82, 2) as any as S.Schema<DescribeContactFlowModuleAliasResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15110,8 +15731,8 @@ export const describeDataTable: API.OperationMethod<
   DescribeDataTableError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<DescribeDataTableRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<DescribeDataTableResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<DescribeDataTableRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<DescribeDataTableResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15146,8 +15767,8 @@ export const describeDataTableAttribute: API.OperationMethod<
   DescribeDataTableAttributeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<DescribeDataTableAttributeRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<DescribeDataTableAttributeResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<DescribeDataTableAttributeRequest>,
+  output: __S(2721, __c85, 1) as any as S.Schema<DescribeDataTableAttributeResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15181,8 +15802,8 @@ export const describeEmailAddress: API.OperationMethod<
   DescribeEmailAddressError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<DescribeEmailAddressRequest>,
-  output: __S(2401, __c75, 1) as any as S.Schema<DescribeEmailAddressResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<DescribeEmailAddressRequest>,
+  output: __S(2785, __c87, 1) as any as S.Schema<DescribeEmailAddressResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15215,8 +15836,8 @@ export const describeEvaluationForm: API.OperationMethod<
   DescribeEvaluationFormError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<DescribeEvaluationFormRequest>,
-  output: __S(2434, __c76, 2) as any as S.Schema<DescribeEvaluationFormResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<DescribeEvaluationFormRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<DescribeEvaluationFormResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15247,8 +15868,8 @@ export const describeExtractionDefinition: API.OperationMethod<
   DescribeExtractionDefinitionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<DescribeExtractionDefinitionRequest>,
-  output: __S(2466, __c77, 2) as any as S.Schema<DescribeExtractionDefinitionResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<DescribeExtractionDefinitionRequest>,
+  output: __S(2850, __c89, 2) as any as S.Schema<DescribeExtractionDefinitionResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15280,8 +15901,8 @@ export const describeHoursOfOperation: API.OperationMethod<
   DescribeHoursOfOperationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<DescribeHoursOfOperationRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<DescribeHoursOfOperationResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<DescribeHoursOfOperationRequest>,
+  output: __S(2881, __c90, 1) as any as S.Schema<DescribeHoursOfOperationResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15313,8 +15934,8 @@ export const describeHoursOfOperationOverride: API.OperationMethod<
   DescribeHoursOfOperationOverrideError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<DescribeHoursOfOperationOverrideRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<DescribeHoursOfOperationOverrideResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<DescribeHoursOfOperationOverrideRequest>,
+  output: __S(2977, __c93, 1) as any as S.Schema<DescribeHoursOfOperationOverrideResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15350,8 +15971,8 @@ export const describeInstance: API.OperationMethod<
   DescribeInstanceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<DescribeInstanceRequest>,
-  output: __S(2662, __c83, 6) as any as S.Schema<DescribeInstanceResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<DescribeInstanceRequest>,
+  output: __S(3046, __c95, 6) as any as S.Schema<DescribeInstanceResponse>,
   errors: [InternalServiceException, InvalidRequestException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -15379,8 +16000,8 @@ export const describeInstanceAttribute: API.OperationMethod<
   DescribeInstanceAttributeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<DescribeInstanceAttributeRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<DescribeInstanceAttributeResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<DescribeInstanceAttributeRequest>,
+  output: __S(3073, __c96, 1) as any as S.Schema<DescribeInstanceAttributeResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15415,8 +16036,8 @@ export const describeInstanceStorageConfig: API.OperationMethod<
   DescribeInstanceStorageConfigError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<DescribeInstanceStorageConfigRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<DescribeInstanceStorageConfigResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<DescribeInstanceStorageConfigRequest>,
+  output: __S(3137, __c98, 1) as any as S.Schema<DescribeInstanceStorageConfigResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15449,8 +16070,8 @@ export const describeMetric: API.OperationMethod<
   DescribeMetricError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<DescribeMetricRequest>,
-  output: __S(2785, __c87, 1) as any as S.Schema<DescribeMetricResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<DescribeMetricRequest>,
+  output: __S(3169, __c99, 1) as any as S.Schema<DescribeMetricResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15484,8 +16105,8 @@ export const describeNotification: API.OperationMethod<
   DescribeNotificationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<DescribeNotificationRequest>,
-  output: __S(2849, __c89, 1) as any as S.Schema<DescribeNotificationResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<DescribeNotificationRequest>,
+  output: __S(3233, __c101, 1) as any as S.Schema<DescribeNotificationResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15524,8 +16145,8 @@ export const describePhoneNumber: API.OperationMethod<
   DescribePhoneNumberError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<DescribePhoneNumberRequest>,
-  output: __S(2915, __c91, 3) as any as S.Schema<DescribePhoneNumberResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<DescribePhoneNumberRequest>,
+  output: __S(3299, __c103, 3) as any as S.Schema<DescribePhoneNumberResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15570,8 +16191,8 @@ export const describePredefinedAttribute: API.OperationMethod<
   DescribePredefinedAttributeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<DescribePredefinedAttributeRequest>,
-  output: __S(2945, __c92, 1) as any as S.Schema<DescribePredefinedAttributeResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<DescribePredefinedAttributeRequest>,
+  output: __S(3329, __c104, 1) as any as S.Schema<DescribePredefinedAttributeResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15603,8 +16224,8 @@ export const describePrompt: API.OperationMethod<
   DescribePromptError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<DescribePromptRequest>,
-  output: __S(3009, __c94, 1) as any as S.Schema<DescribePromptResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<DescribePromptRequest>,
+  output: __S(3393, __c106, 1) as any as S.Schema<DescribePromptResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15636,8 +16257,8 @@ export const describeQueue: API.OperationMethod<
   DescribeQueueError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<DescribeQueueRequest>,
-  output: __S(3073, __c96, 1) as any as S.Schema<DescribeQueueResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<DescribeQueueRequest>,
+  output: __S(3457, __c108, 1) as any as S.Schema<DescribeQueueResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15669,8 +16290,8 @@ export const describeQuickConnect: API.OperationMethod<
   DescribeQuickConnectError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<DescribeQuickConnectRequest>,
-  output: __S(3137, __c98, 1) as any as S.Schema<DescribeQuickConnectResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<DescribeQuickConnectRequest>,
+  output: __S(3521, __c110, 1) as any as S.Schema<DescribeQuickConnectResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15706,8 +16327,8 @@ export const describeRoutingProfile: API.OperationMethod<
   DescribeRoutingProfileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<DescribeRoutingProfileRequest>,
-  output: __S(3201, __c100, 1) as any as S.Schema<DescribeRoutingProfileResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<DescribeRoutingProfileRequest>,
+  output: __S(3585, __c112, 1) as any as S.Schema<DescribeRoutingProfileResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15739,8 +16360,8 @@ export const describeRule: API.OperationMethod<
   DescribeRuleError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<DescribeRuleRequest>,
-  output: __S(3266, __c102, 2) as any as S.Schema<DescribeRuleResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<DescribeRuleRequest>,
+  output: __S(3650, __c114, 2) as any as S.Schema<DescribeRuleResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15776,8 +16397,8 @@ export const describeSecurityProfile: API.OperationMethod<
   DescribeSecurityProfileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<DescribeSecurityProfileRequest>,
-  output: __S(3298, __c103, 2) as any as S.Schema<DescribeSecurityProfileResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<DescribeSecurityProfileRequest>,
+  output: __S(3682, __c115, 2) as any as S.Schema<DescribeSecurityProfileResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15810,8 +16431,8 @@ export const describeTestCase: API.OperationMethod<
   DescribeTestCaseError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<DescribeTestCaseRequest>,
-  output: __S(3329, __c104, 1) as any as S.Schema<DescribeTestCaseResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<DescribeTestCaseRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<DescribeTestCaseResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15844,8 +16465,8 @@ export const describeTrafficDistributionGroup: API.OperationMethod<
   DescribeTrafficDistributionGroupError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<DescribeTrafficDistributionGroupRequest>,
-  output: __S(3394, __c106, 2) as any as S.Schema<DescribeTrafficDistributionGroupResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<DescribeTrafficDistributionGroupRequest>,
+  output: __S(3778, __c118, 2) as any as S.Schema<DescribeTrafficDistributionGroupResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -15879,8 +16500,8 @@ export const describeUser: API.OperationMethod<
   DescribeUserError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<DescribeUserRequest>,
-  output: __S(3426, __c107, 2) as any as S.Schema<DescribeUserResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<DescribeUserRequest>,
+  output: __S(3810, __c119, 2) as any as S.Schema<DescribeUserResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15912,8 +16533,8 @@ export const describeUserHierarchyGroup: API.OperationMethod<
   DescribeUserHierarchyGroupError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<DescribeUserHierarchyGroupRequest>,
-  output: __S(3457, __c108, 1) as any as S.Schema<DescribeUserHierarchyGroupResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<DescribeUserHierarchyGroupRequest>,
+  output: __S(3841, __c120, 1) as any as S.Schema<DescribeUserHierarchyGroupResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15945,8 +16566,8 @@ export const describeUserHierarchyStructure: API.OperationMethod<
   DescribeUserHierarchyStructureError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<DescribeUserHierarchyStructureRequest>,
-  output: __S(3585, __c112, 1) as any as S.Schema<DescribeUserHierarchyStructureResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<DescribeUserHierarchyStructureRequest>,
+  output: __S(3969, __c124, 1) as any as S.Schema<DescribeUserHierarchyStructureResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -15978,7 +16599,7 @@ export type DescribeViewError =
  * `$SAVED` needs to be supplied if a view is unpublished.
  *
  * The view identifier can contain an optional qualifier, for example, `:$SAVED`, which
- * is either an actual version number or an Connect Customer managed qualifier `$SAVED | $LATEST`. If it is
+ * is either an actual version number or a Connect Customer managed qualifier `$SAVED | $LATEST`. If it is
  * not supplied, then `$LATEST` is assumed for customer managed views and an error is returned if there is no
  * published content available. Version 1 is assumed for Amazon Web Services managed views.
  */
@@ -15988,8 +16609,8 @@ export const describeView: API.OperationMethod<
   DescribeViewError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<DescribeViewRequest>,
-  output: __S(17440, __c545, 0) as any as S.Schema<DescribeViewResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<DescribeViewRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<DescribeViewResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -16022,8 +16643,8 @@ export const describeVocabulary: API.OperationMethod<
   DescribeVocabularyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<DescribeVocabularyRequest>,
-  output: __S(3650, __c114, 2) as any as S.Schema<DescribeVocabularyResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<DescribeVocabularyRequest>,
+  output: __S(4034, __c126, 2) as any as S.Schema<DescribeVocabularyResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -16056,8 +16677,8 @@ export const describeWorkspace: API.OperationMethod<
   DescribeWorkspaceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<DescribeWorkspaceRequest>,
-  output: __S(3682, __c115, 2) as any as S.Schema<DescribeWorkspaceResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<DescribeWorkspaceRequest>,
+  output: __S(4066, __c127, 2) as any as S.Schema<DescribeWorkspaceResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -16090,7 +16711,7 @@ export const disassociateAnalyticsDataSet: API.OperationMethod<
   DisassociateAnalyticsDataSetError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<DisassociateAnalyticsDataSetRequest>,
+  input: __S(4096, __c128, 0) as any as S.Schema<DisassociateAnalyticsDataSetRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateAnalyticsDataSetResponse>,
   errors: [
     InternalServiceException,
@@ -16125,7 +16746,7 @@ export const disassociateApprovedOrigin: API.OperationMethod<
   DisassociateApprovedOriginError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<DisassociateApprovedOriginRequest>,
+  input: __S(4128, __c129, 0) as any as S.Schema<DisassociateApprovedOriginRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateApprovedOriginResponse>,
   errors: [
     InternalServiceException,
@@ -16159,7 +16780,7 @@ export const disassociateBot: API.OperationMethod<
   DisassociateBotError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<DisassociateBotRequest>,
+  input: __S(4160, __c130, 0) as any as S.Schema<DisassociateBotRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateBotResponse>,
   errors: [
     InternalServiceException,
@@ -16185,7 +16806,7 @@ export type DisassociateEmailAddressAliasError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Removes the alias association between two email addresses in an Connect Customer instance. After
+ * Removes the alias association between two email addresses in a Connect Customer instance. After
  * disassociation, emails sent to the former alias email address are no longer forwarded to the primary email address.
  * Both email addresses continue to exist independently and can receive emails directly.
  *
@@ -16227,7 +16848,7 @@ export type DisassociateEmailAddressAliasError =
  *
  * **Related operations**
  *
- * - AssociateEmailAddressAlias: Associates an email address alias with an existing email address in an
+ * - AssociateEmailAddressAlias: Associates an email address alias with an existing email address in a
  * Connect Customer instance.
  *
  * - DescribeEmailAddress: View current alias configurations for an email address.
@@ -16246,7 +16867,7 @@ export const disassociateEmailAddressAlias: API.OperationMethod<
   DisassociateEmailAddressAliasError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<DisassociateEmailAddressAliasRequest>,
+  input: __S(4192, __c131, 0) as any as S.Schema<DisassociateEmailAddressAliasRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateEmailAddressAliasResponse>,
   errors: [
     AccessDeniedException,
@@ -16282,7 +16903,7 @@ export const disassociateFlow: API.OperationMethod<
   DisassociateFlowError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<DisassociateFlowRequest>,
+  input: __S(4224, __c132, 0) as any as S.Schema<DisassociateFlowRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateFlowResponse>,
   errors: [
     AccessDeniedException,
@@ -16317,7 +16938,7 @@ export const disassociateHoursOfOperations: API.OperationMethod<
   DisassociateHoursOfOperationsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<DisassociateHoursOfOperationsRequest>,
+  input: __S(4256, __c133, 0) as any as S.Schema<DisassociateHoursOfOperationsRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateHoursOfOperationsResponse>,
   errors: [
     ConditionalOperationFailedException,
@@ -16353,7 +16974,7 @@ export const disassociateInstanceStorageConfig: API.OperationMethod<
   DisassociateInstanceStorageConfigError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<DisassociateInstanceStorageConfigRequest>,
+  input: __S(4288, __c134, 0) as any as S.Schema<DisassociateInstanceStorageConfigRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateInstanceStorageConfigResponse>,
   errors: [
     InternalServiceException,
@@ -16388,7 +17009,7 @@ export const disassociateLambdaFunction: API.OperationMethod<
   DisassociateLambdaFunctionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<DisassociateLambdaFunctionRequest>,
+  input: __S(4320, __c135, 0) as any as S.Schema<DisassociateLambdaFunctionRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateLambdaFunctionResponse>,
   errors: [
     InternalServiceException,
@@ -16423,7 +17044,7 @@ export const disassociateLexBot: API.OperationMethod<
   DisassociateLexBotError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<DisassociateLexBotRequest>,
+  input: __S(4352, __c136, 0) as any as S.Schema<DisassociateLexBotRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateLexBotResponse>,
   errors: [
     InternalServiceException,
@@ -16462,7 +17083,7 @@ export const disassociatePhoneNumberContactFlow: API.OperationMethod<
   DisassociatePhoneNumberContactFlowError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<DisassociatePhoneNumberContactFlowRequest>,
+  input: __S(4384, __c137, 0) as any as S.Schema<DisassociatePhoneNumberContactFlowRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociatePhoneNumberContactFlowResponse>,
   errors: [
     AccessDeniedException,
@@ -16504,7 +17125,7 @@ export const disassociateQueueEmailAddresses: API.OperationMethod<
   DisassociateQueueEmailAddressesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<DisassociateQueueEmailAddressesRequest>,
+  input: __S(4416, __c138, 0) as any as S.Schema<DisassociateQueueEmailAddressesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateQueueEmailAddressesResponse>,
   errors: [
     AccessDeniedException,
@@ -16538,7 +17159,7 @@ export const disassociateQueueQuickConnects: API.OperationMethod<
   DisassociateQueueQuickConnectsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<DisassociateQueueQuickConnectsRequest>,
+  input: __S(4480, __c140, 0) as any as S.Schema<DisassociateQueueQuickConnectsRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateQueueQuickConnectsResponse>,
   errors: [
     InternalServiceException,
@@ -16574,7 +17195,7 @@ export const disassociateRoutingProfileQueues: API.OperationMethod<
   DisassociateRoutingProfileQueuesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4097, __c128, 1) as any as S.Schema<DisassociateRoutingProfileQueuesRequest>,
+  input: __S(4513, __c141, 1) as any as S.Schema<DisassociateRoutingProfileQueuesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateRoutingProfileQueuesResponse>,
   errors: [
     InternalServiceException,
@@ -16609,7 +17230,7 @@ export const disassociateSecurityKey: API.OperationMethod<
   DisassociateSecurityKeyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<DisassociateSecurityKeyRequest>,
+  input: __S(4544, __c142, 0) as any as S.Schema<DisassociateSecurityKeyRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateSecurityKeyResponse>,
   errors: [
     InternalServiceException,
@@ -16644,7 +17265,7 @@ export const disassociateSecurityProfiles: API.OperationMethod<
   DisassociateSecurityProfilesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<DisassociateSecurityProfilesRequest>,
+  input: __S(4576, __c143, 0) as any as S.Schema<DisassociateSecurityProfilesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateSecurityProfilesResponse>,
   errors: [
     AccessDeniedException,
@@ -16681,7 +17302,7 @@ export const disassociateTrafficDistributionGroupUser: API.OperationMethod<
   DisassociateTrafficDistributionGroupUserError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<DisassociateTrafficDistributionGroupUserRequest>,
+  input: __S(4608, __c144, 0) as any as S.Schema<DisassociateTrafficDistributionGroupUserRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateTrafficDistributionGroupUserResponse>,
   errors: [
     AccessDeniedException,
@@ -16715,7 +17336,7 @@ export const disassociateUserProficiencies: API.OperationMethod<
   DisassociateUserProficienciesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4226, __c132, 2) as any as S.Schema<DisassociateUserProficienciesRequest>,
+  input: __S(4642, __c145, 2) as any as S.Schema<DisassociateUserProficienciesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DisassociateUserProficienciesResponse>,
   errors: [
     InternalServiceException,
@@ -16749,8 +17370,8 @@ export const disassociateWorkspace: API.OperationMethod<
   DisassociateWorkspaceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<DisassociateWorkspaceRequest>,
-  output: __S(13956, __c436, 4) as any as S.Schema<DisassociateWorkspaceResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<DisassociateWorkspaceRequest>,
+  output: __S(14628, __c457, 4) as any as S.Schema<DisassociateWorkspaceResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -16786,7 +17407,7 @@ export const dismissUserContact: API.OperationMethod<
   DismissUserContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<DismissUserContactRequest>,
+  input: __S(4704, __c147, 0) as any as S.Schema<DismissUserContactRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<DismissUserContactResponse>,
   errors: [
     AccessDeniedException,
@@ -16826,8 +17447,8 @@ export const evaluateDataTableValues: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4354, __c136, 2) as any as S.Schema<EvaluateDataTableValuesRequest>,
-  output: __S(4357, __c136, 5) as any as S.Schema<EvaluateDataTableValuesResponse>,
+  input: __S(4738, __c148, 2) as any as S.Schema<EvaluateDataTableValuesRequest>,
+  output: __S(4741, __c148, 5) as any as S.Schema<EvaluateDataTableValuesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -16866,8 +17487,8 @@ export const getAttachedFile: API.OperationMethod<
   GetAttachedFileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<GetAttachedFileRequest>,
-  output: __S(4386, __c137, 2) as any as S.Schema<GetAttachedFileResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<GetAttachedFileRequest>,
+  output: __S(4770, __c149, 2) as any as S.Schema<GetAttachedFileResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -16897,8 +17518,8 @@ export const getContactAttributes: API.OperationMethod<
   GetContactAttributesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<GetContactAttributesRequest>,
-  output: __S(4417, __c138, 1) as any as S.Schema<GetContactAttributesResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<GetContactAttributesRequest>,
+  output: __S(4801, __c150, 1) as any as S.Schema<GetContactAttributesResponse>,
   errors: [InternalServiceException, InvalidRequestException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -16945,8 +17566,8 @@ export const getContactMetrics: API.OperationMethod<
   GetContactMetricsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4450, __c139, 2) as any as S.Schema<GetContactMetricsRequest>,
-  output: __S(4454, __c139, 6) as any as S.Schema<GetContactMetricsResponse>,
+  input: __S(4834, __c151, 2) as any as S.Schema<GetContactMetricsRequest>,
+  output: __S(4838, __c151, 6) as any as S.Schema<GetContactMetricsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -16983,8 +17604,8 @@ export const getCrossRegionRouting: API.OperationMethod<
   GetCrossRegionRoutingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<GetCrossRegionRoutingRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<GetCrossRegionRoutingResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<GetCrossRegionRoutingRequest>,
+  output: __S(4865, __c152, 1) as any as S.Schema<GetCrossRegionRoutingResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -17040,8 +17661,8 @@ export const getCurrentMetricData: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4516, __c141, 4) as any as S.Schema<GetCurrentMetricDataRequest>,
-  output: __S(4521, __c141, 9) as any as S.Schema<GetCurrentMetricDataResponse>,
+  input: __S(4900, __c153, 4) as any as S.Schema<GetCurrentMetricDataRequest>,
+  output: __S(4905, __c153, 9) as any as S.Schema<GetCurrentMetricDataResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17079,8 +17700,8 @@ export const getCurrentUserData: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4578, __c143, 2) as any as S.Schema<GetCurrentUserDataRequest>,
-  output: __S(4586, __c143, 10) as any as S.Schema<GetCurrentUserDataResponse>,
+  input: __S(4962, __c155, 2) as any as S.Schema<GetCurrentUserDataRequest>,
+  output: __S(4970, __c155, 10) as any as S.Schema<GetCurrentUserDataResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17117,8 +17738,8 @@ export const getEffectiveHoursOfOperations: API.OperationMethod<
   GetEffectiveHoursOfOperationsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<GetEffectiveHoursOfOperationsRequest>,
-  output: __S(4617, __c144, 9) as any as S.Schema<GetEffectiveHoursOfOperationsResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<GetEffectiveHoursOfOperationsRequest>,
+  output: __S(5001, __c156, 9) as any as S.Schema<GetEffectiveHoursOfOperationsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17153,8 +17774,8 @@ export const getEvaluationFormValidation: API.OperationMethod<
   GetEvaluationFormValidationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<GetEvaluationFormValidationRequest>,
-  output: __S(4645, __c145, 5) as any as S.Schema<GetEvaluationFormValidationResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<GetEvaluationFormValidationRequest>,
+  output: __S(5029, __c157, 5) as any as S.Schema<GetEvaluationFormValidationResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17195,8 +17816,8 @@ export const getFederationToken: API.OperationMethod<
   GetFederationTokenError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<GetFederationTokenRequest>,
-  output: __S(4674, __c146, 2) as any as S.Schema<GetFederationTokenResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<GetFederationTokenRequest>,
+  output: __S(5058, __c158, 2) as any as S.Schema<GetFederationTokenResponse>,
   errors: [
     DuplicateResourceException,
     InternalServiceException,
@@ -17231,8 +17852,8 @@ export const getFlowAssociation: API.OperationMethod<
   GetFlowAssociationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<GetFlowAssociationRequest>,
-  output: __S(14528, __c454, 0) as any as S.Schema<GetFlowAssociationResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<GetFlowAssociationRequest>,
+  output: __S(15200, __c475, 0) as any as S.Schema<GetFlowAssociationResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -17274,8 +17895,8 @@ export const getMetricData: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4739, __c148, 3) as any as S.Schema<GetMetricDataRequest>,
-  output: __S(4744, __c148, 8) as any as S.Schema<GetMetricDataResponse>,
+  input: __S(5123, __c160, 3) as any as S.Schema<GetMetricDataRequest>,
+  output: __S(5128, __c160, 8) as any as S.Schema<GetMetricDataResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17344,8 +17965,8 @@ export const getMetricDataV2: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4778, __c149, 10) as any as S.Schema<GetMetricDataV2Request>,
-  output: __S(4784, __c149, 16) as any as S.Schema<GetMetricDataV2Response>,
+  input: __S(5160, __c161, 8) as any as S.Schema<GetMetricDataV2Request>,
+  output: __S(5166, __c161, 14) as any as S.Schema<GetMetricDataV2Response>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17382,8 +18003,8 @@ export const getPromptFile: API.OperationMethod<
   GetPromptFileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<GetPromptFileRequest>,
-  output: __S(4801, __c150, 1) as any as S.Schema<GetPromptFileResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<GetPromptFileRequest>,
+  output: __S(5185, __c162, 1) as any as S.Schema<GetPromptFileResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17415,8 +18036,8 @@ export const getTaskTemplate: API.OperationMethod<
   GetTaskTemplateError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<GetTaskTemplateRequest>,
-  output: __S(4833, __c151, 1) as any as S.Schema<GetTaskTemplateResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<GetTaskTemplateRequest>,
+  output: __S(5217, __c163, 1) as any as S.Schema<GetTaskTemplateResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17449,8 +18070,8 @@ export const getTestCaseExecutionSummary: API.OperationMethod<
   GetTestCaseExecutionSummaryError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<GetTestCaseExecutionSummaryRequest>,
-  output: __S(4866, __c152, 2) as any as S.Schema<GetTestCaseExecutionSummaryResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<GetTestCaseExecutionSummaryRequest>,
+  output: __S(5250, __c164, 2) as any as S.Schema<GetTestCaseExecutionSummaryResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -17483,8 +18104,8 @@ export const getTrafficDistribution: API.OperationMethod<
   GetTrafficDistributionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<GetTrafficDistributionRequest>,
-  output: __S(4897, __c153, 1) as any as S.Schema<GetTrafficDistributionResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<GetTrafficDistributionRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<GetTrafficDistributionResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -17509,7 +18130,7 @@ export type ImportPhoneNumberError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Imports a claimed phone number from an external service, such as Amazon Web Services End User Messaging, into an
+ * Imports a claimed phone number from an external service, such as Amazon Web Services End User Messaging, into a
  * Connect Customer instance. You can call this API only in the same Amazon Web Services Region where the Connect Customer instance was created.
  *
  * Call the DescribePhoneNumber API to verify the status of a previous `ImportPhoneNumber` operation.
@@ -17533,8 +18154,8 @@ export const importPhoneNumber: API.OperationMethod<
   ImportPhoneNumberError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<ImportPhoneNumberRequest>,
-  output: __S(14784, __c462, 0) as any as S.Schema<ImportPhoneNumberResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<ImportPhoneNumberRequest>,
+  output: __S(15456, __c483, 0) as any as S.Schema<ImportPhoneNumberResponse>,
   errors: [
     AccessDeniedException,
     IdempotencyException,
@@ -17567,7 +18188,7 @@ export const importWorkspaceMedia: API.OperationMethod<
   ImportWorkspaceMediaError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<ImportWorkspaceMediaRequest>,
+  input: __S(5376, __c168, 0) as any as S.Schema<ImportWorkspaceMediaRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<ImportWorkspaceMediaResponse>,
   errors: [
     InternalServiceException,
@@ -17601,8 +18222,8 @@ export const listAgentStatuses: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   AgentStatusSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<ListAgentStatusRequest>,
-  output: __S(5027, __c157, 3) as any as S.Schema<ListAgentStatusResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<ListAgentStatusRequest>,
+  output: __S(5411, __c169, 3) as any as S.Schema<ListAgentStatusResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17624,6 +18245,48 @@ export const listAgentStatuses: API.PaginatedOperationMethod<
   span: "ListAgentStatuses",
 })) as any;
 
+export type ListAnalyticsDashboardsError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidParameterException
+  | InvalidRequestException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Retrieves a paginated list of analytics dashboard summaries for the specified Connect Customer instance. Use pagination to ensure that the operation returns quickly and successfully.
+ */
+export const listAnalyticsDashboards: API.PaginatedOperationMethod<
+  ListAnalyticsDashboardsRequest & RegionInput,
+  ListAnalyticsDashboardsResponse,
+  ListAnalyticsDashboardsError,
+  Creds | HttpClient.HttpClient,
+  AnalyticsDashboardSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(5440, __c170, 0) as any as S.Schema<ListAnalyticsDashboardsRequest>,
+  output: __S(5441, __c170, 1) as any as S.Schema<ListAnalyticsDashboardsResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidParameterException,
+    InvalidRequestException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListAnalyticsDashboards",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "DashboardSummaryList",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListAnalyticsDashboards",
+})) as any;
+
 export type ListAnalyticsDataAssociationsError =
   | InternalServiceException
   | InvalidParameterException
@@ -17640,8 +18303,8 @@ export const listAnalyticsDataAssociations: API.OperationMethod<
   ListAnalyticsDataAssociationsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<ListAnalyticsDataAssociationsRequest>,
-  output: __S(5057, __c158, 1) as any as S.Schema<ListAnalyticsDataAssociationsResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<ListAnalyticsDataAssociationsRequest>,
+  output: __S(5505, __c172, 1) as any as S.Schema<ListAnalyticsDataAssociationsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17673,8 +18336,8 @@ export const listAnalyticsDataLakeDataSets: API.OperationMethod<
   ListAnalyticsDataLakeDataSetsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<ListAnalyticsDataLakeDataSetsRequest>,
-  output: __S(5091, __c159, 3) as any as S.Schema<ListAnalyticsDataLakeDataSetsResponse>,
+  input: __S(5536, __c173, 0) as any as S.Schema<ListAnalyticsDataLakeDataSetsRequest>,
+  output: __S(5539, __c173, 3) as any as S.Schema<ListAnalyticsDataLakeDataSetsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17689,6 +18352,46 @@ export const listAnalyticsDataLakeDataSets: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "ListAnalyticsDataLakeDataSets",
 }));
+
+export type ListAnalyticsWidgetsError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidRequestException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Retrieves a paginated list of analytics widget summaries for the specified Connect Customer instance. Use pagination to ensure that the operation returns quickly and successfully.
+ */
+export const listAnalyticsWidgets: API.PaginatedOperationMethod<
+  ListAnalyticsWidgetsRequest & RegionInput,
+  ListAnalyticsWidgetsResponse,
+  ListAnalyticsWidgetsError,
+  Creds | HttpClient.HttpClient,
+  AnalyticsWidgetSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(5568, __c174, 0) as any as S.Schema<ListAnalyticsWidgetsRequest>,
+  output: __S(5569, __c174, 1) as any as S.Schema<ListAnalyticsWidgetsResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidRequestException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListAnalyticsWidgets",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "WidgetSummaryList",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListAnalyticsWidgets",
+})) as any;
 
 export type ListApprovedOriginsError =
   | InternalServiceException
@@ -17709,8 +18412,8 @@ export const listApprovedOrigins: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   Origin
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<ListApprovedOriginsRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<ListApprovedOriginsResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<ListApprovedOriginsRequest>,
+  output: __S(5601, __c175, 1) as any as S.Schema<ListApprovedOriginsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17748,8 +18451,8 @@ export const listAssociatedContacts: API.OperationMethod<
   ListAssociatedContactsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<ListAssociatedContactsRequest>,
-  output: __S(5155, __c161, 3) as any as S.Schema<ListAssociatedContactsResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<ListAssociatedContactsRequest>,
+  output: __S(5635, __c176, 3) as any as S.Schema<ListAssociatedContactsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17784,8 +18487,8 @@ export const listAttachedFilesConfigurations: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   AttachedFilesConfigurationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<ListAttachedFilesConfigurationsRequest>,
-  output: __S(5187, __c162, 3) as any as S.Schema<ListAttachedFilesConfigurationsResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<ListAttachedFilesConfigurationsRequest>,
+  output: __S(5667, __c177, 3) as any as S.Schema<ListAttachedFilesConfigurationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -17828,8 +18531,8 @@ export const listAuthenticationProfiles: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   AuthenticationProfileSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<ListAuthenticationProfilesRequest>,
-  output: __S(5219, __c163, 3) as any as S.Schema<ListAuthenticationProfilesResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<ListAuthenticationProfilesRequest>,
+  output: __S(5699, __c178, 3) as any as S.Schema<ListAuthenticationProfilesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17871,8 +18574,8 @@ export const listBots: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   LexBotConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<ListBotsRequest>,
-  output: __S(5251, __c164, 3) as any as S.Schema<ListBotsResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<ListBotsRequest>,
+  output: __S(5731, __c179, 3) as any as S.Schema<ListBotsResponse>,
   errors: [
     InternalServiceException,
     InvalidRequestException,
@@ -17913,8 +18616,8 @@ export const listChildHoursOfOperations: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   HoursOfOperationsIdentifier
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<ListChildHoursOfOperationsRequest>,
-  output: __S(5281, __c165, 1) as any as S.Schema<ListChildHoursOfOperationsResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<ListChildHoursOfOperationsRequest>,
+  output: __S(5761, __c180, 1) as any as S.Schema<ListChildHoursOfOperationsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17952,8 +18655,8 @@ export const listContactEvaluations: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   EvaluationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<ListContactEvaluationsRequest>,
-  output: __S(5316, __c166, 4) as any as S.Schema<ListContactEvaluationsResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<ListContactEvaluationsRequest>,
+  output: __S(5796, __c181, 4) as any as S.Schema<ListContactEvaluationsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -17991,8 +18694,8 @@ export const listContactFlowAliases: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ContactFlowAliasSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<ListContactFlowAliasesRequest>,
-  output: __S(5347, __c167, 3) as any as S.Schema<ListContactFlowAliasesResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<ListContactFlowAliasesRequest>,
+  output: __S(5827, __c182, 3) as any as S.Schema<ListContactFlowAliasesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18034,8 +18737,8 @@ export const listContactFlowModuleAliases: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ContactFlowModuleAliasSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<ListContactFlowModuleAliasesRequest>,
-  output: __S(5379, __c168, 3) as any as S.Schema<ListContactFlowModuleAliasesResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<ListContactFlowModuleAliasesRequest>,
+  output: __S(5859, __c183, 3) as any as S.Schema<ListContactFlowModuleAliasesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18076,8 +18779,8 @@ export const listContactFlowModules: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ContactFlowModuleSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<ListContactFlowModulesRequest>,
-  output: __S(5411, __c169, 3) as any as S.Schema<ListContactFlowModulesResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<ListContactFlowModulesRequest>,
+  output: __S(5891, __c184, 3) as any as S.Schema<ListContactFlowModulesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18118,8 +18821,8 @@ export const listContactFlowModuleVersions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ContactFlowModuleVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<ListContactFlowModuleVersionsRequest>,
-  output: __S(5443, __c170, 3) as any as S.Schema<ListContactFlowModuleVersionsResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<ListContactFlowModuleVersionsRequest>,
+  output: __S(5923, __c185, 3) as any as S.Schema<ListContactFlowModuleVersionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18165,8 +18868,8 @@ export const listContactFlows: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ContactFlowSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<ListContactFlowsRequest>,
-  output: __S(5475, __c171, 3) as any as S.Schema<ListContactFlowsResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<ListContactFlowsRequest>,
+  output: __S(5955, __c186, 3) as any as S.Schema<ListContactFlowsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -18206,8 +18909,8 @@ export const listContactFlowVersions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ContactFlowVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<ListContactFlowVersionsRequest>,
-  output: __S(5507, __c172, 3) as any as S.Schema<ListContactFlowVersionsResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<ListContactFlowVersionsRequest>,
+  output: __S(5987, __c187, 3) as any as S.Schema<ListContactFlowVersionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18251,8 +18954,8 @@ export const listContactReferences: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ReferenceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<ListContactReferencesRequest>,
-  output: __S(5543, __c173, 7) as any as S.Schema<ListContactReferencesResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<ListContactReferencesRequest>,
+  output: __S(6023, __c188, 7) as any as S.Schema<ListContactReferencesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -18293,8 +18996,8 @@ export const listDataTableAttributes: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   DataTableAttribute
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<ListDataTableAttributesRequest>,
-  output: __S(5570, __c174, 2) as any as S.Schema<ListDataTableAttributesResponse>,
+  input: __S(6048, __c189, 0) as any as S.Schema<ListDataTableAttributesRequest>,
+  output: __S(6050, __c189, 2) as any as S.Schema<ListDataTableAttributesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18336,8 +19039,8 @@ export const listDataTablePrimaryValues: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   RecordPrimaryValue
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<ListDataTablePrimaryValuesRequest>,
-  output: __S(5603, __c175, 3) as any as S.Schema<ListDataTablePrimaryValuesResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<ListDataTablePrimaryValuesRequest>,
+  output: __S(6083, __c190, 3) as any as S.Schema<ListDataTablePrimaryValuesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18379,8 +19082,8 @@ export const listDataTables: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   DataTableSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<ListDataTablesRequest>,
-  output: __S(5667, __c177, 3) as any as S.Schema<ListDataTablesResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<ListDataTablesRequest>,
+  output: __S(6147, __c192, 3) as any as S.Schema<ListDataTablesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18422,8 +19125,8 @@ export const listDataTableValues: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   DataTableValueSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<ListDataTableValuesRequest>,
-  output: __S(5699, __c178, 3) as any as S.Schema<ListDataTableValuesResponse>,
+  input: __S(6176, __c193, 0) as any as S.Schema<ListDataTableValuesRequest>,
+  output: __S(6179, __c193, 3) as any as S.Schema<ListDataTableValuesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18462,8 +19165,8 @@ export const listDefaultVocabularies: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   DefaultVocabulary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<ListDefaultVocabulariesRequest>,
-  output: __S(5731, __c179, 3) as any as S.Schema<ListDefaultVocabulariesResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<ListDefaultVocabulariesRequest>,
+  output: __S(6243, __c195, 3) as any as S.Schema<ListDefaultVocabulariesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18501,8 +19204,8 @@ export const listEntitySecurityProfiles: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   SecurityProfileItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<ListEntitySecurityProfilesRequest>,
-  output: __S(5761, __c180, 1) as any as S.Schema<ListEntitySecurityProfilesResponse>,
+  input: __S(6272, __c196, 0) as any as S.Schema<ListEntitySecurityProfilesRequest>,
+  output: __S(6273, __c196, 1) as any as S.Schema<ListEntitySecurityProfilesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -18540,8 +19243,8 @@ export const listEvaluationFormAIVersions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   EvaluationFormAIVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<ListEvaluationFormAIVersionsRequest>,
-  output: __S(5796, __c181, 4) as any as S.Schema<ListEvaluationFormAIVersionsResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<ListEvaluationFormAIVersionsRequest>,
+  output: __S(6308, __c197, 4) as any as S.Schema<ListEvaluationFormAIVersionsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -18578,8 +19281,8 @@ export const listEvaluationForms: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   EvaluationFormSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<ListEvaluationFormsRequest>,
-  output: __S(5827, __c182, 3) as any as S.Schema<ListEvaluationFormsResponse>,
+  input: __S(6336, __c198, 0) as any as S.Schema<ListEvaluationFormsRequest>,
+  output: __S(6339, __c198, 3) as any as S.Schema<ListEvaluationFormsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -18616,8 +19319,8 @@ export const listEvaluationFormVersions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   EvaluationFormVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<ListEvaluationFormVersionsRequest>,
-  output: __S(5859, __c183, 3) as any as S.Schema<ListEvaluationFormVersionsResponse>,
+  input: __S(6368, __c199, 0) as any as S.Schema<ListEvaluationFormVersionsRequest>,
+  output: __S(6371, __c199, 3) as any as S.Schema<ListEvaluationFormVersionsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -18655,8 +19358,8 @@ export const listExtractionDefinitions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ExtractionDefinitionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<ListExtractionDefinitionsRequest>,
-  output: __S(5891, __c184, 3) as any as S.Schema<ListExtractionDefinitionsResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<ListExtractionDefinitionsRequest>,
+  output: __S(6403, __c200, 3) as any as S.Schema<ListExtractionDefinitionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18696,8 +19399,8 @@ export const listFlowAssociations: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   FlowAssociationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<ListFlowAssociationsRequest>,
-  output: __S(5921, __c185, 1) as any as S.Schema<ListFlowAssociationsResponse>,
+  input: __S(6432, __c201, 0) as any as S.Schema<ListFlowAssociationsRequest>,
+  output: __S(6433, __c201, 1) as any as S.Schema<ListFlowAssociationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -18737,8 +19440,8 @@ export const listHoursOfOperationOverrides: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   HoursOfOperationOverride
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<ListHoursOfOperationOverridesRequest>,
-  output: __S(5953, __c186, 1) as any as S.Schema<ListHoursOfOperationOverridesResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<ListHoursOfOperationOverridesRequest>,
+  output: __S(6465, __c202, 1) as any as S.Schema<ListHoursOfOperationOverridesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -18780,8 +19483,8 @@ export const listHoursOfOperations: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   HoursOfOperationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<ListHoursOfOperationsRequest>,
-  output: __S(6049, __c189, 1) as any as S.Schema<ListHoursOfOperationsResponse>,
+  input: __S(6528, __c204, 0) as any as S.Schema<ListHoursOfOperationsRequest>,
+  output: __S(6529, __c204, 1) as any as S.Schema<ListHoursOfOperationsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -18822,8 +19525,8 @@ export const listInstanceAttributes: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   Attribute
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<ListInstanceAttributesRequest>,
-  output: __S(6114, __c191, 2) as any as S.Schema<ListInstanceAttributesResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<ListInstanceAttributesRequest>,
+  output: __S(6594, __c206, 2) as any as S.Schema<ListInstanceAttributesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -18860,8 +19563,8 @@ export const listInstances: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   InstanceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<ListInstancesRequest>,
-  output: __S(6147, __c192, 3) as any as S.Schema<ListInstancesResponse>,
+  input: __S(6624, __c207, 0) as any as S.Schema<ListInstancesRequest>,
+  output: __S(6627, __c207, 3) as any as S.Schema<ListInstancesResponse>,
   errors: [InternalServiceException, InvalidRequestException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18896,8 +19599,8 @@ export const listInstanceStorageConfigs: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   InstanceStorageConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<ListInstanceStorageConfigsRequest>,
-  output: __S(6178, __c193, 2) as any as S.Schema<ListInstanceStorageConfigsResponse>,
+  input: __S(6656, __c208, 0) as any as S.Schema<ListInstanceStorageConfigsRequest>,
+  output: __S(6658, __c208, 2) as any as S.Schema<ListInstanceStorageConfigsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -18935,8 +19638,8 @@ export const listIntegrationAssociations: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   IntegrationAssociationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<ListIntegrationAssociationsRequest>,
-  output: __S(6211, __c194, 3) as any as S.Schema<ListIntegrationAssociationsResponse>,
+  input: __S(6688, __c209, 0) as any as S.Schema<ListIntegrationAssociationsRequest>,
+  output: __S(6691, __c209, 3) as any as S.Schema<ListIntegrationAssociationsResponse>,
   errors: [
     InternalServiceException,
     InvalidRequestException,
@@ -18977,8 +19680,8 @@ export const listLambdaFunctions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   FunctionArn
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<ListLambdaFunctionsRequest>,
-  output: __S(6241, __c195, 1) as any as S.Schema<ListLambdaFunctionsResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<ListLambdaFunctionsRequest>,
+  output: __S(6721, __c210, 1) as any as S.Schema<ListLambdaFunctionsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19020,8 +19723,8 @@ export const listLexBots: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   LexBot
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<ListLexBotsRequest>,
-  output: __S(6274, __c196, 2) as any as S.Schema<ListLexBotsResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<ListLexBotsRequest>,
+  output: __S(6754, __c211, 2) as any as S.Schema<ListLexBotsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19061,8 +19764,8 @@ export const listMetrics: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   MetricSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<ListMetricsRequest>,
-  output: __S(6307, __c197, 3) as any as S.Schema<ListMetricsResponse>,
+  input: __S(6784, __c212, 0) as any as S.Schema<ListMetricsRequest>,
+  output: __S(6785, __c212, 1) as any as S.Schema<ListMetricsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -19102,8 +19805,8 @@ export const listNotifications: API.OperationMethod<
   ListNotificationsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<ListNotificationsRequest>,
-  output: __S(6338, __c198, 2) as any as S.Schema<ListNotificationsResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<ListNotificationsRequest>,
+  output: __S(6818, __c213, 2) as any as S.Schema<ListNotificationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -19148,8 +19851,8 @@ export const listPhoneNumbers: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   PhoneNumberSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<ListPhoneNumbersRequest>,
-  output: __S(6371, __c199, 3) as any as S.Schema<ListPhoneNumbersResponse>,
+  input: __S(6848, __c214, 0) as any as S.Schema<ListPhoneNumbersRequest>,
+  output: __S(6851, __c214, 3) as any as S.Schema<ListPhoneNumbersResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19198,8 +19901,8 @@ export const listPhoneNumbersV2: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ListPhoneNumbersSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<ListPhoneNumbersV2Request>,
-  output: __S(6403, __c200, 3) as any as S.Schema<ListPhoneNumbersV2Response>,
+  input: __S(6880, __c215, 0) as any as S.Schema<ListPhoneNumbersV2Request>,
+  output: __S(6883, __c215, 3) as any as S.Schema<ListPhoneNumbersV2Response>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -19251,8 +19954,8 @@ export const listPredefinedAttributes: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   PredefinedAttributeSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<ListPredefinedAttributesRequest>,
-  output: __S(6435, __c201, 3) as any as S.Schema<ListPredefinedAttributesResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<ListPredefinedAttributesRequest>,
+  output: __S(6915, __c216, 3) as any as S.Schema<ListPredefinedAttributesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19291,8 +19994,8 @@ export const listPrompts: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   PromptSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<ListPromptsRequest>,
-  output: __S(6465, __c202, 1) as any as S.Schema<ListPromptsResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<ListPromptsRequest>,
+  output: __S(6945, __c217, 1) as any as S.Schema<ListPromptsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19341,8 +20044,8 @@ export const listQueueEmailAddresses: API.OperationMethod<
   ListQueueEmailAddressesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<ListQueueEmailAddressesRequest>,
-  output: __S(6499, __c203, 3) as any as S.Schema<ListQueueEmailAddressesResponse>,
+  input: __S(6976, __c218, 0) as any as S.Schema<ListQueueEmailAddressesRequest>,
+  output: __S(6979, __c218, 3) as any as S.Schema<ListQueueEmailAddressesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -19376,8 +20079,8 @@ export const listQueueQuickConnects: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   QuickConnectSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<ListQueueQuickConnectsRequest>,
-  output: __S(6529, __c204, 1) as any as S.Schema<ListQueueQuickConnectsResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<ListQueueQuickConnectsRequest>,
+  output: __S(7009, __c219, 1) as any as S.Schema<ListQueueQuickConnectsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19423,8 +20126,8 @@ export const listQueues: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   QueueSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<ListQueuesRequest>,
-  output: __S(6595, __c206, 3) as any as S.Schema<ListQueuesResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<ListQueuesRequest>,
+  output: __S(7075, __c221, 3) as any as S.Schema<ListQueuesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19463,8 +20166,8 @@ export const listQuickConnects: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   QuickConnectSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<ListQuickConnectsRequest>,
-  output: __S(6625, __c207, 1) as any as S.Schema<ListQuickConnectsResponse>,
+  input: __S(7104, __c222, 0) as any as S.Schema<ListQuickConnectsRequest>,
+  output: __S(7105, __c222, 1) as any as S.Schema<ListQuickConnectsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19508,8 +20211,8 @@ export const listRealtimeContactAnalysisSegmentsV2: API.PaginatedOperationMethod
   Creds | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6657, __c208, 1) as any as S.Schema<ListRealtimeContactAnalysisSegmentsV2Request>,
-  output: __S(6685, __c208, 29) as any as S.Schema<ListRealtimeContactAnalysisSegmentsV2Response>,
+  input: __S(7137, __c223, 1) as any as S.Schema<ListRealtimeContactAnalysisSegmentsV2Request>,
+  output: __S(7165, __c223, 29) as any as S.Schema<ListRealtimeContactAnalysisSegmentsV2Response>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -19551,8 +20254,8 @@ export const listReplicationFindings: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ReplicationFinding
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<ListReplicationFindingsRequest>,
-  output: __S(6759, __c211, 7) as any as S.Schema<ListReplicationFindingsResponse>,
+  input: __S(7232, __c226, 0) as any as S.Schema<ListReplicationFindingsRequest>,
+  output: __S(7239, __c226, 7) as any as S.Schema<ListReplicationFindingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -19608,8 +20311,8 @@ export const listRoutingProfileManualAssignmentQueues: API.PaginatedOperationMet
   Creds | HttpClient.HttpClient,
   RoutingProfileManualAssignmentQueueConfigSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<ListRoutingProfileManualAssignmentQueuesRequest>,
-  output: __S(6787, __c212, 3) as any as S.Schema<ListRoutingProfileManualAssignmentQueuesResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<ListRoutingProfileManualAssignmentQueuesRequest>,
+  output: __S(7267, __c227, 3) as any as S.Schema<ListRoutingProfileManualAssignmentQueuesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19648,8 +20351,8 @@ export const listRoutingProfileQueues: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   RoutingProfileQueueConfigSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<ListRoutingProfileQueuesRequest>,
-  output: __S(6819, __c213, 3) as any as S.Schema<ListRoutingProfileQueuesResponse>,
+  input: __S(7296, __c228, 0) as any as S.Schema<ListRoutingProfileQueuesRequest>,
+  output: __S(7299, __c228, 3) as any as S.Schema<ListRoutingProfileQueuesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19690,8 +20393,8 @@ export const listRoutingProfiles: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   RoutingProfileSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<ListRoutingProfilesRequest>,
-  output: __S(6849, __c214, 1) as any as S.Schema<ListRoutingProfilesResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<ListRoutingProfilesRequest>,
+  output: __S(7329, __c229, 1) as any as S.Schema<ListRoutingProfilesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19730,8 +20433,8 @@ export const listRules: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   RuleSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<ListRulesRequest>,
-  output: __S(6883, __c215, 3) as any as S.Schema<ListRulesResponse>,
+  input: __S(7360, __c230, 0) as any as S.Schema<ListRulesRequest>,
+  output: __S(7363, __c230, 3) as any as S.Schema<ListRulesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -19772,8 +20475,8 @@ export const listSecurityKeys: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   SecurityKey
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<ListSecurityKeysRequest>,
-  output: __S(6947, __c217, 3) as any as S.Schema<ListSecurityKeysResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<ListSecurityKeysRequest>,
+  output: __S(7427, __c232, 3) as any as S.Schema<ListSecurityKeysResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19812,8 +20515,8 @@ export const listSecurityProfileAIAgents: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   AIAgent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<ListSecurityProfileAIAgentsRequest>,
-  output: __S(6977, __c218, 1) as any as S.Schema<ListSecurityProfileAIAgentsResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<ListSecurityProfileAIAgentsRequest>,
+  output: __S(7457, __c233, 1) as any as S.Schema<ListSecurityProfileAIAgentsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19852,8 +20555,8 @@ export const listSecurityProfileApplications: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   Application
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<ListSecurityProfileApplicationsRequest>,
-  output: __S(7009, __c219, 1) as any as S.Schema<ListSecurityProfileApplicationsResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<ListSecurityProfileApplicationsRequest>,
+  output: __S(7489, __c234, 1) as any as S.Schema<ListSecurityProfileApplicationsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19892,8 +20595,8 @@ export const listSecurityProfileFlowModules: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   FlowModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<ListSecurityProfileFlowModulesRequest>,
-  output: __S(7041, __c220, 1) as any as S.Schema<ListSecurityProfileFlowModulesResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<ListSecurityProfileFlowModulesRequest>,
+  output: __S(7521, __c235, 1) as any as S.Schema<ListSecurityProfileFlowModulesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19936,8 +20639,8 @@ export const listSecurityProfilePermissions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   SecurityProfilePermission
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<ListSecurityProfilePermissionsRequest>,
-  output: __S(7073, __c221, 1) as any as S.Schema<ListSecurityProfilePermissionsResponse>,
+  input: __S(7552, __c236, 0) as any as S.Schema<ListSecurityProfilePermissionsRequest>,
+  output: __S(7553, __c236, 1) as any as S.Schema<ListSecurityProfilePermissionsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -19980,8 +20683,8 @@ export const listSecurityProfiles: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   SecurityProfileSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<ListSecurityProfilesRequest>,
-  output: __S(7107, __c222, 3) as any as S.Schema<ListSecurityProfilesResponse>,
+  input: __S(7584, __c237, 0) as any as S.Schema<ListSecurityProfilesRequest>,
+  output: __S(7587, __c237, 3) as any as S.Schema<ListSecurityProfilesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -20022,8 +20725,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(7137, __c223, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(7617, __c238, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -20056,8 +20759,8 @@ export const listTaskTemplates: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   TaskTemplateMetadata
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<ListTaskTemplatesRequest>,
-  output: __S(7171, __c224, 3) as any as S.Schema<ListTaskTemplatesResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<ListTaskTemplatesRequest>,
+  output: __S(7651, __c239, 3) as any as S.Schema<ListTaskTemplatesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -20096,8 +20799,8 @@ export const listTestCaseExecutionRecords: API.OperationMethod<
   ListTestCaseExecutionRecordsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<ListTestCaseExecutionRecordsRequest>,
-  output: __S(7203, __c225, 3) as any as S.Schema<ListTestCaseExecutionRecordsResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<ListTestCaseExecutionRecordsRequest>,
+  output: __S(7683, __c240, 3) as any as S.Schema<ListTestCaseExecutionRecordsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20131,8 +20834,8 @@ export const listTestCaseExecutions: API.OperationMethod<
   ListTestCaseExecutionsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<ListTestCaseExecutionsRequest>,
-  output: __S(7235, __c226, 3) as any as S.Schema<ListTestCaseExecutionsResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<ListTestCaseExecutionsRequest>,
+  output: __S(7811, __c244, 3) as any as S.Schema<ListTestCaseExecutionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20167,8 +20870,8 @@ export const listTestCases: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   TestCaseSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<ListTestCasesRequest>,
-  output: __S(7267, __c227, 3) as any as S.Schema<ListTestCasesResponse>,
+  input: __S(7840, __c245, 0) as any as S.Schema<ListTestCasesRequest>,
+  output: __S(7843, __c245, 3) as any as S.Schema<ListTestCasesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20207,8 +20910,8 @@ export const listTrafficDistributionGroups: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   TrafficDistributionGroupSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<ListTrafficDistributionGroupsRequest>,
-  output: __S(7299, __c228, 3) as any as S.Schema<ListTrafficDistributionGroupsResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<ListTrafficDistributionGroupsRequest>,
+  output: __S(7875, __c246, 3) as any as S.Schema<ListTrafficDistributionGroupsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20246,8 +20949,8 @@ export const listTrafficDistributionGroupUsers: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   TrafficDistributionGroupUserSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<ListTrafficDistributionGroupUsersRequest>,
-  output: __S(7330, __c229, 2) as any as S.Schema<ListTrafficDistributionGroupUsersResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<ListTrafficDistributionGroupUsersRequest>,
+  output: __S(7906, __c247, 2) as any as S.Schema<ListTrafficDistributionGroupUsersResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20285,8 +20988,8 @@ export const listUseCases: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   UseCase
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<ListUseCasesRequest>,
-  output: __S(7363, __c230, 3) as any as S.Schema<ListUseCasesResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<ListUseCasesRequest>,
+  output: __S(7939, __c248, 3) as any as S.Schema<ListUseCasesResponse>,
   errors: [
     InternalServiceException,
     InvalidRequestException,
@@ -20326,8 +21029,8 @@ export const listUserHierarchyGroups: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   HierarchyGroupSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<ListUserHierarchyGroupsRequest>,
-  output: __S(7393, __c231, 1) as any as S.Schema<ListUserHierarchyGroupsResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<ListUserHierarchyGroupsRequest>,
+  output: __S(7969, __c249, 1) as any as S.Schema<ListUserHierarchyGroupsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -20366,8 +21069,8 @@ export const listUserNotifications: API.OperationMethod<
   ListUserNotificationsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<ListUserNotificationsRequest>,
-  output: __S(7427, __c232, 3) as any as S.Schema<ListUserNotificationsResponse>,
+  input: __S(8000, __c250, 0) as any as S.Schema<ListUserNotificationsRequest>,
+  output: __S(8003, __c250, 3) as any as S.Schema<ListUserNotificationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20401,8 +21104,8 @@ export const listUserProficiencies: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   UserProficiency
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<ListUserProficienciesRequest>,
-  output: __S(7457, __c233, 1) as any as S.Schema<ListUserProficienciesResponse>,
+  input: __S(8032, __c251, 0) as any as S.Schema<ListUserProficienciesRequest>,
+  output: __S(8033, __c251, 1) as any as S.Schema<ListUserProficienciesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -20441,8 +21144,8 @@ export const listUsers: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   UserSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<ListUsersRequest>,
-  output: __S(7587, __c237, 3) as any as S.Schema<ListUsersResponse>,
+  input: __S(8064, __c252, 0) as any as S.Schema<ListUsersRequest>,
+  output: __S(8067, __c252, 3) as any as S.Schema<ListUsersResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -20484,8 +21187,8 @@ export const listViews: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ViewSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<ListViewsRequest>,
-  output: __S(7619, __c238, 3) as any as S.Schema<ListViewsResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<ListViewsRequest>,
+  output: __S(8099, __c253, 3) as any as S.Schema<ListViewsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20528,8 +21231,8 @@ export const listViewVersions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ViewVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<ListViewVersionsRequest>,
-  output: __S(7651, __c239, 3) as any as S.Schema<ListViewVersionsResponse>,
+  input: __S(8160, __c255, 0) as any as S.Schema<ListViewVersionsRequest>,
+  output: __S(8163, __c255, 3) as any as S.Schema<ListViewVersionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20569,8 +21272,8 @@ export const listWorkspaceMedia: API.OperationMethod<
   ListWorkspaceMediaError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<ListWorkspaceMediaRequest>,
-  output: __S(7683, __c240, 3) as any as S.Schema<ListWorkspaceMediaResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<ListWorkspaceMediaRequest>,
+  output: __S(8195, __c256, 3) as any as S.Schema<ListWorkspaceMediaResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20605,8 +21308,8 @@ export const listWorkspacePages: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   WorkspacePage
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<ListWorkspacePagesRequest>,
-  output: __S(7715, __c241, 3) as any as S.Schema<ListWorkspacePagesResponse>,
+  input: __S(8224, __c257, 0) as any as S.Schema<ListWorkspacePagesRequest>,
+  output: __S(8227, __c257, 3) as any as S.Schema<ListWorkspacePagesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20647,8 +21350,8 @@ export const listWorkspaces: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   WorkspaceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<ListWorkspacesRequest>,
-  output: __S(7747, __c242, 3) as any as S.Schema<ListWorkspacesResponse>,
+  input: __S(8256, __c258, 0) as any as S.Schema<ListWorkspacesRequest>,
+  output: __S(8259, __c258, 3) as any as S.Schema<ListWorkspacesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20690,8 +21393,8 @@ export const monitorContact: API.OperationMethod<
   MonitorContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<MonitorContactRequest>,
-  output: __S(15040, __c470, 0) as any as S.Schema<MonitorContactResponse>,
+  input: __S(8288, __c259, 0) as any as S.Schema<MonitorContactRequest>,
+  output: __S(15968, __c499, 0) as any as S.Schema<MonitorContactResponse>,
   errors: [
     AccessDeniedException,
     IdempotencyException,
@@ -20728,7 +21431,7 @@ export const pauseContact: API.OperationMethod<
   PauseContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<PauseContactRequest>,
+  input: __S(8320, __c260, 0) as any as S.Schema<PauseContactRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<PauseContactResponse>,
   errors: [
     AccessDeniedException,
@@ -20769,7 +21472,7 @@ export const putUserStatus: API.OperationMethod<
   PutUserStatusError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<PutUserStatusRequest>,
+  input: __S(8352, __c261, 0) as any as S.Schema<PutUserStatusRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<PutUserStatusResponse>,
   errors: [
     AccessDeniedException,
@@ -20797,7 +21500,7 @@ export type ReleasePhoneNumberError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Releases a phone number previously claimed to an Connect Customer instance or traffic distribution group. You can call this API
+ * Releases a phone number previously claimed to a Connect Customer instance or traffic distribution group. You can call this API
  * only in the Amazon Web Services Region where the number was claimed.
  *
  * To release phone numbers from a traffic distribution group, use the `ReleasePhoneNumber` API, not the Connect Customer admin website.
@@ -20828,7 +21531,7 @@ export const releasePhoneNumber: API.OperationMethod<
   ReleasePhoneNumberError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<ReleasePhoneNumberRequest>,
+  input: __S(8384, __c262, 0) as any as S.Schema<ReleasePhoneNumberRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<ReleasePhoneNumberResponse>,
   errors: [
     AccessDeniedException,
@@ -20858,10 +21561,10 @@ export type ReplicateInstanceError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Replicates an Connect Customer instance in the specified Amazon Web Services Region and copies configuration
+ * Replicates a Connect Customer instance in the specified Amazon Web Services Region and copies configuration
  * information for Connect Customer resources across Amazon Web Services Regions.
  *
- * For more information about replicating an Connect Customer instance, see Create a replica of your existing Connect Customer
+ * For more information about replicating a Connect Customer instance, see Create a replica of your existing Connect Customer
  * instance in the *Connect Customer Administrator Guide*.
  */
 export const replicateInstance: API.OperationMethod<
@@ -20870,8 +21573,8 @@ export const replicateInstance: API.OperationMethod<
   ReplicateInstanceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<ReplicateInstanceRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<ReplicateInstanceResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<ReplicateInstanceRequest>,
+  output: __S(16192, __c506, 0) as any as S.Schema<ReplicateInstanceResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -20908,7 +21611,7 @@ export const resumeContact: API.OperationMethod<
   ResumeContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<ResumeContactRequest>,
+  input: __S(8448, __c264, 0) as any as S.Schema<ResumeContactRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<ResumeContactResponse>,
   errors: [
     AccessDeniedException,
@@ -20946,7 +21649,7 @@ export const resumeContactRecording: API.OperationMethod<
   ResumeContactRecordingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<ResumeContactRecordingRequest>,
+  input: __S(8544, __c267, 0) as any as S.Schema<ResumeContactRecordingRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<ResumeContactRecordingResponse>,
   errors: [
     InternalServiceException,
@@ -20970,7 +21673,7 @@ export type SearchAgentStatusesError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches AgentStatuses in an Connect Customer instance, with optional filtering.
+ * Searches AgentStatuses in a Connect Customer instance, with optional filtering.
  */
 export const searchAgentStatuses: API.PaginatedOperationMethod<
   SearchAgentStatusesRequest & RegionInput,
@@ -20979,8 +21682,8 @@ export const searchAgentStatuses: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   AgentStatus
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8034, __c251, 2) as any as S.Schema<SearchAgentStatusesRequest>,
-  output: __S(8036, __c251, 4) as any as S.Schema<SearchAgentStatusesResponse>,
+  input: __S(8578, __c268, 2) as any as S.Schema<SearchAgentStatusesRequest>,
+  output: __S(8580, __c268, 4) as any as S.Schema<SearchAgentStatusesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21002,6 +21705,86 @@ export const searchAgentStatuses: API.PaginatedOperationMethod<
   span: "SearchAgentStatuses",
 })) as any;
 
+export type SearchAnalyticsDashboardsError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidRequestException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Searches for analytics dashboards in the specified Connect Customer instance using search criteria and optional tag-based filters. Use pagination to ensure that the operation returns quickly and successfully.
+ */
+export const searchAnalyticsDashboards: API.PaginatedOperationMethod<
+  SearchAnalyticsDashboardsRequest & RegionInput,
+  SearchAnalyticsDashboardsResponse,
+  SearchAnalyticsDashboardsError,
+  Creds | HttpClient.HttpClient,
+  AnalyticsDashboardDefinition
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(8674, __c271, 2) as any as S.Schema<SearchAnalyticsDashboardsRequest>,
+  output: __S(8676, __c271, 4) as any as S.Schema<SearchAnalyticsDashboardsResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidRequestException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "SearchAnalyticsDashboards",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "Dashboards",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "SearchAnalyticsDashboards",
+})) as any;
+
+export type SearchAnalyticsWidgetsError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidRequestException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Searches for analytics widgets in the specified Connect Customer instance using search criteria and optional tag-based filters. Use pagination to ensure that the operation returns quickly and successfully.
+ */
+export const searchAnalyticsWidgets: API.PaginatedOperationMethod<
+  SearchAnalyticsWidgetsRequest & RegionInput,
+  SearchAnalyticsWidgetsResponse,
+  SearchAnalyticsWidgetsError,
+  Creds | HttpClient.HttpClient,
+  AnalyticsWidgetDefinition
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(8802, __c275, 2) as any as S.Schema<SearchAnalyticsWidgetsRequest>,
+  output: __S(8804, __c275, 4) as any as S.Schema<SearchAnalyticsWidgetsResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidRequestException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "SearchAnalyticsWidgets",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "Widgets",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "SearchAnalyticsWidgets",
+})) as any;
+
 export type SearchAvailablePhoneNumbersError =
   | AccessDeniedException
   | InternalServiceException
@@ -21020,8 +21803,8 @@ export const searchAvailablePhoneNumbers: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   AvailableNumberSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<SearchAvailablePhoneNumbersRequest>,
-  output: __S(8131, __c254, 3) as any as S.Schema<SearchAvailablePhoneNumbersResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<SearchAvailablePhoneNumbersRequest>,
+  output: __S(8835, __c276, 3) as any as S.Schema<SearchAvailablePhoneNumbersResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -21050,7 +21833,7 @@ export type SearchContactEvaluationsError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches contact evaluations in an Connect Customer instance, with optional filtering.
+ * Searches contact evaluations in a Connect Customer instance, with optional filtering.
  *
  * **Use cases**
  *
@@ -21074,8 +21857,8 @@ export const searchContactEvaluations: API.OperationMethod<
   SearchContactEvaluationsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8169, __c255, 9) as any as S.Schema<SearchContactEvaluationsRequest>,
-  output: __S(8173, __c255, 13) as any as S.Schema<SearchContactEvaluationsResponse>,
+  input: __S(8873, __c277, 9) as any as S.Schema<SearchContactEvaluationsRequest>,
+  output: __S(8877, __c277, 13) as any as S.Schema<SearchContactEvaluationsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21099,7 +21882,7 @@ export type SearchContactFlowModulesError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches the flow modules in an Connect Customer instance, with optional filtering.
+ * Searches the flow modules in a Connect Customer instance, with optional filtering.
  */
 export const searchContactFlowModules: API.PaginatedOperationMethod<
   SearchContactFlowModulesRequest & RegionInput,
@@ -21108,8 +21891,8 @@ export const searchContactFlowModules: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ContactFlowModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8290, __c259, 2) as any as S.Schema<SearchContactFlowModulesRequest>,
-  output: __S(8292, __c259, 4) as any as S.Schema<SearchContactFlowModulesResponse>,
+  input: __S(8962, __c280, 2) as any as S.Schema<SearchContactFlowModulesRequest>,
+  output: __S(8964, __c280, 4) as any as S.Schema<SearchContactFlowModulesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21139,7 +21922,7 @@ export type SearchContactFlowsError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches the flows in an Connect Customer instance, with optional filtering.
+ * Searches the flows in a Connect Customer instance, with optional filtering.
  */
 export const searchContactFlows: API.PaginatedOperationMethod<
   SearchContactFlowsRequest & RegionInput,
@@ -21148,8 +21931,8 @@ export const searchContactFlows: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ContactFlow
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8391, __c262, 7) as any as S.Schema<SearchContactFlowsRequest>,
-  output: __S(8393, __c262, 9) as any as S.Schema<SearchContactFlowsResponse>,
+  input: __S(8999, __c281, 7) as any as S.Schema<SearchContactFlowsRequest>,
+  output: __S(9001, __c281, 9) as any as S.Schema<SearchContactFlowsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21179,7 +21962,7 @@ export type SearchContactsError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches contacts in an Connect Customer instance.
+ * Searches contacts in a Connect Customer instance.
  */
 export const searchContacts: API.PaginatedOperationMethod<
   SearchContactsRequest & RegionInput,
@@ -21188,8 +21971,8 @@ export const searchContacts: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ContactSearchSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8439, __c263, 23) as any as S.Schema<SearchContactsRequest>,
-  output: __S(8447, __c263, 31) as any as S.Schema<SearchContactsResponse>,
+  input: __S(9047, __c282, 23) as any as S.Schema<SearchContactsRequest>,
+  output: __S(9055, __c282, 31) as any as S.Schema<SearchContactsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21230,8 +22013,8 @@ export const searchDataTables: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   DataTable
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8450, __c264, 2) as any as S.Schema<SearchDataTablesRequest>,
-  output: __S(8452, __c264, 4) as any as S.Schema<SearchDataTablesResponse>,
+  input: __S(9058, __c283, 2) as any as S.Schema<SearchDataTablesRequest>,
+  output: __S(9060, __c283, 4) as any as S.Schema<SearchDataTablesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21270,8 +22053,8 @@ export const searchEmailAddresses: API.OperationMethod<
   SearchEmailAddressesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8546, __c267, 2) as any as S.Schema<SearchEmailAddressesRequest>,
-  output: __S(8549, __c267, 5) as any as S.Schema<SearchEmailAddressesResponse>,
+  input: __S(9186, __c287, 2) as any as S.Schema<SearchEmailAddressesRequest>,
+  output: __S(9189, __c287, 5) as any as S.Schema<SearchEmailAddressesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -21296,7 +22079,7 @@ export type SearchEvaluationFormsError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches evaluation forms in an Connect Customer instance, with optional filtering.
+ * Searches evaluation forms in a Connect Customer instance, with optional filtering.
  *
  * **Use cases**
  *
@@ -21322,8 +22105,8 @@ export const searchEvaluationForms: API.OperationMethod<
   SearchEvaluationFormsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8578, __c268, 2) as any as S.Schema<SearchEvaluationFormsRequest>,
-  output: __S(8581, __c268, 5) as any as S.Schema<SearchEvaluationFormsResponse>,
+  input: __S(9218, __c288, 2) as any as S.Schema<SearchEvaluationFormsRequest>,
+  output: __S(9221, __c288, 5) as any as S.Schema<SearchEvaluationFormsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21356,8 +22139,8 @@ export const searchHoursOfOperationOverrides: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   HoursOfOperationOverride
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8610, __c269, 2) as any as S.Schema<SearchHoursOfOperationOverridesRequest>,
-  output: __S(8611, __c269, 3) as any as S.Schema<SearchHoursOfOperationOverridesResponse>,
+  input: __S(9250, __c289, 2) as any as S.Schema<SearchHoursOfOperationOverridesRequest>,
+  output: __S(9251, __c289, 3) as any as S.Schema<SearchHoursOfOperationOverridesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21387,7 +22170,7 @@ export type SearchHoursOfOperationsError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches the hours of operation in an Connect Customer instance, with optional filtering.
+ * Searches the hours of operation in a Connect Customer instance, with optional filtering.
  */
 export const searchHoursOfOperations: API.PaginatedOperationMethod<
   SearchHoursOfOperationsRequest & RegionInput,
@@ -21396,8 +22179,8 @@ export const searchHoursOfOperations: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   HoursOfOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8642, __c270, 2) as any as S.Schema<SearchHoursOfOperationsRequest>,
-  output: __S(8644, __c270, 4) as any as S.Schema<SearchHoursOfOperationsResponse>,
+  input: __S(9282, __c290, 2) as any as S.Schema<SearchHoursOfOperationsRequest>,
+  output: __S(9284, __c290, 4) as any as S.Schema<SearchHoursOfOperationsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21437,8 +22220,8 @@ export const searchMetrics: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   MetricDefinition
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8674, __c271, 2) as any as S.Schema<SearchMetricsRequest>,
-  output: __S(8676, __c271, 4) as any as S.Schema<SearchMetricsResponse>,
+  input: __S(9314, __c291, 2) as any as S.Schema<SearchMetricsRequest>,
+  output: __S(9316, __c291, 4) as any as S.Schema<SearchMetricsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -21478,8 +22261,8 @@ export const searchNotifications: API.OperationMethod<
   SearchNotificationsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8706, __c272, 2) as any as S.Schema<SearchNotificationsRequest>,
-  output: __S(8709, __c272, 5) as any as S.Schema<SearchNotificationsResponse>,
+  input: __S(9346, __c292, 2) as any as S.Schema<SearchNotificationsRequest>,
+  output: __S(9349, __c292, 5) as any as S.Schema<SearchNotificationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -21526,8 +22309,8 @@ export const searchPredefinedAttributes: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   PredefinedAttribute
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8738, __c273, 2) as any as S.Schema<SearchPredefinedAttributesRequest>,
-  output: __S(8740, __c273, 4) as any as S.Schema<SearchPredefinedAttributesResponse>,
+  input: __S(9378, __c293, 2) as any as S.Schema<SearchPredefinedAttributesRequest>,
+  output: __S(9380, __c293, 4) as any as S.Schema<SearchPredefinedAttributesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21557,7 +22340,7 @@ export type SearchPromptsError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches prompts in an Connect Customer instance, with optional filtering.
+ * Searches prompts in a Connect Customer instance, with optional filtering.
  */
 export const searchPrompts: API.PaginatedOperationMethod<
   SearchPromptsRequest & RegionInput,
@@ -21566,8 +22349,8 @@ export const searchPrompts: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   Prompt
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8770, __c274, 2) as any as S.Schema<SearchPromptsRequest>,
-  output: __S(8772, __c274, 4) as any as S.Schema<SearchPromptsResponse>,
+  input: __S(9410, __c294, 2) as any as S.Schema<SearchPromptsRequest>,
+  output: __S(9412, __c294, 4) as any as S.Schema<SearchPromptsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21597,7 +22380,7 @@ export type SearchQueuesError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches queues in an Connect Customer instance, with optional filtering.
+ * Searches queues in a Connect Customer instance, with optional filtering.
  */
 export const searchQueues: API.PaginatedOperationMethod<
   SearchQueuesRequest & RegionInput,
@@ -21606,8 +22389,8 @@ export const searchQueues: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   Queue
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8802, __c275, 2) as any as S.Schema<SearchQueuesRequest>,
-  output: __S(8804, __c275, 4) as any as S.Schema<SearchQueuesResponse>,
+  input: __S(9442, __c295, 2) as any as S.Schema<SearchQueuesRequest>,
+  output: __S(9444, __c295, 4) as any as S.Schema<SearchQueuesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21637,7 +22420,7 @@ export type SearchQuickConnectsError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches quick connects in an Connect Customer instance, with optional filtering.
+ * Searches quick connects in a Connect Customer instance, with optional filtering.
  */
 export const searchQuickConnects: API.PaginatedOperationMethod<
   SearchQuickConnectsRequest & RegionInput,
@@ -21646,8 +22429,8 @@ export const searchQuickConnects: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   QuickConnect
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8834, __c276, 2) as any as S.Schema<SearchQuickConnectsRequest>,
-  output: __S(8836, __c276, 4) as any as S.Schema<SearchQuickConnectsResponse>,
+  input: __S(9474, __c296, 2) as any as S.Schema<SearchQuickConnectsRequest>,
+  output: __S(9476, __c296, 4) as any as S.Schema<SearchQuickConnectsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21678,7 +22461,7 @@ export type SearchResourceTagsError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches tags used in an Connect Customer instance using optional search criteria.
+ * Searches tags used in a Connect Customer instance using optional search criteria.
  */
 export const searchResourceTags: API.PaginatedOperationMethod<
   SearchResourceTagsRequest & RegionInput,
@@ -21687,8 +22470,8 @@ export const searchResourceTags: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   TagSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8962, __c280, 2) as any as S.Schema<SearchResourceTagsRequest>,
-  output: __S(8965, __c280, 5) as any as S.Schema<SearchResourceTagsResponse>,
+  input: __S(9538, __c298, 2) as any as S.Schema<SearchResourceTagsRequest>,
+  output: __S(9541, __c298, 5) as any as S.Schema<SearchResourceTagsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21719,7 +22502,7 @@ export type SearchRoutingProfilesError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches routing profiles in an Connect Customer instance, with optional filtering.
+ * Searches routing profiles in a Connect Customer instance, with optional filtering.
  *
  * `SearchRoutingProfiles` does not populate LastModifiedRegion, LastModifiedTime,
  * MediaConcurrencies.CrossChannelBehavior, and AgentAvailabilityTimer in its response, but DescribeRoutingProfile does.
@@ -21731,8 +22514,8 @@ export const searchRoutingProfiles: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   RoutingProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8994, __c281, 2) as any as S.Schema<SearchRoutingProfilesRequest>,
-  output: __S(8996, __c281, 4) as any as S.Schema<SearchRoutingProfilesResponse>,
+  input: __S(9570, __c299, 2) as any as S.Schema<SearchRoutingProfilesRequest>,
+  output: __S(9572, __c299, 4) as any as S.Schema<SearchRoutingProfilesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21763,7 +22546,7 @@ export type SearchRulesError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches rules in an Connect Customer instance, with optional filtering.
+ * Searches rules in a Connect Customer instance, with optional filtering.
  */
 export const searchRules: API.PaginatedOperationMethod<
   SearchRulesRequest & RegionInput,
@@ -21772,8 +22555,8 @@ export const searchRules: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   RuleSearchSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9026, __c282, 2) as any as S.Schema<SearchRulesRequest>,
-  output: __S(9029, __c282, 5) as any as S.Schema<SearchRulesResponse>,
+  input: __S(9602, __c300, 2) as any as S.Schema<SearchRulesRequest>,
+  output: __S(9605, __c300, 5) as any as S.Schema<SearchRulesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -21804,7 +22587,7 @@ export type SearchSecurityProfilesError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches security profiles in an Connect Customer instance, with optional filtering.
+ * Searches security profiles in a Connect Customer instance, with optional filtering.
  *
  * For information about security profiles, see Security Profiles in the *Connect Customer Administrator Guide*. For a mapping of the API name and user interface name of the security
  * profile permissions, see List
@@ -21817,8 +22600,8 @@ export const searchSecurityProfiles: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   SecurityProfileSearchSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9058, __c283, 2) as any as S.Schema<SearchSecurityProfilesRequest>,
-  output: __S(9061, __c283, 5) as any as S.Schema<SearchSecurityProfilesResponse>,
+  input: __S(9634, __c301, 2) as any as S.Schema<SearchSecurityProfilesRequest>,
+  output: __S(9637, __c301, 5) as any as S.Schema<SearchSecurityProfilesResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21858,8 +22641,8 @@ export const searchTestCases: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   TestCase
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9090, __c284, 2) as any as S.Schema<SearchTestCasesRequest>,
-  output: __S(9092, __c284, 4) as any as S.Schema<SearchTestCasesResponse>,
+  input: __S(9666, __c302, 2) as any as S.Schema<SearchTestCasesRequest>,
+  output: __S(9668, __c302, 4) as any as S.Schema<SearchTestCasesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -21890,7 +22673,7 @@ export type SearchUserHierarchyGroupsError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches UserHierarchyGroups in an Connect Customer instance, with optional filtering.
+ * Searches UserHierarchyGroups in a Connect Customer instance, with optional filtering.
  *
  * The UserHierarchyGroup with `"LevelId": "0"` is the foundation for building levels on top of an
  * instance. It is not user-definable, nor is it visible in the UI.
@@ -21902,8 +22685,8 @@ export const searchUserHierarchyGroups: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   HierarchyGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9122, __c285, 2) as any as S.Schema<SearchUserHierarchyGroupsRequest>,
-  output: __S(9124, __c285, 4) as any as S.Schema<SearchUserHierarchyGroupsResponse>,
+  input: __S(9698, __c303, 2) as any as S.Schema<SearchUserHierarchyGroupsRequest>,
+  output: __S(9700, __c303, 4) as any as S.Schema<SearchUserHierarchyGroupsResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21933,7 +22716,7 @@ export type SearchUsersError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Searches users in an Connect Customer instance, with optional filtering.
+ * Searches users in a Connect Customer instance, with optional filtering.
  *
  * `AfterContactWorkTimeLimit` is returned in milliseconds.
  */
@@ -21944,8 +22727,8 @@ export const searchUsers: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   UserSearchSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9162, __c286, 10) as any as S.Schema<SearchUsersRequest>,
-  output: __S(9166, __c286, 14) as any as S.Schema<SearchUsersResponse>,
+  input: __S(9738, __c304, 10) as any as S.Schema<SearchUsersRequest>,
+  output: __S(9742, __c304, 14) as any as S.Schema<SearchUsersResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -21985,8 +22768,8 @@ export const searchViews: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   View
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9186, __c287, 2) as any as S.Schema<SearchViewsRequest>,
-  output: __S(9188, __c287, 4) as any as S.Schema<SearchViewsResponse>,
+  input: __S(9762, __c305, 2) as any as S.Schema<SearchViewsRequest>,
+  output: __S(9764, __c305, 4) as any as S.Schema<SearchViewsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -22026,8 +22809,8 @@ export const searchVocabularies: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   VocabularySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9216, __c288, 0) as any as S.Schema<SearchVocabulariesRequest>,
-  output: __S(9219, __c288, 3) as any as S.Schema<SearchVocabulariesResponse>,
+  input: __S(9792, __c306, 0) as any as S.Schema<SearchVocabulariesRequest>,
+  output: __S(9795, __c306, 3) as any as S.Schema<SearchVocabulariesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -22066,8 +22849,8 @@ export const searchWorkspaceAssociations: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   WorkspaceAssociationSearchSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9250, __c289, 2) as any as S.Schema<SearchWorkspaceAssociationsRequest>,
-  output: __S(9253, __c289, 5) as any as S.Schema<SearchWorkspaceAssociationsResponse>,
+  input: __S(9826, __c307, 2) as any as S.Schema<SearchWorkspaceAssociationsRequest>,
+  output: __S(9829, __c307, 5) as any as S.Schema<SearchWorkspaceAssociationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -22108,8 +22891,8 @@ export const searchWorkspaces: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   WorkspaceSearchSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9314, __c291, 2) as any as S.Schema<SearchWorkspacesRequest>,
-  output: __S(9317, __c291, 5) as any as S.Schema<SearchWorkspacesResponse>,
+  input: __S(9890, __c309, 2) as any as S.Schema<SearchWorkspacesRequest>,
+  output: __S(9893, __c309, 5) as any as S.Schema<SearchWorkspacesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -22160,8 +22943,8 @@ export const sendChatIntegrationEvent: API.OperationMethod<
   SendChatIntegrationEventError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9346, __c292, 2) as any as S.Schema<SendChatIntegrationEventRequest>,
-  output: __S(9347, __c292, 3) as any as S.Schema<SendChatIntegrationEventResponse>,
+  input: __S(9922, __c310, 2) as any as S.Schema<SendChatIntegrationEventRequest>,
+  output: __S(9923, __c310, 3) as any as S.Schema<SendChatIntegrationEventResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -22199,7 +22982,7 @@ export const sendOutboundEmail: API.OperationMethod<
   SendOutboundEmailError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<SendOutboundEmailRequest>,
+  input: __S(10016, __c313, 0) as any as S.Schema<SendOutboundEmailRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<SendOutboundEmailResponse>,
   errors: [
     AccessDeniedException,
@@ -22239,7 +23022,7 @@ export const sendOutboundWebNotification: API.OperationMethod<
   SendOutboundWebNotificationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9637, __c301, 5) as any as S.Schema<SendOutboundWebNotificationRequest>,
+  input: __S(10213, __c319, 5) as any as S.Schema<SendOutboundWebNotificationRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<SendOutboundWebNotificationResponse>,
   errors: [
     AccessDeniedException,
@@ -22283,8 +23066,8 @@ export const startAssistantContact: API.OperationMethod<
   StartAssistantContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9665, __c302, 1) as any as S.Schema<StartAssistantContactRequest>,
-  output: __S(9666, __c302, 2) as any as S.Schema<StartAssistantContactResponse>,
+  input: __S(10241, __c320, 1) as any as S.Schema<StartAssistantContactRequest>,
+  output: __S(10242, __c320, 2) as any as S.Schema<StartAssistantContactResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -22322,8 +23105,8 @@ export const startAttachedFileUpload: API.OperationMethod<
   StartAttachedFileUploadError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<StartAttachedFileUploadRequest>,
-  output: __S(9762, __c305, 2) as any as S.Schema<StartAttachedFileUploadResponse>,
+  input: __S(10336, __c323, 0) as any as S.Schema<StartAttachedFileUploadRequest>,
+  output: __S(10338, __c323, 2) as any as S.Schema<StartAttachedFileUploadResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -22382,8 +23165,8 @@ export const startChatContact: API.OperationMethod<
   StartChatContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9793, __c306, 1) as any as S.Schema<StartChatContactRequest>,
-  output: __S(9796, __c306, 4) as any as S.Schema<StartChatContactResponse>,
+  input: __S(10369, __c324, 1) as any as S.Schema<StartChatContactRequest>,
+  output: __S(10372, __c324, 4) as any as S.Schema<StartChatContactResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -22425,8 +23208,8 @@ export const startContactConversationalAnalyticsJob: API.OperationMethod<
   StartContactConversationalAnalyticsJobError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9830, __c307, 6) as any as S.Schema<StartContactConversationalAnalyticsJobRequest>,
-  output: __S(9831, __c307, 7) as any as S.Schema<StartContactConversationalAnalyticsJobResponse>,
+  input: __S(10406, __c325, 6) as any as S.Schema<StartContactConversationalAnalyticsJobRequest>,
+  output: __S(10407, __c325, 7) as any as S.Schema<StartContactConversationalAnalyticsJobResponse>,
   errors: [
     AccessDeniedException,
     IdempotencyException,
@@ -22462,8 +23245,8 @@ export const startContactEvaluation: API.OperationMethod<
   StartContactEvaluationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9856, __c308, 0) as any as S.Schema<StartContactEvaluationRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<StartContactEvaluationResponse>,
+  input: __S(10432, __c326, 0) as any as S.Schema<StartContactEvaluationRequest>,
+  output: __S(10464, __c327, 0) as any as S.Schema<StartContactEvaluationResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -22499,7 +23282,7 @@ export const startContactMediaProcessing: API.OperationMethod<
   StartContactMediaProcessingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<StartContactMediaProcessingRequest>,
+  input: __S(10496, __c328, 0) as any as S.Schema<StartContactMediaProcessingRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<StartContactMediaProcessingResponse>,
   errors: [
     AccessDeniedException,
@@ -22549,7 +23332,7 @@ export const startContactRecording: API.OperationMethod<
   StartContactRecordingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9985, __c312, 1) as any as S.Schema<StartContactRecordingRequest>,
+  input: __S(10593, __c331, 1) as any as S.Schema<StartContactRecordingRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<StartContactRecordingResponse>,
   errors: [
     InternalServiceException,
@@ -22592,8 +23375,8 @@ export const startContactStreaming: API.OperationMethod<
   StartContactStreamingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<StartContactStreamingRequest>,
-  output: __S(10017, __c313, 1) as any as S.Schema<StartContactStreamingResponse>,
+  input: __S(10624, __c332, 0) as any as S.Schema<StartContactStreamingRequest>,
+  output: __S(10625, __c332, 1) as any as S.Schema<StartContactStreamingResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -22628,8 +23411,8 @@ export const startEmailContact: API.OperationMethod<
   StartEmailContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10051, __c314, 3) as any as S.Schema<StartEmailContactRequest>,
-  output: __S(10080, __c315, 0) as any as S.Schema<StartEmailContactResponse>,
+  input: __S(10659, __c333, 3) as any as S.Schema<StartEmailContactRequest>,
+  output: __S(10688, __c334, 0) as any as S.Schema<StartEmailContactResponse>,
   errors: [
     AccessDeniedException,
     IdempotencyException,
@@ -22668,8 +23451,8 @@ export const startEvaluationFormValidation: API.OperationMethod<
   StartEvaluationFormValidationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<StartEvaluationFormValidationRequest>,
-  output: __S(7520, __c235, 0) as any as S.Schema<StartEvaluationFormValidationResponse>,
+  input: __S(10752, __c336, 0) as any as S.Schema<StartEvaluationFormValidationRequest>,
+  output: __S(7744, __c242, 0) as any as S.Schema<StartEvaluationFormValidationResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -22726,8 +23509,8 @@ export const startOutboundChatContact: API.OperationMethod<
   StartOutboundChatContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<StartOutboundChatContactRequest>,
-  output: __S(10080, __c315, 0) as any as S.Schema<StartOutboundChatContactResponse>,
+  input: __S(10784, __c337, 0) as any as S.Schema<StartOutboundChatContactRequest>,
+  output: __S(10688, __c334, 0) as any as S.Schema<StartOutboundChatContactResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -22764,8 +23547,8 @@ export const startOutboundEmailContact: API.OperationMethod<
   StartOutboundEmailContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<StartOutboundEmailContactRequest>,
-  output: __S(10080, __c315, 0) as any as S.Schema<StartOutboundEmailContactResponse>,
+  input: __S(10816, __c338, 0) as any as S.Schema<StartOutboundEmailContactRequest>,
+  output: __S(10688, __c334, 0) as any as S.Schema<StartOutboundEmailContactResponse>,
   errors: [
     AccessDeniedException,
     IdempotencyException,
@@ -22820,8 +23603,8 @@ export const startOutboundVoiceContact: API.OperationMethod<
   StartOutboundVoiceContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10241, __c320, 1) as any as S.Schema<StartOutboundVoiceContactRequest>,
-  output: __S(10080, __c315, 0) as any as S.Schema<StartOutboundVoiceContactResponse>,
+  input: __S(10849, __c339, 1) as any as S.Schema<StartOutboundVoiceContactRequest>,
+  output: __S(10688, __c334, 0) as any as S.Schema<StartOutboundVoiceContactResponse>,
   errors: [
     DestinationNotAllowedException,
     InternalServiceException,
@@ -22857,7 +23640,7 @@ export const startScreenSharing: API.OperationMethod<
   StartScreenSharingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<StartScreenSharingRequest>,
+  input: __S(10880, __c340, 0) as any as S.Schema<StartScreenSharingRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<StartScreenSharingResponse>,
   errors: [
     AccessDeniedException,
@@ -22924,8 +23707,8 @@ export const startTaskContact: API.OperationMethod<
   StartTaskContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10304, __c322, 0) as any as S.Schema<StartTaskContactRequest>,
-  output: __S(10080, __c315, 0) as any as S.Schema<StartTaskContactResponse>,
+  input: __S(10912, __c341, 0) as any as S.Schema<StartTaskContactRequest>,
+  output: __S(10688, __c334, 0) as any as S.Schema<StartTaskContactResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -22960,8 +23743,8 @@ export const startTestCaseExecution: API.OperationMethod<
   StartTestCaseExecutionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10336, __c323, 0) as any as S.Schema<StartTestCaseExecutionRequest>,
-  output: __S(10337, __c323, 1) as any as S.Schema<StartTestCaseExecutionResponse>,
+  input: __S(10944, __c342, 0) as any as S.Schema<StartTestCaseExecutionRequest>,
+  output: __S(10945, __c342, 1) as any as S.Schema<StartTestCaseExecutionResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -22998,8 +23781,8 @@ export const startWebRTCContact: API.OperationMethod<
   StartWebRTCContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10433, __c326, 1) as any as S.Schema<StartWebRTCContactRequest>,
-  output: __S(10440, __c326, 8) as any as S.Schema<StartWebRTCContactResponse>,
+  input: __S(11009, __c344, 1) as any as S.Schema<StartWebRTCContactRequest>,
+  output: __S(11016, __c344, 8) as any as S.Schema<StartWebRTCContactResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -23038,7 +23821,12 @@ export type StopContactError =
  *
  * - MONITOR
  *
- * Chat and task contacts can be terminated in any state, regardless of initiation method.
+ * For voice contacts that use these initiation methods, `StopContact` returns
+ * `InvalidRequestException`. If the contact has already disconnected, `StopContact` may
+ * result in receiving its contact record more than once. For more information, see
+ * *Important things to know* in Data model for contact records.
+ *
+ * You can end chat and task contacts in any state, regardless of initiation method.
  */
 export const stopContact: API.OperationMethod<
   StopContactRequest & RegionInput,
@@ -23046,7 +23834,7 @@ export const stopContact: API.OperationMethod<
   StopContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10465, __c327, 1) as any as S.Schema<StopContactRequest>,
+  input: __S(11041, __c345, 1) as any as S.Schema<StopContactRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<StopContactResponse>,
   errors: [
     ContactNotFoundException,
@@ -23081,7 +23869,7 @@ export const stopContactMediaProcessing: API.OperationMethod<
   StopContactMediaProcessingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10496, __c328, 0) as any as S.Schema<StopContactMediaProcessingRequest>,
+  input: __S(11072, __c346, 0) as any as S.Schema<StopContactMediaProcessingRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<StopContactMediaProcessingResponse>,
   errors: [
     AccessDeniedException,
@@ -23119,7 +23907,7 @@ export const stopContactRecording: API.OperationMethod<
   StopContactRecordingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<StopContactRecordingRequest>,
+  input: __S(11104, __c347, 0) as any as S.Schema<StopContactRecordingRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<StopContactRecordingResponse>,
   errors: [
     InternalServiceException,
@@ -23151,7 +23939,7 @@ export const stopContactStreaming: API.OperationMethod<
   StopContactStreamingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10560, __c330, 0) as any as S.Schema<StopContactStreamingRequest>,
+  input: __S(11136, __c348, 0) as any as S.Schema<StopContactStreamingRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<StopContactStreamingResponse>,
   errors: [
     InternalServiceException,
@@ -23184,7 +23972,7 @@ export const stopTestCaseExecution: API.OperationMethod<
   StopTestCaseExecutionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10592, __c331, 0) as any as S.Schema<StopTestCaseExecutionRequest>,
+  input: __S(11168, __c349, 0) as any as S.Schema<StopTestCaseExecutionRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<StopTestCaseExecutionResponse>,
   errors: [
     AccessDeniedException,
@@ -23223,8 +24011,8 @@ export const submitContactEvaluation: API.OperationMethod<
   SubmitContactEvaluationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10624, __c332, 0) as any as S.Schema<SubmitContactEvaluationRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<SubmitContactEvaluationResponse>,
+  input: __S(11200, __c350, 0) as any as S.Schema<SubmitContactEvaluationRequest>,
+  output: __S(10464, __c327, 0) as any as S.Schema<SubmitContactEvaluationResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -23263,7 +24051,7 @@ export const suspendContactRecording: API.OperationMethod<
   SuspendContactRecordingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10688, __c334, 0) as any as S.Schema<SuspendContactRecordingRequest>,
+  input: __S(11264, __c352, 0) as any as S.Schema<SuspendContactRecordingRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<SuspendContactRecordingResponse>,
   errors: [
     InternalServiceException,
@@ -23297,7 +24085,7 @@ export const tagContact: API.OperationMethod<
   TagContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10720, __c335, 0) as any as S.Schema<TagContactRequest>,
+  input: __S(11296, __c353, 0) as any as S.Schema<TagContactRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<TagContactResponse>,
   errors: [
     InternalServiceException,
@@ -23337,7 +24125,7 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10752, __c336, 0) as any as S.Schema<TagResourceRequest>,
+  input: __S(11328, __c354, 0) as any as S.Schema<TagResourceRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     InternalServiceException,
@@ -23389,8 +24177,8 @@ export const transferContact: API.OperationMethod<
   TransferContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10816, __c338, 0) as any as S.Schema<TransferContactRequest>,
-  output: __S(15040, __c470, 0) as any as S.Schema<TransferContactResponse>,
+  input: __S(11424, __c357, 0) as any as S.Schema<TransferContactRequest>,
+  output: __S(15968, __c499, 0) as any as S.Schema<TransferContactResponse>,
   errors: [
     AccessDeniedException,
     IdempotencyException,
@@ -23426,7 +24214,7 @@ export const untagContact: API.OperationMethod<
   UntagContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10848, __c339, 0) as any as S.Schema<UntagContactRequest>,
+  input: __S(11456, __c358, 0) as any as S.Schema<UntagContactRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UntagContactResponse>,
   errors: [
     InternalServiceException,
@@ -23460,7 +24248,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10880, __c340, 0) as any as S.Schema<UntagResourceRequest>,
+  input: __S(11488, __c359, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     InternalServiceException,
@@ -23495,7 +24283,7 @@ export const updateAgentStatus: API.OperationMethod<
   UpdateAgentStatusError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10912, __c341, 0) as any as S.Schema<UpdateAgentStatusRequest>,
+  input: __S(11520, __c360, 0) as any as S.Schema<UpdateAgentStatusRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateAgentStatusResponse>,
   errors: [
     DuplicateResourceException,
@@ -23512,6 +24300,150 @@ export const updateAgentStatus: API.OperationMethod<
   operationName: "UpdateAgentStatus",
   telemetry: TELEMETRY,
   span: "UpdateAgentStatus",
+}));
+
+export type UpdateAnalyticsDashboardContentError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidParameterException
+  | InvalidRequestException
+  | ResourceConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Updates the content of an analytics dashboard in the specified Connect Customer instance: its data segments, filters, filter options, template, and widgets. To update the name, description, status, or owner, use `UpdateAnalyticsDashboardMetadata`.
+ */
+export const updateAnalyticsDashboardContent: API.OperationMethod<
+  UpdateAnalyticsDashboardContentRequest & RegionInput,
+  UpdateAnalyticsDashboardContentResponse,
+  UpdateAnalyticsDashboardContentError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(11552, __c361, 0) as any as S.Schema<UpdateAnalyticsDashboardContentRequest>,
+  output: __S(8512, __c266, 0) as any as S.Schema<UpdateAnalyticsDashboardContentResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidParameterException,
+    InvalidRequestException,
+    ResourceConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateAnalyticsDashboardContent",
+  telemetry: TELEMETRY,
+  span: "UpdateAnalyticsDashboardContent",
+}));
+
+export type UpdateAnalyticsDashboardMetadataError =
+  | AccessDeniedException
+  | DuplicateResourceException
+  | InternalServiceException
+  | InvalidParameterException
+  | InvalidRequestException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Updates the name, description, status, and owner of an analytics dashboard in the specified Connect Customer instance. To update the widgets, filters, or data segments, use `UpdateAnalyticsDashboardContent`.
+ */
+export const updateAnalyticsDashboardMetadata: API.OperationMethod<
+  UpdateAnalyticsDashboardMetadataRequest & RegionInput,
+  UpdateAnalyticsDashboardMetadataResponse,
+  UpdateAnalyticsDashboardMetadataError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(11584, __c362, 0) as any as S.Schema<UpdateAnalyticsDashboardMetadataRequest>,
+  output: __S(8512, __c266, 0) as any as S.Schema<UpdateAnalyticsDashboardMetadataResponse>,
+  errors: [
+    AccessDeniedException,
+    DuplicateResourceException,
+    InternalServiceException,
+    InvalidParameterException,
+    InvalidRequestException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateAnalyticsDashboardMetadata",
+  telemetry: TELEMETRY,
+  span: "UpdateAnalyticsDashboardMetadata",
+}));
+
+export type UpdateAnalyticsWidgetContentError =
+  | AccessDeniedException
+  | InternalServiceException
+  | InvalidRequestException
+  | ResourceConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Updates the presentation and metric configuration of an analytics widget in the specified Connect Customer instance. To update the name, description, or status, use `UpdateAnalyticsWidgetMetadata`.
+ */
+export const updateAnalyticsWidgetContent: API.OperationMethod<
+  UpdateAnalyticsWidgetContentRequest & RegionInput,
+  UpdateAnalyticsWidgetContentResponse,
+  UpdateAnalyticsWidgetContentError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(11616, __c363, 0) as any as S.Schema<UpdateAnalyticsWidgetContentRequest>,
+  output: __S(8512, __c266, 0) as any as S.Schema<UpdateAnalyticsWidgetContentResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServiceException,
+    InvalidRequestException,
+    ResourceConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateAnalyticsWidgetContent",
+  telemetry: TELEMETRY,
+  span: "UpdateAnalyticsWidgetContent",
+}));
+
+export type UpdateAnalyticsWidgetMetadataError =
+  | AccessDeniedException
+  | DuplicateResourceException
+  | InternalServiceException
+  | InvalidRequestException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Updates the name, description, and status of an analytics widget in the specified Connect Customer instance. To update the presentation or the metrics, use `UpdateAnalyticsWidgetContent`.
+ */
+export const updateAnalyticsWidgetMetadata: API.OperationMethod<
+  UpdateAnalyticsWidgetMetadataRequest & RegionInput,
+  UpdateAnalyticsWidgetMetadataResponse,
+  UpdateAnalyticsWidgetMetadataError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(11648, __c364, 0) as any as S.Schema<UpdateAnalyticsWidgetMetadataRequest>,
+  output: __S(8512, __c266, 0) as any as S.Schema<UpdateAnalyticsWidgetMetadataResponse>,
+  errors: [
+    AccessDeniedException,
+    DuplicateResourceException,
+    InternalServiceException,
+    InvalidRequestException,
+    ResourceNotFoundException,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateAnalyticsWidgetMetadata",
+  telemetry: TELEMETRY,
+  span: "UpdateAnalyticsWidgetMetadata",
 }));
 
 export type UpdateAttachedFilesConfigurationError =
@@ -23532,8 +24464,8 @@ export const updateAttachedFilesConfiguration: API.OperationMethod<
   UpdateAttachedFilesConfigurationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10944, __c342, 0) as any as S.Schema<UpdateAttachedFilesConfigurationRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<UpdateAttachedFilesConfigurationResponse>,
+  input: __S(11680, __c365, 0) as any as S.Schema<UpdateAttachedFilesConfigurationRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<UpdateAttachedFilesConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -23568,7 +24500,7 @@ export const updateAuthenticationProfile: API.OperationMethod<
   UpdateAuthenticationProfileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10976, __c343, 0) as any as S.Schema<UpdateAuthenticationProfileRequest>,
+  input: __S(11712, __c366, 0) as any as S.Schema<UpdateAuthenticationProfileRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateAuthenticationProfileResponse>,
   errors: [
     InternalServiceException,
@@ -23609,7 +24541,7 @@ export const updateContact: API.OperationMethod<
   UpdateContactError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11008, __c344, 0) as any as S.Schema<UpdateContactRequest>,
+  input: __S(11840, __c370, 0) as any as S.Schema<UpdateContactRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactResponse>,
   errors: [
     AccessDeniedException,
@@ -23655,7 +24587,7 @@ export const updateContactAttributes: API.OperationMethod<
   UpdateContactAttributesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11040, __c345, 0) as any as S.Schema<UpdateContactAttributesRequest>,
+  input: __S(11872, __c371, 0) as any as S.Schema<UpdateContactAttributesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactAttributesResponse>,
   errors: [
     InternalServiceException,
@@ -23690,8 +24622,8 @@ export const updateContactEvaluation: API.OperationMethod<
   UpdateContactEvaluationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11072, __c346, 0) as any as S.Schema<UpdateContactEvaluationRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<UpdateContactEvaluationResponse>,
+  input: __S(11904, __c372, 0) as any as S.Schema<UpdateContactEvaluationRequest>,
+  output: __S(10464, __c327, 0) as any as S.Schema<UpdateContactEvaluationResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -23726,7 +24658,7 @@ export const updateContactFlowAlias: API.OperationMethod<
   UpdateContactFlowAliasError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11104, __c347, 0) as any as S.Schema<UpdateContactFlowAliasRequest>,
+  input: __S(11936, __c373, 0) as any as S.Schema<UpdateContactFlowAliasRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactFlowAliasResponse>,
   errors: [
     AccessDeniedException,
@@ -23770,7 +24702,7 @@ export const updateContactFlowContent: API.OperationMethod<
   UpdateContactFlowContentError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11200, __c350, 0) as any as S.Schema<UpdateContactFlowContentRequest>,
+  input: __S(11968, __c374, 0) as any as S.Schema<UpdateContactFlowContentRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactFlowContentResponse>,
   errors: [
     InternalServiceException,
@@ -23805,7 +24737,7 @@ export const updateContactFlowMetadata: API.OperationMethod<
   UpdateContactFlowMetadataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11232, __c351, 0) as any as S.Schema<UpdateContactFlowMetadataRequest>,
+  input: __S(12000, __c375, 0) as any as S.Schema<UpdateContactFlowMetadataRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactFlowMetadataResponse>,
   errors: [
     DuplicateResourceException,
@@ -23842,7 +24774,7 @@ export const updateContactFlowModuleAlias: API.OperationMethod<
   UpdateContactFlowModuleAliasError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11264, __c352, 0) as any as S.Schema<UpdateContactFlowModuleAliasRequest>,
+  input: __S(12032, __c376, 0) as any as S.Schema<UpdateContactFlowModuleAliasRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactFlowModuleAliasResponse>,
   errors: [
     AccessDeniedException,
@@ -23883,7 +24815,7 @@ export const updateContactFlowModuleContent: API.OperationMethod<
   UpdateContactFlowModuleContentError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11296, __c353, 0) as any as S.Schema<UpdateContactFlowModuleContentRequest>,
+  input: __S(12064, __c377, 0) as any as S.Schema<UpdateContactFlowModuleContentRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactFlowModuleContentResponse>,
   errors: [
     AccessDeniedException,
@@ -23919,7 +24851,7 @@ export const updateContactFlowModuleMetadata: API.OperationMethod<
   UpdateContactFlowModuleMetadataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11328, __c354, 0) as any as S.Schema<UpdateContactFlowModuleMetadataRequest>,
+  input: __S(12096, __c378, 0) as any as S.Schema<UpdateContactFlowModuleMetadataRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactFlowModuleMetadataResponse>,
   errors: [
     AccessDeniedException,
@@ -23958,7 +24890,7 @@ export const updateContactFlowName: API.OperationMethod<
   UpdateContactFlowNameError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11360, __c355, 0) as any as S.Schema<UpdateContactFlowNameRequest>,
+  input: __S(12128, __c379, 0) as any as S.Schema<UpdateContactFlowNameRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactFlowNameResponse>,
   errors: [
     DuplicateResourceException,
@@ -24002,7 +24934,7 @@ export const updateContactRoutingData: API.OperationMethod<
   UpdateContactRoutingDataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11396, __c356, 4) as any as S.Schema<UpdateContactRoutingDataRequest>,
+  input: __S(12196, __c381, 4) as any as S.Schema<UpdateContactRoutingDataRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactRoutingDataResponse>,
   errors: [
     AccessDeniedException,
@@ -24038,7 +24970,7 @@ export const updateContactSchedule: API.OperationMethod<
   UpdateContactScheduleError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11424, __c357, 0) as any as S.Schema<UpdateContactScheduleRequest>,
+  input: __S(12224, __c382, 0) as any as S.Schema<UpdateContactScheduleRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactScheduleResponse>,
   errors: [
     InternalServiceException,
@@ -24105,7 +25037,7 @@ export const updateContactTaskTemplate: API.OperationMethod<
   UpdateContactTaskTemplateError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<UpdateContactTaskTemplateRequest>,
+  input: __S(12256, __c383, 0) as any as S.Schema<UpdateContactTaskTemplateRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateContactTaskTemplateResponse>,
   errors: [
     AccessDeniedException,
@@ -24147,7 +25079,7 @@ export const updateCrossRegionRouting: API.OperationMethod<
   UpdateCrossRegionRoutingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11488, __c359, 0) as any as S.Schema<UpdateCrossRegionRoutingRequest>,
+  input: __S(12288, __c384, 0) as any as S.Schema<UpdateCrossRegionRoutingRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateCrossRegionRoutingResponse>,
   errors: [
     AccessDeniedException,
@@ -24188,8 +25120,8 @@ export const updateDataTableAttribute: API.OperationMethod<
   UpdateDataTableAttributeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11616, __c363, 0) as any as S.Schema<UpdateDataTableAttributeRequest>,
-  output: __S(11617, __c363, 1) as any as S.Schema<UpdateDataTableAttributeResponse>,
+  input: __S(12320, __c385, 0) as any as S.Schema<UpdateDataTableAttributeRequest>,
+  output: __S(12321, __c385, 1) as any as S.Schema<UpdateDataTableAttributeResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -24230,8 +25162,8 @@ export const updateDataTableMetadata: API.OperationMethod<
   UpdateDataTableMetadataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11648, __c364, 0) as any as S.Schema<UpdateDataTableMetadataRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<UpdateDataTableMetadataResponse>,
+  input: __S(12352, __c386, 0) as any as S.Schema<UpdateDataTableMetadataRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<UpdateDataTableMetadataResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -24270,8 +25202,8 @@ export const updateDataTablePrimaryValues: API.OperationMethod<
   UpdateDataTablePrimaryValuesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11680, __c365, 0) as any as S.Schema<UpdateDataTablePrimaryValuesRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<UpdateDataTablePrimaryValuesResponse>,
+  input: __S(12384, __c387, 0) as any as S.Schema<UpdateDataTablePrimaryValuesRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<UpdateDataTablePrimaryValuesResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -24308,8 +25240,8 @@ export const updateEmailAddressMetadata: API.OperationMethod<
   UpdateEmailAddressMetadataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11712, __c366, 0) as any as S.Schema<UpdateEmailAddressMetadataRequest>,
-  output: __S(15520, __c485, 0) as any as S.Schema<UpdateEmailAddressMetadataResponse>,
+  input: __S(12416, __c388, 0) as any as S.Schema<UpdateEmailAddressMetadataRequest>,
+  output: __S(16448, __c514, 0) as any as S.Schema<UpdateEmailAddressMetadataResponse>,
   errors: [
     AccessDeniedException,
     IdempotencyException,
@@ -24348,8 +25280,8 @@ export const updateEvaluationForm: API.OperationMethod<
   UpdateEvaluationFormError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11744, __c367, 0) as any as S.Schema<UpdateEvaluationFormRequest>,
-  output: __S(7520, __c235, 0) as any as S.Schema<UpdateEvaluationFormResponse>,
+  input: __S(12448, __c389, 0) as any as S.Schema<UpdateEvaluationFormRequest>,
+  output: __S(7744, __c242, 0) as any as S.Schema<UpdateEvaluationFormResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -24383,7 +25315,7 @@ export const updateExtractionDefinition: API.OperationMethod<
   UpdateExtractionDefinitionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11776, __c368, 0) as any as S.Schema<UpdateExtractionDefinitionRequest>,
+  input: __S(12480, __c390, 0) as any as S.Schema<UpdateExtractionDefinitionRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateExtractionDefinitionResponse>,
   errors: [
     AccessDeniedException,
@@ -24418,7 +25350,7 @@ export const updateHoursOfOperation: API.OperationMethod<
   UpdateHoursOfOperationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11808, __c369, 0) as any as S.Schema<UpdateHoursOfOperationRequest>,
+  input: __S(12544, __c392, 0) as any as S.Schema<UpdateHoursOfOperationRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateHoursOfOperationResponse>,
   errors: [
     DuplicateResourceException,
@@ -24454,7 +25386,7 @@ export const updateHoursOfOperationOverride: API.OperationMethod<
   UpdateHoursOfOperationOverrideError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11840, __c370, 0) as any as S.Schema<UpdateHoursOfOperationOverrideRequest>,
+  input: __S(12576, __c393, 0) as any as S.Schema<UpdateHoursOfOperationOverrideRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateHoursOfOperationOverrideResponse>,
   errors: [
     ConditionalOperationFailedException,
@@ -24491,7 +25423,7 @@ export const updateInstanceAttribute: API.OperationMethod<
   UpdateInstanceAttributeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11872, __c371, 0) as any as S.Schema<UpdateInstanceAttributeRequest>,
+  input: __S(12608, __c394, 0) as any as S.Schema<UpdateInstanceAttributeRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateInstanceAttributeResponse>,
   errors: [
     InternalServiceException,
@@ -24526,7 +25458,7 @@ export const updateInstanceStorageConfig: API.OperationMethod<
   UpdateInstanceStorageConfigError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11904, __c372, 0) as any as S.Schema<UpdateInstanceStorageConfigRequest>,
+  input: __S(12640, __c395, 0) as any as S.Schema<UpdateInstanceStorageConfigRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateInstanceStorageConfigResponse>,
   errors: [
     InternalServiceException,
@@ -24560,7 +25492,7 @@ export const updateMetricContent: API.OperationMethod<
   UpdateMetricContentError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11968, __c374, 0) as any as S.Schema<UpdateMetricContentRequest>,
+  input: __S(12672, __c396, 0) as any as S.Schema<UpdateMetricContentRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateMetricContentResponse>,
   errors: [
     AccessDeniedException,
@@ -24596,7 +25528,7 @@ export const updateMetricMetadata: API.OperationMethod<
   UpdateMetricMetadataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12000, __c375, 0) as any as S.Schema<UpdateMetricMetadataRequest>,
+  input: __S(12704, __c397, 0) as any as S.Schema<UpdateMetricMetadataRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateMetricMetadataResponse>,
   errors: [
     AccessDeniedException,
@@ -24632,7 +25564,7 @@ export const updateNotificationContent: API.OperationMethod<
   UpdateNotificationContentError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12032, __c376, 0) as any as S.Schema<UpdateNotificationContentRequest>,
+  input: __S(12736, __c398, 0) as any as S.Schema<UpdateNotificationContentRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateNotificationContentResponse>,
   errors: [
     AccessDeniedException,
@@ -24669,8 +25601,8 @@ export const updateOutboundEmailContactMessage: API.OperationMethod<
   UpdateOutboundEmailContactMessageError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12066, __c377, 2) as any as S.Schema<UpdateOutboundEmailContactMessageRequest>,
-  output: __S(12067, __c377, 3) as any as S.Schema<UpdateOutboundEmailContactMessageResponse>,
+  input: __S(12770, __c399, 2) as any as S.Schema<UpdateOutboundEmailContactMessageRequest>,
+  output: __S(12771, __c399, 3) as any as S.Schema<UpdateOutboundEmailContactMessageResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -24714,7 +25646,7 @@ export const updateParticipantAuthentication: API.OperationMethod<
   UpdateParticipantAuthenticationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12096, __c378, 0) as any as S.Schema<UpdateParticipantAuthenticationRequest>,
+  input: __S(12800, __c400, 0) as any as S.Schema<UpdateParticipantAuthenticationRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateParticipantAuthenticationResponse>,
   errors: [
     AccessDeniedException,
@@ -24761,7 +25693,7 @@ export const updateParticipantRoleConfig: API.OperationMethod<
   UpdateParticipantRoleConfigError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12133, __c379, 5) as any as S.Schema<UpdateParticipantRoleConfigRequest>,
+  input: __S(12837, __c401, 5) as any as S.Schema<UpdateParticipantRoleConfigRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateParticipantRoleConfigResponse>,
   errors: [
     AccessDeniedException,
@@ -24803,8 +25735,8 @@ export const updatePhoneNumber: API.OperationMethod<
   UpdatePhoneNumberError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12160, __c380, 0) as any as S.Schema<UpdatePhoneNumberRequest>,
-  output: __S(14784, __c462, 0) as any as S.Schema<UpdatePhoneNumberResponse>,
+  input: __S(12896, __c403, 0) as any as S.Schema<UpdatePhoneNumberRequest>,
+  output: __S(15456, __c483, 0) as any as S.Schema<UpdatePhoneNumberResponse>,
   errors: [
     AccessDeniedException,
     IdempotencyException,
@@ -24843,7 +25775,7 @@ export const updatePhoneNumberMetadata: API.OperationMethod<
   UpdatePhoneNumberMetadataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12192, __c381, 0) as any as S.Schema<UpdatePhoneNumberMetadataRequest>,
+  input: __S(12928, __c404, 0) as any as S.Schema<UpdatePhoneNumberMetadataRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdatePhoneNumberMetadataResponse>,
   errors: [
     AccessDeniedException,
@@ -24897,7 +25829,7 @@ export const updatePredefinedAttribute: API.OperationMethod<
   UpdatePredefinedAttributeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12224, __c382, 0) as any as S.Schema<UpdatePredefinedAttributeRequest>,
+  input: __S(12960, __c405, 0) as any as S.Schema<UpdatePredefinedAttributeRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdatePredefinedAttributeResponse>,
   errors: [
     InternalServiceException,
@@ -24930,8 +25862,8 @@ export const updatePrompt: API.OperationMethod<
   UpdatePromptError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12256, __c383, 0) as any as S.Schema<UpdatePromptRequest>,
-  output: __S(16352, __c511, 0) as any as S.Schema<UpdatePromptResponse>,
+  input: __S(12992, __c406, 0) as any as S.Schema<UpdatePromptRequest>,
+  output: __S(17248, __c539, 0) as any as S.Schema<UpdatePromptResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -24963,7 +25895,7 @@ export const updateQueueHoursOfOperation: API.OperationMethod<
   UpdateQueueHoursOfOperationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12320, __c385, 0) as any as S.Schema<UpdateQueueHoursOfOperationRequest>,
+  input: __S(13024, __c407, 0) as any as S.Schema<UpdateQueueHoursOfOperationRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateQueueHoursOfOperationResponse>,
   errors: [
     InternalServiceException,
@@ -24996,7 +25928,7 @@ export const updateQueueMaxContacts: API.OperationMethod<
   UpdateQueueMaxContactsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12352, __c386, 0) as any as S.Schema<UpdateQueueMaxContactsRequest>,
+  input: __S(13056, __c408, 0) as any as S.Schema<UpdateQueueMaxContactsRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateQueueMaxContactsResponse>,
   errors: [
     InternalServiceException,
@@ -25030,7 +25962,7 @@ export const updateQueueName: API.OperationMethod<
   UpdateQueueNameError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12384, __c387, 0) as any as S.Schema<UpdateQueueNameRequest>,
+  input: __S(13088, __c409, 0) as any as S.Schema<UpdateQueueNameRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateQueueNameResponse>,
   errors: [
     DuplicateResourceException,
@@ -25078,7 +26010,7 @@ export const updateQueueOutboundCallerConfig: API.OperationMethod<
   UpdateQueueOutboundCallerConfigError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12416, __c388, 0) as any as S.Schema<UpdateQueueOutboundCallerConfigRequest>,
+  input: __S(13120, __c410, 0) as any as S.Schema<UpdateQueueOutboundCallerConfigRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateQueueOutboundCallerConfigResponse>,
   errors: [
     InternalServiceException,
@@ -25113,7 +26045,7 @@ export const updateQueueOutboundEmailConfig: API.OperationMethod<
   UpdateQueueOutboundEmailConfigError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12448, __c389, 0) as any as S.Schema<UpdateQueueOutboundEmailConfigRequest>,
+  input: __S(13152, __c411, 0) as any as S.Schema<UpdateQueueOutboundEmailConfigRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateQueueOutboundEmailConfigResponse>,
   errors: [
     AccessDeniedException,
@@ -25148,7 +26080,7 @@ export const updateQueueStatus: API.OperationMethod<
   UpdateQueueStatusError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12480, __c390, 0) as any as S.Schema<UpdateQueueStatusRequest>,
+  input: __S(13184, __c412, 0) as any as S.Schema<UpdateQueueStatusRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateQueueStatusResponse>,
   errors: [
     InternalServiceException,
@@ -25181,7 +26113,7 @@ export const updateQuickConnectConfig: API.OperationMethod<
   UpdateQuickConnectConfigError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12512, __c391, 0) as any as S.Schema<UpdateQuickConnectConfigRequest>,
+  input: __S(13280, __c415, 0) as any as S.Schema<UpdateQuickConnectConfigRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateQuickConnectConfigResponse>,
   errors: [
     InternalServiceException,
@@ -25214,7 +26146,7 @@ export const updateQuickConnectName: API.OperationMethod<
   UpdateQuickConnectNameError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12544, __c392, 0) as any as S.Schema<UpdateQuickConnectNameRequest>,
+  input: __S(13312, __c416, 0) as any as S.Schema<UpdateQuickConnectNameRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateQuickConnectNameResponse>,
   errors: [
     InternalServiceException,
@@ -25249,8 +26181,8 @@ export const updateRoutingProfileAgentAvailabilityTimer: API.OperationMethod<
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12576,
-    __c393,
+    13344,
+    __c417,
     0,
   ) as any as S.Schema<UpdateRoutingProfileAgentAvailabilityTimerRequest>,
   output: __S(
@@ -25289,7 +26221,7 @@ export const updateRoutingProfileConcurrency: API.OperationMethod<
   UpdateRoutingProfileConcurrencyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12608, __c394, 0) as any as S.Schema<UpdateRoutingProfileConcurrencyRequest>,
+  input: __S(13376, __c418, 0) as any as S.Schema<UpdateRoutingProfileConcurrencyRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateRoutingProfileConcurrencyResponse>,
   errors: [
     InternalServiceException,
@@ -25322,7 +26254,7 @@ export const updateRoutingProfileDefaultOutboundQueue: API.OperationMethod<
   UpdateRoutingProfileDefaultOutboundQueueError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12672, __c396, 0) as any as S.Schema<UpdateRoutingProfileDefaultOutboundQueueRequest>,
+  input: __S(13408, __c419, 0) as any as S.Schema<UpdateRoutingProfileDefaultOutboundQueueRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateRoutingProfileDefaultOutboundQueueResponse>,
   errors: [
     InternalServiceException,
@@ -25356,7 +26288,7 @@ export const updateRoutingProfileName: API.OperationMethod<
   UpdateRoutingProfileNameError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12704, __c397, 0) as any as S.Schema<UpdateRoutingProfileNameRequest>,
+  input: __S(13440, __c420, 0) as any as S.Schema<UpdateRoutingProfileNameRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateRoutingProfileNameResponse>,
   errors: [
     DuplicateResourceException,
@@ -25390,7 +26322,7 @@ export const updateRoutingProfileQueues: API.OperationMethod<
   UpdateRoutingProfileQueuesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12736, __c398, 0) as any as S.Schema<UpdateRoutingProfileQueuesRequest>,
+  input: __S(13472, __c421, 0) as any as S.Schema<UpdateRoutingProfileQueuesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateRoutingProfileQueuesResponse>,
   errors: [
     InternalServiceException,
@@ -25427,7 +26359,7 @@ export const updateRule: API.OperationMethod<
   UpdateRuleError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12768, __c399, 0) as any as S.Schema<UpdateRuleRequest>,
+  input: __S(13504, __c422, 0) as any as S.Schema<UpdateRuleRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateRuleResponse>,
   errors: [
     AccessDeniedException,
@@ -25465,7 +26397,7 @@ export const updateSecurityProfile: API.OperationMethod<
   UpdateSecurityProfileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12800, __c400, 0) as any as S.Schema<UpdateSecurityProfileRequest>,
+  input: __S(13536, __c423, 0) as any as S.Schema<UpdateSecurityProfileRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateSecurityProfileResponse>,
   errors: [
     InternalServiceException,
@@ -25500,8 +26432,8 @@ export const updateTaskTemplate: API.OperationMethod<
   UpdateTaskTemplateError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12832, __c401, 0) as any as S.Schema<UpdateTaskTemplateRequest>,
-  output: __S(12833, __c401, 1) as any as S.Schema<UpdateTaskTemplateResponse>,
+  input: __S(13568, __c424, 0) as any as S.Schema<UpdateTaskTemplateRequest>,
+  output: __S(13569, __c424, 1) as any as S.Schema<UpdateTaskTemplateResponse>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -25537,7 +26469,7 @@ export const updateTestCase: API.OperationMethod<
   UpdateTestCaseError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12864, __c402, 0) as any as S.Schema<UpdateTestCaseRequest>,
+  input: __S(13664, __c427, 0) as any as S.Schema<UpdateTestCaseRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateTestCaseResponse>,
   errors: [
     AccessDeniedException,
@@ -25593,7 +26525,7 @@ export const updateTrafficDistribution: API.OperationMethod<
   UpdateTrafficDistributionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12896, __c403, 0) as any as S.Schema<UpdateTrafficDistributionRequest>,
+  input: __S(13696, __c428, 0) as any as S.Schema<UpdateTrafficDistributionRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateTrafficDistributionResponse>,
   errors: [
     AccessDeniedException,
@@ -25630,7 +26562,7 @@ export const updateUserConfig: API.OperationMethod<
   UpdateUserConfigError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12928, __c404, 0) as any as S.Schema<UpdateUserConfigRequest>,
+  input: __S(13728, __c429, 0) as any as S.Schema<UpdateUserConfigRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateUserConfigResponse>,
   errors: [
     ConditionalOperationFailedException,
@@ -25664,7 +26596,7 @@ export const updateUserHierarchy: API.OperationMethod<
   UpdateUserHierarchyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12960, __c405, 0) as any as S.Schema<UpdateUserHierarchyRequest>,
+  input: __S(13760, __c430, 0) as any as S.Schema<UpdateUserHierarchyRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateUserHierarchyResponse>,
   errors: [
     InternalServiceException,
@@ -25698,7 +26630,7 @@ export const updateUserHierarchyGroupName: API.OperationMethod<
   UpdateUserHierarchyGroupNameError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13056, __c408, 0) as any as S.Schema<UpdateUserHierarchyGroupNameRequest>,
+  input: __S(13792, __c431, 0) as any as S.Schema<UpdateUserHierarchyGroupNameRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateUserHierarchyGroupNameResponse>,
   errors: [
     DuplicateResourceException,
@@ -25733,7 +26665,7 @@ export const updateUserHierarchyStructure: API.OperationMethod<
   UpdateUserHierarchyStructureError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13089, __c409, 1) as any as S.Schema<UpdateUserHierarchyStructureRequest>,
+  input: __S(13825, __c432, 1) as any as S.Schema<UpdateUserHierarchyStructureRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateUserHierarchyStructureResponse>,
   errors: [
     InternalServiceException,
@@ -25773,7 +26705,7 @@ export const updateUserIdentityInfo: API.OperationMethod<
   UpdateUserIdentityInfoError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13120, __c410, 0) as any as S.Schema<UpdateUserIdentityInfoRequest>,
+  input: __S(13856, __c433, 0) as any as S.Schema<UpdateUserIdentityInfoRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateUserIdentityInfoResponse>,
   errors: [
     InternalServiceException,
@@ -25807,7 +26739,7 @@ export const updateUserNotificationStatus: API.OperationMethod<
   UpdateUserNotificationStatusError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13152, __c411, 0) as any as S.Schema<UpdateUserNotificationStatusRequest>,
+  input: __S(13888, __c434, 0) as any as S.Schema<UpdateUserNotificationStatusRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateUserNotificationStatusResponse>,
   errors: [
     AccessDeniedException,
@@ -25843,7 +26775,7 @@ export const updateUserPhoneConfig: API.OperationMethod<
   UpdateUserPhoneConfigError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13184, __c412, 0) as any as S.Schema<UpdateUserPhoneConfigRequest>,
+  input: __S(13920, __c435, 0) as any as S.Schema<UpdateUserPhoneConfigRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateUserPhoneConfigResponse>,
   errors: [
     InternalServiceException,
@@ -25876,7 +26808,7 @@ export const updateUserProficiencies: API.OperationMethod<
   UpdateUserProficienciesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13216, __c413, 0) as any as S.Schema<UpdateUserProficienciesRequest>,
+  input: __S(13952, __c436, 0) as any as S.Schema<UpdateUserProficienciesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateUserProficienciesResponse>,
   errors: [
     InternalServiceException,
@@ -25909,7 +26841,7 @@ export const updateUserRoutingProfile: API.OperationMethod<
   UpdateUserRoutingProfileError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13248, __c414, 0) as any as S.Schema<UpdateUserRoutingProfileRequest>,
+  input: __S(14112, __c441, 0) as any as S.Schema<UpdateUserRoutingProfileRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateUserRoutingProfileResponse>,
   errors: [
     InternalServiceException,
@@ -25942,7 +26874,7 @@ export const updateUserSecurityProfiles: API.OperationMethod<
   UpdateUserSecurityProfilesError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13280, __c415, 0) as any as S.Schema<UpdateUserSecurityProfilesRequest>,
+  input: __S(14144, __c442, 0) as any as S.Schema<UpdateUserSecurityProfilesRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateUserSecurityProfilesResponse>,
   errors: [
     InternalServiceException,
@@ -25982,8 +26914,8 @@ export const updateViewContent: API.OperationMethod<
   UpdateViewContentError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13312, __c416, 0) as any as S.Schema<UpdateViewContentRequest>,
-  output: __S(17440, __c545, 0) as any as S.Schema<UpdateViewContentResponse>,
+  input: __S(14176, __c443, 0) as any as S.Schema<UpdateViewContentRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<UpdateViewContentResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -26021,7 +26953,7 @@ export const updateViewMetadata: API.OperationMethod<
   UpdateViewMetadataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13344, __c417, 0) as any as S.Schema<UpdateViewMetadataRequest>,
+  input: __S(14208, __c444, 0) as any as S.Schema<UpdateViewMetadataRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateViewMetadataResponse>,
   errors: [
     AccessDeniedException,
@@ -26059,7 +26991,7 @@ export const updateWorkspaceMetadata: API.OperationMethod<
   UpdateWorkspaceMetadataError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13440, __c420, 0) as any as S.Schema<UpdateWorkspaceMetadataRequest>,
+  input: __S(14240, __c445, 0) as any as S.Schema<UpdateWorkspaceMetadataRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateWorkspaceMetadataResponse>,
   errors: [
     AccessDeniedException,
@@ -26097,7 +27029,7 @@ export const updateWorkspacePage: API.OperationMethod<
   UpdateWorkspacePageError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13472, __c421, 0) as any as S.Schema<UpdateWorkspacePageRequest>,
+  input: __S(14272, __c446, 0) as any as S.Schema<UpdateWorkspacePageRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateWorkspacePageResponse>,
   errors: [
     AccessDeniedException,
@@ -26134,7 +27066,7 @@ export const updateWorkspaceTheme: API.OperationMethod<
   UpdateWorkspaceThemeError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13504, __c422, 0) as any as S.Schema<UpdateWorkspaceThemeRequest>,
+  input: __S(14304, __c447, 0) as any as S.Schema<UpdateWorkspaceThemeRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateWorkspaceThemeResponse>,
   errors: [
     AccessDeniedException,
@@ -26171,7 +27103,7 @@ export const updateWorkspaceVisibility: API.OperationMethod<
   UpdateWorkspaceVisibilityError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13536, __c423, 0) as any as S.Schema<UpdateWorkspaceVisibilityRequest>,
+  input: __S(14336, __c448, 0) as any as S.Schema<UpdateWorkspaceVisibilityRequest>,
   output: __S(8512, __c266, 0) as any as S.Schema<UpdateWorkspaceVisibilityResponse>,
   errors: [
     AccessDeniedException,
@@ -26195,12 +27127,111 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          ClientToken: S.optional(S.String),
+          Status: S.String,
+          Content: __S(128, __c4, 0),
+          Description: S.optional(S.String),
+          Name: SensitiveString,
+          Tags: S.optional(__S(15136, __c473, 0)),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/views/{InstanceId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CreateViewRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(SensitiveString);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InputSchema: S.optional(SensitiveString),
+          Template: S.optional(S.String),
+          Actions: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ViewContent" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.optional(S.String),
+          Arn: S.optional(S.String),
+          Name: S.optional(SensitiveString),
+          Status: S.optional(S.String),
+          Type: S.optional(S.String),
+          Description: S.optional(S.String),
+          Version: S.optional(S.Number),
+          VersionDescription: S.optional(S.String),
+          Content: S.optional(__S(64, __c2, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          ViewContentSha256: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "View" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ View: S.optional(__S(65, __c2, 1)) })).annotate({
+        identifier: "CreateViewResponse",
+      });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ Template: S.optional(S.String), Actions: S.optional(__S(32, __c1, 0)) }),
+      ).annotate({ identifier: "ViewInputContent" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          ViewId: S.String.pipe(T.HttpLabel("ViewId")),
+          VersionDescription: S.optional(S.String),
+          ViewContentSha256: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/views/{InstanceId}/{ViewId}/versions" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CreateViewVersionRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           VocabularyName: S.String,
           LanguageCode: S.String,
           Content: S.String,
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/vocabulary/{InstanceId}" }),
@@ -26214,7 +27245,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CreateVocabularyRequest" });
   }
 }
-function __c1(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26222,7 +27253,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "CreateVocabularyResponse" });
   }
 }
-function __c2(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26230,9 +27261,9 @@ function __c2(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.String,
           Description: S.optional(S.String),
-          Theme: S.optional(__S(106, __c3, 10)),
+          Theme: S.optional(__S(298, __c9, 10)),
           Title: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/workspaces/{InstanceId}" }),
@@ -26250,7 +27281,7 @@ function __c2(j: number): any {
       });
   }
 }
-function __c3(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26292,10 +27323,10 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Header: S.optional(__S(96, __c3, 0)),
-          Navigation: S.optional(__S(97, __c3, 1)),
-          Canvas: S.optional(__S(98, __c3, 2)),
-          Primary: S.optional(__S(99, __c3, 3)),
+          Header: S.optional(__S(288, __c9, 0)),
+          Navigation: S.optional(__S(289, __c9, 1)),
+          Canvas: S.optional(__S(290, __c9, 2)),
+          Primary: S.optional(__S(291, __c9, 3)),
         }),
       ).annotate({ identifier: "WorkspaceThemePalette" });
     case 5:
@@ -26303,7 +27334,7 @@ function __c3(j: number): any {
         S.Struct({ Default: S.optional(S.String), Favicon: S.optional(S.String) }),
       ).annotate({ identifier: "ImagesLogo" });
     case 6:
-      return S.suspend(() => S.Struct({ Logo: S.optional(__S(101, __c3, 5)) })).annotate({
+      return S.suspend(() => S.Struct({ Logo: S.optional(__S(293, __c9, 5)) })).annotate({
         identifier: "WorkspaceThemeImages",
       });
     case 7:
@@ -26311,24 +27342,24 @@ function __c3(j: number): any {
         identifier: "FontFamily",
       });
     case 8:
-      return S.suspend(() => S.Struct({ FontFamily: S.optional(__S(103, __c3, 7)) })).annotate({
+      return S.suspend(() => S.Struct({ FontFamily: S.optional(__S(295, __c9, 7)) })).annotate({
         identifier: "WorkspaceThemeTypography",
       });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          Palette: S.optional(__S(100, __c3, 4)),
-          Images: S.optional(__S(102, __c3, 6)),
-          Typography: S.optional(__S(104, __c3, 8)),
+          Palette: S.optional(__S(292, __c9, 4)),
+          Images: S.optional(__S(294, __c9, 6)),
+          Typography: S.optional(__S(296, __c9, 8)),
         }),
       ).annotate({ identifier: "WorkspaceThemeConfig" });
     case 10:
       return S.suspend(() =>
-        S.Struct({ Light: S.optional(__S(105, __c3, 9)), Dark: S.optional(__S(105, __c3, 9)) }),
+        S.Struct({ Light: S.optional(__S(297, __c9, 9)), Dark: S.optional(__S(297, __c9, 9)) }),
       ).annotate({ identifier: "WorkspaceTheme" });
   }
 }
-function __c4(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26352,7 +27383,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateWorkspacePageRequest" });
   }
 }
-function __c5(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26376,7 +27407,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeactivateEvaluationFormRequest" });
   }
 }
-function __c6(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26393,7 +27424,47 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteAllEntitySessionsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          DashboardId: S.String.pipe(T.HttpLabel("DashboardId")),
+        }).pipe(
+          T.all(
+            T.Http({ method: "DELETE", uri: "/analytics-dashboards/{InstanceId}/{DashboardId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "DeleteAnalyticsDashboardRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          WidgetId: S.String.pipe(T.HttpLabel("WidgetId")),
+        }).pipe(
+          T.all(
+            T.Http({ method: "DELETE", uri: "/analytics-widgets/{InstanceId}/{WidgetId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "DeleteAnalyticsWidgetRequest" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26414,14 +27485,24 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteAttachedFileRequest" });
   }
 }
-function __c8(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ message: S.optional(S.String) })).annotate({
+        identifier: "ProblemDetail",
+      });
+    case 1:
+      return S.Array(__S(512, __c16, 0));
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           ContactId: S.String.pipe(T.HttpLabel("ContactId")),
-          ContactFields: __S(14624, __c457, 0),
+          ContactFields: __S(15296, __c478, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/contact/delete/{InstanceId}/{ContactId}" }),
@@ -26435,7 +27516,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteContactDataRequest" });
   }
 }
-function __c9(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26455,7 +27536,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteContactEvaluationRequest" });
   }
 }
-function __c10(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26475,7 +27556,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteContactFlowRequest" });
   }
 }
-function __c11(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26499,17 +27580,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteContactFlowAliasRequest" });
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ message: S.optional(S.String) })).annotate({
-        identifier: "ProblemDetail",
-      });
-    case 1:
-      return S.Array(__S(384, __c12, 0));
-  }
-}
-function __c13(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26532,7 +27603,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteContactFlowModuleRequest" });
   }
 }
-function __c14(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26556,7 +27627,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteContactFlowModuleAliasRequest" });
   }
 }
-function __c15(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26580,7 +27651,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteContactFlowModuleVersionRequest" });
   }
 }
-function __c16(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26604,7 +27675,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteContactFlowVersionRequest" });
   }
 }
-function __c17(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26624,7 +27695,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteDataTableRequest" });
   }
 }
-function __c18(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26648,15 +27719,15 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteDataTableAttributeRequest" });
   }
 }
-function __c19(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ LockVersion: __S(14176, __c443, 0) })).annotate({
+      return S.suspend(() => S.Struct({ LockVersion: __S(14848, __c464, 0) })).annotate({
         identifier: "DeleteDataTableAttributeResponse",
       });
   }
 }
-function __c20(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26676,7 +27747,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteEmailAddressRequest" });
   }
 }
-function __c21(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26697,7 +27768,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteEvaluationFormRequest" });
   }
 }
-function __c22(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26720,7 +27791,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteExtractionDefinitionRequest" });
   }
 }
-function __c23(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26743,7 +27814,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteHoursOfOperationRequest" });
   }
 }
-function __c24(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26767,7 +27838,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteHoursOfOperationOverrideRequest" });
   }
 }
-function __c25(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26787,7 +27858,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteInstanceRequest" });
   }
 }
-function __c26(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26810,7 +27881,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteIntegrationAssociationRequest" });
   }
 }
-function __c27(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26830,7 +27901,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteMetricRequest" });
   }
 }
-function __c28(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26850,7 +27921,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteNotificationRequest" });
   }
 }
-function __c29(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26870,7 +27941,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeletePredefinedAttributeRequest" });
   }
 }
-function __c30(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26890,7 +27961,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeletePromptRequest" });
   }
 }
-function __c31(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26914,7 +27985,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeletePushNotificationRegistrationRequest" });
   }
 }
-function __c32(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26934,7 +28005,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteQueueRequest" });
   }
 }
-function __c33(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26954,7 +28025,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteQuickConnectRequest" });
   }
 }
-function __c34(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26974,7 +28045,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteRoutingProfileRequest" });
   }
 }
-function __c35(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26994,7 +28065,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteRuleRequest" });
   }
 }
-function __c36(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27017,7 +28088,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteSecurityProfileRequest" });
   }
 }
-function __c37(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27037,7 +28108,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteSessionRequest" });
   }
 }
-function __c38(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27060,7 +28131,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteTaskTemplateRequest" });
   }
 }
-function __c39(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27080,7 +28151,15 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeleteTestCaseRequest" });
   }
 }
-function __c40(j: number): any {
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ AttachedFileInvalidRequestExceptionReason: S.String }),
+      ]);
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27102,7 +28181,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeleteTrafficDistributionGroupRequest" });
   }
 }
-function __c41(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27126,7 +28205,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DeleteUseCaseRequest" });
   }
 }
-function __c42(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27146,7 +28225,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DeleteUserRequest" });
   }
 }
-function __c43(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27169,15 +28248,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DeleteUserHierarchyGroupRequest" });
   }
 }
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ AttachedFileInvalidRequestExceptionReason: S.String }),
-      ]);
-  }
-}
-function __c45(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27197,7 +28268,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DeleteViewRequest" });
   }
 }
-function __c46(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27221,7 +28292,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DeleteViewVersionRequest" });
   }
 }
-function __c47(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27241,7 +28312,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DeleteVocabularyRequest" });
   }
 }
-function __c48(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27261,7 +28332,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "DeleteWorkspaceRequest" });
   }
 }
-function __c49(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27282,7 +28353,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "DeleteWorkspaceMediaRequest" });
   }
 }
-function __c50(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27306,7 +28377,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "DeleteWorkspacePageRequest" });
   }
 }
-function __c51(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27325,12 +28396,12 @@ function __c51(j: number): any {
         ),
       ).annotate({ identifier: "DescribeAgentStatusRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ AgentStatus: S.optional(__S(1664, __c52, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ AgentStatus: S.optional(__S(1920, __c60, 0)) })).annotate({
         identifier: "DescribeAgentStatusResponse",
       });
   }
 }
-function __c52(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27342,14 +28413,116 @@ function __c52(j: number): any {
           Type: S.optional(S.String),
           DisplayOrder: S.optional(S.Number),
           State: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentStatus" });
   }
 }
-function __c53(j: number): any {
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          DashboardId: S.String.pipe(T.HttpLabel("DashboardId")),
+        }).pipe(
+          T.all(
+            T.Http({ method: "GET", uri: "/analytics-dashboards/{InstanceId}/{DashboardId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "DescribeAnalyticsDashboardRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ Dashboard: __S(1984, __c62, 0) })).annotate({
+        identifier: "DescribeAnalyticsDashboardResponse",
+      });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Arn: S.String,
+          Id: S.String,
+          Name: S.String,
+          Description: S.optional(S.String),
+          Status: S.String,
+          OwnerId: S.optional(S.String),
+          Type: S.String,
+          TemplateType: S.optional(S.String),
+          TemplateVersion: S.optional(S.Number),
+          DataSegments: __S(15659, __c489, 11),
+          FilterOptions: S.optional(__S(14432, __c451, 0)),
+          Filters: S.optional(__S(15657, __c489, 9)),
+          Widgets: __S(15587, __c487, 3),
+          CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          CreatedUser: S.optional(__S(15104, __c472, 0)),
+          LastModifiedRegion: S.optional(S.String),
+          LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          LastModifiedUser: S.optional(__S(15104, __c472, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
+        }),
+      ).annotate({ identifier: "AnalyticsDashboardDefinition" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          WidgetId: S.String.pipe(T.HttpLabel("WidgetId")),
+        }).pipe(
+          T.all(
+            T.Http({ method: "GET", uri: "/analytics-widgets/{InstanceId}/{WidgetId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "DescribeAnalyticsWidgetRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ Widget: __S(2048, __c64, 0) })).annotate({
+        identifier: "DescribeAnalyticsWidgetResponse",
+      });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Arn: S.String,
+          Id: S.String,
+          Name: S.String,
+          Description: S.optional(S.String),
+          Status: S.String,
+          Type: S.String,
+          Category: S.optional(S.String),
+          Presentation: S.String,
+          MetricConfiguration: __S(15776, __c493, 0),
+          CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          CreatedUser: S.optional(__S(15104, __c472, 0)),
+          LastModifiedRegion: S.optional(S.String),
+          LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          LastModifiedUser: S.optional(__S(15104, __c472, 0)),
+          TemplateType: S.optional(S.String),
+          TemplateVersion: S.optional(S.Number),
+          Tags: S.optional(__S(15136, __c473, 0)),
+        }),
+      ).annotate({ identifier: "AnalyticsWidgetDefinition" });
+  }
+}
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27372,25 +28545,25 @@ function __c53(j: number): any {
       ).annotate({ identifier: "DescribeAttachedFilesConfigurationRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ AttachedFilesConfiguration: __S(1760, __c55, 0) }),
+        S.Struct({ AttachedFilesConfiguration: __S(2144, __c67, 0) }),
       ).annotate({ identifier: "DescribeAttachedFilesConfigurationResponse" });
   }
 }
-function __c54(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Extension: S.String })).annotate({
         identifier: "AllowedExtension",
       });
     case 1:
-      return S.Array(__S(1728, __c54, 0));
+      return S.Array(__S(2112, __c66, 0));
     case 2:
-      return S.suspend(() => S.Struct({ AllowedExtensions: __S(1729, __c54, 1) })).annotate({
+      return S.suspend(() => S.Struct({ AllowedExtensions: __S(2113, __c66, 1) })).annotate({
         identifier: "ExtensionConfiguration",
       });
   }
 }
-function __c55(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27398,13 +28571,13 @@ function __c55(j: number): any {
           InstanceId: S.String,
           AttachmentScope: S.String,
           MaximumSizeLimitInBytes: S.optional(S.Number),
-          ExtensionConfiguration: S.optional(__S(1730, __c54, 2)),
+          ExtensionConfiguration: S.optional(__S(2114, __c66, 2)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "AttachedFilesConfiguration" });
   }
 }
-function __c56(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27432,8 +28605,8 @@ function __c56(j: number): any {
           Arn: S.optional(S.String),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          AllowedIps: S.optional(__S(13408, __c419, 0)),
-          BlockedIps: S.optional(__S(13408, __c419, 0)),
+          AllowedIps: S.optional(__S(13632, __c426, 0)),
+          BlockedIps: S.optional(__S(13632, __c426, 0)),
           IsDefault: S.optional(S.Boolean),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -27446,11 +28619,11 @@ function __c56(j: number): any {
       ).annotate({ identifier: "AuthenticationProfile" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ AuthenticationProfile: S.optional(__S(1793, __c56, 1)) }),
+        S.Struct({ AuthenticationProfile: S.optional(__S(2177, __c68, 1)) }),
       ).annotate({ identifier: "DescribeAuthenticationProfileResponse" });
   }
 }
-function __c57(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27475,11 +28648,11 @@ function __c57(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Level1: S.optional(__S(1825, __c57, 1)),
-          Level2: S.optional(__S(1825, __c57, 1)),
-          Level3: S.optional(__S(1825, __c57, 1)),
-          Level4: S.optional(__S(1825, __c57, 1)),
-          Level5: S.optional(__S(1825, __c57, 1)),
+          Level1: S.optional(__S(2209, __c69, 1)),
+          Level2: S.optional(__S(2209, __c69, 1)),
+          Level3: S.optional(__S(2209, __c69, 1)),
+          Level4: S.optional(__S(2209, __c69, 1)),
+          Level5: S.optional(__S(2209, __c69, 1)),
         }),
       ).annotate({ identifier: "HierarchyGroups" });
     case 3:
@@ -27499,7 +28672,7 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "StateTransition" });
     case 5:
-      return S.Array(__S(1828, __c57, 4));
+      return S.Array(__S(2212, __c69, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -27508,16 +28681,16 @@ function __c57(j: number): any {
           PreviewEndTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ConnectedToAgentTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           AgentPauseDurationInSeconds: S.optional(S.Number),
-          HierarchyGroups: S.optional(__S(1826, __c57, 2)),
-          DeviceInfo: S.optional(__S(1827, __c57, 3)),
-          Capabilities: S.optional(__S(16160, __c505, 0)),
+          HierarchyGroups: S.optional(__S(2210, __c69, 2)),
+          DeviceInfo: S.optional(__S(2211, __c69, 3)),
+          Capabilities: S.optional(__S(17056, __c533, 0)),
           AfterContactWorkDuration: S.optional(S.Number),
           AfterContactWorkStartTimestamp: S.optional(
             S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           ),
           AfterContactWorkEndTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           AgentInitiatedHoldDuration: S.optional(S.Number),
-          StateTransitions: S.optional(__S(1829, __c57, 5)),
+          StateTransitions: S.optional(__S(2213, __c69, 5)),
           VoiceEnhancementMode: S.optional(S.String),
           ActiveRegion: S.optional(S.String),
         }),
@@ -27531,10 +28704,10 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "AiAgentInfo" });
     case 8:
-      return S.Array(__S(1831, __c57, 7));
+      return S.Array(__S(2215, __c69, 7));
     case 9:
       return S.suspend(() =>
-        S.Struct({ SessionArn: S.optional(S.String), AiAgents: S.optional(__S(1832, __c57, 8)) }),
+        S.Struct({ SessionArn: S.optional(S.String), AiAgents: S.optional(__S(2216, __c69, 8)) }),
       ).annotate({ identifier: "WisdomInfo" });
     case 10:
       return S.suspend(() =>
@@ -27547,8 +28720,8 @@ function __c57(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          DeviceInfo: S.optional(__S(1827, __c57, 3)),
-          Capabilities: S.optional(__S(16160, __c505, 0)),
+          DeviceInfo: S.optional(__S(2211, __c69, 3)),
+          Capabilities: S.optional(__S(17056, __c533, 0)),
         }),
       ).annotate({ identifier: "Customer" });
     case 12:
@@ -27562,18 +28735,18 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           QualityScore: S.optional(S.Number),
-          PotentialQualityIssues: S.optional(__S(13408, __c419, 0)),
+          PotentialQualityIssues: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "AudioQualityMetricsInfo" });
     case 14:
-      return S.suspend(() => S.Struct({ Audio: S.optional(__S(1837, __c57, 13)) })).annotate({
+      return S.suspend(() => S.Struct({ Audio: S.optional(__S(2221, __c69, 13)) })).annotate({
         identifier: "AgentQualityMetrics",
       });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          Agent: S.optional(__S(1838, __c57, 14)),
-          Customer: S.optional(__S(1838, __c57, 14)),
+          Agent: S.optional(__S(2222, __c69, 14)),
+          Customer: S.optional(__S(2222, __c69, 14)),
         }),
       ).annotate({ identifier: "QualityMetrics" });
     case 16:
@@ -27606,9 +28779,9 @@ function __c57(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          ChatContactMetrics: S.optional(__S(1840, __c57, 16)),
-          AgentMetrics: S.optional(__S(1841, __c57, 17)),
-          CustomerMetrics: S.optional(__S(1841, __c57, 17)),
+          ChatContactMetrics: S.optional(__S(2224, __c69, 16)),
+          AgentMetrics: S.optional(__S(2225, __c69, 17)),
+          CustomerMetrics: S.optional(__S(2225, __c69, 17)),
         }),
       ).annotate({ identifier: "ChatMetrics" });
     case 19:
@@ -27620,12 +28793,12 @@ function __c57(j: number): any {
         S.Struct({ Address: S.optional(S.String), DisplayName: S.optional(S.String) }),
       ).annotate({ identifier: "EmailRecipient" });
     case 21:
-      return S.Array(__S(1844, __c57, 20));
+      return S.Array(__S(2228, __c69, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          ToList: S.optional(__S(1845, __c57, 21)),
-          CcList: S.optional(__S(1845, __c57, 21)),
+          ToList: S.optional(__S(2229, __c69, 21)),
+          CcList: S.optional(__S(2229, __c69, 21)),
         }),
       ).annotate({ identifier: "AdditionalEmailRecipients" });
     case 23:
@@ -27645,7 +28818,7 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "RecordingInfo" });
     case 24:
-      return S.Array(__S(1847, __c57, 23));
+      return S.Array(__S(2231, __c69, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -27659,7 +28832,7 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "ContactEvaluation" });
     case 26:
-      return S.Record(S.String, /*@__PURE__*/ __S(1849, __c57, 25).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(2233, __c69, 25).pipe(S.optional));
     case 27:
       return S.suspend(() =>
         S.Struct({ Arn: S.optional(S.String), Name: S.optional(S.String) }),
@@ -27673,7 +28846,7 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "CaseEntry" });
     case 29:
-      return S.Array(__S(1852, __c57, 28));
+      return S.Array(__S(2236, __c69, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), Description: S.optional(S.String) }),
@@ -27690,35 +28863,35 @@ function __c57(j: number): any {
       ).annotate({ identifier: "QuickConnectContactData" });
   }
 }
-function __c58(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([/*@__PURE__*/ S.Struct({ QuickConnectContactData: __S(1855, __c57, 31) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ QuickConnectContactData: __S(2239, __c69, 31) })]);
     case 1:
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.String),
-          NextContactMetadata: S.optional(__S(1856, __c58, 0)),
+          NextContactMetadata: S.optional(__S(2240, __c70, 0)),
         }),
       ).annotate({ identifier: "NextContactEntry" });
     case 2:
-      return S.Array(__S(1857, __c58, 1));
+      return S.Array(__S(2241, __c70, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ AnalyticsModes: S.optional(__S(13408, __c419, 0)) }),
+        S.Struct({ AnalyticsModes: S.optional(__S(13632, __c426, 0)) }),
       ).annotate({ identifier: "ContactLensChannelConfiguration" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           Behavior: S.optional(S.String),
           Policy: S.optional(S.String),
-          Entities: S.optional(__S(13408, __c419, 0)),
+          Entities: S.optional(__S(13632, __c426, 0)),
           MaskMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContactLensRedactionConfiguration" });
     case 5:
       return S.suspend(() =>
-        S.Struct({ SummaryModes: S.optional(__S(13408, __c419, 0)) }),
+        S.Struct({ SummaryModes: S.optional(__S(13632, __c426, 0)) }),
       ).annotate({ identifier: "ContactLensSummaryConfiguration" });
     case 6:
       return S.suspend(() => S.Struct({ Behavior: S.optional(S.String) })).annotate({
@@ -27729,11 +28902,11 @@ function __c58(j: number): any {
         S.Struct({
           Enabled: S.optional(S.Boolean),
           LanguageLocale: S.optional(S.String),
-          LanguageLocales: S.optional(__S(13408, __c419, 0)),
-          ChannelConfiguration: S.optional(__S(1859, __c58, 3)),
-          RedactionConfiguration: S.optional(__S(1860, __c58, 4)),
-          SummaryConfiguration: S.optional(__S(1861, __c58, 5)),
-          SentimentConfiguration: S.optional(__S(1862, __c58, 6)),
+          LanguageLocales: S.optional(__S(13632, __c426, 0)),
+          ChannelConfiguration: S.optional(__S(2243, __c70, 3)),
+          RedactionConfiguration: S.optional(__S(2244, __c70, 4)),
+          SummaryConfiguration: S.optional(__S(2245, __c70, 5)),
+          SentimentConfiguration: S.optional(__S(2246, __c70, 6)),
         }),
       ).annotate({ identifier: "ConversationalAnalyticsConfiguration" });
     case 8:
@@ -27743,13 +28916,13 @@ function __c58(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          Configuration: S.optional(__S(1863, __c58, 7)),
-          ContactAnalysisReferenceState: S.optional(__S(1864, __c58, 8)),
+          Configuration: S.optional(__S(2247, __c70, 7)),
+          ContactAnalysisReferenceState: S.optional(__S(2248, __c70, 8)),
         }),
       ).annotate({ identifier: "ConversationalAnalytics" });
     case 10:
       return S.suspend(() =>
-        S.Struct({ ConversationalAnalytics: S.optional(__S(1865, __c58, 9)) }),
+        S.Struct({ ConversationalAnalytics: S.optional(__S(2249, __c70, 9)) }),
       ).annotate({ identifier: "ContactLens" });
     case 11:
       return S.suspend(() => S.Struct({ NumberOfVoicemails: S.optional(S.Number) })).annotate({
@@ -27767,8 +28940,8 @@ function __c58(j: number): any {
           Name: S.optional(SensitiveString),
           Description: S.optional(SensitiveString),
           Channel: S.optional(S.String),
-          QueueInfo: S.optional(__S(1888, __c59, 0)),
-          AgentInfo: S.optional(__S(1830, __c57, 6)),
+          QueueInfo: S.optional(__S(2272, __c71, 0)),
+          AgentInfo: S.optional(__S(2214, __c69, 6)),
           InitiationTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           DisconnectTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdateTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -27779,45 +28952,45 @@ function __c58(j: number): any {
           TotalPauseDurationInSeconds: S.optional(S.Number),
           ScheduledTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           RelatedContactId: S.optional(S.String),
-          WisdomInfo: S.optional(__S(1833, __c57, 9)),
+          WisdomInfo: S.optional(__S(2217, __c69, 9)),
           CustomerId: S.optional(S.String),
-          CustomerEndpoint: S.optional(__S(1834, __c57, 10)),
-          SystemEndpoint: S.optional(__S(1834, __c57, 10)),
+          CustomerEndpoint: S.optional(__S(2218, __c69, 10)),
+          SystemEndpoint: S.optional(__S(2218, __c69, 10)),
           QueueTimeAdjustmentSeconds: S.optional(S.Number),
           QueuePriority: S.optional(S.Number),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           ConnectedToSystemTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          RoutingCriteria: S.optional(__S(1892, __c59, 4)),
-          Customer: S.optional(__S(1835, __c57, 11)),
-          Campaign: S.optional(__S(14656, __c458, 0)),
+          RoutingCriteria: S.optional(__S(2276, __c71, 4)),
+          Customer: S.optional(__S(2219, __c69, 11)),
+          Campaign: S.optional(__S(15328, __c479, 0)),
           AnsweringMachineDetectionStatus: S.optional(S.String),
-          CustomerVoiceActivity: S.optional(__S(1836, __c57, 12)),
-          QualityMetrics: S.optional(__S(1839, __c57, 15)),
-          ChatMetrics: S.optional(__S(1842, __c57, 18)),
-          DisconnectDetails: S.optional(__S(1843, __c57, 19)),
-          AdditionalEmailRecipients: S.optional(__S(1846, __c57, 22)),
-          SegmentAttributes: S.optional(__S(15008, __c469, 0)),
-          Recordings: S.optional(__S(1848, __c57, 24)),
+          CustomerVoiceActivity: S.optional(__S(2220, __c69, 12)),
+          QualityMetrics: S.optional(__S(2223, __c69, 15)),
+          ChatMetrics: S.optional(__S(2226, __c69, 18)),
+          DisconnectDetails: S.optional(__S(2227, __c69, 19)),
+          AdditionalEmailRecipients: S.optional(__S(2230, __c69, 22)),
+          SegmentAttributes: S.optional(__S(15936, __c498, 0)),
+          Recordings: S.optional(__S(2232, __c69, 24)),
           DisconnectReason: S.optional(S.String),
-          ContactEvaluations: S.optional(__S(1850, __c57, 26)),
-          TaskTemplateInfo: S.optional(__S(1851, __c57, 27)),
-          Cases: S.optional(__S(1853, __c57, 29)),
-          ContactDetails: S.optional(__S(1854, __c57, 30)),
-          OutboundStrategy: S.optional(__S(14692, __c459, 4)),
-          Attributes: S.optional(__S(14464, __c452, 0)),
-          NextContacts: S.optional(__S(1858, __c58, 2)),
-          GlobalResiliencyMetadata: S.optional(__S(1893, __c59, 5)),
-          ContactLens: S.optional(__S(1866, __c58, 10)),
-          VoicemailInfo: S.optional(__S(1867, __c58, 11)),
+          ContactEvaluations: S.optional(__S(2234, __c69, 26)),
+          TaskTemplateInfo: S.optional(__S(2235, __c69, 27)),
+          Cases: S.optional(__S(2237, __c69, 29)),
+          ContactDetails: S.optional(__S(2238, __c69, 30)),
+          OutboundStrategy: S.optional(__S(15364, __c480, 4)),
+          Attributes: S.optional(__S(15136, __c473, 0)),
+          NextContacts: S.optional(__S(2242, __c70, 2)),
+          GlobalResiliencyMetadata: S.optional(__S(2277, __c71, 5)),
+          ContactLens: S.optional(__S(2250, __c70, 10)),
+          VoicemailInfo: S.optional(__S(2251, __c70, 11)),
         }),
       ).annotate({ identifier: "Contact" });
     case 13:
-      return S.suspend(() => S.Struct({ Contact: S.optional(__S(1868, __c58, 12)) })).annotate({
+      return S.suspend(() => S.Struct({ Contact: S.optional(__S(2252, __c70, 12)) })).annotate({
         identifier: "DescribeContactResponse",
       });
   }
 }
-function __c59(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27836,17 +29009,17 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Expiry: S.optional(__S(1889, __c59, 1)),
-          Expression: S.optional(__S(1925, __c60, 5)),
+          Expiry: S.optional(__S(2273, __c71, 1)),
+          Expression: S.optional(__S(2309, __c72, 5)),
           Status: S.optional(S.String),
         }),
       ).annotate({ identifier: "Step" });
     case 3:
-      return S.Array(__S(1890, __c59, 2));
+      return S.Array(__S(2274, __c71, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Steps: S.optional(__S(1891, __c59, 3)),
+          Steps: S.optional(__S(2275, __c71, 3)),
           ActivationTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Index: S.optional(S.Number),
         }),
@@ -27861,7 +29034,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GlobalResiliencyMetadata" });
   }
 }
-function __c60(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27871,12 +29044,12 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "Range" });
     case 1:
-      return S.suspend(() => S.Struct({ AgentIds: S.optional(__S(13408, __c419, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ AgentIds: S.optional(__S(13632, __c426, 0)) })).annotate({
         identifier: "AgentsCriteria",
       });
     case 2:
       return S.suspend(() =>
-        S.Struct({ AgentsCriteria: S.optional(__S(1921, __c60, 1)) }),
+        S.Struct({ AgentsCriteria: S.optional(__S(2305, __c72, 1)) }),
       ).annotate({ identifier: "MatchCriteria" });
     case 3:
       return S.suspend(() =>
@@ -27884,33 +29057,33 @@ function __c60(j: number): any {
           Name: S.optional(S.String),
           Value: S.optional(S.String),
           ProficiencyLevel: S.optional(S.Number),
-          Range: S.optional(__S(1920, __c60, 0)),
-          MatchCriteria: S.optional(__S(1922, __c60, 2)),
+          Range: S.optional(__S(2304, __c72, 0)),
+          MatchCriteria: S.optional(__S(2306, __c72, 2)),
           ComparisonOperator: S.optional(S.String),
         }),
       ).annotate({ identifier: "AttributeCondition" });
     case 4:
       return S.Array(
-        /*@__PURE__*/ S.suspend((): S.Schema<Expression> => __S(1925, __c60, 5)).annotate({
+        /*@__PURE__*/ S.suspend((): S.Schema<Expression> => __S(2309, __c72, 5)).annotate({
           identifier: "Expression",
         }),
       );
     case 5:
       return S.suspend(() =>
         S.Struct({
-          AttributeCondition: S.optional(__S(1923, __c60, 3)),
+          AttributeCondition: S.optional(__S(2307, __c72, 3)),
           AndExpression: S.optional(
-            S.suspend(() => __S(1924, __c60, 4)).annotate({ identifier: "Expressions" }),
+            S.suspend(() => __S(2308, __c72, 4)).annotate({ identifier: "Expressions" }),
           ),
           OrExpression: S.optional(
-            S.suspend(() => __S(1924, __c60, 4)).annotate({ identifier: "Expressions" }),
+            S.suspend(() => __S(2308, __c72, 4)).annotate({ identifier: "Expressions" }),
           ),
-          NotAttributeCondition: S.optional(__S(1923, __c60, 3)),
+          NotAttributeCondition: S.optional(__S(2307, __c72, 3)),
         }),
       ).annotate({ identifier: "Expression" });
   }
 }
-function __c61(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27949,7 +29122,7 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "EvaluationReviewRequestComment" });
     case 4:
-      return S.Array(__S(1955, __c61, 3));
+      return S.Array(__S(2339, __c73, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -27958,7 +29131,7 @@ function __c61(j: number): any {
           RequestedBy: S.optional(S.String),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(S.String),
-          ReviewRequestComments: __S(1956, __c61, 4),
+          ReviewRequestComments: __S(2340, __c73, 4),
         }),
       ).annotate({ identifier: "EvaluationReviewMetadata" });
     case 6:
@@ -27968,11 +29141,11 @@ function __c61(j: number): any {
           EvaluatorArn: S.String,
           ContactAgentId: S.optional(S.String),
           CalibrationSessionId: S.optional(S.String),
-          Score: S.optional(__S(1984, __c62, 0)),
-          AutoEvaluation: S.optional(__S(1953, __c61, 1)),
-          Acknowledgement: S.optional(__S(1954, __c61, 2)),
-          Review: S.optional(__S(1957, __c61, 5)),
-          ContactParticipant: S.optional(__S(2016, __c63, 0)),
+          Score: S.optional(__S(2368, __c74, 0)),
+          AutoEvaluation: S.optional(__S(2337, __c73, 1)),
+          Acknowledgement: S.optional(__S(2338, __c73, 2)),
+          Review: S.optional(__S(2341, __c73, 5)),
+          ContactParticipant: S.optional(__S(2400, __c75, 0)),
           SamplingJobId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationMetadata" });
@@ -27987,17 +29160,17 @@ function __c61(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          MillisecondOffsets: S.optional(__S(1960, __c61, 8)),
+          MillisecondOffsets: S.optional(__S(2344, __c73, 8)),
           TranscriptSegment: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationTranscriptPointOfInterest" });
     case 10:
-      return S.Array(__S(1961, __c61, 9));
+      return S.Array(__S(2345, __c73, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           Justification: S.optional(S.String),
-          PointsOfInterest: S.optional(__S(1962, __c61, 10)),
+          PointsOfInterest: S.optional(__S(2346, __c73, 10)),
         }),
       ).annotate({ identifier: "EvaluationGenAIAnswerAnalysisDetails" });
     case 12:
@@ -28005,73 +29178,73 @@ function __c61(j: number): any {
         S.Struct({
           Category: S.String,
           Condition: S.String,
-          PointsOfInterest: S.optional(__S(1962, __c61, 10)),
+          PointsOfInterest: S.optional(__S(2346, __c73, 10)),
         }),
       ).annotate({ identifier: "EvaluationAutomationRuleCategory" });
     case 13:
-      return S.Array(__S(1964, __c61, 12));
+      return S.Array(__S(2348, __c73, 12));
     case 14:
       return S.suspend(() =>
-        S.Struct({ MatchedRuleCategories: S.optional(__S(1965, __c61, 13)) }),
+        S.Struct({ MatchedRuleCategories: S.optional(__S(2349, __c73, 13)) }),
       ).annotate({ identifier: "EvaluationContactLensAnswerAnalysisDetails" });
     case 15:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ GenAI: __S(1963, __c61, 11) }),
-        /*@__PURE__*/ S.Struct({ ContactLens: __S(1966, __c61, 14) }),
+        /*@__PURE__*/ S.Struct({ GenAI: __S(2347, __c73, 11) }),
+        /*@__PURE__*/ S.Struct({ ContactLens: __S(2350, __c73, 14) }),
       ]);
     case 16:
       return S.suspend(() =>
         S.Struct({
-          Value: S.optional(__S(2048, __c64, 0)),
+          Value: S.optional(__S(2432, __c76, 0)),
           Status: S.String,
-          Input: S.optional(__S(1959, __c61, 7)),
+          Input: S.optional(__S(2343, __c73, 7)),
           AnalysisType: S.String,
-          AnalysisDetails: S.optional(__S(1967, __c61, 15)),
+          AnalysisDetails: S.optional(__S(2351, __c73, 15)),
         }),
       ).annotate({ identifier: "EvaluationSuggestedAnswer" });
     case 17:
-      return S.Array(__S(1968, __c61, 16));
+      return S.Array(__S(2352, __c73, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          Value: S.optional(__S(2048, __c64, 0)),
-          SystemSuggestedValue: S.optional(__S(2048, __c64, 0)),
-          SuggestedAnswers: S.optional(__S(1969, __c61, 17)),
+          Value: S.optional(__S(2432, __c76, 0)),
+          SystemSuggestedValue: S.optional(__S(2432, __c76, 0)),
+          SuggestedAnswers: S.optional(__S(2353, __c73, 17)),
         }),
       ).annotate({ identifier: "EvaluationAnswerOutput" });
     case 19:
-      return S.Record(S.String, /*@__PURE__*/ __S(1970, __c61, 18).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(2354, __c73, 18).pipe(S.optional));
     case 20:
-      return S.Record(S.String, /*@__PURE__*/ __S(1984, __c62, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(2368, __c74, 0).pipe(S.optional));
     case 21:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          Source: __S(15618, __c488, 2),
+          Source: __S(16546, __c517, 2),
           Status: S.String,
-          Values: S.optional(__S(15620, __c488, 4)),
+          Values: S.optional(__S(16548, __c517, 4)),
         }),
       ).annotate({ identifier: "EvaluationResolvedSource" });
     case 23:
-      return S.Array(__S(1974, __c61, 22));
+      return S.Array(__S(2358, __c73, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
           EvaluationId: S.String,
           EvaluationArn: S.String,
-          Metadata: __S(1958, __c61, 6),
-          Answers: __S(1971, __c61, 19),
-          Notes: __S(2050, __c64, 2),
+          Metadata: __S(2342, __c73, 6),
+          Answers: __S(2355, __c73, 19),
+          Notes: __S(2434, __c76, 2),
           Status: S.String,
-          Scores: S.optional(__S(1972, __c61, 20)),
+          Scores: S.optional(__S(2356, __c73, 20)),
           CreatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastModifiedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           EvaluationType: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
-          ItemEnablementStatus: S.optional(__S(1973, __c61, 21)),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          ItemEnablementStatus: S.optional(__S(2357, __c73, 21)),
           SourceResolutionStatus: S.optional(S.String),
-          SourceValues: S.optional(__S(1975, __c61, 23)),
+          SourceValues: S.optional(__S(2359, __c73, 23)),
         }),
       ).annotate({ identifier: "Evaluation" });
     case 25:
@@ -28082,22 +29255,22 @@ function __c61(j: number): any {
           EvaluationFormArn: S.String,
           Title: S.String,
           Description: S.optional(S.String),
-          Items: __S(15656, __c489, 8),
-          ScoringStrategy: S.optional(__S(15657, __c489, 9)),
-          AutoEvaluationConfiguration: S.optional(__S(15584, __c487, 0)),
-          TargetConfiguration: S.optional(__S(15661, __c489, 13)),
-          LanguageConfiguration: S.optional(__S(15662, __c489, 14)),
-          ReviewConfiguration: S.optional(__S(15660, __c489, 12)),
+          Items: __S(16584, __c518, 8),
+          ScoringStrategy: S.optional(__S(16585, __c518, 9)),
+          AutoEvaluationConfiguration: S.optional(__S(16512, __c516, 0)),
+          TargetConfiguration: S.optional(__S(16589, __c518, 13)),
+          LanguageConfiguration: S.optional(__S(16590, __c518, 14)),
+          ReviewConfiguration: S.optional(__S(16588, __c518, 12)),
           AIVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationFormContent" });
     case 26:
       return S.suspend(() =>
-        S.Struct({ Evaluation: __S(1976, __c61, 24), EvaluationForm: __S(1977, __c61, 25) }),
+        S.Struct({ Evaluation: __S(2360, __c73, 24), EvaluationForm: __S(2361, __c73, 25) }),
       ).annotate({ identifier: "DescribeContactEvaluationResponse" });
   }
 }
-function __c62(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28113,7 +29286,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "EvaluationScore" });
   }
 }
-function __c63(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28124,13 +29297,13 @@ function __c63(j: number): any {
       ).annotate({ identifier: "EvaluationContactParticipant" });
   }
 }
-function __c64(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
         /*@__PURE__*/ S.Struct({ StringValue: S.String }),
         /*@__PURE__*/ S.Struct({ NumericValue: S.Number }),
-        /*@__PURE__*/ S.Struct({ StringValues: __S(13408, __c419, 0) }),
+        /*@__PURE__*/ S.Struct({ StringValues: __S(13632, __c426, 0) }),
         /*@__PURE__*/ S.Struct({ DateTimeValue: S.String }),
         /*@__PURE__*/ S.Struct({ NotApplicable: S.Boolean }),
       ]);
@@ -28139,10 +29312,10 @@ function __c64(j: number): any {
         identifier: "EvaluationNote",
       });
     case 2:
-      return S.Record(S.String, /*@__PURE__*/ __S(2049, __c64, 1).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(2433, __c76, 1).pipe(S.optional));
   }
 }
-function __c65(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28161,12 +29334,12 @@ function __c65(j: number): any {
         ),
       ).annotate({ identifier: "DescribeContactFlowRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ ContactFlow: S.optional(__S(2112, __c66, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ ContactFlow: S.optional(__S(2496, __c78, 0)) })).annotate({
         identifier: "DescribeContactFlowResponse",
       });
   }
 }
-function __c66(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28179,7 +29352,7 @@ function __c66(j: number): any {
           Status: S.optional(S.String),
           Description: S.optional(S.String),
           Content: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           FlowContentSha256: S.optional(S.String),
           Version: S.optional(S.Number),
           VersionDescription: S.optional(S.String),
@@ -28189,7 +29362,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ContactFlow" });
   }
 }
-function __c67(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28226,11 +29399,11 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ContactFlowAliasInfo" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ ContactFlowAlias: S.optional(__S(2145, __c67, 1)) }),
+        S.Struct({ ContactFlowAlias: S.optional(__S(2529, __c79, 1)) }),
       ).annotate({ identifier: "DescribeContactFlowAliasResponse" });
   }
 }
-function __c68(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28253,11 +29426,11 @@ function __c68(j: number): any {
       ).annotate({ identifier: "DescribeContactFlowModuleRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ ContactFlowModule: S.optional(__S(2208, __c69, 0)) }),
+        S.Struct({ ContactFlowModule: S.optional(__S(2592, __c81, 0)) }),
       ).annotate({ identifier: "DescribeContactFlowModuleResponse" });
   }
 }
-function __c69(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28269,17 +29442,17 @@ function __c69(j: number): any {
           Description: S.optional(S.String),
           State: S.optional(S.String),
           Status: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           FlowModuleContentSha256: S.optional(S.String),
           Version: S.optional(S.Number),
           VersionDescription: S.optional(S.String),
           Settings: S.optional(S.String),
-          ExternalInvocationConfiguration: S.optional(__S(15232, __c476, 0)),
+          ExternalInvocationConfiguration: S.optional(__S(16160, __c505, 0)),
         }),
       ).annotate({ identifier: "ContactFlowModule" });
   }
 }
-function __c70(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28316,11 +29489,11 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ContactFlowModuleAliasInfo" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ ContactFlowModuleAlias: S.optional(__S(2241, __c70, 1)) }),
+        S.Struct({ ContactFlowModuleAlias: S.optional(__S(2625, __c82, 1)) }),
       ).annotate({ identifier: "DescribeContactFlowModuleAliasResponse" });
   }
 }
-function __c71(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28339,12 +29512,12 @@ function __c71(j: number): any {
         ),
       ).annotate({ identifier: "DescribeDataTableRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ DataTable: __S(2304, __c72, 0) })).annotate({
+      return S.suspend(() => S.Struct({ DataTable: __S(2688, __c84, 0) })).annotate({
         identifier: "DescribeDataTableResponse",
       });
   }
 }
-function __c72(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28355,19 +29528,19 @@ function __c72(j: number): any {
           TimeZone: S.String,
           Description: S.optional(S.String),
           ValueLockLevel: S.optional(S.String),
-          LockVersion: S.optional(__S(14176, __c443, 0)),
+          LockVersion: S.optional(__S(14848, __c464, 0)),
           Version: S.optional(S.String),
           VersionDescription: S.optional(S.String),
           Status: S.optional(S.String),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastModifiedRegion: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "DataTable" });
   }
 }
-function __c73(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28390,12 +29563,12 @@ function __c73(j: number): any {
         ),
       ).annotate({ identifier: "DescribeDataTableAttributeRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Attribute: __S(2368, __c74, 0) })).annotate({
+      return S.suspend(() => S.Struct({ Attribute: __S(2752, __c86, 0) })).annotate({
         identifier: "DescribeDataTableAttributeResponse",
       });
   }
 }
-function __c74(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28408,15 +29581,15 @@ function __c74(j: number): any {
           DataTableArn: S.optional(S.String),
           Primary: S.optional(S.Boolean),
           Version: S.optional(S.String),
-          LockVersion: S.optional(__S(14176, __c443, 0)),
+          LockVersion: S.optional(__S(14848, __c464, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
-          Validation: S.optional(__S(15457, __c483, 1)),
+          Validation: S.optional(__S(16385, __c512, 1)),
         }),
       ).annotate({ identifier: "DataTableAttribute" });
   }
 }
-function __c75(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28444,13 +29617,13 @@ function __c75(j: number): any {
           Description: S.optional(SensitiveString),
           CreateTimestamp: S.optional(S.String),
           ModifiedTimestamp: S.optional(S.String),
-          AliasConfigurations: S.optional(__S(13024, __c407, 0)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          AliasConfigurations: S.optional(__S(13248, __c414, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "DescribeEmailAddressResponse" });
   }
 }
-function __c76(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28479,29 +29652,29 @@ function __c76(j: number): any {
           Title: S.String,
           Description: S.optional(S.String),
           Status: S.String,
-          Items: __S(15656, __c489, 8),
-          ScoringStrategy: S.optional(__S(15657, __c489, 9)),
+          Items: __S(16584, __c518, 8),
+          ScoringStrategy: S.optional(__S(16585, __c518, 9)),
           CreatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           CreatedBy: S.String,
           LastModifiedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastModifiedBy: S.String,
-          AutoEvaluationConfiguration: S.optional(__S(15584, __c487, 0)),
-          ReviewConfiguration: S.optional(__S(15660, __c489, 12)),
-          Tags: S.optional(__S(14464, __c452, 0)),
-          TargetConfiguration: S.optional(__S(15661, __c489, 13)),
-          LanguageConfiguration: S.optional(__S(15662, __c489, 14)),
+          AutoEvaluationConfiguration: S.optional(__S(16512, __c516, 0)),
+          ReviewConfiguration: S.optional(__S(16588, __c518, 12)),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          TargetConfiguration: S.optional(__S(16589, __c518, 13)),
+          LanguageConfiguration: S.optional(__S(16590, __c518, 14)),
           LatestValidationStatus: S.optional(S.String),
           LastValidationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           AIVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationForm" });
     case 2:
-      return S.suspend(() => S.Struct({ EvaluationForm: __S(2433, __c76, 1) })).annotate({
+      return S.suspend(() => S.Struct({ EvaluationForm: __S(2817, __c88, 1) })).annotate({
         identifier: "DescribeEvaluationFormResponse",
       });
   }
 }
-function __c77(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28528,21 +29701,21 @@ function __c77(j: number): any {
           Name: S.String,
           ExtractionDefinitionId: S.String,
           ExtractionDefinitionArn: S.String,
-          ExtractionConfiguration: __S(15713, __c491, 1),
-          Display: S.optional(__S(15714, __c491, 2)),
+          ExtractionConfiguration: __S(16641, __c520, 1),
+          Display: S.optional(__S(16642, __c520, 2)),
           CreatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastUpdatedBy: S.String,
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "ExtractionDefinition" });
     case 2:
-      return S.suspend(() => S.Struct({ ExtractionDefinition: __S(2465, __c77, 1) })).annotate({
+      return S.suspend(() => S.Struct({ ExtractionDefinition: __S(2849, __c89, 1) })).annotate({
         identifier: "DescribeExtractionDefinitionResponse",
       });
   }
 }
-function __c78(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28565,21 +29738,21 @@ function __c78(j: number): any {
       ).annotate({ identifier: "DescribeHoursOfOperationRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ HoursOfOperation: S.optional(__S(2560, __c80, 0)) }),
+        S.Struct({ HoursOfOperation: S.optional(__S(2944, __c92, 0)) }),
       ).annotate({ identifier: "DescribeHoursOfOperationResponse" });
   }
 }
-function __c79(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Name: S.String, Id: S.String, Arn: S.optional(S.String) }),
       ).annotate({ identifier: "HoursOfOperationsIdentifier" });
     case 1:
-      return S.Array(__S(2528, __c79, 0));
+      return S.Array(__S(2912, __c91, 0));
   }
 }
-function __c80(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28589,16 +29762,16 @@ function __c80(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           TimeZone: S.optional(S.String),
-          Config: S.optional(__S(15777, __c493, 1)),
-          ParentHoursOfOperations: S.optional(__S(2529, __c79, 1)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Config: S.optional(__S(16705, __c522, 1)),
+          ParentHoursOfOperations: S.optional(__S(2913, __c91, 1)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "HoursOfOperation" });
   }
 }
-function __c81(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28622,11 +29795,11 @@ function __c81(j: number): any {
       ).annotate({ identifier: "DescribeHoursOfOperationOverrideRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ HoursOfOperationOverride: S.optional(__S(2624, __c82, 0)) }),
+        S.Struct({ HoursOfOperationOverride: S.optional(__S(3008, __c94, 0)) }),
       ).annotate({ identifier: "DescribeHoursOfOperationOverrideResponse" });
   }
 }
-function __c82(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28636,16 +29809,16 @@ function __c82(j: number): any {
           HoursOfOperationArn: S.optional(S.String),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          Config: S.optional(__S(15873, __c496, 1)),
+          Config: S.optional(__S(16801, __c525, 1)),
           EffectiveFrom: S.optional(S.String),
           EffectiveTill: S.optional(S.String),
-          RecurrenceConfig: S.optional(__S(15875, __c496, 3)),
+          RecurrenceConfig: S.optional(__S(16803, __c525, 3)),
           OverrideType: S.optional(S.String),
         }),
       ).annotate({ identifier: "HoursOfOperationOverride" });
   }
 }
-function __c83(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28674,11 +29847,11 @@ function __c83(j: number): any {
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ServiceRole: S.optional(S.String),
           InstanceStatus: S.optional(S.String),
-          StatusReason: S.optional(__S(2657, __c83, 1)),
+          StatusReason: S.optional(__S(3041, __c95, 1)),
           InboundCallsEnabled: S.optional(S.Boolean),
           OutboundCallsEnabled: S.optional(S.Boolean),
           InstanceAccessUrl: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "Instance" });
     case 3:
@@ -28691,11 +29864,11 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "ReplicationStatusSummary" });
     case 4:
-      return S.Array(__S(2659, __c83, 3));
+      return S.Array(__S(3043, __c95, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ReplicationStatusSummaryList: S.optional(__S(2660, __c83, 4)),
+          ReplicationStatusSummaryList: S.optional(__S(3044, __c95, 4)),
           SourceRegion: S.optional(S.String),
           GlobalSignInEndpoint: S.optional(S.String),
         }),
@@ -28703,13 +29876,13 @@ function __c83(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Instance: S.optional(__S(2658, __c83, 2)),
-          ReplicationConfiguration: S.optional(__S(2661, __c83, 5)),
+          Instance: S.optional(__S(3042, __c95, 2)),
+          ReplicationConfiguration: S.optional(__S(3045, __c95, 5)),
         }),
       ).annotate({ identifier: "DescribeInstanceResponse" });
   }
 }
-function __c84(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28728,12 +29901,12 @@ function __c84(j: number): any {
         ),
       ).annotate({ identifier: "DescribeInstanceAttributeRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Attribute: S.optional(__S(2720, __c85, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ Attribute: S.optional(__S(3104, __c97, 0)) })).annotate({
         identifier: "DescribeInstanceAttributeResponse",
       });
   }
 }
-function __c85(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28741,7 +29914,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "Attribute" });
   }
 }
-function __c86(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28762,11 +29935,11 @@ function __c86(j: number): any {
       ).annotate({ identifier: "DescribeInstanceStorageConfigRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ StorageConfig: S.optional(__S(11557, __c361, 5)) }),
+        S.Struct({ StorageConfig: S.optional(__S(11781, __c368, 5)) }),
       ).annotate({ identifier: "DescribeInstanceStorageConfigResponse" });
   }
 }
-function __c87(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28785,19 +29958,19 @@ function __c87(j: number): any {
         ),
       ).annotate({ identifier: "DescribeMetricRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Metric: __S(2818, __c88, 2) })).annotate({
+      return S.suspend(() => S.Struct({ Metric: __S(3202, __c100, 2) })).annotate({
         identifier: "DescribeMetricResponse",
       });
   }
 }
-function __c88(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Id: S.optional(S.String), Type: S.optional(S.String) }),
       ).annotate({ identifier: "AvailableFilter" });
     case 1:
-      return S.Array(__S(2816, __c88, 0));
+      return S.Array(__S(3200, __c100, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -28805,34 +29978,34 @@ function __c88(j: number): any {
           Id: S.String,
           Name: S.String,
           Description: S.optional(S.String),
-          MetricCalculation: S.optional(__S(16039, __c501, 7)),
+          MetricCalculation: S.optional(__S(16935, __c529, 7)),
           CreationMethod: S.optional(S.String),
           Status: S.optional(S.String),
           Type: S.String,
           Unit: S.String,
           PositiveTrendIndicator: S.optional(S.String),
-          Groupings: __S(13408, __c419, 0),
-          Filters: __S(2817, __c88, 1),
+          Groupings: __S(13632, __c426, 0),
+          Filters: __S(3201, __c100, 1),
           EffectiveTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           RefreshRate: S.optional(S.Number),
           Category: S.String,
-          SupportedStats: S.optional(__S(13408, __c419, 0)),
+          SupportedStats: S.optional(__S(13632, __c426, 0)),
           DefaultStat: S.optional(S.String),
           SupportsPreaggregateCalculation: S.Boolean,
           SupportsCustomCalculation: S.Boolean,
           PrimaryEventSource: S.optional(S.String),
           PrimaryEventSourceEffectiveTimestampType: S.optional(S.String),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          CreatedUser: S.optional(__S(14432, __c451, 0)),
+          CreatedUser: S.optional(__S(15104, __c472, 0)),
           LastModifiedRegion: S.optional(S.String),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          LastModifiedUser: S.optional(__S(14432, __c451, 0)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          LastModifiedUser: S.optional(__S(15104, __c472, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "MetricDefinition" });
   }
 }
-function __c89(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28851,31 +30024,31 @@ function __c89(j: number): any {
         ),
       ).annotate({ identifier: "DescribeNotificationRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Notification: __S(2880, __c90, 0) })).annotate({
+      return S.suspend(() => S.Struct({ Notification: __S(3264, __c102, 0) })).annotate({
         identifier: "DescribeNotificationResponse",
       });
   }
 }
-function __c90(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Content: S.optional(__S(16096, __c503, 0)),
+          Content: S.optional(__S(16992, __c531, 0)),
           Id: S.String,
           Arn: S.String,
           Priority: S.optional(S.String),
-          Recipients: S.optional(__S(13408, __c419, 0)),
+          Recipients: S.optional(__S(13632, __c426, 0)),
           LastModifiedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ExpiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "Notification" });
   }
 }
-function __c91(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28905,18 +30078,18 @@ function __c91(j: number): any {
           PhoneNumberDescription: S.optional(S.String),
           TargetArn: S.optional(S.String),
           InstanceId: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
-          PhoneNumberStatus: S.optional(__S(2913, __c91, 1)),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          PhoneNumberStatus: S.optional(__S(3297, __c103, 1)),
           SourcePhoneNumberArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClaimedPhoneNumberSummary" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ ClaimedPhoneNumberSummary: S.optional(__S(2914, __c91, 2)) }),
+        S.Struct({ ClaimedPhoneNumberSummary: S.optional(__S(3298, __c103, 2)) }),
       ).annotate({ identifier: "DescribePhoneNumberResponse" });
   }
 }
-function __c92(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28936,11 +30109,11 @@ function __c92(j: number): any {
       ).annotate({ identifier: "DescribePredefinedAttributeRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ PredefinedAttribute: S.optional(__S(2977, __c93, 1)) }),
+        S.Struct({ PredefinedAttribute: S.optional(__S(3361, __c105, 1)) }),
       ).annotate({ identifier: "DescribePredefinedAttributeResponse" });
   }
 }
-function __c93(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28953,16 +30126,16 @@ function __c93(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Values: S.optional(__S(16256, __c508, 0)),
-          Purposes: S.optional(__S(13408, __c419, 0)),
-          AttributeConfiguration: S.optional(__S(2976, __c93, 0)),
+          Values: S.optional(__S(17152, __c536, 0)),
+          Purposes: S.optional(__S(13632, __c426, 0)),
+          AttributeConfiguration: S.optional(__S(3360, __c105, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "PredefinedAttribute" });
   }
 }
-function __c94(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28981,12 +30154,12 @@ function __c94(j: number): any {
         ),
       ).annotate({ identifier: "DescribePromptRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Prompt: S.optional(__S(3040, __c95, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ Prompt: S.optional(__S(3424, __c107, 0)) })).annotate({
         identifier: "DescribePromptResponse",
       });
   }
 }
-function __c95(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28995,14 +30168,14 @@ function __c95(j: number): any {
           PromptId: S.optional(S.String),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "Prompt" });
   }
 }
-function __c96(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29021,12 +30194,12 @@ function __c96(j: number): any {
         ),
       ).annotate({ identifier: "DescribeQueueRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Queue: S.optional(__S(3104, __c97, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ Queue: S.optional(__S(3488, __c109, 0)) })).annotate({
         identifier: "DescribeQueueResponse",
       });
   }
 }
-function __c97(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29035,19 +30208,19 @@ function __c97(j: number): any {
           QueueArn: S.optional(S.String),
           QueueId: S.optional(S.String),
           Description: S.optional(S.String),
-          OutboundCallerConfig: S.optional(__S(16448, __c514, 0)),
-          OutboundEmailConfig: S.optional(__S(16480, __c515, 0)),
+          OutboundCallerConfig: S.optional(__S(17344, __c542, 0)),
+          OutboundEmailConfig: S.optional(__S(17376, __c543, 0)),
           HoursOfOperationId: S.optional(S.String),
           MaxContacts: S.optional(S.Number),
           Status: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "Queue" });
   }
 }
-function __c98(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29066,12 +30239,12 @@ function __c98(j: number): any {
         ),
       ).annotate({ identifier: "DescribeQuickConnectRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ QuickConnect: S.optional(__S(3168, __c99, 0)) })).annotate({
-        identifier: "DescribeQuickConnectResponse",
-      });
+      return S.suspend(() => S.Struct({ QuickConnect: S.optional(__S(3552, __c111, 0)) })).annotate(
+        { identifier: "DescribeQuickConnectResponse" },
+      );
   }
 }
-function __c99(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29080,15 +30253,15 @@ function __c99(j: number): any {
           QuickConnectId: S.optional(S.String),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          QuickConnectConfig: S.optional(__S(16548, __c517, 4)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          QuickConnectConfig: S.optional(__S(17444, __c545, 4)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuickConnect" });
   }
 }
-function __c100(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29108,11 +30281,11 @@ function __c100(j: number): any {
       ).annotate({ identifier: "DescribeRoutingProfileRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ RoutingProfile: S.optional(__S(3232, __c101, 0)) }),
+        S.Struct({ RoutingProfile: S.optional(__S(3616, __c113, 0)) }),
       ).annotate({ identifier: "DescribeRoutingProfileResponse" });
   }
 }
-function __c101(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29122,9 +30295,9 @@ function __c101(j: number): any {
           RoutingProfileArn: S.optional(S.String),
           RoutingProfileId: S.optional(S.String),
           Description: S.optional(S.String),
-          MediaConcurrencies: S.optional(__S(16613, __c519, 5)),
+          MediaConcurrencies: S.optional(__S(17509, __c547, 5)),
           DefaultOutboundQueueId: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           NumberOfAssociatedQueues: S.optional(S.Number),
           NumberOfAssociatedManualAssignmentQueues: S.optional(S.Number),
           NumberOfAssociatedUsers: S.optional(S.Number),
@@ -29132,13 +30305,13 @@ function __c101(j: number): any {
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
           IsDefault: S.optional(S.Boolean),
-          AssociatedQueueIds: S.optional(__S(13408, __c419, 0)),
-          AssociatedManualAssignmentQueueIds: S.optional(__S(13408, __c419, 0)),
+          AssociatedQueueIds: S.optional(__S(13632, __c426, 0)),
+          AssociatedManualAssignmentQueueIds: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "RoutingProfile" });
   }
 }
-function __c102(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29162,25 +30335,25 @@ function __c102(j: number): any {
           Name: S.String,
           RuleId: S.String,
           RuleArn: S.String,
-          TriggerEventSource: __S(16672, __c521, 0),
-          RuleCapabilityTiers: S.optional(__S(14624, __c457, 0)),
+          TriggerEventSource: __S(17568, __c549, 0),
+          RuleCapabilityTiers: S.optional(__S(15296, __c478, 0)),
           Function: S.String,
-          Actions: __S(16754, __c523, 18),
+          Actions: __S(17650, __c551, 18),
           PublishStatus: S.String,
-          PreEvaluationFilters: S.optional(__S(16706, __c522, 2)),
+          PreEvaluationFilters: S.optional(__S(17602, __c550, 2)),
           CreatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastUpdatedBy: S.String,
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "Rule" });
     case 2:
-      return S.suspend(() => S.Struct({ Rule: __S(3265, __c102, 1) })).annotate({
+      return S.suspend(() => S.Struct({ Rule: __S(3649, __c114, 1) })).annotate({
         identifier: "DescribeRuleResponse",
       });
   }
 }
-function __c103(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29206,24 +30379,24 @@ function __c103(j: number): any {
           Arn: S.optional(S.String),
           SecurityProfileName: S.optional(S.String),
           Description: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
-          AllowedAccessControlTags: S.optional(__S(14464, __c452, 0)),
-          TagRestrictedResources: S.optional(__S(13408, __c419, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          AllowedAccessControlTags: S.optional(__S(15136, __c473, 0)),
+          TagRestrictedResources: S.optional(__S(13632, __c426, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
-          HierarchyRestrictedResources: S.optional(__S(13408, __c419, 0)),
+          HierarchyRestrictedResources: S.optional(__S(13632, __c426, 0)),
           AllowedAccessControlHierarchyGroupId: S.optional(S.String),
-          GranularAccessControlConfiguration: S.optional(__S(16836, __c526, 4)),
+          GranularAccessControlConfiguration: S.optional(__S(17732, __c554, 4)),
           Type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityProfile" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ SecurityProfile: S.optional(__S(3297, __c103, 1)) }),
+        S.Struct({ SecurityProfile: S.optional(__S(3681, __c115, 1)) }),
       ).annotate({ identifier: "DescribeSecurityProfileResponse" });
   }
 }
-function __c104(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29243,12 +30416,12 @@ function __c104(j: number): any {
         ),
       ).annotate({ identifier: "DescribeTestCaseRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ TestCase: S.optional(__S(3360, __c105, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ TestCase: S.optional(__S(3744, __c117, 0)) })).annotate({
         identifier: "DescribeTestCaseResponse",
       });
   }
 }
-function __c105(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29257,20 +30430,20 @@ function __c105(j: number): any {
           Id: S.optional(S.String),
           Name: S.optional(S.String),
           Content: S.optional(S.String),
-          EntryPoint: S.optional(__S(17058, __c533, 2)),
+          EntryPoint: S.optional(__S(17954, __c561, 2)),
           InitializationData: S.optional(S.String),
-          SyntheticCustomerConfiguration: S.optional(__S(17064, __c533, 8)),
+          SyntheticCustomerConfiguration: S.optional(__S(17960, __c561, 8)),
           Description: S.optional(S.String),
           Status: S.optional(S.String),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           TestCaseSha256: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestCase" });
   }
 }
-function __c106(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29299,17 +30472,17 @@ function __c106(j: number): any {
           Description: S.optional(S.String),
           InstanceArn: S.optional(S.String),
           Status: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           IsDefault: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TrafficDistributionGroup" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ TrafficDistributionGroup: S.optional(__S(3393, __c106, 1)) }),
+        S.Struct({ TrafficDistributionGroup: S.optional(__S(3777, __c118, 1)) }),
       ).annotate({ identifier: "DescribeTrafficDistributionGroupResponse" });
   }
 }
-function __c107(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29333,29 +30506,29 @@ function __c107(j: number): any {
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
           Username: S.optional(S.String),
-          IdentityInfo: S.optional(__S(17248, __c539, 0)),
-          PhoneConfig: S.optional(__S(17216, __c538, 0)),
+          IdentityInfo: S.optional(__S(18144, __c567, 0)),
+          PhoneConfig: S.optional(__S(18112, __c566, 0)),
           DirectoryUserId: S.optional(S.String),
-          SecurityProfileIds: S.optional(__S(13408, __c419, 0)),
+          SecurityProfileIds: S.optional(__S(13632, __c426, 0)),
           RoutingProfileId: S.optional(S.String),
           HierarchyGroupId: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
-          AutoAcceptConfigs: S.optional(__S(17185, __c537, 1)),
-          AfterContactWorkConfigs: S.optional(__S(17188, __c537, 4)),
-          PhoneNumberConfigs: S.optional(__S(17190, __c537, 6)),
-          PersistentConnectionConfigs: S.optional(__S(17192, __c537, 8)),
-          VoiceEnhancementConfigs: S.optional(__S(17194, __c537, 10)),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          AutoAcceptConfigs: S.optional(__S(18081, __c565, 1)),
+          AfterContactWorkConfigs: S.optional(__S(18084, __c565, 4)),
+          PhoneNumberConfigs: S.optional(__S(18086, __c565, 6)),
+          PersistentConnectionConfigs: S.optional(__S(18088, __c565, 8)),
+          VoiceEnhancementConfigs: S.optional(__S(18090, __c565, 10)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
     case 2:
-      return S.suspend(() => S.Struct({ User: S.optional(__S(3425, __c107, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ User: S.optional(__S(3809, __c119, 1)) })).annotate({
         identifier: "DescribeUserResponse",
       });
   }
 }
-function __c108(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29378,11 +30551,11 @@ function __c108(j: number): any {
       ).annotate({ identifier: "DescribeUserHierarchyGroupRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ HierarchyGroup: S.optional(__S(3552, __c111, 0)) }),
+        S.Struct({ HierarchyGroup: S.optional(__S(3936, __c123, 0)) }),
       ).annotate({ identifier: "DescribeUserHierarchyGroupResponse" });
   }
 }
-function __c109(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29396,21 +30569,21 @@ function __c109(j: number): any {
       ).annotate({ identifier: "HierarchyGroupSummary" });
   }
 }
-function __c110(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          LevelOne: S.optional(__S(3488, __c109, 0)),
-          LevelTwo: S.optional(__S(3488, __c109, 0)),
-          LevelThree: S.optional(__S(3488, __c109, 0)),
-          LevelFour: S.optional(__S(3488, __c109, 0)),
-          LevelFive: S.optional(__S(3488, __c109, 0)),
+          LevelOne: S.optional(__S(3872, __c121, 0)),
+          LevelTwo: S.optional(__S(3872, __c121, 0)),
+          LevelThree: S.optional(__S(3872, __c121, 0)),
+          LevelFour: S.optional(__S(3872, __c121, 0)),
+          LevelFive: S.optional(__S(3872, __c121, 0)),
         }),
       ).annotate({ identifier: "HierarchyPath" });
   }
 }
-function __c111(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29419,15 +30592,15 @@ function __c111(j: number): any {
           Arn: S.optional(S.String),
           Name: S.optional(S.String),
           LevelId: S.optional(S.String),
-          HierarchyPath: S.optional(__S(3520, __c110, 0)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          HierarchyPath: S.optional(__S(3904, __c122, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "HierarchyGroup" });
   }
 }
-function __c112(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29444,11 +30617,11 @@ function __c112(j: number): any {
       ).annotate({ identifier: "DescribeUserHierarchyStructureRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ HierarchyStructure: S.optional(__S(3520, __c110, 0)) }),
+        S.Struct({ HierarchyStructure: S.optional(__S(3904, __c122, 0)) }),
       ).annotate({ identifier: "DescribeUserHierarchyStructureResponse" });
   }
 }
-function __c113(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29468,7 +30641,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "DescribeViewRequest" });
   }
 }
-function __c114(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29497,16 +30670,16 @@ function __c114(j: number): any {
           LastModifiedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           FailureReason: S.optional(S.String),
           Content: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "Vocabulary" });
     case 2:
-      return S.suspend(() => S.Struct({ Vocabulary: __S(3649, __c114, 1) })).annotate({
+      return S.suspend(() => S.Struct({ Vocabulary: __S(4033, __c126, 1) })).annotate({
         identifier: "DescribeVocabularyResponse",
       });
   }
 }
-function __c115(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29532,20 +30705,20 @@ function __c115(j: number): any {
           Name: S.String,
           Arn: S.String,
           Description: S.optional(S.String),
-          Theme: S.optional(__S(106, __c3, 10)),
+          Theme: S.optional(__S(298, __c9, 10)),
           Title: S.optional(S.String),
           LastModifiedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastModifiedRegion: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "Workspace" });
     case 2:
-      return S.suspend(() => S.Struct({ Workspace: __S(3681, __c115, 1) })).annotate({
+      return S.suspend(() => S.Struct({ Workspace: __S(4065, __c127, 1) })).annotate({
         identifier: "DescribeWorkspaceResponse",
       });
   }
 }
-function __c116(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29566,7 +30739,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "DisassociateAnalyticsDataSetRequest" });
   }
 }
-function __c117(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29587,14 +30760,14 @@ function __c117(j: number): any {
       ).annotate({ identifier: "DisassociateApprovedOriginRequest" });
   }
 }
-function __c118(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          LexBot: S.optional(__S(8928, __c279, 0)),
-          LexV2Bot: S.optional(__S(8896, __c278, 0)),
+          LexBot: S.optional(__S(9152, __c286, 0)),
+          LexV2Bot: S.optional(__S(9120, __c285, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -29609,14 +30782,14 @@ function __c118(j: number): any {
       ).annotate({ identifier: "DisassociateBotRequest" });
   }
 }
-function __c119(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EmailAddressId: S.String.pipe(T.HttpLabel("EmailAddressId")),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          AliasConfiguration: __S(10400, __c325, 0),
+          AliasConfiguration: __S(10560, __c330, 0),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -29634,7 +30807,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "DisassociateEmailAddressAliasRequest" });
   }
 }
-function __c120(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29658,14 +30831,14 @@ function __c120(j: number): any {
       ).annotate({ identifier: "DisassociateFlowRequest" });
   }
 }
-function __c121(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           HoursOfOperationId: S.String.pipe(T.HttpLabel("HoursOfOperationId")),
-          ParentHoursOfOperationIds: __S(13408, __c419, 0),
+          ParentHoursOfOperationIds: __S(13632, __c426, 0),
         }).pipe(
           T.all(
             T.Http({
@@ -29682,7 +30855,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "DisassociateHoursOfOperationsRequest" });
   }
 }
-function __c122(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29707,7 +30880,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "DisassociateInstanceStorageConfigRequest" });
   }
 }
-function __c123(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29728,7 +30901,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "DisassociateLambdaFunctionRequest" });
   }
 }
-function __c124(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29750,7 +30923,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "DisassociateLexBotRequest" });
   }
 }
-function __c125(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29770,14 +30943,14 @@ function __c125(j: number): any {
       ).annotate({ identifier: "DisassociatePhoneNumberContactFlowRequest" });
   }
 }
-function __c126(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           QueueId: S.String.pipe(T.HttpLabel("QueueId")),
-          EmailAddressesId: __S(13408, __c419, 0),
+          EmailAddressesId: __S(13632, __c426, 0),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -29795,14 +30968,24 @@ function __c126(j: number): any {
       ).annotate({ identifier: "DisassociateQueueEmailAddressesRequest" });
   }
 }
-function __c127(j: number): any {
+function __c139(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ PropertyPath: S.String, Reason: S.String, Message: S.String }),
+      ).annotate({ identifier: "PropertyValidationExceptionProperty" });
+    case 1:
+      return S.Array(__S(4448, __c139, 0));
+  }
+}
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           QueueId: S.String.pipe(T.HttpLabel("QueueId")),
-          QuickConnectIds: __S(13408, __c419, 0),
+          QuickConnectIds: __S(13632, __c426, 0),
         }).pipe(
           T.all(
             T.Http({
@@ -29819,17 +31002,17 @@ function __c127(j: number): any {
       ).annotate({ identifier: "DisassociateQueueQuickConnectsRequest" });
   }
 }
-function __c128(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(13632, __c426, 0));
+      return S.Array(__S(14048, __c439, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           RoutingProfileId: S.String.pipe(T.HttpLabel("RoutingProfileId")),
-          QueueReferences: S.optional(__S(4096, __c128, 0)),
-          ManualAssignmentQueueReferences: S.optional(__S(4096, __c128, 0)),
+          QueueReferences: S.optional(__S(4512, __c141, 0)),
+          ManualAssignmentQueueReferences: S.optional(__S(4512, __c141, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -29846,7 +31029,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "DisassociateRoutingProfileQueuesRequest" });
   }
 }
-function __c129(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29870,13 +31053,13 @@ function __c129(j: number): any {
       ).annotate({ identifier: "DisassociateSecurityKeyRequest" });
   }
 }
-function __c130(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          SecurityProfiles: __S(13760, __c430, 0),
+          SecurityProfiles: __S(14432, __c451, 0),
           EntityType: S.String,
           EntityArn: S.String,
         }).pipe(
@@ -29892,7 +31075,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "DisassociateSecurityProfilesRequest" });
   }
 }
-function __c131(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29916,20 +31099,20 @@ function __c131(j: number): any {
       ).annotate({ identifier: "DisassociateTrafficDistributionGroupUserRequest" });
   }
 }
-function __c132(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ AttributeName: S.String, AttributeValue: S.String }),
       ).annotate({ identifier: "UserProficiencyDisassociate" });
     case 1:
-      return S.Array(__S(4224, __c132, 0));
+      return S.Array(__S(4640, __c145, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           UserId: S.String.pipe(T.HttpLabel("UserId")),
-          UserProficiencies: __S(4225, __c132, 1),
+          UserProficiencies: __S(4641, __c145, 1),
         }).pipe(
           T.all(
             T.Http({
@@ -29946,24 +31129,14 @@ function __c132(j: number): any {
       ).annotate({ identifier: "DisassociateUserProficienciesRequest" });
   }
 }
-function __c133(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ PropertyPath: S.String, Reason: S.String, Message: S.String }),
-      ).annotate({ identifier: "PropertyValidationExceptionProperty" });
-    case 1:
-      return S.Array(__S(4256, __c133, 0));
-  }
-}
-function __c134(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           WorkspaceId: S.String.pipe(T.HttpLabel("WorkspaceId")),
-          ResourceArns: __S(13408, __c419, 0),
+          ResourceArns: __S(13632, __c426, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/workspaces/{InstanceId}/{WorkspaceId}/disassociate" }),
@@ -29977,7 +31150,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "DisassociateWorkspaceRequest" });
   }
 }
-function __c135(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29998,23 +31171,23 @@ function __c135(j: number): any {
       ).annotate({ identifier: "DismissUserContactRequest" });
   }
 }
-function __c136(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          PrimaryValues: S.optional(__S(14145, __c442, 1)),
-          AttributeNames: __S(13408, __c419, 0),
+          PrimaryValues: S.optional(__S(14817, __c463, 1)),
+          AttributeNames: __S(13632, __c426, 0),
         }),
       ).annotate({ identifier: "DataTableValueEvaluationSet" });
     case 1:
-      return S.Array(__S(4352, __c136, 0));
+      return S.Array(__S(4736, __c148, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           DataTableId: S.String.pipe(T.HttpLabel("DataTableId")),
-          Values: __S(4353, __c136, 1),
+          Values: __S(4737, __c148, 1),
           TimeZone: S.optional(S.String),
           NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           MaxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
@@ -30036,7 +31209,7 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RecordId: S.String,
-          PrimaryValues: __S(14145, __c442, 1),
+          PrimaryValues: __S(14817, __c463, 1),
           AttributeName: S.String,
           ValueType: S.String,
           Found: S.Boolean,
@@ -30045,14 +31218,14 @@ function __c136(j: number): any {
         }),
       ).annotate({ identifier: "DataTableEvaluatedValue" });
     case 4:
-      return S.Array(__S(4355, __c136, 3));
+      return S.Array(__S(4739, __c148, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ Values: __S(4356, __c136, 4), NextToken: S.optional(S.String) }),
+        S.Struct({ Values: __S(4740, __c148, 4), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "EvaluateDataTableValuesResponse" });
   }
 }
-function __c137(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30088,14 +31261,14 @@ function __c137(j: number): any {
           FileSizeInBytes: S.Number,
           AssociatedResourceArn: S.optional(S.String),
           FileUseCaseType: S.optional(S.String),
-          CreatedBy: S.optional(__S(14432, __c451, 0)),
-          DownloadUrlMetadata: S.optional(__S(4385, __c137, 1)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          CreatedBy: S.optional(__S(15104, __c472, 0)),
+          DownloadUrlMetadata: S.optional(__S(4769, __c149, 1)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "GetAttachedFileResponse" });
   }
 }
-function __c138(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30114,44 +31287,44 @@ function __c138(j: number): any {
         ),
       ).annotate({ identifier: "GetContactAttributesRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Attributes: S.optional(__S(14464, __c452, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ Attributes: S.optional(__S(15136, __c473, 0)) })).annotate({
         identifier: "GetContactAttributesResponse",
       });
   }
 }
-function __c139(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Name: S.String })).annotate({
         identifier: "ContactMetricInfo",
       });
     case 1:
-      return S.Array(__S(4448, __c139, 0));
+      return S.Array(__S(4832, __c151, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ InstanceId: S.String, ContactId: S.String, Metrics: __S(4449, __c139, 1) }).pipe(
+        S.Struct({ InstanceId: S.String, ContactId: S.String, Metrics: __S(4833, __c151, 1) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/metrics/contact" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "GetContactMetricsRequest" });
     case 3:
       return S.Union([/*@__PURE__*/ S.Struct({ Number: S.Number })]);
     case 4:
-      return S.suspend(() => S.Struct({ Name: S.String, Value: __S(4451, __c139, 3) })).annotate({
+      return S.suspend(() => S.Struct({ Name: S.String, Value: __S(4835, __c151, 3) })).annotate({
         identifier: "ContactMetricResult",
       });
     case 5:
-      return S.Array(__S(4452, __c139, 4));
+      return S.Array(__S(4836, __c151, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          MetricResults: S.optional(__S(4453, __c139, 5)),
+          MetricResults: S.optional(__S(4837, __c151, 5)),
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetContactMetricsResponse" });
   }
 }
-function __c140(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30168,11 +31341,11 @@ function __c140(j: number): any {
       ).annotate({ identifier: "GetCrossRegionRoutingRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ IsolatedRegions: S.optional(__S(13408, __c419, 0)) }),
+        S.Struct({ IsolatedRegions: S.optional(__S(13632, __c426, 0)) }),
       ).annotate({ identifier: "GetCrossRegionRoutingResponse" });
   }
 }
-function __c141(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30183,23 +31356,23 @@ function __c141(j: number): any {
         }),
       ).annotate({ identifier: "CurrentMetric" });
     case 1:
-      return S.Array(__S(4512, __c141, 0));
+      return S.Array(__S(4896, __c153, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ SortByMetric: S.optional(S.String), SortOrder: S.optional(S.String) }),
       ).annotate({ identifier: "CurrentMetricSortCriteria" });
     case 3:
-      return S.Array(__S(4514, __c141, 2));
+      return S.Array(__S(4898, __c153, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          Filters: __S(4544, __c142, 0),
-          Groupings: S.optional(__S(14624, __c457, 0)),
-          CurrentMetrics: __S(4513, __c141, 1),
+          Filters: __S(4928, __c154, 0),
+          Groupings: S.optional(__S(15296, __c478, 0)),
+          CurrentMetrics: __S(4897, __c153, 1),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SortCriteria: S.optional(__S(4515, __c141, 3)),
+          SortCriteria: S.optional(__S(4899, __c153, 3)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/metrics/current/{InstanceId}" }),
@@ -30213,42 +31386,42 @@ function __c141(j: number): any {
       ).annotate({ identifier: "GetCurrentMetricDataRequest" });
     case 5:
       return S.suspend(() =>
-        S.Struct({ Metric: S.optional(__S(4512, __c141, 0)), Value: S.optional(S.Number) }),
+        S.Struct({ Metric: S.optional(__S(4896, __c153, 0)), Value: S.optional(S.Number) }),
       ).annotate({ identifier: "CurrentMetricData" });
     case 6:
-      return S.Array(__S(4517, __c141, 5));
+      return S.Array(__S(4901, __c153, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          Dimensions: S.optional(__S(4546, __c142, 2)),
-          Collections: S.optional(__S(4518, __c141, 6)),
+          Dimensions: S.optional(__S(4930, __c154, 2)),
+          Collections: S.optional(__S(4902, __c153, 6)),
         }),
       ).annotate({ identifier: "CurrentMetricResult" });
     case 8:
-      return S.Array(__S(4519, __c141, 7));
+      return S.Array(__S(4903, __c153, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          MetricResults: S.optional(__S(4520, __c141, 8)),
+          MetricResults: S.optional(__S(4904, __c153, 8)),
           DataSnapshotTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetCurrentMetricDataResponse" });
   }
 }
-function __c142(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Queues: S.optional(__S(13408, __c419, 0)),
-          Channels: S.optional(__S(14624, __c457, 0)),
-          RoutingProfiles: S.optional(__S(13408, __c419, 0)),
-          RoutingStepExpressions: S.optional(__S(13408, __c419, 0)),
-          AgentStatuses: S.optional(__S(13408, __c419, 0)),
-          Subtypes: S.optional(__S(13408, __c419, 0)),
-          ValidationTestTypes: S.optional(__S(13408, __c419, 0)),
+          Queues: S.optional(__S(13632, __c426, 0)),
+          Channels: S.optional(__S(15296, __c478, 0)),
+          RoutingProfiles: S.optional(__S(13632, __c426, 0)),
+          RoutingStepExpressions: S.optional(__S(13632, __c426, 0)),
+          AgentStatuses: S.optional(__S(13632, __c426, 0)),
+          Subtypes: S.optional(__S(13632, __c426, 0)),
+          ValidationTestTypes: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "Filters" });
     case 1:
@@ -30258,38 +31431,38 @@ function __c142(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Queue: S.optional(__S(15264, __c477, 0)),
+          Queue: S.optional(__S(16192, __c506, 0)),
           Channel: S.optional(S.String),
-          RoutingProfile: S.optional(__S(15264, __c477, 0)),
+          RoutingProfile: S.optional(__S(16192, __c506, 0)),
           RoutingStepExpression: S.optional(S.String),
-          AgentStatus: S.optional(__S(4545, __c142, 1)),
+          AgentStatus: S.optional(__S(4929, __c154, 1)),
           Subtype: S.optional(S.String),
           ValidationTestType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Dimensions" });
   }
 }
-function __c143(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ContactStates: S.optional(__S(14624, __c457, 0)) }),
+        S.Struct({ ContactStates: S.optional(__S(15296, __c478, 0)) }),
       ).annotate({ identifier: "ContactFilter" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Queues: S.optional(__S(13408, __c419, 0)),
-          ContactFilter: S.optional(__S(4576, __c143, 0)),
-          RoutingProfiles: S.optional(__S(13408, __c419, 0)),
-          Agents: S.optional(__S(13408, __c419, 0)),
-          UserHierarchyGroups: S.optional(__S(13408, __c419, 0)),
+          Queues: S.optional(__S(13632, __c426, 0)),
+          ContactFilter: S.optional(__S(4960, __c155, 0)),
+          RoutingProfiles: S.optional(__S(13632, __c426, 0)),
+          Agents: S.optional(__S(13632, __c426, 0)),
+          UserHierarchyGroups: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "UserDataFilters" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          Filters: __S(4577, __c143, 1),
+          Filters: __S(4961, __c155, 1),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(
@@ -30306,11 +31479,11 @@ function __c143(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          LevelOne: S.optional(__S(15264, __c477, 0)),
-          LevelTwo: S.optional(__S(15264, __c477, 0)),
-          LevelThree: S.optional(__S(15264, __c477, 0)),
-          LevelFour: S.optional(__S(15264, __c477, 0)),
-          LevelFive: S.optional(__S(15264, __c477, 0)),
+          LevelOne: S.optional(__S(16192, __c506, 0)),
+          LevelTwo: S.optional(__S(16192, __c506, 0)),
+          LevelThree: S.optional(__S(16192, __c506, 0)),
+          LevelFour: S.optional(__S(16192, __c506, 0)),
+          LevelFive: S.optional(__S(16192, __c506, 0)),
         }),
       ).annotate({ identifier: "HierarchyPathReference" });
     case 4:
@@ -30332,38 +31505,38 @@ function __c143(j: number): any {
           AgentContactState: S.optional(S.String),
           StateStartTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ConnectedToAgentTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Queue: S.optional(__S(15264, __c477, 0)),
+          Queue: S.optional(__S(16192, __c506, 0)),
         }),
       ).annotate({ identifier: "AgentContactReference" });
     case 7:
-      return S.Array(__S(4582, __c143, 6));
+      return S.Array(__S(4966, __c155, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          User: S.optional(__S(15264, __c477, 0)),
-          RoutingProfile: S.optional(__S(15264, __c477, 0)),
-          HierarchyPath: S.optional(__S(4579, __c143, 3)),
-          Status: S.optional(__S(4580, __c143, 4)),
-          AvailableSlotsByChannel: S.optional(__S(4581, __c143, 5)),
-          MaxSlotsByChannel: S.optional(__S(4581, __c143, 5)),
-          ActiveSlotsByChannel: S.optional(__S(4581, __c143, 5)),
-          Contacts: S.optional(__S(4583, __c143, 7)),
+          User: S.optional(__S(16192, __c506, 0)),
+          RoutingProfile: S.optional(__S(16192, __c506, 0)),
+          HierarchyPath: S.optional(__S(4963, __c155, 3)),
+          Status: S.optional(__S(4964, __c155, 4)),
+          AvailableSlotsByChannel: S.optional(__S(4965, __c155, 5)),
+          MaxSlotsByChannel: S.optional(__S(4965, __c155, 5)),
+          ActiveSlotsByChannel: S.optional(__S(4965, __c155, 5)),
+          Contacts: S.optional(__S(4967, __c155, 7)),
           NextStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserData" });
     case 9:
-      return S.Array(__S(4584, __c143, 8));
+      return S.Array(__S(4968, __c155, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          UserDataList: S.optional(__S(4585, __c143, 9)),
+          UserDataList: S.optional(__S(4969, __c155, 9)),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetCurrentUserDataResponse" });
   }
 }
-function __c144(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30389,49 +31562,49 @@ function __c144(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Start: S.optional(__S(15808, __c494, 0)),
-          End: S.optional(__S(15808, __c494, 0)),
+          Start: S.optional(__S(16736, __c523, 0)),
+          End: S.optional(__S(16736, __c523, 0)),
         }),
       ).annotate({ identifier: "OperationalHour" });
     case 2:
-      return S.Array(__S(4609, __c144, 1));
+      return S.Array(__S(4993, __c156, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Date: S.optional(S.String),
-          OperationalHours: S.optional(__S(4610, __c144, 2)),
+          OperationalHours: S.optional(__S(4994, __c156, 2)),
         }),
       ).annotate({ identifier: "EffectiveHoursOfOperations" });
     case 4:
-      return S.Array(__S(4611, __c144, 3));
+      return S.Array(__S(4995, __c156, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Start: S.optional(__S(15808, __c494, 0)),
-          End: S.optional(__S(15808, __c494, 0)),
+          Start: S.optional(__S(16736, __c523, 0)),
+          End: S.optional(__S(16736, __c523, 0)),
           OverrideName: S.optional(S.String),
           OperationalStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "OverrideHour" });
     case 6:
-      return S.Array(__S(4613, __c144, 5));
+      return S.Array(__S(4997, __c156, 5));
     case 7:
       return S.suspend(() =>
-        S.Struct({ Date: S.optional(S.String), OverrideHours: S.optional(__S(4614, __c144, 6)) }),
+        S.Struct({ Date: S.optional(S.String), OverrideHours: S.optional(__S(4998, __c156, 6)) }),
       ).annotate({ identifier: "EffectiveOverrideHours" });
     case 8:
-      return S.Array(__S(4615, __c144, 7));
+      return S.Array(__S(4999, __c156, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          EffectiveHoursOfOperationList: S.optional(__S(4612, __c144, 4)),
-          EffectiveOverrideHoursList: S.optional(__S(4616, __c144, 8)),
+          EffectiveHoursOfOperationList: S.optional(__S(4996, __c156, 4)),
+          EffectiveOverrideHoursList: S.optional(__S(5000, __c156, 8)),
           TimeZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetEffectiveHoursOfOperationsResponse" });
   }
 }
-function __c145(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30458,19 +31631,19 @@ function __c145(j: number): any {
         S.Struct({ RefId: S.optional(S.String), Property: S.optional(S.String) }),
       ).annotate({ identifier: "EvaluationFormValidationFindingItem" });
     case 2:
-      return S.Array(__S(4641, __c145, 1));
+      return S.Array(__S(5025, __c157, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           IssueCode: S.String,
-          Items: S.optional(__S(4642, __c145, 2)),
+          Items: S.optional(__S(5026, __c157, 2)),
           Description: S.String,
           Suggestion: S.optional(S.String),
           Severity: S.String,
         }),
       ).annotate({ identifier: "EvaluationFormValidationFinding" });
     case 4:
-      return S.Array(__S(4643, __c145, 3));
+      return S.Array(__S(5027, __c157, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -30479,12 +31652,12 @@ function __c145(j: number): any {
           EvaluationFormId: S.String,
           EvaluationFormVersion: S.Number,
           StartedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Findings: S.optional(__S(4644, __c145, 4)),
+          Findings: S.optional(__S(5028, __c157, 4)),
         }),
       ).annotate({ identifier: "GetEvaluationFormValidationResponse" });
   }
 }
-function __c146(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30513,13 +31686,13 @@ function __c146(j: number): any {
         S.Struct({
           UserId: S.optional(S.String),
           UserArn: S.optional(S.String),
-          Credentials: S.optional(__S(4673, __c146, 1)),
+          Credentials: S.optional(__S(5057, __c158, 1)),
           SignInUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetFederationTokenResponse" });
   }
 }
-function __c147(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30543,7 +31716,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "GetFlowAssociationRequest" });
   }
 }
-function __c148(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30553,22 +31726,22 @@ function __c148(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Threshold: S.optional(__S(4736, __c148, 0)),
+          Threshold: S.optional(__S(5120, __c160, 0)),
           Statistic: S.optional(S.String),
           Unit: S.optional(S.String),
         }),
       ).annotate({ identifier: "HistoricalMetric" });
     case 2:
-      return S.Array(__S(4737, __c148, 1));
+      return S.Array(__S(5121, __c160, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           StartTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           EndTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Filters: __S(4544, __c142, 0),
-          Groupings: S.optional(__S(14624, __c457, 0)),
-          HistoricalMetrics: __S(4738, __c148, 2),
+          Filters: __S(4928, __c154, 0),
+          Groupings: S.optional(__S(15296, __c478, 0)),
+          HistoricalMetrics: __S(5122, __c160, 2),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(
@@ -30584,29 +31757,29 @@ function __c148(j: number): any {
       ).annotate({ identifier: "GetMetricDataRequest" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ Metric: S.optional(__S(4737, __c148, 1)), Value: S.optional(S.Number) }),
+        S.Struct({ Metric: S.optional(__S(5121, __c160, 1)), Value: S.optional(S.Number) }),
       ).annotate({ identifier: "HistoricalMetricData" });
     case 5:
-      return S.Array(__S(4740, __c148, 4));
+      return S.Array(__S(5124, __c160, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Dimensions: S.optional(__S(4546, __c142, 2)),
-          Collections: S.optional(__S(4741, __c148, 5)),
+          Dimensions: S.optional(__S(4930, __c154, 2)),
+          Collections: S.optional(__S(5125, __c160, 5)),
         }),
       ).annotate({ identifier: "HistoricalMetricResult" });
     case 7:
-      return S.Array(__S(4742, __c148, 6));
+      return S.Array(__S(5126, __c160, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          MetricResults: S.optional(__S(4743, __c148, 7)),
+          MetricResults: S.optional(__S(5127, __c160, 7)),
         }),
       ).annotate({ identifier: "GetMetricDataResponse" });
   }
 }
-function __c149(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30620,56 +31793,46 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           FilterKey: S.optional(S.String),
-          FilterValues: S.optional(__S(13408, __c419, 0)),
-          StringCondition: S.optional(__S(4769, __c149, 1)),
+          FilterValues: S.optional(__S(13632, __c426, 0)),
+          StringCondition: S.optional(__S(5153, __c161, 1)),
         }),
       ).annotate({ identifier: "FilterV2" });
     case 3:
-      return S.Array(__S(4770, __c149, 2));
+      return S.Array(__S(5154, __c161, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({ Comparison: S.optional(S.String), ThresholdValue: S.optional(S.Number) }),
       ).annotate({ identifier: "ThresholdV2" });
     case 5:
-      return S.Array(__S(4772, __c149, 4));
+      return S.Array(__S(5156, __c161, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          MetricFilterKey: S.optional(S.String),
-          MetricFilterValues: S.optional(__S(13408, __c419, 0)),
-          Negate: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "MetricFilterV2" });
-    case 7:
-      return S.Array(__S(4774, __c149, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           Name: S.optional(S.String),
-          Threshold: S.optional(__S(4773, __c149, 5)),
+          Threshold: S.optional(__S(5157, __c161, 5)),
           MetricId: S.optional(S.String),
-          MetricFilters: S.optional(__S(4775, __c149, 7)),
+          MetricFilters: S.optional(__S(15617, __c488, 1)),
         }),
       ).annotate({ identifier: "MetricV2" });
-    case 9:
-      return S.Array(__S(4776, __c149, 8));
-    case 10:
+    case 7:
+      return S.Array(__S(5158, __c161, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String,
           StartTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           EndTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Interval: S.optional(__S(4768, __c149, 0)),
-          Filters: __S(4771, __c149, 3),
-          Groupings: S.optional(__S(13408, __c419, 0)),
-          Metrics: __S(4777, __c149, 9),
+          Interval: S.optional(__S(5152, __c161, 0)),
+          Filters: __S(5155, __c161, 3),
+          Groupings: S.optional(__S(13632, __c426, 0)),
+          Metrics: __S(5159, __c161, 7),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/metrics/data" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "GetMetricDataV2Request" });
-    case 11:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           Interval: S.optional(S.String),
@@ -30677,32 +31840,32 @@ function __c149(j: number): any {
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "MetricInterval" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({ Metric: S.optional(__S(5158, __c161, 6)), Value: S.optional(S.Number) }),
+      ).annotate({ identifier: "MetricDataV2" });
+    case 11:
+      return S.Array(__S(5162, __c161, 10));
     case 12:
       return S.suspend(() =>
-        S.Struct({ Metric: S.optional(__S(4776, __c149, 8)), Value: S.optional(S.Number) }),
-      ).annotate({ identifier: "MetricDataV2" });
+        S.Struct({
+          Dimensions: S.optional(__S(15136, __c473, 0)),
+          MetricInterval: S.optional(__S(5161, __c161, 9)),
+          Collections: S.optional(__S(5163, __c161, 11)),
+        }),
+      ).annotate({ identifier: "MetricResultV2" });
     case 13:
-      return S.Array(__S(4780, __c149, 12));
+      return S.Array(__S(5164, __c161, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          Dimensions: S.optional(__S(14464, __c452, 0)),
-          MetricInterval: S.optional(__S(4779, __c149, 11)),
-          Collections: S.optional(__S(4781, __c149, 13)),
-        }),
-      ).annotate({ identifier: "MetricResultV2" });
-    case 15:
-      return S.Array(__S(4782, __c149, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
           NextToken: S.optional(S.String),
-          MetricResults: S.optional(__S(4783, __c149, 15)),
+          MetricResults: S.optional(__S(5165, __c161, 13)),
         }),
       ).annotate({ identifier: "GetMetricDataV2Response" });
   }
 }
-function __c150(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30730,7 +31893,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "GetPromptFileResponse" });
   }
 }
-function __c151(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30759,19 +31922,19 @@ function __c151(j: number): any {
           Description: S.optional(S.String),
           ContactFlowId: S.optional(S.String),
           SelfAssignFlowId: S.optional(S.String),
-          ContactHooks: S.optional(__S(16992, __c531, 0)),
-          Constraints: S.optional(__S(16996, __c531, 4)),
-          Defaults: S.optional(__S(16999, __c531, 7)),
-          Fields: S.optional(__S(17001, __c531, 9)),
+          ContactHooks: S.optional(__S(17888, __c559, 0)),
+          Constraints: S.optional(__S(17891, __c559, 3)),
+          Defaults: S.optional(__S(17894, __c559, 6)),
+          Fields: S.optional(__S(17896, __c559, 8)),
           Status: S.optional(S.String),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "GetTaskTemplateResponse" });
   }
 }
-function __c152(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30807,12 +31970,12 @@ function __c152(j: number): any {
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Status: S.optional(S.String),
-          ObservationSummary: S.optional(__S(4865, __c152, 1)),
+          ObservationSummary: S.optional(__S(5249, __c164, 1)),
         }),
       ).annotate({ identifier: "GetTestCaseExecutionSummaryResponse" });
   }
 }
-function __c153(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30830,27 +31993,27 @@ function __c153(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          TelephonyConfig: S.optional(__S(4930, __c154, 2)),
+          TelephonyConfig: S.optional(__S(5314, __c166, 2)),
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
-          SignInConfig: S.optional(__S(4933, __c154, 5)),
-          AgentConfig: S.optional(__S(4930, __c154, 2)),
-          ChannelsConfig: S.optional(__S(4933, __c154, 5)),
+          SignInConfig: S.optional(__S(5317, __c166, 5)),
+          AgentConfig: S.optional(__S(5314, __c166, 2)),
+          ChannelsConfig: S.optional(__S(5317, __c166, 5)),
           LastFailoverTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "GetTrafficDistributionResponse" });
   }
 }
-function __c154(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Region: S.String, Percentage: S.Number })).annotate({
         identifier: "Distribution",
       });
     case 1:
-      return S.Array(__S(4928, __c154, 0));
+      return S.Array(__S(5312, __c166, 0));
     case 2:
-      return S.suspend(() => S.Struct({ Distributions: __S(4929, __c154, 1) })).annotate({
+      return S.suspend(() => S.Struct({ Distributions: __S(5313, __c166, 1) })).annotate({
         identifier: "TelephonyConfig",
       });
     case 3:
@@ -30858,14 +32021,14 @@ function __c154(j: number): any {
         identifier: "SignInDistribution",
       });
     case 4:
-      return S.Array(__S(4931, __c154, 3));
+      return S.Array(__S(5315, __c166, 3));
     case 5:
-      return S.suspend(() => S.Struct({ Distributions: __S(4932, __c154, 4) })).annotate({
+      return S.suspend(() => S.Struct({ Distributions: __S(5316, __c166, 4) })).annotate({
         identifier: "SignInConfig",
       });
   }
 }
-function __c155(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30873,7 +32036,7 @@ function __c155(j: number): any {
           InstanceId: S.String,
           SourcePhoneNumberArn: S.String,
           PhoneNumberDescription: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -30888,7 +32051,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "ImportPhoneNumberRequest" });
   }
 }
-function __c156(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30910,7 +32073,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "ImportWorkspaceMediaRequest" });
   }
 }
-function __c157(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30918,7 +32081,7 @@ function __c157(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           MaxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
-          AgentStatusTypes: S.optional(__S(14624, __c457, 0)).pipe(T.HttpQuery("AgentStatusTypes")),
+          AgentStatusTypes: S.optional(__S(15296, __c478, 0)).pipe(T.HttpQuery("AgentStatusTypes")),
         }).pipe(
           T.all(
             T.Http({ method: "GET", uri: "/agent-status/{InstanceId}" }),
@@ -30942,17 +32105,61 @@ function __c157(j: number): any {
         }),
       ).annotate({ identifier: "AgentStatusSummary" });
     case 2:
-      return S.Array(__S(5025, __c157, 1));
+      return S.Array(__S(5409, __c169, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          AgentStatusSummaryList: S.optional(__S(5026, __c157, 2)),
+          AgentStatusSummaryList: S.optional(__S(5410, __c169, 2)),
         }),
       ).annotate({ identifier: "ListAgentStatusResponse" });
   }
 }
-function __c158(j: number): any {
+function __c170(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          Type: S.optional(S.String).pipe(T.HttpQuery("type")),
+          MaxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
+          NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
+        }).pipe(
+          T.all(
+            T.Http({ method: "GET", uri: "/analytics-dashboards/{InstanceId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "ListAnalyticsDashboardsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ DashboardSummaryList: __S(5473, __c171, 1), NextToken: S.optional(S.String) }),
+      ).annotate({ identifier: "ListAnalyticsDashboardsResponse" });
+  }
+}
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Arn: S.String,
+          Id: S.String,
+          Name: S.String,
+          Status: S.String,
+          Type: S.String,
+          LastModifiedRegion: S.optional(S.String),
+          LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "AnalyticsDashboardSummary" });
+    case 1:
+      return S.Array(__S(5472, __c171, 0));
+  }
+}
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30974,11 +32181,11 @@ function __c158(j: number): any {
       ).annotate({ identifier: "ListAnalyticsDataAssociationsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Results: S.optional(__S(14017, __c438, 1)), NextToken: S.optional(S.String) }),
+        S.Struct({ Results: S.optional(__S(14689, __c459, 1)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAnalyticsDataAssociationsResponse" });
   }
 }
-function __c159(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31002,14 +32209,40 @@ function __c159(j: number): any {
         S.Struct({ DataSetId: S.optional(S.String), DataSetName: S.optional(S.String) }),
       ).annotate({ identifier: "AnalyticsDataSetsResult" });
     case 2:
-      return S.Array(__S(5089, __c159, 1));
+      return S.Array(__S(5537, __c173, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Results: S.optional(__S(5090, __c159, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Results: S.optional(__S(5538, __c173, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAnalyticsDataLakeDataSetsResponse" });
   }
 }
-function __c160(j: number): any {
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          Type: S.optional(S.String).pipe(T.HttpQuery("type")),
+          MaxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
+          NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
+        }).pipe(
+          T.all(
+            T.Http({ method: "GET", uri: "/analytics-widgets/{InstanceId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "ListAnalyticsWidgetsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ WidgetSummaryList: __S(5473, __c171, 1), NextToken: S.optional(S.String) }),
+      ).annotate({ identifier: "ListAnalyticsWidgetsResponse" });
+  }
+}
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31030,11 +32263,11 @@ function __c160(j: number): any {
       ).annotate({ identifier: "ListApprovedOriginsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Origins: S.optional(__S(13408, __c419, 0)), NextToken: S.optional(S.String) }),
+        S.Struct({ Origins: S.optional(__S(13632, __c426, 0)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListApprovedOriginsResponse" });
   }
 }
-function __c161(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31069,17 +32302,17 @@ function __c161(j: number): any {
         }),
       ).annotate({ identifier: "AssociatedContactSummary" });
     case 2:
-      return S.Array(__S(5153, __c161, 1));
+      return S.Array(__S(5633, __c176, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ContactSummaryList: S.optional(__S(5154, __c161, 2)),
+          ContactSummaryList: S.optional(__S(5634, __c176, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAssociatedContactsResponse" });
   }
 }
-function __c162(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31104,21 +32337,21 @@ function __c162(j: number): any {
           InstanceId: S.String,
           AttachmentScope: S.String,
           MaximumSizeLimitInBytes: S.optional(S.Number),
-          ExtensionConfiguration: S.optional(__S(1730, __c54, 2)),
+          ExtensionConfiguration: S.optional(__S(2114, __c66, 2)),
         }),
       ).annotate({ identifier: "AttachedFilesConfigurationSummary" });
     case 2:
-      return S.Array(__S(5185, __c162, 1));
+      return S.Array(__S(5665, __c177, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AttachedFilesConfigurations: S.optional(__S(5186, __c162, 2)),
+          AttachedFilesConfigurations: S.optional(__S(5666, __c177, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAttachedFilesConfigurationsResponse" });
   }
 }
-function __c163(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31149,17 +32382,17 @@ function __c163(j: number): any {
         }),
       ).annotate({ identifier: "AuthenticationProfileSummary" });
     case 2:
-      return S.Array(__S(5217, __c163, 1));
+      return S.Array(__S(5697, __c178, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AuthenticationProfileSummaryList: S.optional(__S(5218, __c163, 2)),
+          AuthenticationProfileSummaryList: S.optional(__S(5698, __c178, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAuthenticationProfilesResponse" });
   }
 }
-function __c164(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31182,19 +32415,19 @@ function __c164(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          LexBot: S.optional(__S(8928, __c279, 0)),
-          LexV2Bot: S.optional(__S(8896, __c278, 0)),
+          LexBot: S.optional(__S(9152, __c286, 0)),
+          LexV2Bot: S.optional(__S(9120, __c285, 0)),
         }),
       ).annotate({ identifier: "LexBotConfig" });
     case 2:
-      return S.Array(__S(5249, __c164, 1));
+      return S.Array(__S(5729, __c179, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ LexBots: S.optional(__S(5250, __c164, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ LexBots: S.optional(__S(5730, __c179, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListBotsResponse" });
   }
 }
-function __c165(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31221,14 +32454,14 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          ChildHoursOfOperationsSummaryList: S.optional(__S(2529, __c79, 1)),
+          ChildHoursOfOperationsSummaryList: S.optional(__S(2913, __c91, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListChildHoursOfOperationsResponse" });
   }
 }
-function __c166(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31267,23 +32500,23 @@ function __c166(j: number): any {
           AutoEvaluationEnabled: S.optional(S.Boolean),
           AutoEvaluationStatus: S.optional(S.String),
           EvaluatorArn: S.String,
-          Score: S.optional(__S(1984, __c62, 0)),
-          Acknowledgement: S.optional(__S(5313, __c166, 1)),
+          Score: S.optional(__S(2368, __c74, 0)),
+          Acknowledgement: S.optional(__S(5793, __c181, 1)),
           EvaluationType: S.optional(S.String),
           CreatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastModifiedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          ContactParticipant: S.optional(__S(2016, __c63, 0)),
+          ContactParticipant: S.optional(__S(2400, __c75, 0)),
         }),
       ).annotate({ identifier: "EvaluationSummary" });
     case 3:
-      return S.Array(__S(5314, __c166, 2));
+      return S.Array(__S(5794, __c181, 2));
     case 4:
       return S.suspend(() =>
-        S.Struct({ EvaluationSummaryList: __S(5315, __c166, 3), NextToken: S.optional(S.String) }),
+        S.Struct({ EvaluationSummaryList: __S(5795, __c181, 3), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListContactEvaluationsResponse" });
   }
 }
-function __c167(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31316,17 +32549,17 @@ function __c167(j: number): any {
         }),
       ).annotate({ identifier: "ContactFlowAliasSummary" });
     case 2:
-      return S.Array(__S(5345, __c167, 1));
+      return S.Array(__S(5825, __c182, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ContactFlowAliasSummaryList: S.optional(__S(5346, __c167, 2)),
+          ContactFlowAliasSummaryList: S.optional(__S(5826, __c182, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListContactFlowAliasesResponse" });
   }
 }
-function __c168(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31361,17 +32594,17 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "ContactFlowModuleAliasSummary" });
     case 2:
-      return S.Array(__S(5377, __c168, 1));
+      return S.Array(__S(5857, __c183, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ContactFlowModuleAliasSummaryList: S.optional(__S(5378, __c168, 2)),
+          ContactFlowModuleAliasSummaryList: S.optional(__S(5858, __c183, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListContactFlowModuleAliasesResponse" });
   }
 }
-function __c169(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31401,17 +32634,17 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "ContactFlowModuleSummary" });
     case 2:
-      return S.Array(__S(5409, __c169, 1));
+      return S.Array(__S(5889, __c184, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ContactFlowModulesSummaryList: S.optional(__S(5410, __c169, 2)),
+          ContactFlowModulesSummaryList: S.optional(__S(5890, __c184, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListContactFlowModulesResponse" });
   }
 }
-function __c170(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31443,23 +32676,23 @@ function __c170(j: number): any {
         }),
       ).annotate({ identifier: "ContactFlowModuleVersionSummary" });
     case 2:
-      return S.Array(__S(5441, __c170, 1));
+      return S.Array(__S(5921, __c185, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ContactFlowModuleVersionSummaryList: S.optional(__S(5442, __c170, 2)),
+          ContactFlowModuleVersionSummaryList: S.optional(__S(5922, __c185, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListContactFlowModuleVersionsResponse" });
   }
 }
-function __c171(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          ContactFlowTypes: S.optional(__S(14624, __c457, 0)).pipe(T.HttpQuery("contactFlowTypes")),
+          ContactFlowTypes: S.optional(__S(15296, __c478, 0)).pipe(T.HttpQuery("contactFlowTypes")),
           NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           MaxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
         }).pipe(
@@ -31485,17 +32718,17 @@ function __c171(j: number): any {
         }),
       ).annotate({ identifier: "ContactFlowSummary" });
     case 2:
-      return S.Array(__S(5473, __c171, 1));
+      return S.Array(__S(5953, __c186, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ContactFlowSummaryList: S.optional(__S(5474, __c171, 2)),
+          ContactFlowSummaryList: S.optional(__S(5954, __c186, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListContactFlowsResponse" });
   }
 }
-function __c172(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31526,24 +32759,24 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "ContactFlowVersionSummary" });
     case 2:
-      return S.Array(__S(5505, __c172, 1));
+      return S.Array(__S(5985, __c187, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ContactFlowVersionSummaryList: S.optional(__S(5506, __c172, 2)),
+          ContactFlowVersionSummaryList: S.optional(__S(5986, __c187, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListContactFlowVersionsResponse" });
   }
 }
-function __c173(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           ContactId: S.String.pipe(T.HttpLabel("ContactId")),
-          ReferenceTypes: __S(14624, __c457, 0).pipe(T.HttpQuery("referenceTypes")),
+          ReferenceTypes: __S(15296, __c478, 0).pipe(T.HttpQuery("referenceTypes")),
           NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
         }).pipe(
           T.all(
@@ -31586,41 +32819,41 @@ function __c173(j: number): any {
       ).annotate({ identifier: "ContactAnalysisReference" });
     case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ Url: __S(5537, __c173, 1) }),
-        /*@__PURE__*/ S.Struct({ Attachment: __S(5538, __c173, 2) }),
-        /*@__PURE__*/ S.Struct({ EmailMessage: __S(5539, __c173, 3) }),
-        /*@__PURE__*/ S.Struct({ EmailMessageRedacted: __S(5539, __c173, 3) }),
-        /*@__PURE__*/ S.Struct({ EmailMessagePlainText: __S(5539, __c173, 3) }),
-        /*@__PURE__*/ S.Struct({ EmailMessagePlainTextRedacted: __S(5539, __c173, 3) }),
-        /*@__PURE__*/ S.Struct({ String: __S(5537, __c173, 1) }),
-        /*@__PURE__*/ S.Struct({ Number: __S(5537, __c173, 1) }),
-        /*@__PURE__*/ S.Struct({ Date: __S(5537, __c173, 1) }),
-        /*@__PURE__*/ S.Struct({ Email: __S(5537, __c173, 1) }),
-        /*@__PURE__*/ S.Struct({ ContactAnalysis: __S(5540, __c173, 4) }),
-        /*@__PURE__*/ S.Struct({ VoicemailRecording: __S(5538, __c173, 2) }),
-        /*@__PURE__*/ S.Struct({ VoicemailRecordingRedacted: __S(5538, __c173, 2) }),
-        /*@__PURE__*/ S.Struct({ VoicemailAnalysis: __S(5538, __c173, 2) }),
-        /*@__PURE__*/ S.Struct({ VoicemailAnalysisRedacted: __S(5538, __c173, 2) }),
+        /*@__PURE__*/ S.Struct({ Url: __S(6017, __c188, 1) }),
+        /*@__PURE__*/ S.Struct({ Attachment: __S(6018, __c188, 2) }),
+        /*@__PURE__*/ S.Struct({ EmailMessage: __S(6019, __c188, 3) }),
+        /*@__PURE__*/ S.Struct({ EmailMessageRedacted: __S(6019, __c188, 3) }),
+        /*@__PURE__*/ S.Struct({ EmailMessagePlainText: __S(6019, __c188, 3) }),
+        /*@__PURE__*/ S.Struct({ EmailMessagePlainTextRedacted: __S(6019, __c188, 3) }),
+        /*@__PURE__*/ S.Struct({ String: __S(6017, __c188, 1) }),
+        /*@__PURE__*/ S.Struct({ Number: __S(6017, __c188, 1) }),
+        /*@__PURE__*/ S.Struct({ Date: __S(6017, __c188, 1) }),
+        /*@__PURE__*/ S.Struct({ Email: __S(6017, __c188, 1) }),
+        /*@__PURE__*/ S.Struct({ ContactAnalysis: __S(6020, __c188, 4) }),
+        /*@__PURE__*/ S.Struct({ VoicemailRecording: __S(6018, __c188, 2) }),
+        /*@__PURE__*/ S.Struct({ VoicemailRecordingRedacted: __S(6018, __c188, 2) }),
+        /*@__PURE__*/ S.Struct({ VoicemailAnalysis: __S(6018, __c188, 2) }),
+        /*@__PURE__*/ S.Struct({ VoicemailAnalysisRedacted: __S(6018, __c188, 2) }),
       ]);
     case 6:
-      return S.Array(__S(5541, __c173, 5));
+      return S.Array(__S(6021, __c188, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          ReferenceSummaryList: S.optional(__S(5542, __c173, 6)),
+          ReferenceSummaryList: S.optional(__S(6022, __c188, 6)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListContactReferencesResponse" });
   }
 }
-function __c174(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           DataTableId: S.String.pipe(T.HttpLabel("DataTableId")),
-          AttributeIds: S.optional(__S(13408, __c419, 0)),
+          AttributeIds: S.optional(__S(13632, __c426, 0)),
           NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           MaxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
         }).pipe(
@@ -31635,22 +32868,22 @@ function __c174(j: number): any {
         ),
       ).annotate({ identifier: "ListDataTableAttributesRequest" });
     case 1:
-      return S.Array(__S(2368, __c74, 0));
+      return S.Array(__S(2752, __c86, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), Attributes: __S(5569, __c174, 1) }),
+        S.Struct({ NextToken: S.optional(S.String), Attributes: __S(6049, __c189, 1) }),
       ).annotate({ identifier: "ListDataTableAttributesResponse" });
   }
 }
-function __c175(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           DataTableId: S.String.pipe(T.HttpLabel("DataTableId")),
-          RecordIds: S.optional(__S(13408, __c419, 0)),
-          PrimaryAttributeValues: S.optional(__S(5633, __c176, 1)),
+          RecordIds: S.optional(__S(13632, __c426, 0)),
+          PrimaryAttributeValues: S.optional(__S(6113, __c191, 1)),
           NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           MaxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
         }).pipe(
@@ -31671,30 +32904,30 @@ function __c175(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RecordId: S.optional(S.String),
-          PrimaryValues: S.optional(__S(14337, __c448, 1)),
+          PrimaryValues: S.optional(__S(15009, __c469, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecordPrimaryValue" });
     case 2:
-      return S.Array(__S(5601, __c175, 1));
+      return S.Array(__S(6081, __c190, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), PrimaryValuesList: __S(5602, __c175, 2) }),
+        S.Struct({ NextToken: S.optional(S.String), PrimaryValuesList: __S(6082, __c190, 2) }),
       ).annotate({ identifier: "ListDataTablePrimaryValuesResponse" });
   }
 }
-function __c176(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AttributeName: S.String, Values: __S(13408, __c419, 0) }),
+        S.Struct({ AttributeName: S.String, Values: __S(13632, __c426, 0) }),
       ).annotate({ identifier: "PrimaryAttributeValueFilter" });
     case 1:
-      return S.Array(__S(5632, __c176, 0));
+      return S.Array(__S(6112, __c191, 0));
   }
 }
-function __c177(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31724,22 +32957,22 @@ function __c177(j: number): any {
         }),
       ).annotate({ identifier: "DataTableSummary" });
     case 2:
-      return S.Array(__S(5665, __c177, 1));
+      return S.Array(__S(6145, __c192, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), DataTableSummaryList: __S(5666, __c177, 2) }),
+        S.Struct({ NextToken: S.optional(S.String), DataTableSummaryList: __S(6146, __c192, 2) }),
       ).annotate({ identifier: "ListDataTablesResponse" });
   }
 }
-function __c178(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           DataTableId: S.String.pipe(T.HttpLabel("DataTableId")),
-          RecordIds: S.optional(__S(13408, __c419, 0)),
-          PrimaryAttributeValues: S.optional(__S(5633, __c176, 1)),
+          RecordIds: S.optional(__S(13632, __c426, 0)),
+          PrimaryAttributeValues: S.optional(__S(6113, __c191, 1)),
           NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           MaxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
         }).pipe(
@@ -31758,24 +32991,32 @@ function __c178(j: number): any {
         S.Struct({
           RecordId: S.optional(S.String),
           AttributeId: S.optional(S.String),
-          PrimaryValues: __S(14337, __c448, 1),
+          PrimaryValues: __S(15009, __c469, 1),
           AttributeName: S.String,
           ValueType: S.String,
           Value: S.String,
-          LockVersion: S.optional(__S(14176, __c443, 0)),
+          LockVersion: S.optional(__S(14848, __c464, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataTableValueSummary" });
     case 2:
-      return S.Array(__S(5697, __c178, 1));
+      return S.Array(__S(6177, __c193, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), Values: __S(5698, __c178, 2) }),
+        S.Struct({ NextToken: S.optional(S.String), Values: __S(6178, __c193, 2) }),
       ).annotate({ identifier: "ListDataTableValuesResponse" });
   }
 }
-function __c179(j: number): any {
+function __c194(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ AttachedFileServiceQuotaExceededExceptionReason: S.String }),
+      ]);
+  }
+}
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31805,14 +33046,14 @@ function __c179(j: number): any {
         }),
       ).annotate({ identifier: "DefaultVocabulary" });
     case 2:
-      return S.Array(__S(5729, __c179, 1));
+      return S.Array(__S(6241, __c195, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ DefaultVocabularyList: __S(5730, __c179, 2), NextToken: S.optional(S.String) }),
+        S.Struct({ DefaultVocabularyList: __S(6242, __c195, 2), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDefaultVocabulariesResponse" });
   }
 }
-function __c180(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31836,13 +33077,13 @@ function __c180(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          SecurityProfiles: S.optional(__S(13760, __c430, 0)),
+          SecurityProfiles: S.optional(__S(14432, __c451, 0)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEntitySecurityProfilesResponse" });
   }
 }
-function __c181(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31872,17 +33113,17 @@ function __c181(j: number): any {
       ).annotate({ identifier: "EvaluationFormAIVersionLifecycle" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ AIVersionName: S.String, AIVersionLifecycle: __S(5793, __c181, 1) }),
+        S.Struct({ AIVersionName: S.String, AIVersionLifecycle: __S(6305, __c197, 1) }),
       ).annotate({ identifier: "EvaluationFormAIVersionSummary" });
     case 3:
-      return S.Array(__S(5794, __c181, 2));
+      return S.Array(__S(6306, __c197, 2));
     case 4:
       return S.suspend(() =>
-        S.Struct({ AIVersionSummaries: __S(5795, __c181, 3), NextToken: S.optional(S.String) }),
+        S.Struct({ AIVersionSummaries: __S(6307, __c197, 3), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListEvaluationFormAIVersionsResponse" });
   }
 }
-function __c182(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31918,17 +33159,17 @@ function __c182(j: number): any {
         }),
       ).annotate({ identifier: "EvaluationFormSummary" });
     case 2:
-      return S.Array(__S(5825, __c182, 1));
+      return S.Array(__S(6337, __c198, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          EvaluationFormSummaryList: __S(5826, __c182, 2),
+          EvaluationFormSummaryList: __S(6338, __c198, 2),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEvaluationFormsResponse" });
   }
 }
-function __c183(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31966,17 +33207,17 @@ function __c183(j: number): any {
         }),
       ).annotate({ identifier: "EvaluationFormVersionSummary" });
     case 2:
-      return S.Array(__S(5857, __c183, 1));
+      return S.Array(__S(6369, __c199, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          EvaluationFormVersionSummaryList: __S(5858, __c183, 2),
+          EvaluationFormVersionSummaryList: __S(6370, __c199, 2),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEvaluationFormVersionsResponse" });
   }
 }
-function __c184(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32007,17 +33248,17 @@ function __c184(j: number): any {
         }),
       ).annotate({ identifier: "ExtractionDefinitionSummary" });
     case 2:
-      return S.Array(__S(5889, __c184, 1));
+      return S.Array(__S(6401, __c200, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ExtractionDefinitionSummaryList: __S(5890, __c184, 2),
+          ExtractionDefinitionSummaryList: __S(6402, __c200, 2),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListExtractionDefinitionsResponse" });
   }
 }
-function __c185(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32040,13 +33281,13 @@ function __c185(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          FlowAssociationSummaryList: S.optional(__S(14560, __c455, 0)),
+          FlowAssociationSummaryList: S.optional(__S(15232, __c476, 0)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFlowAssociationsResponse" });
   }
 }
-function __c186(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32073,28 +33314,20 @@ function __c186(j: number): any {
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          HoursOfOperationOverrideList: S.optional(__S(5984, __c187, 0)),
+          HoursOfOperationOverrideList: S.optional(__S(6496, __c203, 0)),
           LastModifiedRegion: S.optional(S.String),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "ListHoursOfOperationOverridesResponse" });
   }
 }
-function __c187(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2624, __c82, 0));
+      return S.Array(__S(3008, __c94, 0));
   }
 }
-function __c188(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ AttachedFileServiceQuotaExceededExceptionReason: S.String }),
-      ]);
-  }
-}
-function __c189(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32116,19 +33349,19 @@ function __c189(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          HoursOfOperationSummaryList: S.optional(__S(6080, __c190, 0)),
+          HoursOfOperationSummaryList: S.optional(__S(6560, __c205, 0)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListHoursOfOperationsResponse" });
   }
 }
-function __c190(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3488, __c109, 0));
+      return S.Array(__S(3872, __c121, 0));
   }
 }
-function __c191(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32148,14 +33381,14 @@ function __c191(j: number): any {
         ),
       ).annotate({ identifier: "ListInstanceAttributesRequest" });
     case 1:
-      return S.Array(__S(2720, __c85, 0));
+      return S.Array(__S(3104, __c97, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ Attributes: S.optional(__S(6113, __c191, 1)), NextToken: S.optional(S.String) }),
+        S.Struct({ Attributes: S.optional(__S(6593, __c206, 1)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListInstanceAttributesResponse" });
   }
 }
-function __c192(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32180,17 +33413,17 @@ function __c192(j: number): any {
         }),
       ).annotate({ identifier: "InstanceSummary" });
     case 2:
-      return S.Array(__S(6145, __c192, 1));
+      return S.Array(__S(6625, __c207, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InstanceSummaryList: S.optional(__S(6146, __c192, 2)),
+          InstanceSummaryList: S.optional(__S(6626, __c207, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
 }
-function __c193(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32211,17 +33444,17 @@ function __c193(j: number): any {
         ),
       ).annotate({ identifier: "ListInstanceStorageConfigsRequest" });
     case 1:
-      return S.Array(__S(11557, __c361, 5));
+      return S.Array(__S(11781, __c368, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          StorageConfigs: S.optional(__S(6177, __c193, 1)),
+          StorageConfigs: S.optional(__S(6657, __c208, 1)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListInstanceStorageConfigsResponse" });
   }
 }
-function __c194(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32258,17 +33491,17 @@ function __c194(j: number): any {
         }),
       ).annotate({ identifier: "IntegrationAssociationSummary" });
     case 2:
-      return S.Array(__S(6209, __c194, 1));
+      return S.Array(__S(6689, __c209, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          IntegrationAssociationSummaryList: S.optional(__S(6210, __c194, 2)),
+          IntegrationAssociationSummaryList: S.optional(__S(6690, __c209, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListIntegrationAssociationsResponse" });
   }
 }
-function __c195(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32290,13 +33523,13 @@ function __c195(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          LambdaFunctions: S.optional(__S(13408, __c419, 0)),
+          LambdaFunctions: S.optional(__S(13632, __c426, 0)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLambdaFunctionsResponse" });
   }
 }
-function __c196(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32316,14 +33549,14 @@ function __c196(j: number): any {
         ),
       ).annotate({ identifier: "ListLexBotsRequest" });
     case 1:
-      return S.Array(__S(8928, __c279, 0));
+      return S.Array(__S(9152, __c286, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ LexBots: S.optional(__S(6273, __c196, 1)), NextToken: S.optional(S.String) }),
+        S.Struct({ LexBots: S.optional(__S(6753, __c211, 1)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListLexBotsResponse" });
   }
 }
-function __c197(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32345,25 +33578,11 @@ function __c197(j: number): any {
       ).annotate({ identifier: "ListMetricsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({
-          Arn: S.String,
-          Id: S.String,
-          Name: S.String,
-          Status: S.String,
-          Type: S.String,
-          LastModifiedRegion: S.optional(S.String),
-          LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-        }),
-      ).annotate({ identifier: "MetricSummary" });
-    case 2:
-      return S.Array(__S(6305, __c197, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({ MetricSummaryList: __S(6306, __c197, 2), NextToken: S.optional(S.String) }),
+        S.Struct({ MetricSummaryList: __S(5473, __c171, 1), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListMetricsResponse" });
   }
 }
-function __c198(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32383,24 +33602,24 @@ function __c198(j: number): any {
         ),
       ).annotate({ identifier: "ListNotificationsRequest" });
     case 1:
-      return S.Array(__S(2880, __c90, 0));
+      return S.Array(__S(3264, __c102, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          NotificationSummaryList: __S(6337, __c198, 1),
+          NotificationSummaryList: __S(6817, __c213, 1),
         }),
       ).annotate({ identifier: "ListNotificationsResponse" });
   }
 }
-function __c199(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          PhoneNumberTypes: S.optional(__S(14624, __c457, 0)).pipe(T.HttpQuery("phoneNumberTypes")),
-          PhoneNumberCountryCodes: S.optional(__S(14624, __c457, 0)).pipe(
+          PhoneNumberTypes: S.optional(__S(15296, __c478, 0)).pipe(T.HttpQuery("phoneNumberTypes")),
+          PhoneNumberCountryCodes: S.optional(__S(15296, __c478, 0)).pipe(
             T.HttpQuery("phoneNumberCountryCodes"),
           ),
           NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
@@ -32427,17 +33646,17 @@ function __c199(j: number): any {
         }),
       ).annotate({ identifier: "PhoneNumberSummary" });
     case 2:
-      return S.Array(__S(6369, __c199, 1));
+      return S.Array(__S(6849, __c214, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PhoneNumberSummaryList: S.optional(__S(6370, __c199, 2)),
+          PhoneNumberSummaryList: S.optional(__S(6850, __c214, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPhoneNumbersResponse" });
   }
 }
-function __c200(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32446,8 +33665,8 @@ function __c200(j: number): any {
           InstanceId: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
-          PhoneNumberCountryCodes: S.optional(__S(14624, __c457, 0)),
-          PhoneNumberTypes: S.optional(__S(14624, __c457, 0)),
+          PhoneNumberCountryCodes: S.optional(__S(15296, __c478, 0)),
+          PhoneNumberTypes: S.optional(__S(15296, __c478, 0)),
           PhoneNumberPrefix: S.optional(S.String),
         }).pipe(
           T.all(
@@ -32475,17 +33694,17 @@ function __c200(j: number): any {
         }),
       ).annotate({ identifier: "ListPhoneNumbersSummary" });
     case 2:
-      return S.Array(__S(6401, __c200, 1));
+      return S.Array(__S(6881, __c215, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          ListPhoneNumbersSummaryList: S.optional(__S(6402, __c200, 2)),
+          ListPhoneNumbersSummaryList: S.optional(__S(6882, __c215, 2)),
         }),
       ).annotate({ identifier: "ListPhoneNumbersV2Response" });
   }
 }
-function __c201(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32513,17 +33732,17 @@ function __c201(j: number): any {
         }),
       ).annotate({ identifier: "PredefinedAttributeSummary" });
     case 2:
-      return S.Array(__S(6433, __c201, 1));
+      return S.Array(__S(6913, __c216, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          PredefinedAttributeSummaryList: S.optional(__S(6434, __c201, 2)),
+          PredefinedAttributeSummaryList: S.optional(__S(6914, __c216, 2)),
         }),
       ).annotate({ identifier: "ListPredefinedAttributesResponse" });
   }
 }
-function __c202(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32545,13 +33764,13 @@ function __c202(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          PromptSummaryList: S.optional(__S(6080, __c190, 0)),
+          PromptSummaryList: S.optional(__S(6560, __c205, 0)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPromptsResponse" });
   }
 }
-function __c203(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32580,19 +33799,19 @@ function __c203(j: number): any {
         }),
       ).annotate({ identifier: "EmailAddressSummary" });
     case 2:
-      return S.Array(__S(6497, __c203, 1));
+      return S.Array(__S(6977, __c218, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          EmailAddressMetadataList: S.optional(__S(6498, __c203, 2)),
+          EmailAddressMetadataList: S.optional(__S(6978, __c218, 2)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListQueueEmailAddressesResponse" });
   }
 }
-function __c204(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32616,14 +33835,14 @@ function __c204(j: number): any {
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          QuickConnectSummaryList: S.optional(__S(6561, __c205, 1)),
+          QuickConnectSummaryList: S.optional(__S(7041, __c220, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListQueueQuickConnectsResponse" });
   }
 }
-function __c205(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32637,16 +33856,16 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "QuickConnectSummary" });
     case 1:
-      return S.Array(__S(6560, __c205, 0));
+      return S.Array(__S(7040, __c220, 0));
   }
 }
-function __c206(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          QueueTypes: S.optional(__S(14624, __c457, 0)).pipe(T.HttpQuery("queueTypes")),
+          QueueTypes: S.optional(__S(15296, __c478, 0)).pipe(T.HttpQuery("queueTypes")),
           NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           MaxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
         }).pipe(
@@ -32672,17 +33891,17 @@ function __c206(j: number): any {
         }),
       ).annotate({ identifier: "QueueSummary" });
     case 2:
-      return S.Array(__S(6593, __c206, 1));
+      return S.Array(__S(7073, __c221, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          QueueSummaryList: S.optional(__S(6594, __c206, 2)),
+          QueueSummaryList: S.optional(__S(7074, __c221, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListQueuesResponse" });
   }
 }
-function __c207(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32690,7 +33909,7 @@ function __c207(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           NextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           MaxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
-          QuickConnectTypes: S.optional(__S(14624, __c457, 0)).pipe(
+          QuickConnectTypes: S.optional(__S(15296, __c478, 0)).pipe(
             T.HttpQuery("QuickConnectTypes"),
           ),
         }).pipe(
@@ -32707,17 +33926,17 @@ function __c207(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          QuickConnectSummaryList: S.optional(__S(6561, __c205, 1)),
+          QuickConnectSummaryList: S.optional(__S(7041, __c220, 1)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListQuickConnectsResponse" });
   }
 }
-function __c208(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ CategoriesAttributeFilter: S.optional(__S(6722, __c210, 2)) }),
+        S.Struct({ CategoriesAttributeFilter: S.optional(__S(7202, __c225, 2)) }),
       ).annotate({ identifier: "RealTimeContactAnalysisSegmentsFilter" });
     case 1:
       return S.suspend(() =>
@@ -32727,8 +33946,8 @@ function __c208(j: number): any {
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
           OutputType: S.String,
-          SegmentTypes: __S(14624, __c457, 0),
-          ListFilter: S.optional(__S(6656, __c208, 0)),
+          SegmentTypes: __S(15296, __c478, 0),
+          ListFilter: S.optional(__S(7136, __c223, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -32756,10 +33975,10 @@ function __c208(j: number): any {
         S.Struct({ BeginOffsetChar: S.Number, EndOffsetChar: S.Number }),
       ).annotate({ identifier: "RealTimeContactAnalysisCharacterInterval" });
     case 4:
-      return S.Array(__S(6659, __c208, 3));
+      return S.Array(__S(7139, __c223, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ CharacterOffsets: S.optional(__S(6660, __c208, 4)) }),
+        S.Struct({ CharacterOffsets: S.optional(__S(7140, __c223, 4)) }),
       ).annotate({ identifier: "RealTimeContactAnalysisTranscriptItemRedaction" });
     case 6:
       return S.suspend(() =>
@@ -32770,31 +33989,31 @@ function __c208(j: number): any {
           DisplayName: S.optional(S.String),
           Content: S.String,
           ContentType: S.optional(S.String),
-          Time: __S(6658, __c208, 2),
-          Redaction: S.optional(__S(6661, __c208, 5)),
+          Time: __S(7138, __c223, 2),
+          Redaction: S.optional(__S(7141, __c223, 5)),
           Sentiment: S.optional(S.String),
         }),
       ).annotate({ identifier: "RealTimeContactAnalysisSegmentTranscript" });
     case 7:
       return S.suspend(() =>
-        S.Struct({ Id: S.String, CharacterOffsets: S.optional(__S(6659, __c208, 3)) }),
+        S.Struct({ Id: S.String, CharacterOffsets: S.optional(__S(7139, __c223, 3)) }),
       ).annotate({ identifier: "RealTimeContactAnalysisTranscriptItemWithCharacterOffsets" });
     case 8:
-      return S.Array(__S(6663, __c208, 7));
+      return S.Array(__S(7143, __c223, 7));
     case 9:
       return S.suspend(() =>
-        S.Struct({ TranscriptItems: S.optional(__S(6664, __c208, 8)) }),
+        S.Struct({ TranscriptItems: S.optional(__S(7144, __c223, 8)) }),
       ).annotate({ identifier: "RealTimeContactAnalysisPointOfInterest" });
     case 10:
-      return S.Array(__S(6665, __c208, 9));
+      return S.Array(__S(7145, __c223, 9));
     case 11:
       return S.suspend(() =>
-        S.Struct({ RuleId: S.optional(S.String), PointsOfInterest: __S(6666, __c208, 10) }),
+        S.Struct({ RuleId: S.optional(S.String), PointsOfInterest: __S(7146, __c223, 10) }),
       ).annotate({ identifier: "RealTimeContactAnalysisCategoryDetails" });
     case 12:
-      return S.Record(S.String, /*@__PURE__*/ __S(6667, __c208, 11).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(7147, __c223, 11).pipe(S.optional));
     case 13:
-      return S.suspend(() => S.Struct({ MatchedDetails: __S(6668, __c208, 12) })).annotate({
+      return S.suspend(() => S.Struct({ MatchedDetails: __S(7148, __c223, 12) })).annotate({
         identifier: "RealTimeContactAnalysisSegmentCategories",
       });
     case 14:
@@ -32802,19 +34021,19 @@ function __c208(j: number): any {
         S.Struct({
           Content: S.optional(S.String),
           Id: S.String,
-          CharacterOffsets: S.optional(__S(6659, __c208, 3)),
+          CharacterOffsets: S.optional(__S(7139, __c223, 3)),
         }),
       ).annotate({ identifier: "RealTimeContactAnalysisTranscriptItemWithContent" });
     case 15:
-      return S.Array(__S(6670, __c208, 14));
+      return S.Array(__S(7150, __c223, 14));
     case 16:
-      return S.suspend(() => S.Struct({ TranscriptItems: __S(6671, __c208, 15) })).annotate({
+      return S.suspend(() => S.Struct({ TranscriptItems: __S(7151, __c223, 15) })).annotate({
         identifier: "RealTimeContactAnalysisIssueDetected",
       });
     case 17:
-      return S.Array(__S(6672, __c208, 16));
+      return S.Array(__S(7152, __c223, 16));
     case 18:
-      return S.suspend(() => S.Struct({ IssuesDetected: __S(6673, __c208, 17) })).annotate({
+      return S.suspend(() => S.Struct({ IssuesDetected: __S(7153, __c223, 17) })).annotate({
         identifier: "RealTimeContactAnalysisSegmentIssues",
       });
     case 19:
@@ -32825,7 +34044,7 @@ function __c208(j: number): any {
           ParticipantRole: S.optional(S.String),
           DisplayName: S.optional(S.String),
           EventType: S.String,
-          Time: __S(6658, __c208, 2),
+          Time: __S(7138, __c223, 2),
         }),
       ).annotate({ identifier: "RealTimeContactAnalysisSegmentEvent" });
     case 20:
@@ -32838,7 +34057,7 @@ function __c208(j: number): any {
         }),
       ).annotate({ identifier: "RealTimeContactAnalysisAttachment" });
     case 21:
-      return S.Array(__S(6676, __c208, 20));
+      return S.Array(__S(7156, __c223, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -32846,8 +34065,8 @@ function __c208(j: number): any {
           ParticipantId: S.String,
           ParticipantRole: S.String,
           DisplayName: S.optional(S.String),
-          Attachments: __S(6677, __c208, 21),
-          Time: __S(6658, __c208, 2),
+          Attachments: __S(7157, __c223, 21),
+          Time: __S(7138, __c223, 2),
         }),
       ).annotate({ identifier: "RealTimeContactAnalysisSegmentAttachments" });
     case 23:
@@ -32860,72 +34079,72 @@ function __c208(j: number): any {
       ).annotate({ identifier: "RealTimeContactAnalysisSegmentPostContactSummary" });
     case 24:
       return S.suspend(() =>
-        S.Struct({ Content: S.String, PointsOfInterest: __S(6664, __c208, 8) }),
+        S.Struct({ Content: S.String, PointsOfInterest: __S(7144, __c223, 8) }),
       ).annotate({ identifier: "RealTimeContactAnalysisExtractedInformationValue" });
     case 25:
-      return S.Array(__S(6680, __c208, 24));
+      return S.Array(__S(7160, __c223, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
           ExtractionDefinitionId: S.String,
           ExtractionDefinitionName: S.String,
           ExtractionDefinitionDisplayLabel: S.optional(S.String),
-          ExtractedValues: S.optional(__S(6681, __c208, 25)),
+          ExtractedValues: S.optional(__S(7161, __c223, 25)),
           FailureCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "RealTimeContactAnalysisSegmentExtractedInformation" });
     case 27:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ Transcript: __S(6662, __c208, 6) }),
-        /*@__PURE__*/ S.Struct({ Categories: __S(6669, __c208, 13) }),
-        /*@__PURE__*/ S.Struct({ Issues: __S(6674, __c208, 18) }),
-        /*@__PURE__*/ S.Struct({ Event: __S(6675, __c208, 19) }),
-        /*@__PURE__*/ S.Struct({ Attachments: __S(6678, __c208, 22) }),
-        /*@__PURE__*/ S.Struct({ PostContactSummary: __S(6679, __c208, 23) }),
-        /*@__PURE__*/ S.Struct({ ExtractedInformation: __S(6682, __c208, 26) }),
+        /*@__PURE__*/ S.Struct({ Transcript: __S(7142, __c223, 6) }),
+        /*@__PURE__*/ S.Struct({ Categories: __S(7149, __c223, 13) }),
+        /*@__PURE__*/ S.Struct({ Issues: __S(7154, __c223, 18) }),
+        /*@__PURE__*/ S.Struct({ Event: __S(7155, __c223, 19) }),
+        /*@__PURE__*/ S.Struct({ Attachments: __S(7158, __c223, 22) }),
+        /*@__PURE__*/ S.Struct({ PostContactSummary: __S(7159, __c223, 23) }),
+        /*@__PURE__*/ S.Struct({ ExtractedInformation: __S(7162, __c223, 26) }),
       ]);
     case 28:
-      return S.Array(__S(6683, __c208, 27));
+      return S.Array(__S(7163, __c223, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
           Channel: S.String,
           Status: S.String,
-          Segments: __S(6684, __c208, 28),
+          Segments: __S(7164, __c223, 28),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRealtimeContactAnalysisSegmentsV2Response" });
   }
 }
-function __c209(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ TagKey: S.optional(S.String), TagValue: S.optional(S.String) }),
       ).annotate({ identifier: "TagCondition" });
     case 1:
-      return S.Array(__S(6688, __c209, 0));
+      return S.Array(__S(7168, __c224, 0));
   }
 }
-function __c210(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ TagConditions: S.optional(__S(6689, __c209, 1)) }),
+        S.Struct({ TagConditions: S.optional(__S(7169, __c224, 1)) }),
       ).annotate({ identifier: "CategoriesAttributeAndCondition" });
     case 1:
-      return S.Array(__S(6720, __c210, 0));
+      return S.Array(__S(7200, __c225, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          OrConditions: S.optional(__S(6721, __c210, 1)),
-          AndCondition: S.optional(__S(6720, __c210, 0)),
-          TagCondition: S.optional(__S(6688, __c209, 0)),
+          OrConditions: S.optional(__S(7201, __c225, 1)),
+          AndCondition: S.optional(__S(7200, __c225, 0)),
+          TagCondition: S.optional(__S(7168, __c224, 0)),
         }),
       ).annotate({ identifier: "CategoriesAttributeFilter" });
   }
 }
-function __c211(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32959,7 +34178,7 @@ function __c211(j: number): any {
         }),
       ).annotate({ identifier: "ReplicationFinding" });
     case 2:
-      return S.Array(__S(6753, __c211, 1));
+      return S.Array(__S(7233, __c226, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -32969,25 +34188,25 @@ function __c211(j: number): any {
         }),
       ).annotate({ identifier: "ApproximateDriftedResourceCount" });
     case 4:
-      return S.Array(__S(6755, __c211, 3));
+      return S.Array(__S(7235, __c226, 3));
     case 5:
       return S.suspend(() => S.Struct({ Region: S.String, Status: S.String })).annotate({
         identifier: "ResourceReplicationStatus",
       });
     case 6:
-      return S.Array(__S(6757, __c211, 5));
+      return S.Array(__S(7237, __c226, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          ReplicationFindingsList: __S(6754, __c211, 2),
-          ApproximateDriftedResourceCounts: S.optional(__S(6756, __c211, 4)),
+          ReplicationFindingsList: __S(7234, __c226, 2),
+          ApproximateDriftedResourceCounts: S.optional(__S(7236, __c226, 4)),
           NextToken: S.optional(S.String),
-          ResourceReplicationStatuses: S.optional(__S(6758, __c211, 6)),
+          ResourceReplicationStatuses: S.optional(__S(7238, __c226, 6)),
         }),
       ).annotate({ identifier: "ListReplicationFindingsResponse" });
   }
 }
-function __c212(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33015,19 +34234,19 @@ function __c212(j: number): any {
         S.Struct({ QueueId: S.String, QueueArn: S.String, QueueName: S.String, Channel: S.String }),
       ).annotate({ identifier: "RoutingProfileManualAssignmentQueueConfigSummary" });
     case 2:
-      return S.Array(__S(6785, __c212, 1));
+      return S.Array(__S(7265, __c227, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          RoutingProfileManualAssignmentQueueConfigSummaryList: S.optional(__S(6786, __c212, 2)),
+          RoutingProfileManualAssignmentQueueConfigSummaryList: S.optional(__S(7266, __c227, 2)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRoutingProfileManualAssignmentQueuesResponse" });
   }
 }
-function __c213(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33062,19 +34281,19 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "RoutingProfileQueueConfigSummary" });
     case 2:
-      return S.Array(__S(6817, __c213, 1));
+      return S.Array(__S(7297, __c228, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          RoutingProfileQueueConfigSummaryList: S.optional(__S(6818, __c213, 2)),
+          RoutingProfileQueueConfigSummaryList: S.optional(__S(7298, __c228, 2)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRoutingProfileQueuesResponse" });
   }
 }
-function __c214(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33096,13 +34315,13 @@ function __c214(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          RoutingProfileSummaryList: S.optional(__S(6080, __c190, 0)),
+          RoutingProfileSummaryList: S.optional(__S(6560, __c205, 0)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRoutingProfilesResponse" });
   }
 }
-function __c215(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33131,31 +34350,31 @@ function __c215(j: number): any {
           RuleArn: S.String,
           EventSourceName: S.String,
           PublishStatus: S.String,
-          RuleCapabilityTiers: S.optional(__S(14624, __c457, 0)),
-          ActionSummaries: __S(6913, __c216, 1),
+          RuleCapabilityTiers: S.optional(__S(15296, __c478, 0)),
+          ActionSummaries: __S(7393, __c231, 1),
           CreatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "RuleSummary" });
     case 2:
-      return S.Array(__S(6881, __c215, 1));
+      return S.Array(__S(7361, __c230, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ RuleSummaryList: __S(6882, __c215, 2), NextToken: S.optional(S.String) }),
+        S.Struct({ RuleSummaryList: __S(7362, __c230, 2), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListRulesResponse" });
   }
 }
-function __c216(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ActionType: S.String })).annotate({
         identifier: "ActionSummary",
       });
     case 1:
-      return S.Array(__S(6912, __c216, 0));
+      return S.Array(__S(7392, __c231, 0));
   }
 }
-function __c217(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33183,17 +34402,17 @@ function __c217(j: number): any {
         }),
       ).annotate({ identifier: "SecurityKey" });
     case 2:
-      return S.Array(__S(6945, __c217, 1));
+      return S.Array(__S(7425, __c232, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SecurityKeys: S.optional(__S(6946, __c217, 2)),
+          SecurityKeys: S.optional(__S(7426, __c232, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSecurityKeysResponse" });
   }
 }
-function __c218(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33219,7 +34438,7 @@ function __c218(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          AllowedAIAgents: S.optional(__S(16865, __c527, 1)),
+          AllowedAIAgents: S.optional(__S(17761, __c555, 1)),
           NextToken: S.optional(S.String),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
@@ -33227,7 +34446,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "ListSecurityProfileAIAgentsResponse" });
   }
 }
-function __c219(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33253,7 +34472,7 @@ function __c219(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Applications: S.optional(__S(16897, __c528, 1)),
+          Applications: S.optional(__S(17793, __c556, 1)),
           NextToken: S.optional(S.String),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
@@ -33261,7 +34480,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "ListSecurityProfileApplicationsResponse" });
   }
 }
-function __c220(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33287,7 +34506,7 @@ function __c220(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          AllowedFlowModules: S.optional(__S(16929, __c529, 1)),
+          AllowedFlowModules: S.optional(__S(17825, __c557, 1)),
           NextToken: S.optional(S.String),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
@@ -33295,7 +34514,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "ListSecurityProfileFlowModulesResponse" });
   }
 }
-function __c221(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33321,7 +34540,7 @@ function __c221(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Permissions: S.optional(__S(13408, __c419, 0)),
+          Permissions: S.optional(__S(13632, __c426, 0)),
           NextToken: S.optional(S.String),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
@@ -33329,7 +34548,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "ListSecurityProfilePermissionsResponse" });
   }
 }
-function __c222(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33360,17 +34579,17 @@ function __c222(j: number): any {
         }),
       ).annotate({ identifier: "SecurityProfileSummary" });
     case 2:
-      return S.Array(__S(7105, __c222, 1));
+      return S.Array(__S(7585, __c237, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SecurityProfileSummaryList: S.optional(__S(7106, __c222, 2)),
+          SecurityProfileSummaryList: S.optional(__S(7586, __c237, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSecurityProfilesResponse" });
   }
 }
-function __c223(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33386,12 +34605,12 @@ function __c223(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(14464, __c452, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(15136, __c473, 0)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
 }
-function __c224(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33425,17 +34644,17 @@ function __c224(j: number): any {
         }),
       ).annotate({ identifier: "TaskTemplateMetadata" });
     case 2:
-      return S.Array(__S(7169, __c224, 1));
+      return S.Array(__S(7649, __c239, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TaskTemplates: S.optional(__S(7170, __c224, 2)),
+          TaskTemplates: S.optional(__S(7650, __c239, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTaskTemplatesResponse" });
   }
 }
-function __c225(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33471,17 +34690,61 @@ function __c225(j: number): any {
         }),
       ).annotate({ identifier: "ExecutionRecord" });
     case 2:
-      return S.Array(__S(7201, __c225, 1));
+      return S.Array(__S(7681, __c240, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ExecutionRecords: S.optional(__S(7202, __c225, 2)),
+          ExecutionRecords: S.optional(__S(7682, __c240, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTestCaseExecutionRecordsResponse" });
   }
 }
-function __c226(j: number): any {
+function __c241(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          EvaluationFormId: S.String.pipe(T.HttpLabel("EvaluationFormId")),
+          EvaluationFormVersion: S.Number,
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/evaluation-forms/{InstanceId}/{EvaluationFormId}/activate",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "ActivateEvaluationFormRequest" });
+  }
+}
+function __c242(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          EvaluationFormId: S.String,
+          EvaluationFormArn: S.String,
+          EvaluationFormVersion: S.Number,
+        }),
+      ).annotate({ identifier: "ActivateEvaluationFormResponse" });
+  }
+}
+function __c243(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ Type: S.optional(S.String), Address: S.optional(S.String) }),
+      ).annotate({ identifier: "Endpoint" });
+  }
+}
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33513,21 +34776,21 @@ function __c226(j: number): any {
           TestCaseExecutionId: S.optional(S.String),
           TestCaseId: S.optional(S.String),
           TestCaseExecutionStatus: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "TestCaseExecution" });
     case 2:
-      return S.Array(__S(7233, __c226, 1));
+      return S.Array(__S(7809, __c244, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TestCaseExecutions: S.optional(__S(7234, __c226, 2)),
+          TestCaseExecutions: S.optional(__S(7810, __c244, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTestCaseExecutionsResponse" });
   }
 }
-function __c227(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33558,17 +34821,17 @@ function __c227(j: number): any {
         }),
       ).annotate({ identifier: "TestCaseSummary" });
     case 2:
-      return S.Array(__S(7265, __c227, 1));
+      return S.Array(__S(7841, __c245, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TestCaseSummaryList: S.optional(__S(7266, __c227, 2)),
+          TestCaseSummaryList: S.optional(__S(7842, __c245, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTestCasesResponse" });
   }
 }
-function __c228(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33599,17 +34862,17 @@ function __c228(j: number): any {
         }),
       ).annotate({ identifier: "TrafficDistributionGroupSummary" });
     case 2:
-      return S.Array(__S(7297, __c228, 1));
+      return S.Array(__S(7873, __c246, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          TrafficDistributionGroupSummaryList: S.optional(__S(7298, __c228, 2)),
+          TrafficDistributionGroupSummaryList: S.optional(__S(7874, __c246, 2)),
         }),
       ).annotate({ identifier: "ListTrafficDistributionGroupsResponse" });
   }
 }
-function __c229(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33632,17 +34895,17 @@ function __c229(j: number): any {
         ),
       ).annotate({ identifier: "ListTrafficDistributionGroupUsersRequest" });
     case 1:
-      return S.Array(__S(15072, __c471, 0));
+      return S.Array(__S(16000, __c500, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          TrafficDistributionGroupUserSummaryList: S.optional(__S(7329, __c229, 1)),
+          TrafficDistributionGroupUserSummaryList: S.optional(__S(7905, __c247, 1)),
         }),
       ).annotate({ identifier: "ListTrafficDistributionGroupUsersResponse" });
   }
 }
-function __c230(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33674,17 +34937,17 @@ function __c230(j: number): any {
         }),
       ).annotate({ identifier: "UseCase" });
     case 2:
-      return S.Array(__S(7361, __c230, 1));
+      return S.Array(__S(7937, __c248, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          UseCaseSummaryList: S.optional(__S(7362, __c230, 2)),
+          UseCaseSummaryList: S.optional(__S(7938, __c248, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUseCasesResponse" });
   }
 }
-function __c231(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33706,13 +34969,13 @@ function __c231(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          UserHierarchyGroupSummaryList: S.optional(__S(6080, __c190, 0)),
+          UserHierarchyGroupSummaryList: S.optional(__S(6560, __c205, 0)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUserHierarchyGroupsResponse" });
   }
 }
-function __c232(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33739,7 +35002,7 @@ function __c232(j: number): any {
           NotificationStatus: S.optional(S.String),
           InstanceId: S.optional(S.String),
           RecipientId: S.optional(S.String),
-          Content: S.optional(__S(16096, __c503, 0)),
+          Content: S.optional(__S(16992, __c531, 0)),
           Priority: S.optional(S.String),
           Source: S.optional(S.String),
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -33747,17 +35010,17 @@ function __c232(j: number): any {
         }),
       ).annotate({ identifier: "UserNotificationSummary" });
     case 2:
-      return S.Array(__S(7425, __c232, 1));
+      return S.Array(__S(8001, __c250, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          UserNotifications: S.optional(__S(7426, __c232, 2)),
+          UserNotifications: S.optional(__S(8002, __c250, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUserNotificationsResponse" });
   }
 }
-function __c233(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33781,58 +35044,14 @@ function __c233(j: number): any {
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          UserProficiencyList: S.optional(__S(13889, __c434, 1)),
+          UserProficiencyList: S.optional(__S(14561, __c455, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUserProficienciesResponse" });
   }
 }
-function __c234(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          EvaluationFormId: S.String.pipe(T.HttpLabel("EvaluationFormId")),
-          EvaluationFormVersion: S.Number,
-        }).pipe(
-          T.all(
-            T.Http({
-              method: "POST",
-              uri: "/evaluation-forms/{InstanceId}/{EvaluationFormId}/activate",
-            }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "ActivateEvaluationFormRequest" });
-  }
-}
-function __c235(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          EvaluationFormId: S.String,
-          EvaluationFormArn: S.String,
-          EvaluationFormVersion: S.Number,
-        }),
-      ).annotate({ identifier: "ActivateEvaluationFormResponse" });
-  }
-}
-function __c236(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ Type: S.optional(S.String), Address: S.optional(S.String) }),
-      ).annotate({ identifier: "Endpoint" });
-  }
-}
-function __c237(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33862,17 +35081,17 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "UserSummary" });
     case 2:
-      return S.Array(__S(7585, __c237, 1));
+      return S.Array(__S(8065, __c252, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          UserSummaryList: S.optional(__S(7586, __c237, 2)),
+          UserSummaryList: S.optional(__S(8066, __c252, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c238(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33904,17 +35123,47 @@ function __c238(j: number): any {
         }),
       ).annotate({ identifier: "ViewSummary" });
     case 2:
-      return S.Array(__S(7617, __c238, 1));
+      return S.Array(__S(8097, __c253, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ViewsSummaryList: S.optional(__S(7618, __c238, 2)),
+          ViewsSummaryList: S.optional(__S(8098, __c253, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListViewsResponse" });
   }
 }
-function __c239(j: number): any {
+function __c254(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          DataSetId: S.String,
+          TargetAccountId: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/analytics-data/instance/{InstanceId}/association" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "AssociateAnalyticsDataSetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DataSetId: S.optional(S.String),
+          TargetAccountId: S.optional(S.String),
+          ResourceShareId: S.optional(S.String),
+          ResourceShareArn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AssociateAnalyticsDataSetResponse" });
+  }
+}
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33947,17 +35196,17 @@ function __c239(j: number): any {
         }),
       ).annotate({ identifier: "ViewVersionSummary" });
     case 2:
-      return S.Array(__S(7649, __c239, 1));
+      return S.Array(__S(8161, __c255, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ViewVersionSummaryList: S.optional(__S(7650, __c239, 2)),
+          ViewVersionSummaryList: S.optional(__S(8162, __c255, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListViewVersionsResponse" });
   }
 }
-function __c240(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33980,14 +35229,14 @@ function __c240(j: number): any {
         S.Struct({ Type: S.optional(S.String), Source: S.optional(S.String) }),
       ).annotate({ identifier: "MediaItem" });
     case 2:
-      return S.Array(__S(7681, __c240, 1));
+      return S.Array(__S(8193, __c256, 1));
     case 3:
-      return S.suspend(() => S.Struct({ Media: S.optional(__S(7682, __c240, 2)) })).annotate({
+      return S.suspend(() => S.Struct({ Media: S.optional(__S(8194, __c256, 2)) })).annotate({
         identifier: "ListWorkspaceMediaResponse",
       });
   }
 }
-function __c241(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34017,14 +35266,14 @@ function __c241(j: number): any {
         }),
       ).annotate({ identifier: "WorkspacePage" });
     case 2:
-      return S.Array(__S(7713, __c241, 1));
+      return S.Array(__S(8225, __c257, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), WorkspacePageList: __S(7714, __c241, 2) }),
+        S.Struct({ NextToken: S.optional(S.String), WorkspacePageList: __S(8226, __c257, 2) }),
       ).annotate({ identifier: "ListWorkspacePagesResponse" });
   }
 }
-function __c242(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34054,14 +35303,14 @@ function __c242(j: number): any {
         }),
       ).annotate({ identifier: "WorkspaceSummary" });
     case 2:
-      return S.Array(__S(7745, __c242, 1));
+      return S.Array(__S(8257, __c258, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), WorkspaceSummaryList: __S(7746, __c242, 2) }),
+        S.Struct({ NextToken: S.optional(S.String), WorkspaceSummaryList: __S(8258, __c258, 2) }),
       ).annotate({ identifier: "ListWorkspacesResponse" });
   }
 }
-function __c243(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34069,7 +35318,7 @@ function __c243(j: number): any {
           InstanceId: S.String,
           ContactId: S.String,
           UserId: S.String,
-          AllowedMonitorCapabilities: S.optional(__S(14624, __c457, 0)),
+          AllowedMonitorCapabilities: S.optional(__S(15296, __c478, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/contact/monitor" }), svc, auth, proto, ver, rules),
@@ -34077,7 +35326,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "MonitorContactRequest" });
   }
 }
-function __c244(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34091,7 +35340,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "PauseContactRequest" });
   }
 }
-function __c245(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34112,7 +35361,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "PutUserStatusRequest" });
   }
 }
-function __c246(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34132,37 +35381,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "ReleasePhoneNumberRequest" });
   }
 }
-function __c247(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          DataSetId: S.String,
-          TargetAccountId: S.optional(S.String),
-        }).pipe(
-          T.all(
-            T.Http({ method: "PUT", uri: "/analytics-data/instance/{InstanceId}/association" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "AssociateAnalyticsDataSetRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DataSetId: S.optional(S.String),
-          TargetAccountId: S.optional(S.String),
-          ResourceShareId: S.optional(S.String),
-          ResourceShareArn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AssociateAnalyticsDataSetResponse" });
-  }
-}
-function __c248(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34184,7 +35403,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "ReplicateInstanceRequest" });
   }
 }
-function __c249(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34198,7 +35417,36 @@ function __c249(j: number): any {
       ).annotate({ identifier: "ResumeContactRequest" });
   }
 }
-function __c250(j: number): any {
+function __c265(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          Origin: S.String,
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/instance/{InstanceId}/approved-origin" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "AssociateApprovedOriginRequest" });
+  }
+}
+function __c266(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "AssociateApprovedOriginResponse",
+      });
+  }
+}
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34220,28 +35468,28 @@ function __c250(j: number): any {
       ).annotate({ identifier: "ResumeContactRecordingRequest" });
   }
 }
-function __c251(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<AgentStatusSearchCriteria> =>
-          __S(8033, __c251, 1),
+          __S(8577, __c268, 1),
         ).annotate({ identifier: "AgentStatusSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8032, __c251, 0)).annotate({
+            S.suspend(() => __S(8576, __c268, 0)).annotate({
               identifier: "AgentStatusSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8032, __c251, 0)).annotate({
+            S.suspend(() => __S(8576, __c268, 0)).annotate({
               identifier: "AgentStatusSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "AgentStatusSearchCriteria" });
     case 2:
@@ -34250,8 +35498,8 @@ function __c251(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8096, __c253, 0)),
-          SearchCriteria: S.optional(__S(8033, __c251, 1)),
+          SearchFilter: S.optional(__S(8640, __c270, 0)),
+          SearchCriteria: S.optional(__S(8577, __c268, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-agent-statuses" }),
@@ -34264,18 +35512,18 @@ function __c251(j: number): any {
         ),
       ).annotate({ identifier: "SearchAgentStatusesRequest" });
     case 3:
-      return S.Array(__S(1664, __c52, 0));
+      return S.Array(__S(1920, __c60, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          AgentStatuses: S.optional(__S(8035, __c251, 3)),
+          AgentStatuses: S.optional(__S(8579, __c268, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchAgentStatusesResponse" });
   }
 }
-function __c252(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34287,15 +35535,162 @@ function __c252(j: number): any {
       ).annotate({ identifier: "StringCondition" });
   }
 }
-function __c253(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AttributeFilter: S.optional(__S(6722, __c210, 2)) }),
+        S.Struct({ AttributeFilter: S.optional(__S(7202, __c225, 2)) }),
       ).annotate({ identifier: "AgentStatusSearchFilter" });
   }
 }
-function __c254(j: number): any {
+function __c271(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(
+        /*@__PURE__*/ S.suspend((): S.Schema<AnalyticsDashboardSearchCriteria> =>
+          __S(8673, __c271, 1),
+        ).annotate({ identifier: "AnalyticsDashboardSearchCriteria" }),
+      );
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          OrConditions: S.optional(
+            S.suspend(() => __S(8672, __c271, 0)).annotate({
+              identifier: "AnalyticsDashboardSearchCriteriaList",
+            }),
+          ),
+          AndConditions: S.optional(
+            S.suspend(() => __S(8672, __c271, 0)).annotate({
+              identifier: "AnalyticsDashboardSearchCriteriaList",
+            }),
+          ),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
+          DateTimeCondition: S.optional(__S(8704, __c272, 0)),
+        }),
+      ).annotate({ identifier: "AnalyticsDashboardSearchCriteria" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          NextToken: S.optional(S.String),
+          MaxResults: S.optional(S.Number),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(8673, __c271, 1)),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/search-analytics-dashboards" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "SearchAnalyticsDashboardsRequest" });
+    case 3:
+      return S.Array(__S(1984, __c62, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Dashboards: __S(8675, __c271, 3),
+          NextToken: S.optional(S.String),
+          ApproximateTotalCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SearchAnalyticsDashboardsResponse" });
+  }
+}
+function __c272(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FieldName: S.optional(S.String),
+          MinValue: S.optional(S.String),
+          MaxValue: S.optional(S.String),
+          ComparisonType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DateTimeCondition" });
+  }
+}
+function __c273(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(7169, __c224, 1));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          OrConditions: S.optional(__S(8736, __c273, 0)),
+          AndConditions: S.optional(__S(7169, __c224, 1)),
+          TagCondition: S.optional(__S(7168, __c224, 0)),
+        }),
+      ).annotate({ identifier: "ControlPlaneTagFilter" });
+  }
+}
+function __c274(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ TagFilter: S.optional(__S(8737, __c273, 1)) })).annotate({
+        identifier: "AnalyticsDashboardSearchFilter",
+      });
+  }
+}
+function __c275(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(
+        /*@__PURE__*/ S.suspend((): S.Schema<AnalyticsWidgetSearchCriteria> =>
+          __S(8801, __c275, 1),
+        ).annotate({ identifier: "AnalyticsWidgetSearchCriteria" }),
+      );
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          OrConditions: S.optional(
+            S.suspend(() => __S(8800, __c275, 0)).annotate({
+              identifier: "AnalyticsWidgetSearchCriteriaList",
+            }),
+          ),
+          AndConditions: S.optional(
+            S.suspend(() => __S(8800, __c275, 0)).annotate({
+              identifier: "AnalyticsWidgetSearchCriteriaList",
+            }),
+          ),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
+          DateTimeCondition: S.optional(__S(8704, __c272, 0)),
+        }),
+      ).annotate({ identifier: "AnalyticsWidgetSearchCriteria" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          NextToken: S.optional(S.String),
+          MaxResults: S.optional(S.Number),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(8801, __c275, 1)),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/search-analytics-widgets" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "SearchAnalyticsWidgetsRequest" });
+    case 3:
+      return S.Array(__S(2048, __c64, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Widgets: __S(8803, __c275, 3),
+          NextToken: S.optional(S.String),
+          ApproximateTotalCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SearchAnalyticsWidgetsResponse" });
+  }
+}
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34327,42 +35722,42 @@ function __c254(j: number): any {
         }),
       ).annotate({ identifier: "AvailableNumberSummary" });
     case 2:
-      return S.Array(__S(8129, __c254, 1));
+      return S.Array(__S(8833, __c276, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          AvailableNumbersList: S.optional(__S(8130, __c254, 2)),
+          AvailableNumbersList: S.optional(__S(8834, __c276, 2)),
         }),
       ).annotate({ identifier: "SearchAvailablePhoneNumbersResponse" });
   }
 }
-function __c255(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<EvaluationSearchCriteria> =>
-          __S(8161, __c255, 1),
+          __S(8865, __c277, 1),
         ).annotate({ identifier: "EvaluationSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8160, __c255, 0)).annotate({
+            S.suspend(() => __S(8864, __c277, 0)).annotate({
               identifier: "EvaluationSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8160, __c255, 0)).annotate({
+            S.suspend(() => __S(8864, __c277, 0)).annotate({
               identifier: "EvaluationSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
-          NumberCondition: S.optional(__S(8256, __c258, 0)),
-          BooleanCondition: S.optional(__S(8224, __c257, 0)),
-          DateTimeCondition: S.optional(__S(8192, __c256, 0)),
-          DecimalCondition: S.optional(__S(8256, __c258, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
+          NumberCondition: S.optional(__S(8928, __c279, 0)),
+          BooleanCondition: S.optional(__S(8896, __c278, 0)),
+          DateTimeCondition: S.optional(__S(8704, __c272, 0)),
+          DecimalCondition: S.optional(__S(8928, __c279, 0)),
         }),
       ).annotate({ identifier: "EvaluationSearchCriteria" });
     case 2:
@@ -34373,35 +35768,35 @@ function __c255(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AttributeKey: S.optional(S.String),
-          AttributeValue: S.optional(__S(8162, __c255, 2)),
+          AttributeValue: S.optional(__S(8866, __c277, 2)),
           ComparisonType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContactEvaluationAttributeCondition" });
     case 4:
-      return S.Array(__S(8163, __c255, 3));
+      return S.Array(__S(8867, __c277, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          TagConditions: S.optional(__S(6689, __c209, 1)),
-          AttributeConditions: S.optional(__S(8164, __c255, 4)),
+          TagConditions: S.optional(__S(7169, __c224, 1)),
+          AttributeConditions: S.optional(__S(8868, __c277, 4)),
         }),
       ).annotate({ identifier: "ContactEvaluationAttributeAndCondition" });
     case 6:
-      return S.Array(__S(8165, __c255, 5));
+      return S.Array(__S(8869, __c277, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          OrConditions: S.optional(__S(8166, __c255, 6)),
-          AndCondition: S.optional(__S(8165, __c255, 5)),
-          TagCondition: S.optional(__S(6688, __c209, 0)),
-          ContactEvaluationAttributeCondition: S.optional(__S(8163, __c255, 3)),
+          OrConditions: S.optional(__S(8870, __c277, 6)),
+          AndCondition: S.optional(__S(8869, __c277, 5)),
+          TagCondition: S.optional(__S(7168, __c224, 0)),
+          ContactEvaluationAttributeCondition: S.optional(__S(8867, __c277, 3)),
         }),
       ).annotate({ identifier: "ContactEvaluationAttributeFilter" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          AttributeFilter: S.optional(__S(6722, __c210, 2)),
-          ContactEvaluationAttributeFilter: S.optional(__S(8167, __c255, 7)),
+          AttributeFilter: S.optional(__S(7202, __c225, 2)),
+          ContactEvaluationAttributeFilter: S.optional(__S(8871, __c277, 7)),
         }),
       ).annotate({ identifier: "EvaluationSearchFilter" });
     case 9:
@@ -34410,8 +35805,8 @@ function __c255(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchCriteria: S.optional(__S(8161, __c255, 1)),
-          SearchFilter: S.optional(__S(8168, __c255, 8)),
+          SearchCriteria: S.optional(__S(8865, __c277, 1)),
+          SearchFilter: S.optional(__S(8872, __c277, 8)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-contact-evaluations" }),
@@ -34455,40 +35850,27 @@ function __c255(j: number): any {
           EvaluationFormId: S.optional(S.String),
           EvaluationFormVersion: S.Number,
           EvaluationFormTitle: S.optional(S.String),
-          Metadata: __S(8170, __c255, 10),
+          Metadata: __S(8874, __c277, 10),
           Status: S.String,
           EvaluationType: S.optional(S.String),
           CreatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastModifiedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "EvaluationSearchSummary" });
     case 12:
-      return S.Array(__S(8171, __c255, 11));
+      return S.Array(__S(8875, __c277, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          EvaluationSearchSummaryList: S.optional(__S(8172, __c255, 12)),
+          EvaluationSearchSummaryList: S.optional(__S(8876, __c277, 12)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchContactEvaluationsResponse" });
   }
 }
-function __c256(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FieldName: S.optional(S.String),
-          MinValue: S.optional(S.String),
-          MaxValue: S.optional(S.String),
-          ComparisonType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DateTimeCondition" });
-  }
-}
-function __c257(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34496,7 +35878,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "BooleanCondition" });
   }
 }
-function __c258(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34509,28 +35891,28 @@ function __c258(j: number): any {
       ).annotate({ identifier: "NumberCondition" });
   }
 }
-function __c259(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<ContactFlowModuleSearchCriteria> =>
-          __S(8289, __c259, 1),
+          __S(8961, __c280, 1),
         ).annotate({ identifier: "ContactFlowModuleSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8288, __c259, 0)).annotate({
+            S.suspend(() => __S(8960, __c280, 0)).annotate({
               identifier: "ContactFlowModuleSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8288, __c259, 0)).annotate({
+            S.suspend(() => __S(8960, __c280, 0)).annotate({
               identifier: "ContactFlowModuleSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
           StateCondition: S.optional(S.String),
           StatusCondition: S.optional(S.String),
         }),
@@ -34541,8 +35923,8 @@ function __c259(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
-          SearchCriteria: S.optional(__S(8289, __c259, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(8961, __c280, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-contact-flow-modules" }),
@@ -34555,40 +35937,18 @@ function __c259(j: number): any {
         ),
       ).annotate({ identifier: "SearchContactFlowModulesRequest" });
     case 3:
-      return S.Array(__S(2208, __c69, 0));
+      return S.Array(__S(2592, __c81, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ContactFlowModules: S.optional(__S(8291, __c259, 3)),
+          ContactFlowModules: S.optional(__S(8963, __c280, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchContactFlowModulesResponse" });
   }
 }
-function __c260(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(6689, __c209, 1));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          OrConditions: S.optional(__S(8320, __c260, 0)),
-          AndConditions: S.optional(__S(6689, __c209, 1)),
-          TagCondition: S.optional(__S(6688, __c209, 0)),
-        }),
-      ).annotate({ identifier: "ControlPlaneTagFilter" });
-  }
-}
-function __c261(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ TagFilter: S.optional(__S(8321, __c260, 1)) })).annotate({
-        identifier: "ContactFlowModuleSearchFilter",
-      });
-  }
-}
-function __c262(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ContactFlowType: S.optional(S.String) })).annotate({
@@ -34597,48 +35957,48 @@ function __c262(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          TagConditions: S.optional(__S(6689, __c209, 1)),
-          ContactFlowTypeCondition: S.optional(__S(8384, __c262, 0)),
+          TagConditions: S.optional(__S(7169, __c224, 1)),
+          ContactFlowTypeCondition: S.optional(__S(8992, __c281, 0)),
         }),
       ).annotate({ identifier: "ContactFlowAttributeAndCondition" });
     case 2:
-      return S.Array(__S(8385, __c262, 1));
+      return S.Array(__S(8993, __c281, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          OrConditions: S.optional(__S(8386, __c262, 2)),
-          AndCondition: S.optional(__S(8385, __c262, 1)),
-          TagCondition: S.optional(__S(6688, __c209, 0)),
-          ContactFlowTypeCondition: S.optional(__S(8384, __c262, 0)),
+          OrConditions: S.optional(__S(8994, __c281, 2)),
+          AndCondition: S.optional(__S(8993, __c281, 1)),
+          TagCondition: S.optional(__S(7168, __c224, 0)),
+          ContactFlowTypeCondition: S.optional(__S(8992, __c281, 0)),
         }),
       ).annotate({ identifier: "ContactFlowAttributeFilter" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          TagFilter: S.optional(__S(8321, __c260, 1)),
-          FlowAttributeFilter: S.optional(__S(8387, __c262, 3)),
+          TagFilter: S.optional(__S(8737, __c273, 1)),
+          FlowAttributeFilter: S.optional(__S(8995, __c281, 3)),
         }),
       ).annotate({ identifier: "ContactFlowSearchFilter" });
     case 5:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<ContactFlowSearchCriteria> =>
-          __S(8390, __c262, 6),
+          __S(8998, __c281, 6),
         ).annotate({ identifier: "ContactFlowSearchCriteria" }),
       );
     case 6:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8389, __c262, 5)).annotate({
+            S.suspend(() => __S(8997, __c281, 5)).annotate({
               identifier: "ContactFlowSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8389, __c262, 5)).annotate({
+            S.suspend(() => __S(8997, __c281, 5)).annotate({
               identifier: "ContactFlowSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
           TypeCondition: S.optional(S.String),
           StateCondition: S.optional(S.String),
           StatusCondition: S.optional(S.String),
@@ -34650,8 +36010,8 @@ function __c262(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8388, __c262, 4)),
-          SearchCriteria: S.optional(__S(8390, __c262, 6)),
+          SearchFilter: S.optional(__S(8996, __c281, 4)),
+          SearchCriteria: S.optional(__S(8998, __c281, 6)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-contact-flows" }),
@@ -34664,18 +36024,18 @@ function __c262(j: number): any {
         ),
       ).annotate({ identifier: "SearchContactFlowsRequest" });
     case 8:
-      return S.Array(__S(2112, __c66, 0));
+      return S.Array(__S(2496, __c78, 0));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          ContactFlows: S.optional(__S(8392, __c262, 8)),
+          ContactFlows: S.optional(__S(9000, __c281, 8)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchContactFlowsResponse" });
   }
 }
-function __c263(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34687,48 +36047,44 @@ function __c263(j: number): any {
       ).annotate({ identifier: "SearchContactsTimeRange" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ SearchText: __S(17376, __c543, 0), MatchType: S.String }),
+        S.Struct({ SearchText: __S(32, __c1, 0), MatchType: S.String }),
       ).annotate({ identifier: "NameCriteria" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          L1Ids: S.optional(__S(13408, __c419, 0)),
-          L2Ids: S.optional(__S(13408, __c419, 0)),
-          L3Ids: S.optional(__S(13408, __c419, 0)),
-          L4Ids: S.optional(__S(13408, __c419, 0)),
-          L5Ids: S.optional(__S(13408, __c419, 0)),
+          L1Ids: S.optional(__S(13632, __c426, 0)),
+          L2Ids: S.optional(__S(13632, __c426, 0)),
+          L3Ids: S.optional(__S(13632, __c426, 0)),
+          L4Ids: S.optional(__S(13632, __c426, 0)),
+          L5Ids: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "AgentHierarchyGroups" });
     case 3:
       return S.suspend(() =>
-        S.Struct({
-          ParticipantRole: S.String,
-          SearchText: __S(17376, __c543, 0),
-          MatchType: S.String,
-        }),
+        S.Struct({ ParticipantRole: S.String, SearchText: __S(32, __c1, 0), MatchType: S.String }),
       ).annotate({ identifier: "TranscriptCriteria" });
     case 4:
-      return S.Array(__S(8419, __c263, 3));
+      return S.Array(__S(9027, __c282, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ Criteria: __S(8420, __c263, 4), MatchType: S.optional(S.String) }),
+        S.Struct({ Criteria: __S(9028, __c282, 4), MatchType: S.optional(S.String) }),
       ).annotate({ identifier: "Transcript" });
     case 6:
-      return S.suspend(() => S.Struct({ Transcript: S.optional(__S(8421, __c263, 5)) })).annotate({
+      return S.suspend(() => S.Struct({ Transcript: S.optional(__S(9029, __c282, 5)) })).annotate({
         identifier: "ContactAnalysis",
       });
     case 7:
       return S.suspend(() =>
-        S.Struct({ AgentIds: S.optional(__S(13408, __c419, 0)), MatchType: S.optional(S.String) }),
+        S.Struct({ AgentIds: S.optional(__S(13632, __c426, 0)), MatchType: S.optional(S.String) }),
       ).annotate({ identifier: "SearchableAgentCriteriaStep" });
     case 8:
       return S.suspend(() =>
-        S.Struct({ AgentCriteria: S.optional(__S(8423, __c263, 7)) }),
+        S.Struct({ AgentCriteria: S.optional(__S(9031, __c282, 7)) }),
       ).annotate({ identifier: "SearchableRoutingCriteriaStep" });
     case 9:
-      return S.Array(__S(8424, __c263, 8));
+      return S.Array(__S(9032, __c282, 8));
     case 10:
-      return S.suspend(() => S.Struct({ Steps: S.optional(__S(8425, __c263, 9)) })).annotate({
+      return S.suspend(() => S.Struct({ Steps: S.optional(__S(9033, __c282, 9)) })).annotate({
         identifier: "SearchableRoutingCriteria",
       });
     case 11:
@@ -34738,25 +36094,25 @@ function __c263(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          TimeRange: S.optional(__S(8416, __c263, 0)),
-          TimestampCondition: S.optional(__S(8427, __c263, 11)),
+          TimeRange: S.optional(__S(9024, __c282, 0)),
+          TimestampCondition: S.optional(__S(9035, __c282, 11)),
         }),
       ).annotate({ identifier: "SearchContactsAdditionalTimeRangeCriteria" });
     case 13:
-      return S.Array(__S(8428, __c263, 12));
+      return S.Array(__S(9036, __c282, 12));
     case 14:
       return S.suspend(() =>
-        S.Struct({ Criteria: __S(8429, __c263, 13), MatchType: S.String }),
+        S.Struct({ Criteria: __S(9037, __c282, 13), MatchType: S.String }),
       ).annotate({ identifier: "SearchContactsAdditionalTimeRange" });
     case 15:
-      return S.suspend(() =>
-        S.Struct({ Key: SensitiveString, Values: __S(17376, __c543, 0) }),
-      ).annotate({ identifier: "SearchableContactAttributesCriteria" });
+      return S.suspend(() => S.Struct({ Key: SensitiveString, Values: __S(32, __c1, 0) })).annotate(
+        { identifier: "SearchableContactAttributesCriteria" },
+      );
     case 16:
-      return S.Array(__S(8431, __c263, 15));
+      return S.Array(__S(9039, __c282, 15));
     case 17:
       return S.suspend(() =>
-        S.Struct({ Criteria: __S(8432, __c263, 16), MatchType: S.optional(S.String) }),
+        S.Struct({ Criteria: __S(9040, __c282, 16), MatchType: S.optional(S.String) }),
       ).annotate({ identifier: "SearchableContactAttributes" });
     case 18:
       return S.suspend(() =>
@@ -34768,28 +36124,28 @@ function __c263(j: number): any {
         }),
       ).annotate({ identifier: "AiAgentSearchCriteria" });
     case 19:
-      return S.Array(__S(8434, __c263, 18));
+      return S.Array(__S(9042, __c282, 18));
     case 20:
-      return S.suspend(() => S.Struct({ Criteria: S.optional(__S(8435, __c263, 19)) })).annotate({
+      return S.suspend(() => S.Struct({ Criteria: S.optional(__S(9043, __c282, 19)) })).annotate({
         identifier: "AiAgentsCriteria",
       });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(__S(8417, __c263, 1)),
-          AgentIds: S.optional(__S(13408, __c419, 0)),
-          AgentHierarchyGroups: S.optional(__S(8418, __c263, 2)),
-          Channels: S.optional(__S(14624, __c457, 0)),
-          ContactAnalysis: S.optional(__S(8422, __c263, 6)),
-          InitiationMethods: S.optional(__S(14624, __c457, 0)),
-          QueueIds: S.optional(__S(13408, __c419, 0)),
-          RoutingCriteria: S.optional(__S(8426, __c263, 10)),
-          AdditionalTimeRange: S.optional(__S(8430, __c263, 14)),
-          SearchableContactAttributes: S.optional(__S(8433, __c263, 17)),
-          SearchableSegmentAttributes: S.optional(__S(8433, __c263, 17)),
-          ActiveRegions: S.optional(__S(13408, __c419, 0)),
-          ContactTags: S.optional(__S(8321, __c260, 1)),
-          AiAgents: S.optional(__S(8436, __c263, 20)),
+          Name: S.optional(__S(9025, __c282, 1)),
+          AgentIds: S.optional(__S(13632, __c426, 0)),
+          AgentHierarchyGroups: S.optional(__S(9026, __c282, 2)),
+          Channels: S.optional(__S(15296, __c478, 0)),
+          ContactAnalysis: S.optional(__S(9030, __c282, 6)),
+          InitiationMethods: S.optional(__S(15296, __c478, 0)),
+          QueueIds: S.optional(__S(13632, __c426, 0)),
+          RoutingCriteria: S.optional(__S(9034, __c282, 10)),
+          AdditionalTimeRange: S.optional(__S(9038, __c282, 14)),
+          SearchableContactAttributes: S.optional(__S(9041, __c282, 17)),
+          SearchableSegmentAttributes: S.optional(__S(9041, __c282, 17)),
+          ActiveRegions: S.optional(__S(13632, __c426, 0)),
+          ContactTags: S.optional(__S(8737, __c273, 1)),
+          AiAgents: S.optional(__S(9044, __c282, 20)),
         }),
       ).annotate({ identifier: "SearchCriteria" });
     case 22:
@@ -34800,11 +36156,11 @@ function __c263(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          TimeRange: __S(8416, __c263, 0),
-          SearchCriteria: S.optional(__S(8437, __c263, 21)),
+          TimeRange: __S(9024, __c282, 0),
+          SearchCriteria: S.optional(__S(9045, __c282, 21)),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
-          Sort: S.optional(__S(8438, __c263, 22)),
+          Sort: S.optional(__S(9046, __c282, 22)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/search-contacts" }), svc, auth, proto, ver, rules),
         ),
@@ -34820,11 +36176,11 @@ function __c263(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ValueString: S.optional(S.String),
-          ValueMap: S.optional(__S(14976, __c468, 0)),
+          ValueMap: S.optional(__S(15904, __c497, 0)),
         }),
       ).annotate({ identifier: "ContactSearchSummarySegmentAttributeValue" });
     case 26:
-      return S.Record(S.String, /*@__PURE__*/ __S(8441, __c263, 25).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(9049, __c282, 25).pipe(S.optional));
     case 27:
       return S.suspend(() =>
         S.Struct({
@@ -34834,7 +36190,7 @@ function __c263(j: number): any {
         }),
       ).annotate({ identifier: "ContactSearchSummaryAiAgentInfo" });
     case 28:
-      return S.Array(__S(8443, __c263, 27));
+      return S.Array(__S(9051, __c282, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
@@ -34844,53 +36200,53 @@ function __c263(j: number): any {
           PreviousContactId: S.optional(S.String),
           InitiationMethod: S.optional(S.String),
           Channel: S.optional(S.String),
-          QueueInfo: S.optional(__S(1888, __c59, 0)),
-          AgentInfo: S.optional(__S(8440, __c263, 24)),
+          QueueInfo: S.optional(__S(2272, __c71, 0)),
+          AgentInfo: S.optional(__S(9048, __c282, 24)),
           InitiationTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           DisconnectTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ScheduledTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          SegmentAttributes: S.optional(__S(8442, __c263, 26)),
+          SegmentAttributes: S.optional(__S(9050, __c282, 26)),
           Name: S.optional(SensitiveString),
-          RoutingCriteria: S.optional(__S(1892, __c59, 4)),
-          Tags: S.optional(__S(14464, __c452, 0)),
-          GlobalResiliencyMetadata: S.optional(__S(1893, __c59, 5)),
-          AiAgentInfo: S.optional(__S(8444, __c263, 28)),
+          RoutingCriteria: S.optional(__S(2276, __c71, 4)),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          GlobalResiliencyMetadata: S.optional(__S(2277, __c71, 5)),
+          AiAgentInfo: S.optional(__S(9052, __c282, 28)),
         }),
       ).annotate({ identifier: "ContactSearchSummary" });
     case 30:
-      return S.Array(__S(8445, __c263, 29));
+      return S.Array(__S(9053, __c282, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          Contacts: __S(8446, __c263, 30),
+          Contacts: __S(9054, __c282, 30),
           NextToken: S.optional(S.String),
           TotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchContactsResponse" });
   }
 }
-function __c264(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<DataTableSearchCriteria> =>
-          __S(8449, __c264, 1),
+          __S(9057, __c283, 1),
         ).annotate({ identifier: "DataTableSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8448, __c264, 0)).annotate({
+            S.suspend(() => __S(9056, __c283, 0)).annotate({
               identifier: "DataTableSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8448, __c264, 0)).annotate({
+            S.suspend(() => __S(9056, __c283, 0)).annotate({
               identifier: "DataTableSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "DataTableSearchCriteria" });
     case 2:
@@ -34899,8 +36255,8 @@ function __c264(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8096, __c253, 0)),
-          SearchCriteria: S.optional(__S(8449, __c264, 1)),
+          SearchFilter: S.optional(__S(8640, __c270, 0)),
+          SearchCriteria: S.optional(__S(9057, __c283, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-data-tables" }),
@@ -34913,28 +36269,29 @@ function __c264(j: number): any {
         ),
       ).annotate({ identifier: "SearchDataTablesRequest" });
     case 3:
-      return S.Array(__S(2304, __c72, 0));
+      return S.Array(__S(2688, __c84, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          DataTables: S.optional(__S(8451, __c264, 3)),
+          DataTables: S.optional(__S(9059, __c283, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchDataTablesResponse" });
   }
 }
-function __c265(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          Origin: S.String,
+          LexBot: S.optional(__S(9152, __c286, 0)),
+          LexV2Bot: S.optional(__S(9120, __c285, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
-            T.Http({ method: "PUT", uri: "/instance/{InstanceId}/approved-origin" }),
+            T.Http({ method: "PUT", uri: "/instance/{InstanceId}/bot" }),
             svc,
             auth,
             proto,
@@ -34942,39 +36299,47 @@ function __c265(j: number): any {
             rules,
           ),
         ),
-      ).annotate({ identifier: "AssociateApprovedOriginRequest" });
+      ).annotate({ identifier: "AssociateBotRequest" });
   }
 }
-function __c266(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "AssociateApprovedOriginResponse",
+      return S.suspend(() => S.Struct({ AliasArn: S.optional(S.String) })).annotate({
+        identifier: "LexV2Bot",
       });
   }
 }
-function __c267(j: number): any {
+function __c286(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ Name: S.String, LexRegion: S.String })).annotate({
+        identifier: "LexBot",
+      });
+  }
+}
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<EmailAddressSearchCriteria> =>
-          __S(8545, __c267, 1),
+          __S(9185, __c287, 1),
         ).annotate({ identifier: "EmailAddressSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8544, __c267, 0)).annotate({
+            S.suspend(() => __S(9184, __c287, 0)).annotate({
               identifier: "EmailAddressSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8544, __c267, 0)).annotate({
+            S.suspend(() => __S(9184, __c287, 0)).annotate({
               identifier: "EmailAddressSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "EmailAddressSearchCriteria" });
     case 2:
@@ -34983,8 +36348,8 @@ function __c267(j: number): any {
           InstanceId: S.String,
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
-          SearchCriteria: S.optional(__S(8545, __c267, 1)),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
+          SearchCriteria: S.optional(__S(9185, __c287, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-email-addresses" }),
@@ -35004,46 +36369,46 @@ function __c267(j: number): any {
           EmailAddress: S.optional(SensitiveString),
           Description: S.optional(SensitiveString),
           DisplayName: S.optional(SensitiveString),
-          AliasConfigurations: S.optional(__S(13024, __c407, 0)),
+          AliasConfigurations: S.optional(__S(13248, __c414, 0)),
         }),
       ).annotate({ identifier: "EmailAddressMetadata" });
     case 4:
-      return S.Array(__S(8547, __c267, 3));
+      return S.Array(__S(9187, __c287, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          EmailAddresses: S.optional(__S(8548, __c267, 4)),
+          EmailAddresses: S.optional(__S(9188, __c287, 4)),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchEmailAddressesResponse" });
   }
 }
-function __c268(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<EvaluationFormSearchCriteria> =>
-          __S(8577, __c268, 1),
+          __S(9217, __c288, 1),
         ).annotate({ identifier: "EvaluationFormSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8576, __c268, 0)).annotate({
+            S.suspend(() => __S(9216, __c288, 0)).annotate({
               identifier: "EvaluationFormSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8576, __c268, 0)).annotate({
+            S.suspend(() => __S(9216, __c288, 0)).annotate({
               identifier: "EvaluationFormSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
-          NumberCondition: S.optional(__S(8256, __c258, 0)),
-          BooleanCondition: S.optional(__S(8224, __c257, 0)),
-          DateTimeCondition: S.optional(__S(8192, __c256, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
+          NumberCondition: S.optional(__S(8928, __c279, 0)),
+          BooleanCondition: S.optional(__S(8896, __c278, 0)),
+          DateTimeCondition: S.optional(__S(8704, __c272, 0)),
         }),
       ).annotate({ identifier: "EvaluationFormSearchCriteria" });
     case 2:
@@ -35052,8 +36417,8 @@ function __c268(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchCriteria: S.optional(__S(8577, __c268, 1)),
-          SearchFilter: S.optional(__S(8096, __c253, 0)),
+          SearchCriteria: S.optional(__S(9217, __c288, 1)),
+          SearchFilter: S.optional(__S(8640, __c270, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-evaluation-forms" }),
@@ -35085,45 +36450,45 @@ function __c268(j: number): any {
           EvaluationFormLanguage: S.optional(S.String),
           ContactInteractionType: S.optional(S.String),
           AutomatedParticipantRole: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           AIVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationFormSearchSummary" });
     case 4:
-      return S.Array(__S(8579, __c268, 3));
+      return S.Array(__S(9219, __c288, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          EvaluationFormSearchSummaryList: S.optional(__S(8580, __c268, 4)),
+          EvaluationFormSearchSummaryList: S.optional(__S(9220, __c288, 4)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchEvaluationFormsResponse" });
   }
 }
-function __c269(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<HoursOfOperationOverrideSearchCriteria> =>
-          __S(8609, __c269, 1),
+          __S(9249, __c289, 1),
         ).annotate({ identifier: "HoursOfOperationOverrideSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8608, __c269, 0)).annotate({
+            S.suspend(() => __S(9248, __c289, 0)).annotate({
               identifier: "HoursOfOperationOverrideSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8608, __c269, 0)).annotate({
+            S.suspend(() => __S(9248, __c289, 0)).annotate({
               identifier: "HoursOfOperationOverrideSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
-          DateCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
+          DateCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "HoursOfOperationOverrideSearchCriteria" });
     case 2:
@@ -35132,8 +36497,8 @@ function __c269(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
-          SearchCriteria: S.optional(__S(8609, __c269, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(9249, __c289, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-hours-of-operation-overrides" }),
@@ -35148,35 +36513,35 @@ function __c269(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          HoursOfOperationOverrides: S.optional(__S(5984, __c187, 0)),
+          HoursOfOperationOverrides: S.optional(__S(6496, __c203, 0)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchHoursOfOperationOverridesResponse" });
   }
 }
-function __c270(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<HoursOfOperationSearchCriteria> =>
-          __S(8641, __c270, 1),
+          __S(9281, __c290, 1),
         ).annotate({ identifier: "HoursOfOperationSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8640, __c270, 0)).annotate({
+            S.suspend(() => __S(9280, __c290, 0)).annotate({
               identifier: "HoursOfOperationSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8640, __c270, 0)).annotate({
+            S.suspend(() => __S(9280, __c290, 0)).annotate({
               identifier: "HoursOfOperationSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "HoursOfOperationSearchCriteria" });
     case 2:
@@ -35185,8 +36550,8 @@ function __c270(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
-          SearchCriteria: S.optional(__S(8641, __c270, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(9281, __c290, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-hours-of-operations" }),
@@ -35199,40 +36564,40 @@ function __c270(j: number): any {
         ),
       ).annotate({ identifier: "SearchHoursOfOperationsRequest" });
     case 3:
-      return S.Array(__S(2560, __c80, 0));
+      return S.Array(__S(2944, __c92, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          HoursOfOperations: S.optional(__S(8643, __c270, 3)),
+          HoursOfOperations: S.optional(__S(9283, __c290, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchHoursOfOperationsResponse" });
   }
 }
-function __c271(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<MetricSearchCriteria> =>
-          __S(8673, __c271, 1),
+          __S(9313, __c291, 1),
         ).annotate({ identifier: "MetricSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8672, __c271, 0)).annotate({
+            S.suspend(() => __S(9312, __c291, 0)).annotate({
               identifier: "MetricSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8672, __c271, 0)).annotate({
+            S.suspend(() => __S(9312, __c291, 0)).annotate({
               identifier: "MetricSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
-          BooleanCondition: S.optional(__S(8224, __c257, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
+          BooleanCondition: S.optional(__S(8896, __c278, 0)),
         }),
       ).annotate({ identifier: "MetricSearchCriteria" });
     case 2:
@@ -35241,46 +36606,46 @@ function __c271(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
-          SearchCriteria: S.optional(__S(8673, __c271, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(9313, __c291, 1)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/search-metrics" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "SearchMetricsRequest" });
     case 3:
-      return S.Array(__S(2818, __c88, 2));
+      return S.Array(__S(3202, __c100, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Metrics: S.optional(__S(8675, __c271, 3)),
+          Metrics: S.optional(__S(9315, __c291, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchMetricsResponse" });
   }
 }
-function __c272(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<NotificationSearchCriteria> =>
-          __S(8705, __c272, 1),
+          __S(9345, __c292, 1),
         ).annotate({ identifier: "NotificationSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8704, __c272, 0)).annotate({
+            S.suspend(() => __S(9344, __c292, 0)).annotate({
               identifier: "NotificationSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8704, __c272, 0)).annotate({
+            S.suspend(() => __S(9344, __c292, 0)).annotate({
               identifier: "NotificationSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "NotificationSearchCriteria" });
     case 2:
@@ -35289,8 +36654,8 @@ function __c272(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8096, __c253, 0)),
-          SearchCriteria: S.optional(__S(8705, __c272, 1)),
+          SearchFilter: S.optional(__S(8640, __c270, 0)),
+          SearchCriteria: S.optional(__S(9345, __c292, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-notifications" }),
@@ -35308,50 +36673,50 @@ function __c272(j: number): any {
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
           InstanceId: S.optional(S.String),
-          Content: S.optional(__S(16096, __c503, 0)),
+          Content: S.optional(__S(16992, __c531, 0)),
           Priority: S.optional(S.String),
-          Recipients: S.optional(__S(13408, __c419, 0)),
+          Recipients: S.optional(__S(13632, __c426, 0)),
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ExpiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "NotificationSearchSummary" });
     case 4:
-      return S.Array(__S(8707, __c272, 3));
+      return S.Array(__S(9347, __c292, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Notifications: S.optional(__S(8708, __c272, 4)),
+          Notifications: S.optional(__S(9348, __c292, 4)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchNotificationsResponse" });
   }
 }
-function __c273(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<PredefinedAttributeSearchCriteria> =>
-          __S(8737, __c273, 1),
+          __S(9377, __c293, 1),
         ).annotate({ identifier: "PredefinedAttributeSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8736, __c273, 0)).annotate({
+            S.suspend(() => __S(9376, __c293, 0)).annotate({
               identifier: "PredefinedAttributeSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8736, __c273, 0)).annotate({
+            S.suspend(() => __S(9376, __c293, 0)).annotate({
               identifier: "PredefinedAttributeSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "PredefinedAttributeSearchCriteria" });
     case 2:
@@ -35360,7 +36725,7 @@ function __c273(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchCriteria: S.optional(__S(8737, __c273, 1)),
+          SearchCriteria: S.optional(__S(9377, __c293, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-predefined-attributes" }),
@@ -35373,39 +36738,39 @@ function __c273(j: number): any {
         ),
       ).annotate({ identifier: "SearchPredefinedAttributesRequest" });
     case 3:
-      return S.Array(__S(2977, __c93, 1));
+      return S.Array(__S(3361, __c105, 1));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          PredefinedAttributes: S.optional(__S(8739, __c273, 3)),
+          PredefinedAttributes: S.optional(__S(9379, __c293, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchPredefinedAttributesResponse" });
   }
 }
-function __c274(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<PromptSearchCriteria> =>
-          __S(8769, __c274, 1),
+          __S(9409, __c294, 1),
         ).annotate({ identifier: "PromptSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8768, __c274, 0)).annotate({
+            S.suspend(() => __S(9408, __c294, 0)).annotate({
               identifier: "PromptSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8768, __c274, 0)).annotate({
+            S.suspend(() => __S(9408, __c294, 0)).annotate({
               identifier: "PromptSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "PromptSearchCriteria" });
     case 2:
@@ -35414,29 +36779,29 @@ function __c274(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
-          SearchCriteria: S.optional(__S(8769, __c274, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(9409, __c294, 1)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/search-prompts" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "SearchPromptsRequest" });
     case 3:
-      return S.Array(__S(3040, __c95, 0));
+      return S.Array(__S(3424, __c107, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Prompts: S.optional(__S(8771, __c274, 3)),
+          Prompts: S.optional(__S(9411, __c294, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchPromptsResponse" });
   }
 }
-function __c275(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
-        /*@__PURE__*/ S.suspend((): S.Schema<QueueSearchCriteria> => __S(8801, __c275, 1)).annotate(
+        /*@__PURE__*/ S.suspend((): S.Schema<QueueSearchCriteria> => __S(9441, __c295, 1)).annotate(
           { identifier: "QueueSearchCriteria" },
         ),
       );
@@ -35444,16 +36809,16 @@ function __c275(j: number): any {
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8800, __c275, 0)).annotate({
+            S.suspend(() => __S(9440, __c295, 0)).annotate({
               identifier: "QueueSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8800, __c275, 0)).annotate({
+            S.suspend(() => __S(9440, __c295, 0)).annotate({
               identifier: "QueueSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
           QueueTypeCondition: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueueSearchCriteria" });
@@ -35463,46 +36828,46 @@ function __c275(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
-          SearchCriteria: S.optional(__S(8801, __c275, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(9441, __c295, 1)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/search-queues" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "SearchQueuesRequest" });
     case 3:
-      return S.Array(__S(3104, __c97, 0));
+      return S.Array(__S(3488, __c109, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Queues: S.optional(__S(8803, __c275, 3)),
+          Queues: S.optional(__S(9443, __c295, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchQueuesResponse" });
   }
 }
-function __c276(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<QuickConnectSearchCriteria> =>
-          __S(8833, __c276, 1),
+          __S(9473, __c296, 1),
         ).annotate({ identifier: "QuickConnectSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8832, __c276, 0)).annotate({
+            S.suspend(() => __S(9472, __c296, 0)).annotate({
               identifier: "QuickConnectSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8832, __c276, 0)).annotate({
+            S.suspend(() => __S(9472, __c296, 0)).annotate({
               identifier: "QuickConnectSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "QuickConnectSearchCriteria" });
     case 2:
@@ -35511,8 +36876,8 @@ function __c276(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
-          SearchCriteria: S.optional(__S(8833, __c276, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(9473, __c296, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-quick-connects" }),
@@ -35525,29 +36890,28 @@ function __c276(j: number): any {
         ),
       ).annotate({ identifier: "SearchQuickConnectsRequest" });
     case 3:
-      return S.Array(__S(3168, __c99, 0));
+      return S.Array(__S(3552, __c111, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          QuickConnects: S.optional(__S(8835, __c276, 3)),
+          QuickConnects: S.optional(__S(9475, __c296, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchQuickConnectsResponse" });
   }
 }
-function __c277(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          LexBot: S.optional(__S(8928, __c279, 0)),
-          LexV2Bot: S.optional(__S(8896, __c278, 0)),
-          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          ContactId: S.String.pipe(T.HttpLabel("ContactId")),
+          UserId: S.String,
         }).pipe(
           T.all(
-            T.Http({ method: "PUT", uri: "/instance/{InstanceId}/bot" }),
+            T.Http({ method: "POST", uri: "/contacts/{InstanceId}/{ContactId}/associate-user" }),
             svc,
             auth,
             proto,
@@ -35555,26 +36919,10 @@ function __c277(j: number): any {
             rules,
           ),
         ),
-      ).annotate({ identifier: "AssociateBotRequest" });
+      ).annotate({ identifier: "AssociateContactWithUserRequest" });
   }
 }
-function __c278(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ AliasArn: S.optional(S.String) })).annotate({
-        identifier: "LexV2Bot",
-      });
-  }
-}
-function __c279(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ Name: S.String, LexRegion: S.String })).annotate({
-        identifier: "LexBot",
-      });
-  }
-}
-function __c280(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35587,16 +36935,16 @@ function __c280(j: number): any {
       ).annotate({ identifier: "TagSearchCondition" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ TagSearchCondition: S.optional(__S(8960, __c280, 0)) }),
+        S.Struct({ TagSearchCondition: S.optional(__S(9536, __c298, 0)) }),
       ).annotate({ identifier: "ResourceTagsSearchCriteria" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          ResourceTypes: S.optional(__S(13408, __c419, 0)),
+          ResourceTypes: S.optional(__S(13632, __c426, 0)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchCriteria: S.optional(__S(8961, __c280, 1)),
+          SearchCriteria: S.optional(__S(9537, __c298, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-resource-tags" }),
@@ -35613,35 +36961,35 @@ function __c280(j: number): any {
         S.Struct({ key: S.optional(S.String), value: S.optional(S.String) }),
       ).annotate({ identifier: "TagSet" });
     case 4:
-      return S.Array(__S(8963, __c280, 3));
+      return S.Array(__S(9539, __c298, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ Tags: S.optional(__S(8964, __c280, 4)), NextToken: S.optional(S.String) }),
+        S.Struct({ Tags: S.optional(__S(9540, __c298, 4)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "SearchResourceTagsResponse" });
   }
 }
-function __c281(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<RoutingProfileSearchCriteria> =>
-          __S(8993, __c281, 1),
+          __S(9569, __c299, 1),
         ).annotate({ identifier: "RoutingProfileSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(8992, __c281, 0)).annotate({
+            S.suspend(() => __S(9568, __c299, 0)).annotate({
               identifier: "RoutingProfileSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(8992, __c281, 0)).annotate({
+            S.suspend(() => __S(9568, __c299, 0)).annotate({
               identifier: "RoutingProfileSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "RoutingProfileSearchCriteria" });
     case 2:
@@ -35650,8 +36998,8 @@ function __c281(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
-          SearchCriteria: S.optional(__S(8993, __c281, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(9569, __c299, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-routing-profiles" }),
@@ -35664,22 +37012,22 @@ function __c281(j: number): any {
         ),
       ).annotate({ identifier: "SearchRoutingProfilesRequest" });
     case 3:
-      return S.Array(__S(3232, __c101, 0));
+      return S.Array(__S(3616, __c113, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          RoutingProfiles: S.optional(__S(8995, __c281, 3)),
+          RoutingProfiles: S.optional(__S(9571, __c299, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchRoutingProfilesResponse" });
   }
 }
-function __c282(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
-        /*@__PURE__*/ S.suspend((): S.Schema<RulesSearchCriteria> => __S(9025, __c282, 1)).annotate(
+        /*@__PURE__*/ S.suspend((): S.Schema<RulesSearchCriteria> => __S(9601, __c300, 1)).annotate(
           { identifier: "RulesSearchCriteria" },
         ),
       );
@@ -35687,16 +37035,16 @@ function __c282(j: number): any {
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(9024, __c282, 0)).annotate({
+            S.suspend(() => __S(9600, __c300, 0)).annotate({
               identifier: "RulesSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(9024, __c282, 0)).annotate({
+            S.suspend(() => __S(9600, __c300, 0)).annotate({
               identifier: "RulesSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "RulesSearchCriteria" });
     case 2:
@@ -35705,8 +37053,8 @@ function __c282(j: number): any {
           InstanceId: S.String,
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
-          SearchCriteria: S.optional(__S(9025, __c282, 1)),
-          SearchFilter: S.optional(__S(8096, __c253, 0)),
+          SearchCriteria: S.optional(__S(9601, __c300, 1)),
+          SearchFilter: S.optional(__S(8640, __c270, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/search-rules" }), svc, auth, proto, ver, rules),
         ),
@@ -35717,51 +37065,51 @@ function __c282(j: number): any {
           Name: S.String,
           RuleId: S.String,
           RuleArn: S.String,
-          TriggerEventSource: __S(16672, __c521, 0),
-          ActionSummaries: __S(6913, __c216, 1),
-          RuleCapabilityTiers: S.optional(__S(14624, __c457, 0)),
+          TriggerEventSource: __S(17568, __c549, 0),
+          ActionSummaries: __S(7393, __c231, 1),
+          RuleCapabilityTiers: S.optional(__S(15296, __c478, 0)),
           PublishStatus: S.String,
-          PreEvaluationFilters: S.optional(__S(16706, __c522, 2)),
+          PreEvaluationFilters: S.optional(__S(17602, __c550, 2)),
           CreatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastUpdatedBy: S.String,
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "RuleSearchSummary" });
     case 4:
-      return S.Array(__S(9027, __c282, 3));
+      return S.Array(__S(9603, __c300, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Rules: __S(9028, __c282, 4),
+          Rules: __S(9604, __c300, 4),
           ApproximateTotalCount: S.optional(S.Number),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchRulesResponse" });
   }
 }
-function __c283(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<SecurityProfileSearchCriteria> =>
-          __S(9057, __c283, 1),
+          __S(9633, __c301, 1),
         ).annotate({ identifier: "SecurityProfileSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(9056, __c283, 0)).annotate({
+            S.suspend(() => __S(9632, __c301, 0)).annotate({
               identifier: "SecurityProfileSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(9056, __c283, 0)).annotate({
+            S.suspend(() => __S(9632, __c301, 0)).annotate({
               identifier: "SecurityProfileSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "SecurityProfileSearchCriteria" });
     case 2:
@@ -35770,8 +37118,8 @@ function __c283(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchCriteria: S.optional(__S(9057, __c283, 1)),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
+          SearchCriteria: S.optional(__S(9633, __c301, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-security-profiles" }),
@@ -35791,44 +37139,44 @@ function __c283(j: number): any {
           Arn: S.optional(S.String),
           SecurityProfileName: S.optional(S.String),
           Description: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           Type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityProfileSearchSummary" });
     case 4:
-      return S.Array(__S(9059, __c283, 3));
+      return S.Array(__S(9635, __c301, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          SecurityProfiles: S.optional(__S(9060, __c283, 4)),
+          SecurityProfiles: S.optional(__S(9636, __c301, 4)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchSecurityProfilesResponse" });
   }
 }
-function __c284(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<TestCaseSearchCriteria> =>
-          __S(9089, __c284, 1),
+          __S(9665, __c302, 1),
         ).annotate({ identifier: "TestCaseSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(9088, __c284, 0)).annotate({
+            S.suspend(() => __S(9664, __c302, 0)).annotate({
               identifier: "TestCaseSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(9088, __c284, 0)).annotate({
+            S.suspend(() => __S(9664, __c302, 0)).annotate({
               identifier: "TestCaseSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
           StatusCondition: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestCaseSearchCriteria" });
@@ -35838,8 +37186,8 @@ function __c284(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8352, __c261, 0)),
-          SearchCriteria: S.optional(__S(9089, __c284, 1)),
+          SearchFilter: S.optional(__S(8768, __c274, 0)),
+          SearchCriteria: S.optional(__S(9665, __c302, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-test-cases" }),
@@ -35852,39 +37200,39 @@ function __c284(j: number): any {
         ),
       ).annotate({ identifier: "SearchTestCasesRequest" });
     case 3:
-      return S.Array(__S(3360, __c105, 0));
+      return S.Array(__S(3744, __c117, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          TestCases: S.optional(__S(9091, __c284, 3)),
+          TestCases: S.optional(__S(9667, __c302, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchTestCasesResponse" });
   }
 }
-function __c285(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<UserHierarchyGroupSearchCriteria> =>
-          __S(9121, __c285, 1),
+          __S(9697, __c303, 1),
         ).annotate({ identifier: "UserHierarchyGroupSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(9120, __c285, 0)).annotate({
+            S.suspend(() => __S(9696, __c303, 0)).annotate({
               identifier: "UserHierarchyGroupSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(9120, __c285, 0)).annotate({
+            S.suspend(() => __S(9696, __c303, 0)).annotate({
               identifier: "UserHierarchyGroupSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "UserHierarchyGroupSearchCriteria" });
     case 2:
@@ -35893,8 +37241,8 @@ function __c285(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8096, __c253, 0)),
-          SearchCriteria: S.optional(__S(9121, __c285, 1)),
+          SearchFilter: S.optional(__S(8640, __c270, 0)),
+          SearchCriteria: S.optional(__S(9697, __c303, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-user-hierarchy-groups" }),
@@ -35907,18 +37255,18 @@ function __c285(j: number): any {
         ),
       ).annotate({ identifier: "SearchUserHierarchyGroupsRequest" });
     case 3:
-      return S.Array(__S(3552, __c111, 0));
+      return S.Array(__S(3936, __c123, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          UserHierarchyGroups: S.optional(__S(9123, __c285, 3)),
+          UserHierarchyGroups: S.optional(__S(9699, __c303, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchUserHierarchyGroupsResponse" });
   }
 }
-function __c286(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35927,66 +37275,66 @@ function __c286(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          TagConditions: S.optional(__S(6689, __c209, 1)),
-          HierarchyGroupCondition: S.optional(__S(9152, __c286, 0)),
+          TagConditions: S.optional(__S(7169, __c224, 1)),
+          HierarchyGroupCondition: S.optional(__S(9728, __c304, 0)),
         }),
       ).annotate({ identifier: "AttributeAndCondition" });
     case 2:
-      return S.Array(__S(9153, __c286, 1));
+      return S.Array(__S(9729, __c304, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          OrConditions: S.optional(__S(9154, __c286, 2)),
-          AndCondition: S.optional(__S(9153, __c286, 1)),
-          TagCondition: S.optional(__S(6688, __c209, 0)),
-          HierarchyGroupCondition: S.optional(__S(9152, __c286, 0)),
+          OrConditions: S.optional(__S(9730, __c304, 2)),
+          AndCondition: S.optional(__S(9729, __c304, 1)),
+          TagCondition: S.optional(__S(7168, __c224, 0)),
+          HierarchyGroupCondition: S.optional(__S(9728, __c304, 0)),
         }),
       ).annotate({ identifier: "ControlPlaneUserAttributeFilter" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          TagFilter: S.optional(__S(8321, __c260, 1)),
-          UserAttributeFilter: S.optional(__S(9155, __c286, 3)),
+          TagFilter: S.optional(__S(8737, __c273, 1)),
+          UserAttributeFilter: S.optional(__S(9731, __c304, 3)),
         }),
       ).annotate({ identifier: "UserSearchFilter" });
     case 5:
       return S.Array(
-        /*@__PURE__*/ S.suspend((): S.Schema<UserSearchCriteria> => __S(9161, __c286, 9)).annotate({
+        /*@__PURE__*/ S.suspend((): S.Schema<UserSearchCriteria> => __S(9737, __c304, 9)).annotate({
           identifier: "UserSearchCriteria",
         }),
       );
     case 6:
       return S.suspend(() =>
         S.Struct({
-          StringCondition: S.optional(__S(8064, __c252, 0)),
-          NumberCondition: S.optional(__S(8256, __c258, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
+          NumberCondition: S.optional(__S(8928, __c279, 0)),
         }),
       ).annotate({ identifier: "Condition" });
     case 7:
-      return S.Array(__S(9158, __c286, 6));
+      return S.Array(__S(9734, __c304, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           TargetListType: S.optional(S.String),
-          Conditions: S.optional(__S(9159, __c286, 7)),
+          Conditions: S.optional(__S(9735, __c304, 7)),
         }),
       ).annotate({ identifier: "ListCondition" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(9157, __c286, 5)).annotate({
+            S.suspend(() => __S(9733, __c304, 5)).annotate({
               identifier: "UserSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(9157, __c286, 5)).annotate({
+            S.suspend(() => __S(9733, __c304, 5)).annotate({
               identifier: "UserSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
-          ListCondition: S.optional(__S(9160, __c286, 8)),
-          HierarchyGroupCondition: S.optional(__S(9152, __c286, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
+          ListCondition: S.optional(__S(9736, __c304, 8)),
+          HierarchyGroupCondition: S.optional(__S(9728, __c304, 0)),
         }),
       ).annotate({ identifier: "UserSearchCriteria" });
     case 10:
@@ -35995,8 +37343,8 @@ function __c286(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(9156, __c286, 4)),
-          SearchCriteria: S.optional(__S(9161, __c286, 9)),
+          SearchFilter: S.optional(__S(9732, __c304, 4)),
+          SearchCriteria: S.optional(__S(9737, __c304, 9)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/search-users" }), svc, auth, proto, ver, rules),
         ),
@@ -36012,36 +37360,36 @@ function __c286(j: number): any {
           DirectoryUserId: S.optional(S.String),
           HierarchyGroupId: S.optional(S.String),
           Id: S.optional(S.String),
-          IdentityInfo: S.optional(__S(9163, __c286, 11)),
-          PhoneConfig: S.optional(__S(17216, __c538, 0)),
+          IdentityInfo: S.optional(__S(9739, __c304, 11)),
+          PhoneConfig: S.optional(__S(18112, __c566, 0)),
           RoutingProfileId: S.optional(S.String),
-          SecurityProfileIds: S.optional(__S(13408, __c419, 0)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          SecurityProfileIds: S.optional(__S(13632, __c426, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           Username: S.optional(S.String),
-          AutoAcceptConfigs: S.optional(__S(17185, __c537, 1)),
-          AfterContactWorkConfigs: S.optional(__S(17188, __c537, 4)),
-          PhoneNumberConfigs: S.optional(__S(17190, __c537, 6)),
-          PersistentConnectionConfigs: S.optional(__S(17192, __c537, 8)),
-          VoiceEnhancementConfigs: S.optional(__S(17194, __c537, 10)),
+          AutoAcceptConfigs: S.optional(__S(18081, __c565, 1)),
+          AfterContactWorkConfigs: S.optional(__S(18084, __c565, 4)),
+          PhoneNumberConfigs: S.optional(__S(18086, __c565, 6)),
+          PersistentConnectionConfigs: S.optional(__S(18088, __c565, 8)),
+          VoiceEnhancementConfigs: S.optional(__S(18090, __c565, 10)),
         }),
       ).annotate({ identifier: "UserSearchSummary" });
     case 13:
-      return S.Array(__S(9164, __c286, 12));
+      return S.Array(__S(9740, __c304, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          Users: S.optional(__S(9165, __c286, 13)),
+          Users: S.optional(__S(9741, __c304, 13)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchUsersResponse" });
   }
 }
-function __c287(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
-        /*@__PURE__*/ S.suspend((): S.Schema<ViewSearchCriteria> => __S(9185, __c287, 1)).annotate({
+        /*@__PURE__*/ S.suspend((): S.Schema<ViewSearchCriteria> => __S(9761, __c305, 1)).annotate({
           identifier: "ViewSearchCriteria",
         }),
       );
@@ -36049,16 +37397,16 @@ function __c287(j: number): any {
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(9184, __c287, 0)).annotate({
+            S.suspend(() => __S(9760, __c305, 0)).annotate({
               identifier: "ViewSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(9184, __c287, 0)).annotate({
+            S.suspend(() => __S(9760, __c305, 0)).annotate({
               identifier: "ViewSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
           ViewTypeCondition: S.optional(S.String),
           ViewStatusCondition: S.optional(S.String),
         }),
@@ -36069,25 +37417,25 @@ function __c287(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8096, __c253, 0)),
-          SearchCriteria: S.optional(__S(9185, __c287, 1)),
+          SearchFilter: S.optional(__S(8640, __c270, 0)),
+          SearchCriteria: S.optional(__S(9761, __c305, 1)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/search-views" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "SearchViewsRequest" });
     case 3:
-      return S.Array(__S(17409, __c544, 1));
+      return S.Array(__S(65, __c2, 1));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Views: S.optional(__S(9187, __c287, 3)),
+          Views: S.optional(__S(9763, __c305, 3)),
           NextToken: S.optional(S.String),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchViewsResponse" });
   }
 }
-function __c288(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36122,38 +37470,38 @@ function __c288(j: number): any {
         }),
       ).annotate({ identifier: "VocabularySummary" });
     case 2:
-      return S.Array(__S(9217, __c288, 1));
+      return S.Array(__S(9793, __c306, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          VocabularySummaryList: S.optional(__S(9218, __c288, 2)),
+          VocabularySummaryList: S.optional(__S(9794, __c306, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchVocabulariesResponse" });
   }
 }
-function __c289(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<WorkspaceAssociationSearchCriteria> =>
-          __S(9249, __c289, 1),
+          __S(9825, __c307, 1),
         ).annotate({ identifier: "WorkspaceAssociationSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(9248, __c289, 0)).annotate({
+            S.suspend(() => __S(9824, __c307, 0)).annotate({
               identifier: "WorkspaceAssociationSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(9248, __c289, 0)).annotate({
+            S.suspend(() => __S(9824, __c307, 0)).annotate({
               identifier: "WorkspaceAssociationSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "WorkspaceAssociationSearchCriteria" });
     case 2:
@@ -36162,8 +37510,8 @@ function __c289(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8096, __c253, 0)),
-          SearchCriteria: S.optional(__S(9249, __c289, 1)),
+          SearchFilter: S.optional(__S(8640, __c270, 0)),
+          SearchCriteria: S.optional(__S(9825, __c307, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-workspace-associations" }),
@@ -36187,28 +37535,28 @@ function __c289(j: number): any {
         }),
       ).annotate({ identifier: "WorkspaceAssociationSearchSummary" });
     case 4:
-      return S.Array(__S(9251, __c289, 3));
+      return S.Array(__S(9827, __c307, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          WorkspaceAssociations: S.optional(__S(9252, __c289, 4)),
+          WorkspaceAssociations: S.optional(__S(9828, __c307, 4)),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchWorkspaceAssociationsResponse" });
   }
 }
-function __c290(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          ContactId: S.String.pipe(T.HttpLabel("ContactId")),
-          UserId: S.String,
+          LanguageCode: S.String.pipe(T.HttpLabel("LanguageCode")),
+          VocabularyId: S.optional(S.String),
         }).pipe(
           T.all(
-            T.Http({ method: "POST", uri: "/contacts/{InstanceId}/{ContactId}/associate-user" }),
+            T.Http({ method: "PUT", uri: "/default-vocabulary/{InstanceId}/{LanguageCode}" }),
             svc,
             auth,
             proto,
@@ -36216,31 +37564,31 @@ function __c290(j: number): any {
             rules,
           ),
         ),
-      ).annotate({ identifier: "AssociateContactWithUserRequest" });
+      ).annotate({ identifier: "AssociateDefaultVocabularyRequest" });
   }
 }
-function __c291(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<WorkspaceSearchCriteria> =>
-          __S(9313, __c291, 1),
+          __S(9889, __c309, 1),
         ).annotate({ identifier: "WorkspaceSearchCriteria" }),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           OrConditions: S.optional(
-            S.suspend(() => __S(9312, __c291, 0)).annotate({
+            S.suspend(() => __S(9888, __c309, 0)).annotate({
               identifier: "WorkspaceSearchConditionList",
             }),
           ),
           AndConditions: S.optional(
-            S.suspend(() => __S(9312, __c291, 0)).annotate({
+            S.suspend(() => __S(9888, __c309, 0)).annotate({
               identifier: "WorkspaceSearchConditionList",
             }),
           ),
-          StringCondition: S.optional(__S(8064, __c252, 0)),
+          StringCondition: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "WorkspaceSearchCriteria" });
     case 2:
@@ -36249,8 +37597,8 @@ function __c291(j: number): any {
           InstanceId: S.String,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-          SearchFilter: S.optional(__S(8096, __c253, 0)),
-          SearchCriteria: S.optional(__S(9313, __c291, 1)),
+          SearchFilter: S.optional(__S(8640, __c270, 0)),
+          SearchCriteria: S.optional(__S(9889, __c309, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/search-workspaces" }),
@@ -36272,22 +37620,22 @@ function __c291(j: number): any {
           Title: S.optional(S.String),
           Arn: S.optional(S.String),
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "WorkspaceSearchSummary" });
     case 4:
-      return S.Array(__S(9315, __c291, 3));
+      return S.Array(__S(9891, __c309, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          Workspaces: S.optional(__S(9316, __c291, 4)),
+          Workspaces: S.optional(__S(9892, __c309, 4)),
           ApproximateTotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchWorkspacesResponse" });
   }
 }
-function __c292(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36300,10 +37648,10 @@ function __c292(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          SupportedMessagingContentTypes: S.optional(__S(13408, __c419, 0)),
-          ParticipantDetails: S.optional(__S(9376, __c293, 0)),
-          Attributes: S.optional(__S(14464, __c452, 0)),
-          StreamingConfiguration: S.optional(__S(9408, __c294, 0)),
+          SupportedMessagingContentTypes: S.optional(__S(13632, __c426, 0)),
+          ParticipantDetails: S.optional(__S(9952, __c311, 0)),
+          Attributes: S.optional(__S(15136, __c473, 0)),
+          StreamingConfiguration: S.optional(__S(9984, __c312, 0)),
         }),
       ).annotate({ identifier: "NewSessionDetails" });
     case 2:
@@ -36312,8 +37660,8 @@ function __c292(j: number): any {
           SourceId: S.String,
           DestinationId: S.String,
           Subtype: S.optional(S.String),
-          Event: __S(9344, __c292, 0),
-          NewSessionDetails: S.optional(__S(9345, __c292, 1)),
+          Event: __S(9920, __c310, 0),
+          NewSessionDetails: S.optional(__S(9921, __c310, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/chat-integration-event" }),
@@ -36331,7 +37679,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "SendChatIntegrationEventResponse" });
   }
 }
-function __c293(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ DisplayName: S.String })).annotate({
@@ -36339,7 +37687,7 @@ function __c293(j: number): any {
       });
   }
 }
-function __c294(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ StreamingEndpointArn: S.String })).annotate({
@@ -36347,18 +37695,18 @@ function __c294(j: number): any {
       });
   }
 }
-function __c295(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          FromEmailAddress: __S(9504, __c297, 0),
-          DestinationEmailAddress: __S(9504, __c297, 0),
-          AdditionalRecipients: S.optional(__S(9600, __c300, 0)),
-          EmailMessage: __S(9569, __c299, 1),
+          FromEmailAddress: __S(10080, __c315, 0),
+          DestinationEmailAddress: __S(10080, __c315, 0),
+          AdditionalRecipients: S.optional(__S(10176, __c318, 0)),
+          EmailMessage: __S(10145, __c317, 1),
           TrafficType: S.String,
-          SourceCampaign: S.optional(__S(9472, __c296, 0)),
+          SourceCampaign: S.optional(__S(10048, __c314, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -36373,7 +37721,7 @@ function __c295(j: number): any {
       ).annotate({ identifier: "SendOutboundEmailRequest" });
   }
 }
-function __c296(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36381,22 +37729,22 @@ function __c296(j: number): any {
       ).annotate({ identifier: "SourceCampaign" });
   }
 }
-function __c297(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ EmailAddress: SensitiveString, DisplayName: S.optional(SensitiveString) }),
       ).annotate({ identifier: "EmailAddressInfo" });
     case 1:
-      return S.Array(__S(9504, __c297, 0));
+      return S.Array(__S(10080, __c315, 0));
   }
 }
-function __c298(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          CustomAttributes: S.optional(__S(14464, __c452, 0)),
+          CustomAttributes: S.optional(__S(15136, __c473, 0)),
           CustomerProfileAttributes: S.optional(S.String),
         }),
       ).annotate({ identifier: "TemplateAttributes" });
@@ -36405,12 +37753,12 @@ function __c298(j: number): any {
         S.Struct({
           KnowledgeBaseId: S.String,
           MessageTemplateId: S.String,
-          TemplateAttributes: __S(9536, __c298, 0),
+          TemplateAttributes: __S(10112, __c316, 0),
         }),
       ).annotate({ identifier: "TemplatedMessageConfig" });
   }
 }
-function __c299(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36420,24 +37768,24 @@ function __c299(j: number): any {
       return S.suspend(() =>
         S.Struct({
           MessageSourceType: S.String,
-          TemplatedMessageConfig: S.optional(__S(9537, __c298, 1)),
-          RawMessage: S.optional(__S(9568, __c299, 0)),
+          TemplatedMessageConfig: S.optional(__S(10113, __c316, 1)),
+          RawMessage: S.optional(__S(10144, __c317, 0)),
         }),
       ).annotate({ identifier: "OutboundEmailContent" });
   }
 }
-function __c300(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ CcEmailAddresses: S.optional(__S(9505, __c297, 1)) }),
+        S.Struct({ CcEmailAddresses: S.optional(__S(10081, __c315, 1)) }),
       ).annotate({ identifier: "OutboundAdditionalRecipients" });
   }
 }
-function __c301(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ SourceCampaign: __S(9472, __c296, 0) })).annotate({
+      return S.suspend(() => S.Struct({ SourceCampaign: __S(10048, __c314, 0) })).annotate({
         identifier: "WebNotificationSource",
       });
     case 1:
@@ -36449,19 +37797,19 @@ function __c301(j: number): any {
         S.Struct({
           DomainName: S.String,
           RecommenderName: S.String,
-          Context: S.optional(__S(14464, __c452, 0)),
+          Context: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "RecommenderConfig" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ RecommenderConfig: S.optional(__S(9634, __c301, 2)) }),
+        S.Struct({ RecommenderConfig: S.optional(__S(10210, __c319, 2)) }),
       ).annotate({ identifier: "ContentAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
           ViewArn: S.optional(S.String),
-          Attributes: S.optional(__S(9635, __c301, 3)),
+          Attributes: S.optional(__S(10211, __c319, 3)),
         }),
       ).annotate({ identifier: "WebNotificationContent" });
     case 5:
@@ -36472,9 +37820,9 @@ function __c301(j: number): any {
           BrowserId: S.String,
           SessionId: S.String,
           ExpiresAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Source: __S(9632, __c301, 0),
-          Destination: __S(9633, __c301, 1),
-          Content: __S(9636, __c301, 4),
+          Source: __S(10208, __c319, 0),
+          Destination: __S(10209, __c319, 1),
+          Content: __S(10212, __c319, 4),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/instance/{InstanceId}/outbound-web-notification" }),
@@ -36488,7 +37836,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "SendOutboundWebNotificationRequest" });
   }
 }
-function __c302(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ AiAgentId: S.String })).annotate({
@@ -36498,12 +37846,12 @@ function __c302(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          AiAgent: __S(9664, __c302, 0),
-          ParticipantDetails: __S(9376, __c293, 0),
-          InitialMessage: S.optional(__S(9728, __c304, 0)),
-          Attributes: S.optional(__S(14464, __c452, 0)),
+          AiAgent: __S(10240, __c320, 0),
+          ParticipantDetails: __S(9952, __c311, 0),
+          InitialMessage: S.optional(__S(10304, __c322, 0)),
+          Attributes: S.optional(__S(15136, __c473, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          PersistentChat: S.optional(__S(9696, __c303, 0)),
+          PersistentChat: S.optional(__S(10272, __c321, 0)),
           RelatedContactId: S.optional(S.String),
         }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/contact/assistant" }), svc, auth, proto, ver, rules),
@@ -36520,7 +37868,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "StartAssistantContactResponse" });
   }
 }
-function __c303(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36528,7 +37876,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "PersistentChat" });
   }
 }
-function __c304(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ContentType: S.String, Content: S.String })).annotate({
@@ -36536,7 +37884,7 @@ function __c304(j: number): any {
       });
   }
 }
-function __c305(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36548,8 +37896,8 @@ function __c305(j: number): any {
           UrlExpiryInSeconds: S.optional(S.Number),
           FileUseCaseType: S.String,
           AssociatedResourceArn: S.String.pipe(T.HttpQuery("associatedResourceArn")),
-          CreatedBy: S.optional(__S(14432, __c451, 0)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          CreatedBy: S.optional(__S(15104, __c472, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/attached-files/{InstanceId}" }),
@@ -36566,7 +37914,7 @@ function __c305(j: number): any {
         S.Struct({
           Url: S.optional(S.String),
           UrlExpiry: S.optional(S.String),
-          HeadersToInclude: S.optional(__S(14464, __c452, 0)),
+          HeadersToInclude: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "UploadUrlMetadata" });
     case 2:
@@ -36576,13 +37924,13 @@ function __c305(j: number): any {
           FileId: S.optional(S.String),
           CreationTime: S.optional(S.String),
           FileStatus: S.optional(S.String),
-          CreatedBy: S.optional(__S(14432, __c451, 0)),
-          UploadUrlMetadata: S.optional(__S(9761, __c305, 1)),
+          CreatedBy: S.optional(__S(15104, __c472, 0)),
+          UploadUrlMetadata: S.optional(__S(10337, __c323, 1)),
         }),
       ).annotate({ identifier: "StartAttachedFileUploadResponse" });
   }
 }
-function __c306(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ResponseMode: S.optional(S.String) })).annotate({
@@ -36593,20 +37941,20 @@ function __c306(j: number): any {
         S.Struct({
           InstanceId: S.String,
           ContactFlowId: S.String,
-          Attributes: S.optional(__S(14464, __c452, 0)),
-          ParticipantDetails: __S(9376, __c293, 0),
-          ParticipantConfiguration: S.optional(__S(9792, __c306, 0)),
-          InitialMessage: S.optional(__S(9728, __c304, 0)),
+          Attributes: S.optional(__S(15136, __c473, 0)),
+          ParticipantDetails: __S(9952, __c311, 0),
+          ParticipantConfiguration: S.optional(__S(10368, __c324, 0)),
+          InitialMessage: S.optional(__S(10304, __c322, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           ChatDurationInMinutes: S.optional(S.Number),
-          SupportedMessagingContentTypes: S.optional(__S(13408, __c419, 0)),
-          PersistentChat: S.optional(__S(9696, __c303, 0)),
+          SupportedMessagingContentTypes: S.optional(__S(13632, __c426, 0)),
+          PersistentChat: S.optional(__S(10272, __c321, 0)),
           RelatedContactId: S.optional(S.String),
-          SegmentAttributes: S.optional(__S(15008, __c469, 0)),
+          SegmentAttributes: S.optional(__S(15936, __c498, 0)),
           CustomerId: S.optional(SensitiveString),
-          DisconnectOnCustomerExit: S.optional(__S(14624, __c457, 0)),
-          ConnectionTypes: S.optional(__S(14624, __c457, 0)),
-          ChatStreamingConfiguration: S.optional(__S(9408, __c294, 0)),
+          DisconnectOnCustomerExit: S.optional(__S(15296, __c478, 0)),
+          ConnectionTypes: S.optional(__S(15296, __c478, 0)),
+          ChatStreamingConfiguration: S.optional(__S(9984, __c312, 0)),
         }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/contact/chat" }), svc, auth, proto, ver, rules),
         ),
@@ -36626,14 +37974,14 @@ function __c306(j: number): any {
           ParticipantId: S.optional(S.String),
           ParticipantToken: S.optional(S.String),
           ContinuedFromContactId: S.optional(S.String),
-          ConnectionCredentials: S.optional(__S(9794, __c306, 2)),
-          Websocket: S.optional(__S(9795, __c306, 3)),
+          ConnectionCredentials: S.optional(__S(10370, __c324, 2)),
+          Websocket: S.optional(__S(10371, __c324, 3)),
           StreamingId: S.optional(S.String),
         }),
       ).annotate({ identifier: "StartChatContactResponse" });
   }
 }
-function __c307(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ LanguageLocale: S.optional(S.String) })).annotate({
@@ -36644,7 +37992,7 @@ function __c307(j: number): any {
         S.Struct({
           Behavior: S.String,
           Policy: S.String,
-          Entities: S.optional(__S(13408, __c419, 0)),
+          Entities: S.optional(__S(13632, __c426, 0)),
           MaskMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "RedactionConfiguration" });
@@ -36653,7 +38001,7 @@ function __c307(j: number): any {
         identifier: "SentimentConfiguration",
       });
     case 3:
-      return S.suspend(() => S.Struct({ SummaryModes: __S(14624, __c457, 0) })).annotate({
+      return S.suspend(() => S.Struct({ SummaryModes: __S(15296, __c478, 0) })).annotate({
         identifier: "SummaryConfiguration",
       });
     case 4:
@@ -36663,11 +38011,11 @@ function __c307(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          LanguageConfiguration: __S(9824, __c307, 0),
-          RedactionConfiguration: __S(9825, __c307, 1),
-          SentimentConfiguration: __S(9826, __c307, 2),
-          SummaryConfiguration: __S(9827, __c307, 3),
-          RulesConfiguration: __S(9828, __c307, 4),
+          LanguageConfiguration: __S(10400, __c325, 0),
+          RedactionConfiguration: __S(10401, __c325, 1),
+          SentimentConfiguration: __S(10402, __c325, 2),
+          SummaryConfiguration: __S(10403, __c325, 3),
+          RulesConfiguration: __S(10404, __c325, 4),
         }),
       ).annotate({ identifier: "AnalyticsConfiguration" });
     case 6:
@@ -36675,8 +38023,8 @@ function __c307(j: number): any {
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           ContactId: S.String.pipe(T.HttpLabel("ContactId")),
-          AnalyticsModes: __S(14624, __c457, 0),
-          AnalyticsConfiguration: __S(9829, __c307, 5),
+          AnalyticsModes: __S(15296, __c478, 0),
+          AnalyticsConfiguration: __S(10405, __c325, 5),
           ClientToken: S.optional(S.String),
         }).pipe(
           T.all(
@@ -36698,7 +38046,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "StartContactConversationalAnalyticsJobResponse" });
   }
 }
-function __c308(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36706,10 +38054,10 @@ function __c308(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           ContactId: S.String,
           EvaluationFormId: S.String,
-          ContactParticipant: S.optional(__S(2016, __c63, 0)),
-          AutoEvaluationConfiguration: S.optional(__S(15584, __c487, 0)),
+          ContactParticipant: S.optional(__S(2400, __c75, 0)),
+          AutoEvaluationConfiguration: S.optional(__S(16512, __c516, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/contact-evaluations/{InstanceId}" }),
@@ -36723,7 +38071,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "StartContactEvaluationRequest" });
   }
 }
-function __c309(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36731,7 +38079,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "StartContactEvaluationResponse" });
   }
 }
-function __c310(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36753,17 +38101,21 @@ function __c310(j: number): any {
       ).annotate({ identifier: "StartContactMediaProcessingRequest" });
   }
 }
-function __c311(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          EmailAddressId: S.String.pipe(T.HttpLabel("EmailAddressId")),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          LanguageCode: S.String.pipe(T.HttpLabel("LanguageCode")),
-          VocabularyId: S.optional(S.String),
+          AliasConfiguration: __S(10560, __c330, 0),
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
-            T.Http({ method: "PUT", uri: "/default-vocabulary/{InstanceId}/{LanguageCode}" }),
+            T.Http({
+              method: "POST",
+              uri: "/email-addresses/{InstanceId}/{EmailAddressId}/associate-alias",
+            }),
             svc,
             auth,
             proto,
@@ -36771,10 +38123,18 @@ function __c311(j: number): any {
             rules,
           ),
         ),
-      ).annotate({ identifier: "AssociateDefaultVocabularyRequest" });
+      ).annotate({ identifier: "AssociateEmailAddressAliasRequest" });
   }
 }
-function __c312(j: number): any {
+function __c330(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ EmailAddressId: S.String })).annotate({
+        identifier: "AliasConfiguration",
+      });
+  }
+}
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36789,7 +38149,7 @@ function __c312(j: number): any {
           InstanceId: S.String,
           ContactId: S.String,
           InitialContactId: S.String,
-          VoiceRecordingConfiguration: __S(9984, __c312, 0),
+          VoiceRecordingConfiguration: __S(10592, __c331, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/contact/start-recording" }),
@@ -36803,14 +38163,14 @@ function __c312(j: number): any {
       ).annotate({ identifier: "StartContactRecordingRequest" });
   }
 }
-function __c313(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
           ContactId: S.String,
-          ChatStreamingConfiguration: __S(9408, __c294, 0),
+          ChatStreamingConfiguration: __S(9984, __c312, 0),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -36829,7 +38189,7 @@ function __c313(j: number): any {
       });
   }
 }
-function __c314(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36837,36 +38197,36 @@ function __c314(j: number): any {
           Subject: SensitiveString,
           Body: SensitiveString,
           ContentType: S.String,
-          Headers: S.optional(__S(16096, __c503, 0)),
+          Headers: S.optional(__S(16992, __c531, 0)),
         }),
       ).annotate({ identifier: "InboundRawMessage" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ MessageSourceType: S.String, RawMessage: S.optional(__S(10048, __c314, 0)) }),
+        S.Struct({ MessageSourceType: S.String, RawMessage: S.optional(__S(10656, __c333, 0)) }),
       ).annotate({ identifier: "InboundEmailContent" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ToAddresses: S.optional(__S(9505, __c297, 1)),
-          CcAddresses: S.optional(__S(9505, __c297, 1)),
+          ToAddresses: S.optional(__S(10081, __c315, 1)),
+          CcAddresses: S.optional(__S(10081, __c315, 1)),
         }),
       ).annotate({ identifier: "InboundAdditionalRecipients" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          FromEmailAddress: __S(9504, __c297, 0),
+          FromEmailAddress: __S(10080, __c315, 0),
           DestinationEmailAddress: SensitiveString,
           Description: S.optional(SensitiveString),
-          References: S.optional(__S(15105, __c472, 1)),
+          References: S.optional(__S(16033, __c501, 1)),
           Name: S.optional(SensitiveString),
-          EmailMessage: __S(10049, __c314, 1),
-          AdditionalRecipients: S.optional(__S(10050, __c314, 2)),
-          Attachments: S.optional(__S(10113, __c316, 1)),
+          EmailMessage: __S(10657, __c333, 1),
+          AdditionalRecipients: S.optional(__S(10658, __c333, 2)),
+          Attachments: S.optional(__S(10721, __c335, 1)),
           ContactFlowId: S.optional(S.String),
           RelatedContactId: S.optional(S.String),
-          Attributes: S.optional(__S(14464, __c452, 0)),
-          SegmentAttributes: S.optional(__S(15008, __c469, 0)),
+          Attributes: S.optional(__S(15136, __c473, 0)),
+          SegmentAttributes: S.optional(__S(15936, __c498, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/contact/email" }), svc, auth, proto, ver, rules),
@@ -36874,7 +38234,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "StartEmailContactRequest" });
   }
 }
-function __c315(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ContactId: S.optional(S.String) })).annotate({
@@ -36882,17 +38242,17 @@ function __c315(j: number): any {
       });
   }
 }
-function __c316(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ FileName: S.String, S3Url: S.String })).annotate({
         identifier: "EmailAttachment",
       });
     case 1:
-      return S.Array(__S(10112, __c316, 0));
+      return S.Array(__S(10720, __c335, 0));
   }
 }
-function __c317(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36916,7 +38276,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "StartEvaluationFormValidationRequest" });
   }
 }
-function __c318(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36924,15 +38284,15 @@ function __c318(j: number): any {
           SourceEndpoint: Endpoint,
           DestinationEndpoint: Endpoint,
           InstanceId: S.String,
-          SegmentAttributes: __S(15008, __c469, 0),
-          Attributes: S.optional(__S(14464, __c452, 0)),
+          SegmentAttributes: __S(15936, __c498, 0),
+          Attributes: S.optional(__S(15136, __c473, 0)),
           ContactFlowId: S.String,
           ChatDurationInMinutes: S.optional(S.Number),
-          ParticipantDetails: S.optional(__S(9376, __c293, 0)),
-          InitialSystemMessage: S.optional(__S(9728, __c304, 0)),
-          InitialTemplatedSystemMessage: S.optional(__S(9537, __c298, 1)),
+          ParticipantDetails: S.optional(__S(9952, __c311, 0)),
+          InitialSystemMessage: S.optional(__S(10304, __c322, 0)),
+          InitialTemplatedSystemMessage: S.optional(__S(10113, __c316, 1)),
           RelatedContactId: S.optional(S.String),
-          SupportedMessagingContentTypes: S.optional(__S(13408, __c419, 0)),
+          SupportedMessagingContentTypes: S.optional(__S(13632, __c426, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -36947,17 +38307,17 @@ function __c318(j: number): any {
       ).annotate({ identifier: "StartOutboundChatContactRequest" });
   }
 }
-function __c319(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
           ContactId: S.String,
-          FromEmailAddress: S.optional(__S(9504, __c297, 0)),
-          DestinationEmailAddress: __S(9504, __c297, 0),
-          AdditionalRecipients: S.optional(__S(9600, __c300, 0)),
-          EmailMessage: __S(9569, __c299, 1),
+          FromEmailAddress: S.optional(__S(10080, __c315, 0)),
+          DestinationEmailAddress: __S(10080, __c315, 0),
+          AdditionalRecipients: S.optional(__S(10176, __c318, 0)),
+          EmailMessage: __S(10145, __c317, 1),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -36972,7 +38332,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "StartOutboundEmailContactRequest" });
   }
 }
-function __c320(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36986,7 +38346,7 @@ function __c320(j: number): any {
         S.Struct({
           Name: S.optional(SensitiveString),
           Description: S.optional(SensitiveString),
-          References: S.optional(__S(15105, __c472, 1)),
+          References: S.optional(__S(16033, __c501, 1)),
           RelatedContactId: S.optional(S.String),
           DestinationPhoneNumber: S.String,
           ContactFlowId: S.String,
@@ -36994,11 +38354,11 @@ function __c320(j: number): any {
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           SourcePhoneNumber: S.optional(S.String),
           QueueId: S.optional(S.String),
-          Attributes: S.optional(__S(14464, __c452, 0)),
-          AnswerMachineDetectionConfig: S.optional(__S(10240, __c320, 0)),
+          Attributes: S.optional(__S(15136, __c473, 0)),
+          AnswerMachineDetectionConfig: S.optional(__S(10848, __c339, 0)),
           CampaignId: S.optional(S.String),
           TrafficType: S.optional(S.String),
-          OutboundStrategy: S.optional(__S(14692, __c459, 4)),
+          OutboundStrategy: S.optional(__S(15364, __c480, 4)),
           RingTimeoutInSeconds: S.optional(S.Number),
         }).pipe(
           T.all(
@@ -37013,7 +38373,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "StartOutboundVoiceContactRequest" });
   }
 }
-function __c321(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37034,7 +38394,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "StartScreenSharingRequest" });
   }
 }
-function __c322(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37042,24 +38402,24 @@ function __c322(j: number): any {
           InstanceId: S.String,
           PreviousContactId: S.optional(S.String),
           ContactFlowId: S.optional(S.String),
-          Attributes: S.optional(__S(14464, __c452, 0)),
+          Attributes: S.optional(__S(15136, __c473, 0)),
           Name: SensitiveString,
-          References: S.optional(__S(15105, __c472, 1)),
+          References: S.optional(__S(16033, __c501, 1)),
           Description: S.optional(SensitiveString),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           ScheduledTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TaskTemplateId: S.optional(S.String),
           QuickConnectId: S.optional(S.String),
           RelatedContactId: S.optional(S.String),
-          SegmentAttributes: S.optional(__S(15008, __c469, 0)),
-          Attachments: S.optional(__S(10113, __c316, 1)),
+          SegmentAttributes: S.optional(__S(15936, __c498, 0)),
+          Attachments: S.optional(__S(10721, __c335, 1)),
         }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/contact/task" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "StartTaskContactRequest" });
   }
 }
-function __c323(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37088,21 +38448,18 @@ function __c323(j: number): any {
       ).annotate({ identifier: "StartTestCaseExecutionResponse" });
   }
 }
-function __c324(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          EmailAddressId: S.String.pipe(T.HttpLabel("EmailAddressId")),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          AliasConfiguration: __S(10400, __c325, 0),
-          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          ResourceId: S.String,
+          FlowId: S.String,
+          ResourceType: S.String,
         }).pipe(
           T.all(
-            T.Http({
-              method: "POST",
-              uri: "/email-addresses/{InstanceId}/{EmailAddressId}/associate-alias",
-            }),
+            T.Http({ method: "PUT", uri: "/flow-associations/{InstanceId}" }),
             svc,
             auth,
             proto,
@@ -37110,39 +38467,31 @@ function __c324(j: number): any {
             rules,
           ),
         ),
-      ).annotate({ identifier: "AssociateEmailAddressAliasRequest" });
+      ).annotate({ identifier: "AssociateFlowRequest" });
   }
 }
-function __c325(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ EmailAddressId: S.String })).annotate({
-        identifier: "AliasConfiguration",
-      });
-  }
-}
-function __c326(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Customer: S.optional(__S(16160, __c505, 0)),
-          Agent: S.optional(__S(16160, __c505, 0)),
+          Customer: S.optional(__S(17056, __c533, 0)),
+          Agent: S.optional(__S(17056, __c533, 0)),
         }),
       ).annotate({ identifier: "AllowedCapabilities" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Attributes: S.optional(__S(14464, __c452, 0)),
+          Attributes: S.optional(__S(15136, __c473, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           ContactFlowId: S.String,
           InstanceId: S.String,
-          AllowedCapabilities: S.optional(__S(10432, __c326, 0)),
-          ParticipantDetails: __S(9376, __c293, 0),
+          AllowedCapabilities: S.optional(__S(11008, __c344, 0)),
+          ParticipantDetails: __S(9952, __c311, 0),
           RelatedContactId: S.optional(S.String),
-          References: S.optional(__S(15105, __c472, 1)),
+          References: S.optional(__S(16033, __c501, 1)),
           Description: S.optional(SensitiveString),
-          SegmentAttributes: S.optional(__S(15008, __c469, 0)),
+          SegmentAttributes: S.optional(__S(15936, __c498, 0)),
         }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/contact/webrtc" }), svc, auth, proto, ver, rules),
         ),
@@ -37166,29 +38515,29 @@ function __c326(j: number): any {
         identifier: "AudioFeatures",
       });
     case 5:
-      return S.suspend(() => S.Struct({ Audio: S.optional(__S(10436, __c326, 4)) })).annotate({
+      return S.suspend(() => S.Struct({ Audio: S.optional(__S(11012, __c344, 4)) })).annotate({
         identifier: "MeetingFeaturesConfiguration",
       });
     case 6:
       return S.suspend(() =>
         S.Struct({
           MediaRegion: S.optional(S.String),
-          MediaPlacement: S.optional(__S(10435, __c326, 3)),
-          MeetingFeatures: S.optional(__S(10437, __c326, 5)),
+          MediaPlacement: S.optional(__S(11011, __c344, 3)),
+          MeetingFeatures: S.optional(__S(11013, __c344, 5)),
           MeetingId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Meeting" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          Attendee: S.optional(__S(10434, __c326, 2)),
-          Meeting: S.optional(__S(10438, __c326, 6)),
+          Attendee: S.optional(__S(11010, __c344, 2)),
+          Meeting: S.optional(__S(11014, __c344, 6)),
         }),
       ).annotate({ identifier: "ConnectionData" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          ConnectionData: S.optional(__S(10439, __c326, 7)),
+          ConnectionData: S.optional(__S(11015, __c344, 7)),
           ContactId: S.optional(S.String),
           ParticipantId: S.optional(S.String),
           ParticipantToken: S.optional(S.String),
@@ -37196,7 +38545,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "StartWebRTCContactResponse" });
   }
 }
-function __c327(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Code: S.optional(S.String) })).annotate({
@@ -37207,14 +38556,14 @@ function __c327(j: number): any {
         S.Struct({
           ContactId: S.String,
           InstanceId: S.String,
-          DisconnectReason: S.optional(__S(10464, __c327, 0)),
+          DisconnectReason: S.optional(__S(11040, __c345, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/contact/stop" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "StopContactRequest" });
   }
 }
-function __c328(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37231,7 +38580,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "StopContactMediaProcessingRequest" });
   }
 }
-function __c329(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37253,7 +38602,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "StopContactRecordingRequest" });
   }
 }
-function __c330(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37270,7 +38619,7 @@ function __c330(j: number): any {
       ).annotate({ identifier: "StopContactStreamingRequest" });
   }
 }
-function __c331(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37295,16 +38644,16 @@ function __c331(j: number): any {
       ).annotate({ identifier: "StopTestCaseExecutionRequest" });
   }
 }
-function __c332(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           EvaluationId: S.String.pipe(T.HttpLabel("EvaluationId")),
-          Answers: S.optional(__S(10657, __c333, 1)),
-          Notes: S.optional(__S(2050, __c64, 2)),
-          SubmittedBy: S.optional(__S(10658, __c333, 2)),
+          Answers: S.optional(__S(11233, __c351, 1)),
+          Notes: S.optional(__S(2434, __c76, 2)),
+          SubmittedBy: S.optional(__S(11234, __c351, 2)),
         }).pipe(
           T.all(
             T.Http({
@@ -37321,19 +38670,19 @@ function __c332(j: number): any {
       ).annotate({ identifier: "SubmitContactEvaluationRequest" });
   }
 }
-function __c333(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Value: S.optional(__S(2048, __c64, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ Value: S.optional(__S(2432, __c76, 0)) })).annotate({
         identifier: "EvaluationAnswerInput",
       });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ __S(10656, __c333, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(11232, __c351, 0).pipe(S.optional));
     case 2:
       return S.Union([/*@__PURE__*/ S.Struct({ ConnectUserArn: S.String })]);
   }
 }
-function __c334(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37355,23 +38704,23 @@ function __c334(j: number): any {
       ).annotate({ identifier: "SuspendContactRecordingRequest" });
   }
 }
-function __c335(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ContactId: S.String, InstanceId: S.String, Tags: __S(14464, __c452, 0) }).pipe(
+        S.Struct({ ContactId: S.String, InstanceId: S.String, Tags: __S(15136, __c473, 0) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/contact/tags" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "TagContactRequest" });
   }
 }
-function __c336(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tags: __S(14464, __c452, 0),
+          tags: __S(15136, __c473, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags/{resourceArn}" }),
@@ -37385,18 +38734,20 @@ function __c336(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c337(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          ResourceId: S.String,
-          FlowId: S.String,
-          ResourceType: S.String,
+          HoursOfOperationId: S.String.pipe(T.HttpLabel("HoursOfOperationId")),
+          ParentHoursOfOperationConfigs: __S(11393, __c356, 1),
         }).pipe(
           T.all(
-            T.Http({ method: "PUT", uri: "/flow-associations/{InstanceId}" }),
+            T.Http({
+              method: "POST",
+              uri: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}/associate-hours",
+            }),
             svc,
             auth,
             proto,
@@ -37404,10 +38755,20 @@ function __c337(j: number): any {
             rules,
           ),
         ),
-      ).annotate({ identifier: "AssociateFlowRequest" });
+      ).annotate({ identifier: "AssociateHoursOfOperationsRequest" });
   }
 }
-function __c338(j: number): any {
+function __c356(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ HoursOfOperationId: S.optional(S.String) })).annotate({
+        identifier: "ParentHoursOfOperationConfig",
+      });
+    case 1:
+      return S.Array(__S(11392, __c356, 0));
+  }
+}
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37424,14 +38785,14 @@ function __c338(j: number): any {
       ).annotate({ identifier: "TransferContactRequest" });
   }
 }
-function __c339(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ContactId: S.String.pipe(T.HttpLabel("ContactId")),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          TagKeys: __S(13408, __c419, 0).pipe(T.HttpQuery("TagKeys")),
+          TagKeys: __S(13632, __c426, 0).pipe(T.HttpQuery("TagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/contact/tags/{InstanceId}/{ContactId}" }),
@@ -37445,13 +38806,13 @@ function __c339(j: number): any {
       ).annotate({ identifier: "UntagContactRequest" });
   }
 }
-function __c340(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(13408, __c419, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(13632, __c426, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{resourceArn}" }),
@@ -37465,7 +38826,7 @@ function __c340(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c341(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37490,7 +38851,110 @@ function __c341(j: number): any {
       ).annotate({ identifier: "UpdateAgentStatusRequest" });
   }
 }
-function __c342(j: number): any {
+function __c361(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          DashboardId: S.String.pipe(T.HttpLabel("DashboardId")),
+          DataSegments: S.optional(__S(15659, __c489, 11)),
+          Filters: S.optional(__S(15657, __c489, 9)),
+          FilterOptions: S.optional(__S(14432, __c451, 0)),
+          TemplateType: S.optional(S.String),
+          TemplateVersion: S.optional(S.Number),
+          Widgets: S.optional(__S(15587, __c487, 3)),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/analytics-dashboards/{InstanceId}/{DashboardId}/content",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "UpdateAnalyticsDashboardContentRequest" });
+  }
+}
+function __c362(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          DashboardId: S.String.pipe(T.HttpLabel("DashboardId")),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          Status: S.optional(S.String),
+          OwnerId: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/analytics-dashboards/{InstanceId}/{DashboardId}/metadata",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "UpdateAnalyticsDashboardMetadataRequest" });
+  }
+}
+function __c363(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          WidgetId: S.String.pipe(T.HttpLabel("WidgetId")),
+          Presentation: S.optional(S.String),
+          MetricConfiguration: S.optional(__S(15776, __c493, 0)),
+          TemplateType: S.optional(S.String),
+          TemplateVersion: S.optional(S.Number),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/analytics-widgets/{InstanceId}/{WidgetId}/content" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "UpdateAnalyticsWidgetContentRequest" });
+  }
+}
+function __c364(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          WidgetId: S.String.pipe(T.HttpLabel("WidgetId")),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          Status: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/analytics-widgets/{InstanceId}/{WidgetId}/metadata" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "UpdateAnalyticsWidgetMetadataRequest" });
+  }
+}
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37498,7 +38962,7 @@ function __c342(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           AttachmentScope: S.String.pipe(T.HttpLabel("AttachmentScope")),
           MaximumSizeLimitInBytes: S.optional(S.Number),
-          ExtensionConfiguration: S.optional(__S(1730, __c54, 2)),
+          ExtensionConfiguration: S.optional(__S(2114, __c66, 2)),
         }).pipe(
           T.all(
             T.Http({
@@ -37515,7 +38979,7 @@ function __c342(j: number): any {
       ).annotate({ identifier: "UpdateAttachedFilesConfigurationRequest" });
   }
 }
-function __c343(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37524,8 +38988,8 @@ function __c343(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          AllowedIps: S.optional(__S(13408, __c419, 0)),
-          BlockedIps: S.optional(__S(13408, __c419, 0)),
+          AllowedIps: S.optional(__S(13632, __c426, 0)),
+          BlockedIps: S.optional(__S(13632, __c426, 0)),
           PeriodicSessionDuration: S.optional(S.Number),
           SessionInactivityDuration: S.optional(S.Number),
           SessionInactivityHandlingEnabled: S.optional(S.Boolean),
@@ -37545,7 +39009,80 @@ function __c343(j: number): any {
       ).annotate({ identifier: "UpdateAuthenticationProfileRequest" });
   }
 }
-function __c344(j: number): any {
+function __c367(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          ResourceType: S.String,
+          StorageConfig: __S(11781, __c368, 5),
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/instance/{InstanceId}/storage-config" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "AssociateInstanceStorageConfigRequest" });
+  }
+}
+function __c368(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ EncryptionType: S.String, KeyId: S.String })).annotate({
+        identifier: "EncryptionConfig",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          BucketName: S.String,
+          BucketPrefix: S.String,
+          EncryptionConfig: S.optional(__S(11776, __c368, 0)),
+        }),
+      ).annotate({ identifier: "S3Config" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Prefix: S.String,
+          RetentionPeriodHours: S.Number,
+          EncryptionConfig: __S(11776, __c368, 0),
+        }),
+      ).annotate({ identifier: "KinesisVideoStreamConfig" });
+    case 3:
+      return S.suspend(() => S.Struct({ StreamArn: S.String })).annotate({
+        identifier: "KinesisStreamConfig",
+      });
+    case 4:
+      return S.suspend(() => S.Struct({ FirehoseArn: S.String })).annotate({
+        identifier: "KinesisFirehoseConfig",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          AssociationId: S.optional(S.String),
+          StorageType: S.String,
+          S3Config: S.optional(__S(11777, __c368, 1)),
+          KinesisVideoStreamConfig: S.optional(__S(11778, __c368, 2)),
+          KinesisStreamConfig: S.optional(__S(11779, __c368, 3)),
+          KinesisFirehoseConfig: S.optional(__S(11780, __c368, 4)),
+        }),
+      ).annotate({ identifier: "InstanceStorageConfig" });
+  }
+}
+function __c369(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ AssociationId: S.optional(S.String) })).annotate({
+        identifier: "AssociateInstanceStorageConfigResponse",
+      });
+  }
+}
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37554,13 +39091,13 @@ function __c344(j: number): any {
           ContactId: S.String.pipe(T.HttpLabel("ContactId")),
           Name: S.optional(SensitiveString),
           Description: S.optional(SensitiveString),
-          References: S.optional(__S(15105, __c472, 1)),
-          SegmentAttributes: S.optional(__S(15008, __c469, 0)),
-          QueueInfo: S.optional(__S(13792, __c431, 0)),
-          UserInfo: S.optional(__S(15072, __c471, 0)),
+          References: S.optional(__S(16033, __c501, 1)),
+          SegmentAttributes: S.optional(__S(15936, __c498, 0)),
+          QueueInfo: S.optional(__S(14464, __c452, 0)),
+          UserInfo: S.optional(__S(16000, __c500, 0)),
           CustomerEndpoint: S.optional(Endpoint),
           SystemEndpoint: S.optional(Endpoint),
-          AdditionalRecipients: S.optional(__S(9600, __c300, 0)),
+          AdditionalRecipients: S.optional(__S(10176, __c318, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/contacts/{InstanceId}/{ContactId}" }),
@@ -37574,14 +39111,14 @@ function __c344(j: number): any {
       ).annotate({ identifier: "UpdateContactRequest" });
   }
 }
-function __c345(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InitialContactId: S.String,
           InstanceId: S.String,
-          Attributes: __S(14464, __c452, 0),
+          Attributes: __S(15136, __c473, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/contact/attributes" }),
@@ -37595,16 +39132,16 @@ function __c345(j: number): any {
       ).annotate({ identifier: "UpdateContactAttributesRequest" });
   }
 }
-function __c346(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           EvaluationId: S.String.pipe(T.HttpLabel("EvaluationId")),
-          Answers: S.optional(__S(10657, __c333, 1)),
-          Notes: S.optional(__S(2050, __c64, 2)),
-          UpdatedBy: S.optional(__S(10658, __c333, 2)),
+          Answers: S.optional(__S(11233, __c351, 1)),
+          Notes: S.optional(__S(2434, __c76, 2)),
+          UpdatedBy: S.optional(__S(11234, __c351, 2)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/contact-evaluations/{InstanceId}/{EvaluationId}" }),
@@ -37618,7 +39155,7 @@ function __c346(j: number): any {
       ).annotate({ identifier: "UpdateContactEvaluationRequest" });
   }
 }
-function __c347(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37645,41 +39182,7 @@ function __c347(j: number): any {
       ).annotate({ identifier: "UpdateContactFlowAliasRequest" });
   }
 }
-function __c348(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          HoursOfOperationId: S.String.pipe(T.HttpLabel("HoursOfOperationId")),
-          ParentHoursOfOperationConfigs: __S(11169, __c349, 1),
-        }).pipe(
-          T.all(
-            T.Http({
-              method: "POST",
-              uri: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}/associate-hours",
-            }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "AssociateHoursOfOperationsRequest" });
-  }
-}
-function __c349(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ HoursOfOperationId: S.optional(S.String) })).annotate({
-        identifier: "ParentHoursOfOperationConfig",
-      });
-    case 1:
-      return S.Array(__S(11168, __c349, 0));
-  }
-}
-function __c350(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37700,7 +39203,7 @@ function __c350(j: number): any {
       ).annotate({ identifier: "UpdateContactFlowContentRequest" });
   }
 }
-function __c351(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37723,7 +39226,7 @@ function __c351(j: number): any {
       ).annotate({ identifier: "UpdateContactFlowMetadataRequest" });
   }
 }
-function __c352(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37750,7 +39253,7 @@ function __c352(j: number): any {
       ).annotate({ identifier: "UpdateContactFlowModuleAliasRequest" });
   }
 }
-function __c353(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37775,7 +39278,7 @@ function __c353(j: number): any {
       ).annotate({ identifier: "UpdateContactFlowModuleContentRequest" });
   }
 }
-function __c354(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37801,7 +39304,7 @@ function __c354(j: number): any {
       ).annotate({ identifier: "UpdateContactFlowModuleMetadataRequest" });
   }
 }
-function __c355(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37823,7 +39326,28 @@ function __c355(j: number): any {
       ).annotate({ identifier: "UpdateContactFlowNameRequest" });
   }
 }
-function __c356(j: number): any {
+function __c380(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          FunctionArn: S.String,
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/instance/{InstanceId}/lambda-function" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "AssociateLambdaFunctionRequest" });
+  }
+}
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ DurationInSeconds: S.optional(S.Number) })).annotate({
@@ -37832,14 +39356,14 @@ function __c356(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Expiry: S.optional(__S(11392, __c356, 0)),
-          Expression: S.optional(__S(1925, __c60, 5)),
+          Expiry: S.optional(__S(12192, __c381, 0)),
+          Expression: S.optional(__S(2309, __c72, 5)),
         }),
       ).annotate({ identifier: "RoutingCriteriaInputStep" });
     case 2:
-      return S.Array(__S(11393, __c356, 1));
+      return S.Array(__S(12193, __c381, 1));
     case 3:
-      return S.suspend(() => S.Struct({ Steps: S.optional(__S(11394, __c356, 2)) })).annotate({
+      return S.suspend(() => S.Struct({ Steps: S.optional(__S(12194, __c381, 2)) })).annotate({
         identifier: "RoutingCriteriaInput",
       });
     case 4:
@@ -37849,7 +39373,7 @@ function __c356(j: number): any {
           ContactId: S.String.pipe(T.HttpLabel("ContactId")),
           QueueTimeAdjustmentSeconds: S.optional(S.Number),
           QueuePriority: S.optional(S.Number),
-          RoutingCriteria: S.optional(__S(11395, __c356, 3)),
+          RoutingCriteria: S.optional(__S(12195, __c381, 3)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/contacts/{InstanceId}/{ContactId}/routing-data" }),
@@ -37863,7 +39387,7 @@ function __c356(j: number): any {
       ).annotate({ identifier: "UpdateContactRoutingDataRequest" });
   }
 }
-function __c357(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37877,7 +39401,7 @@ function __c357(j: number): any {
       ).annotate({ identifier: "UpdateContactScheduleRequest" });
   }
 }
-function __c358(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37894,7 +39418,7 @@ function __c358(j: number): any {
       ).annotate({ identifier: "UpdateContactTaskTemplateRequest" });
   }
 }
-function __c359(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37914,80 +39438,7 @@ function __c359(j: number): any {
       ).annotate({ identifier: "UpdateCrossRegionRoutingRequest" });
   }
 }
-function __c360(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          ResourceType: S.String,
-          StorageConfig: __S(11557, __c361, 5),
-          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-        }).pipe(
-          T.all(
-            T.Http({ method: "PUT", uri: "/instance/{InstanceId}/storage-config" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "AssociateInstanceStorageConfigRequest" });
-  }
-}
-function __c361(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ EncryptionType: S.String, KeyId: S.String })).annotate({
-        identifier: "EncryptionConfig",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          BucketName: S.String,
-          BucketPrefix: S.String,
-          EncryptionConfig: S.optional(__S(11552, __c361, 0)),
-        }),
-      ).annotate({ identifier: "S3Config" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Prefix: S.String,
-          RetentionPeriodHours: S.Number,
-          EncryptionConfig: __S(11552, __c361, 0),
-        }),
-      ).annotate({ identifier: "KinesisVideoStreamConfig" });
-    case 3:
-      return S.suspend(() => S.Struct({ StreamArn: S.String })).annotate({
-        identifier: "KinesisStreamConfig",
-      });
-    case 4:
-      return S.suspend(() => S.Struct({ FirehoseArn: S.String })).annotate({
-        identifier: "KinesisFirehoseConfig",
-      });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          AssociationId: S.optional(S.String),
-          StorageType: S.String,
-          S3Config: S.optional(__S(11553, __c361, 1)),
-          KinesisVideoStreamConfig: S.optional(__S(11554, __c361, 2)),
-          KinesisStreamConfig: S.optional(__S(11555, __c361, 3)),
-          KinesisFirehoseConfig: S.optional(__S(11556, __c361, 4)),
-        }),
-      ).annotate({ identifier: "InstanceStorageConfig" });
-  }
-}
-function __c362(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ AssociationId: S.optional(S.String) })).annotate({
-        identifier: "AssociateInstanceStorageConfigResponse",
-      });
-  }
-}
-function __c363(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37999,7 +39450,7 @@ function __c363(j: number): any {
           ValueType: S.String,
           Description: S.optional(S.String),
           Primary: S.optional(S.Boolean),
-          Validation: S.optional(__S(15457, __c483, 1)),
+          Validation: S.optional(__S(16385, __c512, 1)),
         }).pipe(
           T.all(
             T.Http({
@@ -38016,11 +39467,11 @@ function __c363(j: number): any {
       ).annotate({ identifier: "UpdateDataTableAttributeRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Name: S.String, LockVersion: __S(14176, __c443, 0) }),
+        S.Struct({ Name: S.String, LockVersion: __S(14848, __c464, 0) }),
       ).annotate({ identifier: "UpdateDataTableAttributeResponse" });
   }
 }
-function __c364(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38044,16 +39495,16 @@ function __c364(j: number): any {
       ).annotate({ identifier: "UpdateDataTableMetadataRequest" });
   }
 }
-function __c365(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           DataTableId: S.String.pipe(T.HttpLabel("DataTableId")),
-          PrimaryValues: __S(14145, __c442, 1),
-          NewPrimaryValues: __S(14145, __c442, 1),
-          LockVersion: __S(14176, __c443, 0),
+          PrimaryValues: __S(14817, __c463, 1),
+          NewPrimaryValues: __S(14817, __c463, 1),
+          LockVersion: __S(14848, __c464, 0),
         }).pipe(
           T.all(
             T.Http({
@@ -38070,7 +39521,7 @@ function __c365(j: number): any {
       ).annotate({ identifier: "UpdateDataTablePrimaryValuesRequest" });
   }
 }
-function __c366(j: number): any {
+function __c388(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38093,7 +39544,7 @@ function __c366(j: number): any {
       ).annotate({ identifier: "UpdateEmailAddressMetadataRequest" });
   }
 }
-function __c367(j: number): any {
+function __c389(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38104,14 +39555,14 @@ function __c367(j: number): any {
           CreateNewVersion: S.optional(S.Boolean),
           Title: S.String,
           Description: S.optional(S.String),
-          Items: __S(15656, __c489, 8),
-          ScoringStrategy: S.optional(__S(15657, __c489, 9)),
-          AutoEvaluationConfiguration: S.optional(__S(15584, __c487, 0)),
-          ReviewConfiguration: S.optional(__S(15660, __c489, 12)),
+          Items: __S(16584, __c518, 8),
+          ScoringStrategy: S.optional(__S(16585, __c518, 9)),
+          AutoEvaluationConfiguration: S.optional(__S(16512, __c516, 0)),
+          ReviewConfiguration: S.optional(__S(16588, __c518, 12)),
           AsDraft: S.optional(S.Boolean),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          TargetConfiguration: S.optional(__S(15661, __c489, 13)),
-          LanguageConfiguration: S.optional(__S(15662, __c489, 14)),
+          TargetConfiguration: S.optional(__S(16589, __c518, 13)),
+          LanguageConfiguration: S.optional(__S(16590, __c518, 14)),
           AIVersion: S.optional(S.String),
         }).pipe(
           T.all(
@@ -38126,7 +39577,7 @@ function __c367(j: number): any {
       ).annotate({ identifier: "UpdateEvaluationFormRequest" });
   }
 }
-function __c368(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38135,8 +39586,8 @@ function __c368(j: number): any {
           ExtractionDefinitionId: S.String.pipe(T.HttpLabel("ExtractionDefinitionId")),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.String,
-          ExtractionConfiguration: __S(15713, __c491, 1),
-          Display: S.optional(__S(15714, __c491, 2)),
+          ExtractionConfiguration: __S(16641, __c520, 1),
+          Display: S.optional(__S(16642, __c520, 2)),
         }).pipe(
           T.all(
             T.Http({
@@ -38153,7 +39604,28 @@ function __c368(j: number): any {
       ).annotate({ identifier: "UpdateExtractionDefinitionRequest" });
   }
 }
-function __c369(j: number): any {
+function __c391(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          LexBot: __S(9152, __c286, 0),
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/instance/{InstanceId}/lex-bot" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "AssociateLexBotRequest" });
+  }
+}
+function __c392(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38163,7 +39635,7 @@ function __c369(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           TimeZone: S.optional(S.String),
-          Config: S.optional(__S(15777, __c493, 1)),
+          Config: S.optional(__S(16705, __c522, 1)),
         }).pipe(
           T.all(
             T.Http({
@@ -38180,7 +39652,7 @@ function __c369(j: number): any {
       ).annotate({ identifier: "UpdateHoursOfOperationRequest" });
   }
 }
-function __c370(j: number): any {
+function __c393(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38190,10 +39662,10 @@ function __c370(j: number): any {
           HoursOfOperationOverrideId: S.String.pipe(T.HttpLabel("HoursOfOperationOverrideId")),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          Config: S.optional(__S(15873, __c496, 1)),
+          Config: S.optional(__S(16801, __c525, 1)),
           EffectiveFrom: S.optional(S.String),
           EffectiveTill: S.optional(S.String),
-          RecurrenceConfig: S.optional(__S(15875, __c496, 3)),
+          RecurrenceConfig: S.optional(__S(16803, __c525, 3)),
           OverrideType: S.optional(S.String),
         }).pipe(
           T.all(
@@ -38211,7 +39683,7 @@ function __c370(j: number): any {
       ).annotate({ identifier: "UpdateHoursOfOperationOverrideRequest" });
   }
 }
-function __c371(j: number): any {
+function __c394(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38233,7 +39705,7 @@ function __c371(j: number): any {
       ).annotate({ identifier: "UpdateInstanceAttributeRequest" });
   }
 }
-function __c372(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38241,7 +39713,7 @@ function __c372(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           AssociationId: S.String.pipe(T.HttpLabel("AssociationId")),
           ResourceType: S.String.pipe(T.HttpQuery("resourceType")),
-          StorageConfig: __S(11557, __c361, 5),
+          StorageConfig: __S(11781, __c368, 5),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -38259,35 +39731,14 @@ function __c372(j: number): any {
       ).annotate({ identifier: "UpdateInstanceStorageConfigRequest" });
   }
 }
-function __c373(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          FunctionArn: S.String,
-          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-        }).pipe(
-          T.all(
-            T.Http({ method: "PUT", uri: "/instance/{InstanceId}/lambda-function" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "AssociateLambdaFunctionRequest" });
-  }
-}
-function __c374(j: number): any {
+function __c396(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           MetricId: S.String.pipe(T.HttpLabel("MetricId")),
-          MetricCalculation: S.optional(__S(16039, __c501, 7)),
+          MetricCalculation: S.optional(__S(16935, __c529, 7)),
           Unit: S.optional(S.String),
           PositiveTrendIndicator: S.optional(S.String),
         }).pipe(
@@ -38303,7 +39754,7 @@ function __c374(j: number): any {
       ).annotate({ identifier: "UpdateMetricContentRequest" });
   }
 }
-function __c375(j: number): any {
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38328,14 +39779,14 @@ function __c375(j: number): any {
       ).annotate({ identifier: "UpdateMetricMetadataRequest" });
   }
 }
-function __c376(j: number): any {
+function __c398(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           NotificationId: S.String.pipe(T.HttpLabel("NotificationId")),
-          Content: __S(16096, __c503, 0),
+          Content: __S(16992, __c531, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/notifications/{InstanceId}/{NotificationId}" }),
@@ -38349,7 +39800,7 @@ function __c376(j: number): any {
       ).annotate({ identifier: "UpdateNotificationContentRequest" });
   }
 }
-function __c377(j: number): any {
+function __c399(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Body: SensitiveString, ContentType: S.String })).annotate({
@@ -38357,14 +39808,14 @@ function __c377(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Struct({ MessageSourceType: S.String, RawMessage: __S(12064, __c377, 0) }),
+        S.Struct({ MessageSourceType: S.String, RawMessage: __S(12768, __c399, 0) }),
       ).annotate({ identifier: "UpdateOutboundEmailContent" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           ContactId: S.String.pipe(T.HttpLabel("ContactId")),
-          EmailMessage: __S(12065, __c377, 1),
+          EmailMessage: __S(12769, __c399, 1),
         }).pipe(
           T.all(
             T.Http({
@@ -38385,7 +39836,7 @@ function __c377(j: number): any {
       });
   }
 }
-function __c378(j: number): any {
+function __c400(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38408,7 +39859,7 @@ function __c378(j: number): any {
       ).annotate({ identifier: "UpdateParticipantAuthenticationRequest" });
   }
 }
-function __c379(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -38420,23 +39871,23 @@ function __c379(j: number): any {
         S.Struct({
           ParticipantRole: S.String,
           TimerType: S.String,
-          TimerValue: __S(12128, __c379, 0),
+          TimerValue: __S(12832, __c401, 0),
         }),
       ).annotate({ identifier: "ParticipantTimerConfiguration" });
     case 2:
-      return S.Array(__S(12129, __c379, 1));
+      return S.Array(__S(12833, __c401, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ ParticipantTimerConfigList: __S(12130, __c379, 2) }),
+        S.Struct({ ParticipantTimerConfigList: __S(12834, __c401, 2) }),
       ).annotate({ identifier: "ChatParticipantRoleConfig" });
     case 4:
-      return S.Union([/*@__PURE__*/ S.Struct({ Chat: __S(12131, __c379, 3) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ Chat: __S(12835, __c401, 3) })]);
     case 5:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           ContactId: S.String.pipe(T.HttpLabel("ContactId")),
-          ChannelConfiguration: __S(12132, __c379, 4),
+          ChannelConfiguration: __S(12836, __c401, 4),
         }).pipe(
           T.all(
             T.Http({
@@ -38453,7 +39904,28 @@ function __c379(j: number): any {
       ).annotate({ identifier: "UpdateParticipantRoleConfigRequest" });
   }
 }
-function __c380(j: number): any {
+function __c402(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PhoneNumberId: S.String.pipe(T.HttpLabel("PhoneNumberId")),
+          InstanceId: S.String,
+          ContactFlowId: S.String,
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/phone-number/{PhoneNumberId}/contact-flow" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "AssociatePhoneNumberContactFlowRequest" });
+  }
+}
+function __c403(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38475,7 +39947,7 @@ function __c380(j: number): any {
       ).annotate({ identifier: "UpdatePhoneNumberRequest" });
   }
 }
-function __c381(j: number): any {
+function __c404(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38496,16 +39968,16 @@ function __c381(j: number): any {
       ).annotate({ identifier: "UpdatePhoneNumberMetadataRequest" });
   }
 }
-function __c382(j: number): any {
+function __c405(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.String.pipe(T.HttpLabel("Name")),
-          Values: S.optional(__S(16256, __c508, 0)),
-          Purposes: S.optional(__S(13408, __c419, 0)),
-          AttributeConfiguration: S.optional(__S(16288, __c509, 0)),
+          Values: S.optional(__S(17152, __c536, 0)),
+          Purposes: S.optional(__S(13632, __c426, 0)),
+          AttributeConfiguration: S.optional(__S(17184, __c537, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/predefined-attributes/{InstanceId}/{Name}" }),
@@ -38519,7 +39991,7 @@ function __c382(j: number): any {
       ).annotate({ identifier: "UpdatePredefinedAttributeRequest" });
   }
 }
-function __c383(j: number): any {
+function __c406(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38542,28 +40014,7 @@ function __c383(j: number): any {
       ).annotate({ identifier: "UpdatePromptRequest" });
   }
 }
-function __c384(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          LexBot: __S(8928, __c279, 0),
-          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-        }).pipe(
-          T.all(
-            T.Http({ method: "PUT", uri: "/instance/{InstanceId}/lex-bot" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "AssociateLexBotRequest" });
-  }
-}
-function __c385(j: number): any {
+function __c407(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38584,7 +40035,7 @@ function __c385(j: number): any {
       ).annotate({ identifier: "UpdateQueueHoursOfOperationRequest" });
   }
 }
-function __c386(j: number): any {
+function __c408(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38605,7 +40056,7 @@ function __c386(j: number): any {
       ).annotate({ identifier: "UpdateQueueMaxContactsRequest" });
   }
 }
-function __c387(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38627,14 +40078,14 @@ function __c387(j: number): any {
       ).annotate({ identifier: "UpdateQueueNameRequest" });
   }
 }
-function __c388(j: number): any {
+function __c410(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           QueueId: S.String.pipe(T.HttpLabel("QueueId")),
-          OutboundCallerConfig: __S(16448, __c514, 0),
+          OutboundCallerConfig: __S(17344, __c542, 0),
         }).pipe(
           T.all(
             T.Http({
@@ -38651,14 +40102,14 @@ function __c388(j: number): any {
       ).annotate({ identifier: "UpdateQueueOutboundCallerConfigRequest" });
   }
 }
-function __c389(j: number): any {
+function __c411(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           QueueId: S.String.pipe(T.HttpLabel("QueueId")),
-          OutboundEmailConfig: __S(16480, __c515, 0),
+          OutboundEmailConfig: __S(17376, __c543, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/queues/{InstanceId}/{QueueId}/outbound-email-config" }),
@@ -38672,7 +40123,7 @@ function __c389(j: number): any {
       ).annotate({ identifier: "UpdateQueueOutboundEmailConfigRequest" });
   }
 }
-function __c390(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38693,14 +40144,45 @@ function __c390(j: number): any {
       ).annotate({ identifier: "UpdateQueueStatusRequest" });
   }
 }
-function __c391(j: number): any {
+function __c413(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          QueueId: S.String.pipe(T.HttpLabel("QueueId")),
+          EmailAddressesConfig: __S(13248, __c414, 0),
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/queues/{InstanceId}/{QueueId}/associate-email-addresses",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "AssociateQueueEmailAddressesRequest" });
+  }
+}
+function __c414(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(10560, __c330, 0));
+  }
+}
+function __c415(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           QuickConnectId: S.String.pipe(T.HttpLabel("QuickConnectId")),
-          QuickConnectConfig: __S(16548, __c517, 4),
+          QuickConnectConfig: __S(17444, __c545, 4),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/quick-connects/{InstanceId}/{QuickConnectId}/config" }),
@@ -38714,7 +40196,7 @@ function __c391(j: number): any {
       ).annotate({ identifier: "UpdateQuickConnectConfigRequest" });
   }
 }
-function __c392(j: number): any {
+function __c416(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38736,7 +40218,7 @@ function __c392(j: number): any {
       ).annotate({ identifier: "UpdateQuickConnectNameRequest" });
   }
 }
-function __c393(j: number): any {
+function __c417(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38760,14 +40242,14 @@ function __c393(j: number): any {
       ).annotate({ identifier: "UpdateRoutingProfileAgentAvailabilityTimerRequest" });
   }
 }
-function __c394(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           RoutingProfileId: S.String.pipe(T.HttpLabel("RoutingProfileId")),
-          MediaConcurrencies: __S(16613, __c519, 5),
+          MediaConcurrencies: __S(17509, __c547, 5),
         }).pipe(
           T.all(
             T.Http({
@@ -38784,28 +40266,7 @@ function __c394(j: number): any {
       ).annotate({ identifier: "UpdateRoutingProfileConcurrencyRequest" });
   }
 }
-function __c395(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          PhoneNumberId: S.String.pipe(T.HttpLabel("PhoneNumberId")),
-          InstanceId: S.String,
-          ContactFlowId: S.String,
-        }).pipe(
-          T.all(
-            T.Http({ method: "PUT", uri: "/phone-number/{PhoneNumberId}/contact-flow" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "AssociatePhoneNumberContactFlowRequest" });
-  }
-}
-function __c396(j: number): any {
+function __c419(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38829,7 +40290,7 @@ function __c396(j: number): any {
       ).annotate({ identifier: "UpdateRoutingProfileDefaultOutboundQueueRequest" });
   }
 }
-function __c397(j: number): any {
+function __c420(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38854,14 +40315,14 @@ function __c397(j: number): any {
       ).annotate({ identifier: "UpdateRoutingProfileNameRequest" });
   }
 }
-function __c398(j: number): any {
+function __c421(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           RoutingProfileId: S.String.pipe(T.HttpLabel("RoutingProfileId")),
-          QueueConfigs: __S(13665, __c427, 1),
+          QueueConfigs: __S(14081, __c440, 1),
         }).pipe(
           T.all(
             T.Http({
@@ -38878,7 +40339,7 @@ function __c398(j: number): any {
       ).annotate({ identifier: "UpdateRoutingProfileQueuesRequest" });
   }
 }
-function __c399(j: number): any {
+function __c422(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38887,9 +40348,9 @@ function __c399(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.String,
           Function: S.String,
-          Actions: __S(16754, __c523, 18),
+          Actions: __S(17650, __c551, 18),
           PublishStatus: S.String,
-          PreEvaluationFilters: S.optional(__S(16706, __c522, 2)),
+          PreEvaluationFilters: S.optional(__S(17602, __c550, 2)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/rules/{InstanceId}/{RuleId}" }),
@@ -38903,23 +40364,23 @@ function __c399(j: number): any {
       ).annotate({ identifier: "UpdateRuleRequest" });
   }
 }
-function __c400(j: number): any {
+function __c423(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Description: S.optional(S.String),
-          Permissions: S.optional(__S(13408, __c419, 0)),
+          Permissions: S.optional(__S(13632, __c426, 0)),
           SecurityProfileId: S.String.pipe(T.HttpLabel("SecurityProfileId")),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          AllowedAccessControlTags: S.optional(__S(14464, __c452, 0)),
-          TagRestrictedResources: S.optional(__S(13408, __c419, 0)),
-          Applications: S.optional(__S(16897, __c528, 1)),
-          HierarchyRestrictedResources: S.optional(__S(13408, __c419, 0)),
+          AllowedAccessControlTags: S.optional(__S(15136, __c473, 0)),
+          TagRestrictedResources: S.optional(__S(13632, __c426, 0)),
+          Applications: S.optional(__S(17793, __c556, 1)),
+          HierarchyRestrictedResources: S.optional(__S(13632, __c426, 0)),
           AllowedAccessControlHierarchyGroupId: S.optional(S.String),
-          AllowedFlowModules: S.optional(__S(16929, __c529, 1)),
-          AllowedAIAgents: S.optional(__S(16865, __c527, 1)),
-          GranularAccessControlConfiguration: S.optional(__S(16836, __c526, 4)),
+          AllowedFlowModules: S.optional(__S(17825, __c557, 1)),
+          AllowedAIAgents: S.optional(__S(17761, __c555, 1)),
+          GranularAccessControlConfiguration: S.optional(__S(17732, __c554, 4)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/security-profiles/{InstanceId}/{SecurityProfileId}" }),
@@ -38933,7 +40394,7 @@ function __c400(j: number): any {
       ).annotate({ identifier: "UpdateSecurityProfileRequest" });
   }
 }
-function __c401(j: number): any {
+function __c424(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38944,11 +40405,11 @@ function __c401(j: number): any {
           Description: S.optional(S.String),
           ContactFlowId: S.optional(S.String),
           SelfAssignFlowId: S.optional(S.String),
-          ContactHooks: S.optional(__S(16992, __c531, 0)),
-          Constraints: S.optional(__S(16996, __c531, 4)),
-          Defaults: S.optional(__S(16999, __c531, 7)),
+          ContactHooks: S.optional(__S(17888, __c559, 0)),
+          Constraints: S.optional(__S(17891, __c559, 3)),
+          Defaults: S.optional(__S(17894, __c559, 6)),
           Status: S.optional(S.String),
-          Fields: S.optional(__S(17001, __c531, 9)),
+          Fields: S.optional(__S(17896, __c559, 8)),
         }).pipe(
           T.all(
             T.Http({
@@ -38973,10 +40434,10 @@ function __c401(j: number): any {
           Description: S.optional(S.String),
           ContactFlowId: S.optional(S.String),
           SelfAssignFlowId: S.optional(S.String),
-          ContactHooks: S.optional(__S(16992, __c531, 0)),
-          Constraints: S.optional(__S(16996, __c531, 4)),
-          Defaults: S.optional(__S(16999, __c531, 7)),
-          Fields: S.optional(__S(17001, __c531, 9)),
+          ContactHooks: S.optional(__S(17888, __c559, 0)),
+          Constraints: S.optional(__S(17891, __c559, 3)),
+          Defaults: S.optional(__S(17894, __c559, 6)),
+          Fields: S.optional(__S(17896, __c559, 8)),
           Status: S.optional(S.String),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -38984,7 +40445,37 @@ function __c401(j: number): any {
       ).annotate({ identifier: "UpdateTaskTemplateResponse" });
   }
 }
-function __c402(j: number): any {
+function __c425(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          QueueId: S.String.pipe(T.HttpLabel("QueueId")),
+          QuickConnectIds: __S(13632, __c426, 0),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/queues/{InstanceId}/{QueueId}/associate-quick-connects",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "AssociateQueueQuickConnectsRequest" });
+  }
+}
+function __c426(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38992,9 +40483,9 @@ function __c402(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           TestCaseId: S.String.pipe(T.HttpLabel("TestCaseId")),
           Content: S.optional(S.String),
-          EntryPoint: S.optional(__S(17058, __c533, 2)),
+          EntryPoint: S.optional(__S(17954, __c561, 2)),
           InitializationData: S.optional(S.String),
-          SyntheticCustomerConfiguration: S.optional(__S(17064, __c533, 8)),
+          SyntheticCustomerConfiguration: S.optional(__S(17960, __c561, 8)),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           Status: S.optional(S.String),
@@ -39015,16 +40506,16 @@ function __c402(j: number): any {
       ).annotate({ identifier: "UpdateTestCaseRequest" });
   }
 }
-function __c403(j: number): any {
+function __c428(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Id: S.String.pipe(T.HttpLabel("Id")),
-          TelephonyConfig: S.optional(__S(4930, __c154, 2)),
-          SignInConfig: S.optional(__S(4933, __c154, 5)),
-          AgentConfig: S.optional(__S(4930, __c154, 2)),
-          ChannelsConfig: S.optional(__S(4933, __c154, 5)),
+          TelephonyConfig: S.optional(__S(5314, __c166, 2)),
+          SignInConfig: S.optional(__S(5317, __c166, 5)),
+          AgentConfig: S.optional(__S(5314, __c166, 2)),
+          ChannelsConfig: S.optional(__S(5317, __c166, 5)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/traffic-distribution/{Id}" }),
@@ -39038,16 +40529,16 @@ function __c403(j: number): any {
       ).annotate({ identifier: "UpdateTrafficDistributionRequest" });
   }
 }
-function __c404(j: number): any {
+function __c429(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AutoAcceptConfigs: S.optional(__S(17185, __c537, 1)),
-          AfterContactWorkConfigs: S.optional(__S(17188, __c537, 4)),
-          PhoneNumberConfigs: S.optional(__S(17190, __c537, 6)),
-          PersistentConnectionConfigs: S.optional(__S(17192, __c537, 8)),
-          VoiceEnhancementConfigs: S.optional(__S(17194, __c537, 10)),
+          AutoAcceptConfigs: S.optional(__S(18081, __c565, 1)),
+          AfterContactWorkConfigs: S.optional(__S(18084, __c565, 4)),
+          PhoneNumberConfigs: S.optional(__S(18086, __c565, 6)),
+          PersistentConnectionConfigs: S.optional(__S(18088, __c565, 8)),
+          VoiceEnhancementConfigs: S.optional(__S(18090, __c565, 10)),
           UserId: S.String.pipe(T.HttpLabel("UserId")),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
         }).pipe(
@@ -39063,7 +40554,7 @@ function __c404(j: number): any {
       ).annotate({ identifier: "UpdateUserConfigRequest" });
   }
 }
-function __c405(j: number): any {
+function __c430(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39084,38 +40575,7 @@ function __c405(j: number): any {
       ).annotate({ identifier: "UpdateUserHierarchyRequest" });
   }
 }
-function __c406(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          QueueId: S.String.pipe(T.HttpLabel("QueueId")),
-          EmailAddressesConfig: __S(13024, __c407, 0),
-          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-        }).pipe(
-          T.all(
-            T.Http({
-              method: "POST",
-              uri: "/queues/{InstanceId}/{QueueId}/associate-email-addresses",
-            }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "AssociateQueueEmailAddressesRequest" });
-  }
-}
-function __c407(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(10400, __c325, 0));
-  }
-}
-function __c408(j: number): any {
+function __c431(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39139,22 +40599,22 @@ function __c408(j: number): any {
       ).annotate({ identifier: "UpdateUserHierarchyGroupNameRequest" });
   }
 }
-function __c409(j: number): any {
+function __c432(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          LevelOne: S.optional(__S(16768, __c524, 0)),
-          LevelTwo: S.optional(__S(16768, __c524, 0)),
-          LevelThree: S.optional(__S(16768, __c524, 0)),
-          LevelFour: S.optional(__S(16768, __c524, 0)),
-          LevelFive: S.optional(__S(16768, __c524, 0)),
+          LevelOne: S.optional(__S(17664, __c552, 0)),
+          LevelTwo: S.optional(__S(17664, __c552, 0)),
+          LevelThree: S.optional(__S(17664, __c552, 0)),
+          LevelFour: S.optional(__S(17664, __c552, 0)),
+          LevelFive: S.optional(__S(17664, __c552, 0)),
         }),
       ).annotate({ identifier: "HierarchyStructureUpdate" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          HierarchyStructure: __S(13088, __c409, 0),
+          HierarchyStructure: __S(13824, __c432, 0),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
         }).pipe(
           T.all(
@@ -39169,12 +40629,12 @@ function __c409(j: number): any {
       ).annotate({ identifier: "UpdateUserHierarchyStructureRequest" });
   }
 }
-function __c410(j: number): any {
+function __c433(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          IdentityInfo: __S(17248, __c539, 0),
+          IdentityInfo: __S(18144, __c567, 0),
           UserId: S.String.pipe(T.HttpLabel("UserId")),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
         }).pipe(
@@ -39190,7 +40650,7 @@ function __c410(j: number): any {
       ).annotate({ identifier: "UpdateUserIdentityInfoRequest" });
   }
 }
-function __c411(j: number): any {
+function __c434(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39219,12 +40679,12 @@ function __c411(j: number): any {
       ).annotate({ identifier: "UpdateUserNotificationStatusRequest" });
   }
 }
-function __c412(j: number): any {
+function __c435(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          PhoneConfig: __S(17216, __c538, 0),
+          PhoneConfig: __S(18112, __c566, 0),
           UserId: S.String.pipe(T.HttpLabel("UserId")),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
         }).pipe(
@@ -39240,14 +40700,14 @@ function __c412(j: number): any {
       ).annotate({ identifier: "UpdateUserPhoneConfigRequest" });
   }
 }
-function __c413(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           UserId: S.String.pipe(T.HttpLabel("UserId")),
-          UserProficiencies: __S(13889, __c434, 1),
+          UserProficiencies: __S(14561, __c455, 1),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/users/{InstanceId}/{UserId}/proficiencies" }),
@@ -39261,7 +40721,60 @@ function __c413(j: number): any {
       ).annotate({ identifier: "UpdateUserProficienciesRequest" });
   }
 }
-function __c414(j: number): any {
+function __c437(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          RoutingProfileId: S.String.pipe(T.HttpLabel("RoutingProfileId")),
+          QueueConfigs: S.optional(__S(14081, __c440, 1)),
+          ManualAssignmentQueueConfigs: S.optional(__S(14017, __c438, 1)),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/routing-profiles/{InstanceId}/{RoutingProfileId}/associate-queues",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "AssociateRoutingProfileQueuesRequest" });
+  }
+}
+function __c438(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ QueueReference: __S(14048, __c439, 0) })).annotate({
+        identifier: "RoutingProfileManualAssignmentQueueConfig",
+      });
+    case 1:
+      return S.Array(__S(14016, __c438, 0));
+  }
+}
+function __c439(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ QueueId: S.String, Channel: S.String })).annotate({
+        identifier: "RoutingProfileQueueReference",
+      });
+  }
+}
+function __c440(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ QueueReference: __S(14048, __c439, 0), Priority: S.Number, Delay: S.Number }),
+      ).annotate({ identifier: "RoutingProfileQueueConfig" });
+    case 1:
+      return S.Array(__S(14080, __c440, 0));
+  }
+}
+function __c441(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39282,12 +40795,12 @@ function __c414(j: number): any {
       ).annotate({ identifier: "UpdateUserRoutingProfileRequest" });
   }
 }
-function __c415(j: number): any {
+function __c442(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SecurityProfileIds: __S(13408, __c419, 0),
+          SecurityProfileIds: __S(13632, __c426, 0),
           UserId: S.String.pipe(T.HttpLabel("UserId")),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
         }).pipe(
@@ -39303,7 +40816,7 @@ function __c415(j: number): any {
       ).annotate({ identifier: "UpdateUserSecurityProfilesRequest" });
   }
 }
-function __c416(j: number): any {
+function __c443(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39311,7 +40824,7 @@ function __c416(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           ViewId: S.String.pipe(T.HttpLabel("ViewId")),
           Status: S.String,
-          Content: __S(17344, __c542, 0),
+          Content: __S(128, __c4, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/views/{InstanceId}/{ViewId}" }),
@@ -39325,7 +40838,7 @@ function __c416(j: number): any {
       ).annotate({ identifier: "UpdateViewContentRequest" });
   }
 }
-function __c417(j: number): any {
+function __c444(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39347,37 +40860,7 @@ function __c417(j: number): any {
       ).annotate({ identifier: "UpdateViewMetadataRequest" });
   }
 }
-function __c418(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          QueueId: S.String.pipe(T.HttpLabel("QueueId")),
-          QuickConnectIds: __S(13408, __c419, 0),
-        }).pipe(
-          T.all(
-            T.Http({
-              method: "POST",
-              uri: "/queues/{InstanceId}/{QueueId}/associate-quick-connects",
-            }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "AssociateQueueQuickConnectsRequest" });
-  }
-}
-function __c419(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c420(j: number): any {
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39400,7 +40883,7 @@ function __c420(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceMetadataRequest" });
   }
 }
-function __c421(j: number): any {
+function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39425,14 +40908,14 @@ function __c421(j: number): any {
       ).annotate({ identifier: "UpdateWorkspacePageRequest" });
   }
 }
-function __c422(j: number): any {
+function __c447(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           WorkspaceId: S.String.pipe(T.HttpLabel("WorkspaceId")),
-          Theme: S.optional(__S(106, __c3, 10)),
+          Theme: S.optional(__S(298, __c9, 10)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/workspaces/{InstanceId}/{WorkspaceId}/theme" }),
@@ -39446,7 +40929,7 @@ function __c422(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceThemeRequest" });
   }
 }
-function __c423(j: number): any {
+function __c448(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39467,60 +40950,7 @@ function __c423(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceVisibilityRequest" });
   }
 }
-function __c424(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          RoutingProfileId: S.String.pipe(T.HttpLabel("RoutingProfileId")),
-          QueueConfigs: S.optional(__S(13665, __c427, 1)),
-          ManualAssignmentQueueConfigs: S.optional(__S(13601, __c425, 1)),
-        }).pipe(
-          T.all(
-            T.Http({
-              method: "POST",
-              uri: "/routing-profiles/{InstanceId}/{RoutingProfileId}/associate-queues",
-            }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "AssociateRoutingProfileQueuesRequest" });
-  }
-}
-function __c425(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ QueueReference: __S(13632, __c426, 0) })).annotate({
-        identifier: "RoutingProfileManualAssignmentQueueConfig",
-      });
-    case 1:
-      return S.Array(__S(13600, __c425, 0));
-  }
-}
-function __c426(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ QueueId: S.String, Channel: S.String })).annotate({
-        identifier: "RoutingProfileQueueReference",
-      });
-  }
-}
-function __c427(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ QueueReference: __S(13632, __c426, 0), Priority: S.Number, Delay: S.Number }),
-      ).annotate({ identifier: "RoutingProfileQueueConfig" });
-    case 1:
-      return S.Array(__S(13664, __c427, 0));
-  }
-}
-function __c428(j: number): any {
+function __c449(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39541,13 +40971,13 @@ function __c428(j: number): any {
       ).annotate({ identifier: "AssociateSecurityKeyRequest" });
   }
 }
-function __c429(j: number): any {
+function __c450(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          SecurityProfiles: __S(13760, __c430, 0),
+          SecurityProfiles: __S(14432, __c451, 0),
           EntityType: S.String,
           EntityArn: S.String,
         }).pipe(
@@ -39563,13 +40993,13 @@ function __c429(j: number): any {
       ).annotate({ identifier: "AssociateSecurityProfilesRequest" });
   }
 }
-function __c430(j: number): any {
+function __c451(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(13792, __c431, 0));
+      return S.Array(__S(14464, __c452, 0));
   }
 }
-function __c431(j: number): any {
+function __c452(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Id: S.optional(S.String) })).annotate({
@@ -39577,7 +41007,7 @@ function __c431(j: number): any {
       });
   }
 }
-function __c432(j: number): any {
+function __c453(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39601,14 +41031,14 @@ function __c432(j: number): any {
       ).annotate({ identifier: "AssociateTrafficDistributionGroupUserRequest" });
   }
 }
-function __c433(j: number): any {
+function __c454(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           UserId: S.String.pipe(T.HttpLabel("UserId")),
-          UserProficiencies: __S(13889, __c434, 1),
+          UserProficiencies: __S(14561, __c455, 1),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/users/{InstanceId}/{UserId}/associate-proficiencies" }),
@@ -39622,24 +41052,24 @@ function __c433(j: number): any {
       ).annotate({ identifier: "AssociateUserProficienciesRequest" });
   }
 }
-function __c434(j: number): any {
+function __c455(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ AttributeName: S.String, AttributeValue: S.String, Level: S.Number }),
       ).annotate({ identifier: "UserProficiency" });
     case 1:
-      return S.Array(__S(13888, __c434, 0));
+      return S.Array(__S(14560, __c455, 0));
   }
 }
-function __c435(j: number): any {
+function __c456(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           WorkspaceId: S.String.pipe(T.HttpLabel("WorkspaceId")),
-          ResourceArns: __S(13408, __c419, 0),
+          ResourceArns: __S(13632, __c426, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/workspaces/{InstanceId}/{WorkspaceId}/associate" }),
@@ -39653,14 +41083,14 @@ function __c435(j: number): any {
       ).annotate({ identifier: "AssociateWorkspaceRequest" });
   }
 }
-function __c436(j: number): any {
+function __c457(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ResourceArn: S.optional(S.String) })).annotate({
         identifier: "SuccessfulBatchAssociationSummary",
       });
     case 1:
-      return S.Array(__S(13952, __c436, 0));
+      return S.Array(__S(14624, __c457, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -39670,23 +41100,23 @@ function __c436(j: number): any {
         }),
       ).annotate({ identifier: "FailedBatchAssociationSummary" });
     case 3:
-      return S.Array(__S(13954, __c436, 2));
+      return S.Array(__S(14626, __c457, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          SuccessfulList: S.optional(__S(13953, __c436, 1)),
-          FailedList: S.optional(__S(13955, __c436, 3)),
+          SuccessfulList: S.optional(__S(14625, __c457, 1)),
+          FailedList: S.optional(__S(14627, __c457, 3)),
         }),
       ).annotate({ identifier: "AssociateWorkspaceResponse" });
   }
 }
-function __c437(j: number): any {
+function __c458(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          DataSetIds: __S(13408, __c419, 0),
+          DataSetIds: __S(13632, __c426, 0),
           TargetAccountId: S.optional(S.String),
         }).pipe(
           T.all(
@@ -39702,13 +41132,13 @@ function __c437(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Created: S.optional(__S(14017, __c438, 1)),
-          Errors: S.optional(__S(14049, __c439, 1)),
+          Created: S.optional(__S(14689, __c459, 1)),
+          Errors: S.optional(__S(14721, __c460, 1)),
         }),
       ).annotate({ identifier: "BatchAssociateAnalyticsDataSetResponse" });
   }
 }
-function __c438(j: number): any {
+function __c459(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39721,27 +41151,27 @@ function __c438(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsDataAssociationResult" });
     case 1:
-      return S.Array(__S(14016, __c438, 0));
+      return S.Array(__S(14688, __c459, 0));
   }
 }
-function __c439(j: number): any {
+function __c460(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ ErrorCode: S.optional(S.String), ErrorMessage: S.optional(S.String) }),
       ).annotate({ identifier: "ErrorResult" });
     case 1:
-      return S.Array(__S(14048, __c439, 0));
+      return S.Array(__S(14720, __c460, 0));
   }
 }
-function __c440(j: number): any {
+function __c461(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           DataTableId: S.String.pipe(T.HttpLabel("DataTableId")),
-          Values: __S(14209, __c444, 1),
+          Values: __S(14881, __c465, 1),
         }).pipe(
           T.all(
             T.Http({
@@ -39759,45 +41189,45 @@ function __c440(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          PrimaryValues: __S(14145, __c442, 1),
+          PrimaryValues: __S(14817, __c463, 1),
           AttributeName: S.String,
           RecordId: S.String,
-          LockVersion: __S(14176, __c443, 0),
+          LockVersion: __S(14848, __c464, 0),
         }),
       ).annotate({ identifier: "BatchCreateDataTableValueSuccessResult" });
     case 2:
-      return S.Array(__S(14081, __c440, 1));
+      return S.Array(__S(14753, __c461, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Successful: __S(14082, __c440, 2), Failed: __S(14113, __c441, 1) }),
+        S.Struct({ Successful: __S(14754, __c461, 2), Failed: __S(14785, __c462, 1) }),
       ).annotate({ identifier: "BatchCreateDataTableValueResponse" });
   }
 }
-function __c441(j: number): any {
+function __c462(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          PrimaryValues: __S(14145, __c442, 1),
+          PrimaryValues: __S(14817, __c463, 1),
           AttributeName: S.String,
           Message: S.String,
         }),
       ).annotate({ identifier: "BatchCreateDataTableValueFailureResult" });
     case 1:
-      return S.Array(__S(14112, __c441, 0));
+      return S.Array(__S(14784, __c462, 0));
   }
 }
-function __c442(j: number): any {
+function __c463(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ AttributeName: S.String, Value: S.String })).annotate({
         identifier: "PrimaryValue",
       });
     case 1:
-      return S.Array(__S(14144, __c442, 0));
+      return S.Array(__S(14816, __c463, 0));
   }
 }
-function __c443(j: number): any {
+function __c464(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39810,41 +41240,41 @@ function __c443(j: number): any {
       ).annotate({ identifier: "DataTableLockVersion" });
   }
 }
-function __c444(j: number): any {
+function __c465(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          PrimaryValues: S.optional(__S(14145, __c442, 1)),
+          PrimaryValues: S.optional(__S(14817, __c463, 1)),
           AttributeName: S.String,
           Value: S.String,
-          LockVersion: S.optional(__S(14176, __c443, 0)),
+          LockVersion: S.optional(__S(14848, __c464, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataTableValue" });
     case 1:
-      return S.Array(__S(14208, __c444, 0));
+      return S.Array(__S(14880, __c465, 0));
   }
 }
-function __c445(j: number): any {
+function __c466(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          PrimaryValues: S.optional(__S(14145, __c442, 1)),
+          PrimaryValues: S.optional(__S(14817, __c463, 1)),
           AttributeName: S.String,
-          LockVersion: __S(14176, __c443, 0),
+          LockVersion: __S(14848, __c464, 0),
         }),
       ).annotate({ identifier: "DataTableDeleteValueIdentifier" });
     case 1:
-      return S.Array(__S(14240, __c445, 0));
+      return S.Array(__S(14912, __c466, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           DataTableId: S.String.pipe(T.HttpLabel("DataTableId")),
-          Values: __S(14241, __c445, 1),
+          Values: __S(14913, __c466, 1),
         }).pipe(
           T.all(
             T.Http({
@@ -39861,38 +41291,38 @@ function __c445(j: number): any {
       ).annotate({ identifier: "BatchDeleteDataTableValueRequest" });
   }
 }
-function __c446(j: number): any {
+function __c467(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          PrimaryValues: __S(14145, __c442, 1),
+          PrimaryValues: __S(14817, __c463, 1),
           AttributeName: S.String,
-          LockVersion: __S(14176, __c443, 0),
+          LockVersion: __S(14848, __c464, 0),
         }),
       ).annotate({ identifier: "BatchDeleteDataTableValueSuccessResult" });
     case 1:
-      return S.Array(__S(14272, __c446, 0));
+      return S.Array(__S(14944, __c467, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ Successful: __S(14273, __c446, 1), Failed: __S(14113, __c441, 1) }),
+        S.Struct({ Successful: __S(14945, __c467, 1), Failed: __S(14785, __c462, 1) }),
       ).annotate({ identifier: "BatchDeleteDataTableValueResponse" });
   }
 }
-function __c447(j: number): any {
+function __c468(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ PrimaryValues: S.optional(__S(14145, __c442, 1)), AttributeName: S.String }),
+        S.Struct({ PrimaryValues: S.optional(__S(14817, __c463, 1)), AttributeName: S.String }),
       ).annotate({ identifier: "DataTableValueIdentifier" });
     case 1:
-      return S.Array(__S(14304, __c447, 0));
+      return S.Array(__S(14976, __c468, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           DataTableId: S.String.pipe(T.HttpLabel("DataTableId")),
-          Values: __S(14305, __c447, 1),
+          Values: __S(14977, __c468, 1),
         }).pipe(
           T.all(
             T.Http({
@@ -39912,23 +41342,23 @@ function __c447(j: number): any {
         S.Struct({
           RecordId: S.String,
           AttributeId: S.String,
-          PrimaryValues: __S(14337, __c448, 1),
+          PrimaryValues: __S(15009, __c469, 1),
           AttributeName: S.String,
           Value: S.optional(S.String),
-          LockVersion: __S(14176, __c443, 0),
+          LockVersion: __S(14848, __c464, 0),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchDescribeDataTableValueSuccessResult" });
     case 4:
-      return S.Array(__S(14307, __c447, 3));
+      return S.Array(__S(14979, __c468, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ Successful: __S(14308, __c447, 4), Failed: __S(14113, __c441, 1) }),
+        S.Struct({ Successful: __S(14980, __c468, 4), Failed: __S(14785, __c462, 1) }),
       ).annotate({ identifier: "BatchDescribeDataTableValueResponse" });
   }
 }
-function __c448(j: number): any {
+function __c469(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39939,16 +41369,16 @@ function __c448(j: number): any {
         }),
       ).annotate({ identifier: "PrimaryValueResponse" });
     case 1:
-      return S.Array(__S(14336, __c448, 0));
+      return S.Array(__S(15008, __c469, 0));
   }
 }
-function __c449(j: number): any {
+function __c470(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          DataSetIds: __S(13408, __c419, 0),
+          DataSetIds: __S(13632, __c426, 0),
           TargetAccountId: S.optional(S.String),
         }).pipe(
           T.all(
@@ -39964,18 +41394,18 @@ function __c449(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Deleted: S.optional(__S(13408, __c419, 0)),
-          Errors: S.optional(__S(14049, __c439, 1)),
+          Deleted: S.optional(__S(13632, __c426, 0)),
+          Errors: S.optional(__S(14721, __c460, 1)),
         }),
       ).annotate({ identifier: "BatchDisassociateAnalyticsDataSetResponse" });
   }
 }
-function __c450(j: number): any {
+function __c471(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          FileIds: __S(13408, __c419, 0),
+          FileIds: __S(13632, __c426, 0),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           AssociatedResourceArn: S.String.pipe(T.HttpQuery("associatedResourceArn")),
         }).pipe(
@@ -39998,14 +41428,14 @@ function __c450(j: number): any {
           FileName: S.String,
           FileSizeInBytes: S.Number,
           FileStatus: S.String,
-          CreatedBy: S.optional(__S(14432, __c451, 0)),
+          CreatedBy: S.optional(__S(15104, __c472, 0)),
           FileUseCaseType: S.optional(S.String),
           AssociatedResourceArn: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "AttachedFile" });
     case 2:
-      return S.Array(__S(14401, __c450, 1));
+      return S.Array(__S(15073, __c471, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -40015,17 +41445,17 @@ function __c450(j: number): any {
         }),
       ).annotate({ identifier: "AttachedFileError" });
     case 4:
-      return S.Array(__S(14403, __c450, 3));
+      return S.Array(__S(15075, __c471, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Files: S.optional(__S(14402, __c450, 2)),
-          Errors: S.optional(__S(14404, __c450, 4)),
+          Files: S.optional(__S(15074, __c471, 2)),
+          Errors: S.optional(__S(15076, __c471, 4)),
         }),
       ).annotate({ identifier: "BatchGetAttachedFileMetadataResponse" });
   }
 }
-function __c451(j: number): any {
+function __c472(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -40034,19 +41464,19 @@ function __c451(j: number): any {
       ]);
   }
 }
-function __c452(j: number): any {
+function __c473(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c453(j: number): any {
+function __c474(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          ResourceIds: __S(13408, __c419, 0),
+          ResourceIds: __S(13632, __c426, 0),
           ResourceType: S.optional(S.String),
         }).pipe(
           T.all(
@@ -40061,11 +41491,11 @@ function __c453(j: number): any {
       ).annotate({ identifier: "BatchGetFlowAssociationRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ FlowAssociationSummaryList: S.optional(__S(14560, __c455, 0)) }),
+        S.Struct({ FlowAssociationSummaryList: S.optional(__S(15232, __c476, 0)) }),
       ).annotate({ identifier: "BatchGetFlowAssociationResponse" });
   }
 }
-function __c454(j: number): any {
+function __c475(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40077,13 +41507,13 @@ function __c454(j: number): any {
       ).annotate({ identifier: "FlowAssociationSummary" });
   }
 }
-function __c455(j: number): any {
+function __c476(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(14528, __c454, 0));
+      return S.Array(__S(15200, __c475, 0));
   }
 }
-function __c456(j: number): any {
+function __c477(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40092,19 +41522,19 @@ function __c456(j: number): any {
           CustomerEndpoint: S.optional(Endpoint),
           RequestIdentifier: S.optional(S.String),
           QueueId: S.optional(S.String),
-          Attributes: S.optional(__S(14464, __c452, 0)),
-          Campaign: S.optional(__S(14656, __c458, 0)),
-          OutboundStrategy: S.optional(__S(14692, __c459, 4)),
+          Attributes: S.optional(__S(15136, __c473, 0)),
+          Campaign: S.optional(__S(15328, __c479, 0)),
+          OutboundStrategy: S.optional(__S(15364, __c480, 4)),
         }),
       ).annotate({ identifier: "ContactDataRequest" });
     case 1:
-      return S.Array(__S(14592, __c456, 0));
+      return S.Array(__S(15264, __c477, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          ContactDataRequestList: __S(14593, __c456, 1),
+          ContactDataRequestList: __S(15265, __c477, 1),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/contact/batch/{InstanceId}" }),
@@ -40121,7 +41551,7 @@ function __c456(j: number): any {
         S.Struct({ RequestIdentifier: S.optional(S.String), ContactId: S.optional(S.String) }),
       ).annotate({ identifier: "SuccessfulRequest" });
     case 4:
-      return S.Array(__S(14595, __c456, 3));
+      return S.Array(__S(15267, __c477, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -40131,23 +41561,23 @@ function __c456(j: number): any {
         }),
       ).annotate({ identifier: "FailedRequest" });
     case 6:
-      return S.Array(__S(14597, __c456, 5));
+      return S.Array(__S(15269, __c477, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          SuccessfulRequestList: S.optional(__S(14596, __c456, 4)),
-          FailedRequestList: S.optional(__S(14598, __c456, 6)),
+          SuccessfulRequestList: S.optional(__S(15268, __c477, 4)),
+          FailedRequestList: S.optional(__S(15270, __c477, 6)),
         }),
       ).annotate({ identifier: "BatchPutContactResponse" });
   }
 }
-function __c457(j: number): any {
+function __c478(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c458(j: number): any {
+function __c479(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ CampaignId: S.optional(S.String) })).annotate({
@@ -40155,7 +41585,7 @@ function __c458(j: number): any {
       });
   }
 }
-function __c459(j: number): any {
+function __c480(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ DurationInSeconds: S.Number })).annotate({
@@ -40164,32 +41594,32 @@ function __c459(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          PostAcceptTimeoutConfig: __S(14688, __c459, 0),
-          AllowedUserActions: __S(14624, __c457, 0),
+          PostAcceptTimeoutConfig: __S(15360, __c480, 0),
+          AllowedUserActions: __S(15296, __c478, 0),
         }),
       ).annotate({ identifier: "Preview" });
     case 2:
-      return S.suspend(() => S.Struct({ Preview: S.optional(__S(14689, __c459, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ Preview: S.optional(__S(15361, __c480, 1)) })).annotate({
         identifier: "AgentFirst",
       });
     case 3:
-      return S.suspend(() => S.Struct({ AgentFirst: S.optional(__S(14690, __c459, 2)) })).annotate({
+      return S.suspend(() => S.Struct({ AgentFirst: S.optional(__S(15362, __c480, 2)) })).annotate({
         identifier: "OutboundStrategyConfig",
       });
     case 4:
       return S.suspend(() =>
-        S.Struct({ Type: S.String, Config: S.optional(__S(14691, __c459, 3)) }),
+        S.Struct({ Type: S.String, Config: S.optional(__S(15363, __c480, 3)) }),
       ).annotate({ identifier: "OutboundStrategy" });
   }
 }
-function __c460(j: number): any {
+function __c481(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           DataTableId: S.String.pipe(T.HttpLabel("DataTableId")),
-          Values: __S(14209, __c444, 1),
+          Values: __S(14881, __c465, 1),
         }).pipe(
           T.all(
             T.Http({
@@ -40206,7 +41636,7 @@ function __c460(j: number): any {
       ).annotate({ identifier: "BatchUpdateDataTableValueRequest" });
   }
 }
-function __c461(j: number): any {
+function __c482(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40215,7 +41645,7 @@ function __c461(j: number): any {
           InstanceId: S.optional(S.String),
           PhoneNumber: S.String,
           PhoneNumberDescription: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -40230,7 +41660,7 @@ function __c461(j: number): any {
       ).annotate({ identifier: "ClaimPhoneNumberRequest" });
   }
 }
-function __c462(j: number): any {
+function __c483(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40238,7 +41668,7 @@ function __c462(j: number): any {
       ).annotate({ identifier: "ClaimPhoneNumberResponse" });
   }
 }
-function __c463(j: number): any {
+function __c484(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40259,7 +41689,7 @@ function __c463(j: number): any {
       ).annotate({ identifier: "CompleteAttachedFileUploadRequest" });
   }
 }
-function __c464(j: number): any {
+function __c485(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40269,7 +41699,7 @@ function __c464(j: number): any {
           Description: S.optional(S.String),
           State: S.String,
           DisplayOrder: S.optional(S.Number),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/agent-status/{InstanceId}" }),
@@ -40287,7 +41717,294 @@ function __c464(j: number): any {
       ).annotate({ identifier: "CreateAgentStatusResponse" });
   }
 }
-function __c465(j: number): any {
+function __c486(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          Name: S.String,
+          Description: S.optional(S.String),
+          Status: S.String,
+          OwnerId: S.optional(S.String),
+          DataSegments: S.optional(__S(15659, __c489, 11)),
+          Filters: S.optional(__S(15657, __c489, 9)),
+          FilterOptions: S.optional(__S(14432, __c451, 0)),
+          TemplateType: S.optional(S.String),
+          TemplateVersion: S.optional(S.Number),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          Widgets: S.optional(__S(15587, __c487, 3)),
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/analytics-dashboards/{InstanceId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CreateAnalyticsDashboardRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ DashboardArn: S.String, DashboardId: S.String })).annotate({
+        identifier: "CreateAnalyticsDashboardResponse",
+      });
+  }
+}
+function __c487(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SortOrder: S.optional(__S(15669, __c489, 21)),
+          Filters: S.optional(__S(15657, __c489, 9)),
+        }),
+      ).annotate({ identifier: "AnalyticsMetricConfigurationOverrides" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DataSegments: S.optional(__S(15659, __c489, 11)),
+          Groupings: S.optional(__S(15661, __c489, 13)),
+          Metrics: S.optional(__S(15668, __c489, 20)),
+          SortOrder: S.optional(__S(15669, __c489, 21)),
+          Filters: S.optional(__S(15657, __c489, 9)),
+          DefaultResourceType: S.optional(S.String),
+          Overrides: S.optional(__S(15584, __c487, 0)),
+        }),
+      ).annotate({ identifier: "AnalyticsDashboardMetricConfiguration" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.optional(S.String),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          Presentation: S.optional(S.String),
+          FilterOptions: S.optional(__S(14432, __c451, 0)),
+          MetricConfiguration: S.optional(__S(15585, __c487, 1)),
+          TemplateType: S.optional(S.String),
+          TemplateVersion: S.optional(S.Number),
+          RefId: S.optional(S.String),
+          Overrides: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalyticsDashboardWidget" });
+    case 3:
+      return S.Array(__S(15586, __c487, 2));
+  }
+}
+function __c488(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MetricFilterKey: S.optional(S.String),
+          MetricFilterValues: S.optional(__S(13632, __c426, 0)),
+          Negate: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "MetricFilterV2" });
+    case 1:
+      return S.Array(__S(15616, __c488, 0));
+  }
+}
+function __c489(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ Start: S.String, End: S.optional(S.String), Timezone: S.optional(S.String) }),
+      ).annotate({ identifier: "AnalyticsTimeRangeSegment" });
+    case 1:
+      return S.Array(
+        /*@__PURE__*/ S.suspend((): S.Schema<AnalyticsFilterSearchCriteria> =>
+          __S(15657, __c489, 9),
+        ).annotate({ identifier: "AnalyticsFilterSearchCriteria" }),
+      );
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Key: S.String,
+          Comparison: S.String,
+          Values: __S(15680, __c490, 0),
+          FilterKeyType: S.optional(S.String),
+          Unit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalyticsNumberFilterCondition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Key: S.String,
+          Comparison: S.String,
+          Values: S.optional(__S(13632, __c426, 0)),
+          FilterKeyType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalyticsStringFilterCondition" });
+    case 4:
+      return S.suspend(() => S.Struct({ Key: S.String, Comparison: S.String })).annotate({
+        identifier: "AnalyticsBooleanFilterCondition",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          MetricAlias: S.String,
+          Comparison: S.String,
+          Values: S.optional(__S(15680, __c490, 0)),
+        }),
+      ).annotate({ identifier: "AnalyticsMetricFilterCondition" });
+    case 6:
+      return S.suspend(() => S.Struct({ Key: S.String, Value: S.String })).annotate({
+        identifier: "AnalyticsTagFilterValue",
+      });
+    case 7:
+      return S.Array(__S(15654, __c489, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({ ResourceType: S.String, Values: S.optional(__S(15655, __c489, 7)) }),
+      ).annotate({ identifier: "AnalyticsTagFilterCondition" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          OrConditions: S.optional(
+            S.suspend(() => __S(15649, __c489, 1)).annotate({
+              identifier: "AnalyticsFilterSearchCriteriaList",
+            }),
+          ),
+          AndConditions: S.optional(
+            S.suspend(() => __S(15649, __c489, 1)).annotate({
+              identifier: "AnalyticsFilterSearchCriteriaList",
+            }),
+          ),
+          NumberCondition: S.optional(__S(15650, __c489, 2)),
+          StringCondition: S.optional(__S(15651, __c489, 3)),
+          BooleanCondition: S.optional(__S(15652, __c489, 4)),
+          MetricCondition: S.optional(__S(15653, __c489, 5)),
+          TagCondition: S.optional(__S(15656, __c489, 8)),
+        }),
+      ).annotate({ identifier: "AnalyticsFilterSearchCriteria" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.optional(S.String),
+          TimeRange: S.optional(__S(15648, __c489, 0)),
+          Filters: S.optional(__S(15657, __c489, 9)),
+        }),
+      ).annotate({ identifier: "AnalyticsDataSegment" });
+    case 11:
+      return S.Array(__S(15658, __c489, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({ Id: S.optional(S.String), DisplayProperties: S.optional(S.String) }),
+      ).annotate({ identifier: "AnalyticsWidgetGrouping" });
+    case 13:
+      return S.Array(__S(15660, __c489, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({ Comparison: S.String, ThresholdValue: S.Number, Unit: S.optional(S.String) }),
+      ).annotate({ identifier: "MetricThreshold" });
+    case 15:
+      return S.Array(__S(15662, __c489, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          MetricId: S.optional(S.String),
+          SegmentId: S.optional(S.String),
+          Alias: S.optional(S.String),
+          Thresholds: S.optional(__S(15663, __c489, 15)),
+          MetricFilters: S.optional(__S(15617, __c488, 1)),
+          DropLastGrouping: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AnalyticsMetricExpressionComponent" });
+    case 17:
+      return S.Array(__S(15664, __c489, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          MetricId: S.optional(S.String),
+          MetricExpression: S.optional(S.String),
+          MetricExpressionComponents: S.optional(__S(15665, __c489, 17)),
+          SegmentId: S.optional(S.String),
+          Alias: S.optional(S.String),
+          MetricFilters: S.optional(__S(15617, __c488, 1)),
+          Thresholds: S.optional(__S(15663, __c489, 15)),
+        }),
+      ).annotate({ identifier: "AnalyticsMetricDefinition" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          MetricDefinition: __S(15666, __c489, 18),
+          DisplayProperties: S.optional(S.String),
+          Overrides: S.optional(__S(15712, __c491, 0)),
+          Visibility: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalyticsWidgetMetric" });
+    case 20:
+      return S.Array(__S(15667, __c489, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({ MetricAlias: S.optional(S.String), Direction: S.optional(S.String) }),
+      ).annotate({ identifier: "AnalyticsWidgetSortOrder" });
+  }
+}
+function __c490(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c491(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ Name: S.optional(S.String) })).annotate({
+        identifier: "AnalyticsWidgetMetricOverrides",
+      });
+  }
+}
+function __c492(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
+          Name: S.String,
+          Description: S.optional(S.String),
+          Status: S.String,
+          Presentation: S.String,
+          MetricConfiguration: __S(15776, __c493, 0),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          TemplateType: S.optional(S.String),
+          TemplateVersion: S.optional(S.Number),
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/analytics-widgets/{InstanceId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CreateAnalyticsWidgetRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ WidgetArn: S.String, WidgetId: S.String })).annotate({
+        identifier: "CreateAnalyticsWidgetResponse",
+      });
+  }
+}
+function __c493(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Metrics: __S(15668, __c489, 20),
+          DataSegments: S.optional(__S(15659, __c489, 11)),
+          Groupings: S.optional(__S(15661, __c489, 13)),
+          SortOrder: S.optional(__S(15669, __c489, 21)),
+          Filters: S.optional(__S(15657, __c489, 9)),
+          DefaultResourceType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalyticsWidgetMetricConfiguration" });
+  }
+}
+function __c494(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40297,7 +42014,7 @@ function __c465(j: number): any {
           FileUseCaseType: S.String,
           FileSourceUri: S.String,
           AssociatedResourceArn: S.String.pipe(T.HttpQuery("associatedResourceArn")),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/attached-files/{InstanceId}/files" }),
@@ -40320,12 +42037,12 @@ function __c465(j: number): any {
       ).annotate({ identifier: "CreateAttachedFileResponse" });
   }
 }
-function __c466(j: number): any {
+function __c495(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SecurityProfileIds: S.optional(__S(13408, __c419, 0)),
+          SecurityProfileIds: S.optional(__S(13632, __c426, 0)),
           EntityType: S.String,
           EntityId: S.optional(S.String),
           DomainName: S.optional(S.String),
@@ -40335,7 +42052,7 @@ function __c466(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          Scope: __S(14912, __c466, 0),
+          Scope: __S(15840, __c495, 0),
           MaxSessionDurationMinutes: S.optional(S.Number),
           SessionInactivityDurationMinutes: S.Number,
         }).pipe(
@@ -40360,7 +42077,7 @@ function __c466(j: number): any {
       ).annotate({ identifier: "CreateAuthCodeResponse" });
   }
 }
-function __c467(j: number): any {
+function __c496(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40368,16 +42085,16 @@ function __c467(j: number): any {
           InstanceId: S.String,
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           RelatedContactId: S.optional(S.String),
-          Attributes: S.optional(__S(14464, __c452, 0)),
-          References: S.optional(__S(15105, __c472, 1)),
+          Attributes: S.optional(__S(15136, __c473, 0)),
+          References: S.optional(__S(16033, __c501, 1)),
           Channel: S.String,
           InitiationMethod: S.String,
           ExpiryDurationInMinutes: S.optional(S.Number),
-          UserInfo: S.optional(__S(15072, __c471, 0)),
+          UserInfo: S.optional(__S(16000, __c500, 0)),
           InitiateAs: S.optional(S.String),
           Name: S.optional(SensitiveString),
           Description: S.optional(SensitiveString),
-          SegmentAttributes: S.optional(__S(15008, __c469, 0)),
+          SegmentAttributes: S.optional(__S(15936, __c498, 0)),
           PreviousContactId: S.optional(S.String),
         }).pipe(
           T.all(
@@ -40392,19 +42109,19 @@ function __c467(j: number): any {
       ).annotate({ identifier: "CreateContactRequest" });
   }
 }
-function __c468(j: number): any {
+function __c497(j: number): any {
   switch (j) {
     case 0:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend((): S.Schema<SegmentAttributeValue> => __S(14978, __c468, 2))
+        /*@__PURE__*/ S.suspend((): S.Schema<SegmentAttributeValue> => __S(15906, __c497, 2))
           .annotate({ identifier: "SegmentAttributeValue" })
           .pipe(S.optional),
       );
     case 1:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<SegmentAttributeValue> =>
-          __S(14978, __c468, 2),
+          __S(15906, __c497, 2),
         ).annotate({ identifier: "SegmentAttributeValue" }),
       );
     case 2:
@@ -40412,13 +42129,13 @@ function __c468(j: number): any {
         S.Struct({
           ValueString: S.optional(S.String),
           ValueMap: S.optional(
-            S.suspend(() => __S(14976, __c468, 0)).annotate({
+            S.suspend(() => __S(15904, __c497, 0)).annotate({
               identifier: "SegmentAttributeValueMap",
             }),
           ),
           ValueInteger: S.optional(S.Number),
           ValueList: S.optional(
-            S.suspend(() => __S(14977, __c468, 1)).annotate({
+            S.suspend(() => __S(15905, __c497, 1)).annotate({
               identifier: "SegmentAttributeValueList",
             }),
           ),
@@ -40427,18 +42144,18 @@ function __c468(j: number): any {
       ).annotate({ identifier: "SegmentAttributeValue" });
   }
 }
-function __c469(j: number): any {
+function __c498(j: number): any {
   switch (j) {
     case 0:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend((): S.Schema<SegmentAttributeValue> => __S(14978, __c468, 2))
+        /*@__PURE__*/ S.suspend((): S.Schema<SegmentAttributeValue> => __S(15906, __c497, 2))
           .annotate({ identifier: "SegmentAttributeValue" })
           .pipe(S.optional),
       );
   }
 }
-function __c470(j: number): any {
+function __c499(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40446,7 +42163,7 @@ function __c470(j: number): any {
       ).annotate({ identifier: "CreateContactResponse" });
   }
 }
-function __c471(j: number): any {
+function __c500(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ UserId: S.optional(S.String) })).annotate({
@@ -40454,7 +42171,7 @@ function __c471(j: number): any {
       });
   }
 }
-function __c472(j: number): any {
+function __c501(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40467,10 +42184,10 @@ function __c472(j: number): any {
         }),
       ).annotate({ identifier: "Reference" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ __S(15104, __c472, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(16032, __c501, 0).pipe(S.optional));
   }
 }
-function __c473(j: number): any {
+function __c502(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40481,7 +42198,7 @@ function __c473(j: number): any {
           Description: S.optional(S.String),
           Content: S.String,
           Status: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/contact-flows/{InstanceId}" }),
@@ -40503,7 +42220,7 @@ function __c473(j: number): any {
       ).annotate({ identifier: "CreateContactFlowResponse" });
   }
 }
-function __c474(j: number): any {
+function __c503(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40530,7 +42247,7 @@ function __c474(j: number): any {
       ).annotate({ identifier: "CreateContactFlowAliasResponse" });
   }
 }
-function __c475(j: number): any {
+function __c504(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40539,10 +42256,10 @@ function __c475(j: number): any {
           Name: S.String,
           Description: S.optional(S.String),
           Content: S.String,
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Settings: S.optional(S.String),
-          ExternalInvocationConfiguration: S.optional(__S(15232, __c476, 0)),
+          ExternalInvocationConfiguration: S.optional(__S(16160, __c505, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/contact-flow-modules/{InstanceId}" }),
@@ -40556,7 +42273,7 @@ function __c475(j: number): any {
       ).annotate({ identifier: "CreateContactFlowModuleRequest" });
   }
 }
-function __c476(j: number): any {
+function __c505(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Enabled: S.optional(S.Boolean) })).annotate({
@@ -40564,7 +42281,7 @@ function __c476(j: number): any {
       });
   }
 }
-function __c477(j: number): any {
+function __c506(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40572,7 +42289,7 @@ function __c477(j: number): any {
       ).annotate({ identifier: "CreateContactFlowModuleResponse" });
   }
 }
-function __c478(j: number): any {
+function __c507(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40602,7 +42319,7 @@ function __c478(j: number): any {
       ).annotate({ identifier: "CreateContactFlowModuleAliasResponse" });
   }
 }
-function __c479(j: number): any {
+function __c508(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40631,7 +42348,7 @@ function __c479(j: number): any {
       ).annotate({ identifier: "CreateContactFlowModuleVersionResponse" });
   }
 }
-function __c480(j: number): any {
+function __c509(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40660,7 +42377,7 @@ function __c480(j: number): any {
       ).annotate({ identifier: "CreateContactFlowVersionResponse" });
   }
 }
-function __c481(j: number): any {
+function __c510(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40671,7 +42388,7 @@ function __c481(j: number): any {
           TimeZone: S.String,
           ValueLockLevel: S.String,
           Status: S.String,
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/data-tables/{InstanceId}" }),
@@ -40685,11 +42402,11 @@ function __c481(j: number): any {
       ).annotate({ identifier: "CreateDataTableRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Id: S.String, Arn: S.String, LockVersion: __S(14176, __c443, 0) }),
+        S.Struct({ Id: S.String, Arn: S.String, LockVersion: __S(14848, __c464, 0) }),
       ).annotate({ identifier: "CreateDataTableResponse" });
   }
 }
-function __c482(j: number): any {
+function __c511(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40700,7 +42417,7 @@ function __c482(j: number): any {
           ValueType: S.String,
           Description: S.optional(S.String),
           Primary: S.optional(S.Boolean),
-          Validation: S.optional(__S(15457, __c483, 1)),
+          Validation: S.optional(__S(16385, __c512, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/data-tables/{InstanceId}/{DataTableId}/attributes" }),
@@ -40717,16 +42434,16 @@ function __c482(j: number): any {
         S.Struct({
           Name: S.String,
           AttributeId: S.optional(S.String),
-          LockVersion: __S(14176, __c443, 0),
+          LockVersion: __S(14848, __c464, 0),
         }),
       ).annotate({ identifier: "CreateDataTableAttributeResponse" });
   }
 }
-function __c483(j: number): any {
+function __c512(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Strict: S.optional(S.Boolean), Values: S.optional(__S(13408, __c419, 0)) }),
+        S.Struct({ Strict: S.optional(S.Boolean), Values: S.optional(__S(13632, __c426, 0)) }),
       ).annotate({ identifier: "ValidationEnum" });
     case 1:
       return S.suspend(() =>
@@ -40741,12 +42458,12 @@ function __c483(j: number): any {
           ExclusiveMinimum: S.optional(S.Number),
           ExclusiveMaximum: S.optional(S.Number),
           MultipleOf: S.optional(S.Number),
-          Enum: S.optional(__S(15456, __c483, 0)),
+          Enum: S.optional(__S(16384, __c512, 0)),
         }),
       ).annotate({ identifier: "Validation" });
   }
 }
-function __c484(j: number): any {
+function __c513(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40755,7 +42472,7 @@ function __c484(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           EmailAddress: SensitiveString,
           DisplayName: S.optional(SensitiveString),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           ClientToken: S.optional(S.String),
         }).pipe(
           T.all(
@@ -40770,7 +42487,7 @@ function __c484(j: number): any {
       ).annotate({ identifier: "CreateEmailAddressRequest" });
   }
 }
-function __c485(j: number): any {
+function __c514(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40778,7 +42495,7 @@ function __c485(j: number): any {
       ).annotate({ identifier: "CreateEmailAddressResponse" });
   }
 }
-function __c486(j: number): any {
+function __c515(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40786,15 +42503,15 @@ function __c486(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Title: S.String,
           Description: S.optional(S.String),
-          Items: __S(15656, __c489, 8),
-          ScoringStrategy: S.optional(__S(15657, __c489, 9)),
-          AutoEvaluationConfiguration: S.optional(__S(15584, __c487, 0)),
+          Items: __S(16584, __c518, 8),
+          ScoringStrategy: S.optional(__S(16585, __c518, 9)),
+          AutoEvaluationConfiguration: S.optional(__S(16512, __c516, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           AsDraft: S.optional(S.Boolean),
-          Tags: S.optional(__S(14464, __c452, 0)),
-          ReviewConfiguration: S.optional(__S(15660, __c489, 12)),
-          TargetConfiguration: S.optional(__S(15661, __c489, 13)),
-          LanguageConfiguration: S.optional(__S(15662, __c489, 14)),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          ReviewConfiguration: S.optional(__S(16588, __c518, 12)),
+          TargetConfiguration: S.optional(__S(16589, __c518, 13)),
+          LanguageConfiguration: S.optional(__S(16590, __c518, 14)),
           AIVersion: S.optional(S.String),
         }).pipe(
           T.all(
@@ -40813,7 +42530,7 @@ function __c486(j: number): any {
       ).annotate({ identifier: "CreateEvaluationFormResponse" });
   }
 }
-function __c487(j: number): any {
+function __c516(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Enabled: S.Boolean })).annotate({
@@ -40821,7 +42538,7 @@ function __c487(j: number): any {
       });
   }
 }
-function __c488(j: number): any {
+function __c517(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40832,7 +42549,7 @@ function __c488(j: number): any {
         }),
       ).annotate({ identifier: "EvaluationFormScoreThreshold" });
     case 1:
-      return S.Array(__S(15616, __c488, 0));
+      return S.Array(__S(16544, __c517, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -40857,34 +42574,34 @@ function __c488(j: number): any {
         }),
       ).annotate({ identifier: "EvaluationFormItemEnablementSourceValue" });
     case 4:
-      return S.Array(__S(15619, __c488, 3));
+      return S.Array(__S(16547, __c517, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Source: __S(15618, __c488, 2),
-          Values: __S(15620, __c488, 4),
+          Source: __S(16546, __c517, 2),
+          Values: __S(16548, __c517, 4),
           Comparator: S.String,
         }),
       ).annotate({ identifier: "EvaluationFormItemEnablementExpression" });
     case 6:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ Expression: __S(15621, __c488, 5) }),
+        /*@__PURE__*/ S.Struct({ Expression: __S(16549, __c517, 5) }),
         /*@__PURE__*/ S.Struct({
           Condition: /*@__PURE__*/ S.suspend((): S.Schema<EvaluationFormItemEnablementCondition> =>
-            __S(15624, __c488, 8),
+            __S(16552, __c517, 8),
           ).annotate({ identifier: "EvaluationFormItemEnablementCondition" }),
         }),
       ]);
     case 7:
       return S.Array(
-        /*@__PURE__*/ S.suspend(() => __S(15622, __c488, 6)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(16550, __c517, 6)).annotate({
           identifier: "EvaluationFormItemEnablementConditionOperand",
         }),
       );
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Operands: S.suspend(() => __S(15623, __c488, 7)).annotate({
+          Operands: S.suspend(() => __S(16551, __c517, 7)).annotate({
             identifier: "EvaluationFormItemEnablementConditionOperandList",
           }),
           Operator: S.optional(S.String),
@@ -40893,7 +42610,7 @@ function __c488(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          Condition: __S(15624, __c488, 8),
+          Condition: __S(16552, __c517, 8),
           Action: S.String,
           DefaultAction: S.optional(S.String),
         }),
@@ -40904,13 +42621,13 @@ function __c488(j: number): any {
           Title: S.String,
           RefId: S.String,
           Instructions: S.optional(S.String),
-          Items: S.suspend(() => __S(15656, __c489, 8)).annotate({
+          Items: S.suspend(() => __S(16584, __c518, 8)).annotate({
             identifier: "EvaluationFormItemsList",
           }),
           Weight: S.optional(S.Number),
           IsExcludedFromScoring: S.optional(S.Boolean),
-          ScoreThresholds: S.optional(__S(15617, __c488, 1)),
-          Enablement: S.optional(__S(15625, __c488, 9)),
+          ScoreThresholds: S.optional(__S(16545, __c517, 1)),
+          Enablement: S.optional(__S(16553, __c517, 9)),
         }),
       ).annotate({ identifier: "EvaluationFormSection" });
     case 11:
@@ -40928,12 +42645,12 @@ function __c488(j: number): any {
           MaxValue: S.Number,
           Score: S.optional(S.Number),
           AutomaticFail: S.optional(S.Boolean),
-          AutomaticFailConfiguration: S.optional(__S(15627, __c488, 11)),
-          PointsConfiguration: S.optional(__S(15628, __c488, 12)),
+          AutomaticFailConfiguration: S.optional(__S(16555, __c517, 11)),
+          PointsConfiguration: S.optional(__S(16556, __c517, 12)),
         }),
       ).annotate({ identifier: "EvaluationFormNumericQuestionOption" });
     case 14:
-      return S.Array(__S(15629, __c488, 13));
+      return S.Array(__S(16557, __c517, 13));
     case 15:
       return S.suspend(() => S.Struct({ Label: S.String })).annotate({
         identifier: "NumericQuestionPropertyValueAutomation",
@@ -40944,16 +42661,16 @@ function __c488(j: number): any {
       });
     case 17:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ PropertyValue: __S(15631, __c488, 15) }),
-        /*@__PURE__*/ S.Struct({ AnswerSource: __S(15632, __c488, 16) }),
+        /*@__PURE__*/ S.Struct({ PropertyValue: __S(16559, __c517, 15) }),
+        /*@__PURE__*/ S.Struct({ AnswerSource: __S(16560, __c517, 16) }),
       ]);
     case 18:
       return S.suspend(() =>
         S.Struct({
           MinValue: S.Number,
           MaxValue: S.Number,
-          Options: S.optional(__S(15630, __c488, 14)),
-          Automation: S.optional(__S(15633, __c488, 17)),
+          Options: S.optional(__S(16558, __c517, 14)),
+          Automation: S.optional(__S(16561, __c517, 17)),
         }),
       ).annotate({ identifier: "EvaluationFormNumericQuestionProperties" });
     case 19:
@@ -40963,85 +42680,85 @@ function __c488(j: number): any {
           Text: S.String,
           Score: S.optional(S.Number),
           AutomaticFail: S.optional(S.Boolean),
-          AutomaticFailConfiguration: S.optional(__S(15627, __c488, 11)),
-          PointsConfiguration: S.optional(__S(15628, __c488, 12)),
+          AutomaticFailConfiguration: S.optional(__S(16555, __c517, 11)),
+          PointsConfiguration: S.optional(__S(16556, __c517, 12)),
         }),
       ).annotate({ identifier: "EvaluationFormSingleSelectQuestionOption" });
     case 20:
-      return S.Array(__S(15635, __c488, 19));
+      return S.Array(__S(16563, __c517, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({ Category: S.String, Condition: S.String, OptionRefId: S.String }),
       ).annotate({ identifier: "SingleSelectQuestionRuleCategoryAutomation" });
     case 22:
       return S.suspend(() =>
-        S.Struct({ Condition: __S(15624, __c488, 8), OptionRefId: S.String }),
+        S.Struct({ Condition: __S(16552, __c517, 8), OptionRefId: S.String }),
       ).annotate({ identifier: "SingleSelectQuestionAutomationRule" });
     case 23:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ RuleCategory: __S(15637, __c488, 21) }),
-        /*@__PURE__*/ S.Struct({ AutomationRule: __S(15638, __c488, 22) }),
+        /*@__PURE__*/ S.Struct({ RuleCategory: __S(16565, __c517, 21) }),
+        /*@__PURE__*/ S.Struct({ AutomationRule: __S(16566, __c517, 22) }),
       ]);
     case 24:
-      return S.Array(__S(15639, __c488, 23));
+      return S.Array(__S(16567, __c517, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          Options: S.optional(__S(15640, __c488, 24)),
+          Options: S.optional(__S(16568, __c517, 24)),
           DefaultOptionRefId: S.optional(S.String),
-          AnswerSource: S.optional(__S(15632, __c488, 16)),
+          AnswerSource: S.optional(__S(16560, __c517, 16)),
         }),
       ).annotate({ identifier: "EvaluationFormSingleSelectQuestionAutomation" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          Options: __S(15636, __c488, 20),
+          Options: __S(16564, __c517, 20),
           DisplayAs: S.optional(S.String),
-          Automation: S.optional(__S(15641, __c488, 25)),
+          Automation: S.optional(__S(16569, __c517, 25)),
         }),
       ).annotate({ identifier: "EvaluationFormSingleSelectQuestionProperties" });
     case 27:
       return S.suspend(() =>
-        S.Struct({ AnswerSource: S.optional(__S(15632, __c488, 16)) }),
+        S.Struct({ AnswerSource: S.optional(__S(16560, __c517, 16)) }),
       ).annotate({ identifier: "EvaluationFormTextQuestionAutomation" });
     case 28:
-      return S.suspend(() => S.Struct({ Automation: S.optional(__S(15643, __c488, 27)) })).annotate(
+      return S.suspend(() => S.Struct({ Automation: S.optional(__S(16571, __c517, 27)) })).annotate(
         { identifier: "EvaluationFormTextQuestionProperties" },
       );
     case 29:
       return S.suspend(() =>
-        S.Struct({ Category: S.String, Condition: S.String, OptionRefIds: __S(13408, __c419, 0) }),
+        S.Struct({ Category: S.String, Condition: S.String, OptionRefIds: __S(13632, __c426, 0) }),
       ).annotate({ identifier: "MultiSelectQuestionRuleCategoryAutomation" });
     case 30:
-      return S.Union([/*@__PURE__*/ S.Struct({ RuleCategory: __S(15645, __c488, 29) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ RuleCategory: __S(16573, __c517, 29) })]);
     case 31:
-      return S.Array(__S(15646, __c488, 30));
+      return S.Array(__S(16574, __c517, 30));
   }
 }
-function __c489(j: number): any {
+function __c518(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Options: S.optional(__S(15647, __c488, 31)),
-          DefaultOptionRefIds: S.optional(__S(13408, __c419, 0)),
-          AnswerSource: S.optional(__S(15632, __c488, 16)),
+          Options: S.optional(__S(16575, __c517, 31)),
+          DefaultOptionRefIds: S.optional(__S(13632, __c426, 0)),
+          AnswerSource: S.optional(__S(16560, __c517, 16)),
         }),
       ).annotate({ identifier: "EvaluationFormMultiSelectQuestionAutomation" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Options: __S(15636, __c488, 20),
+          Options: __S(16564, __c517, 20),
           DisplayAs: S.optional(S.String),
-          Automation: S.optional(__S(15648, __c489, 0)),
+          Automation: S.optional(__S(16576, __c518, 0)),
         }),
       ).annotate({ identifier: "EvaluationFormMultiSelectQuestionProperties" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ Numeric: __S(15634, __c488, 18) }),
-        /*@__PURE__*/ S.Struct({ SingleSelect: __S(15642, __c488, 26) }),
-        /*@__PURE__*/ S.Struct({ Text: __S(15644, __c488, 28) }),
-        /*@__PURE__*/ S.Struct({ MultiSelect: __S(15649, __c489, 1) }),
+        /*@__PURE__*/ S.Struct({ Numeric: __S(16562, __c517, 18) }),
+        /*@__PURE__*/ S.Struct({ SingleSelect: __S(16570, __c517, 26) }),
+        /*@__PURE__*/ S.Struct({ Text: __S(16572, __c517, 28) }),
+        /*@__PURE__*/ S.Struct({ MultiSelect: __S(16577, __c518, 1) }),
       ]);
     case 3:
       return S.suspend(() =>
@@ -41054,9 +42771,9 @@ function __c489(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          PointsConfiguration: S.optional(__S(15651, __c489, 3)),
+          PointsConfiguration: S.optional(__S(16579, __c518, 3)),
           IsExcludedFromScoring: S.optional(S.Boolean),
-          ScoreThresholds: S.optional(__S(15617, __c488, 1)),
+          ScoreThresholds: S.optional(__S(16545, __c517, 1)),
         }),
       ).annotate({ identifier: "EvaluationFormQuestionScoringConfiguration" });
     case 5:
@@ -41071,25 +42788,25 @@ function __c489(j: number): any {
           RefId: S.String,
           NotApplicableEnabled: S.optional(S.Boolean),
           QuestionType: S.String,
-          QuestionTypeProperties: S.optional(__S(15650, __c489, 2)),
-          Enablement: S.optional(__S(15625, __c488, 9)),
+          QuestionTypeProperties: S.optional(__S(16578, __c518, 2)),
+          Enablement: S.optional(__S(16553, __c517, 9)),
           Weight: S.optional(S.Number),
-          ScoringConfiguration: S.optional(__S(15652, __c489, 4)),
-          MetricConfiguration: S.optional(__S(15653, __c489, 5)),
+          ScoringConfiguration: S.optional(__S(16580, __c518, 4)),
+          MetricConfiguration: S.optional(__S(16581, __c518, 5)),
         }),
       ).annotate({ identifier: "EvaluationFormQuestion" });
     case 7:
       return S.Union([
         /*@__PURE__*/ S.Struct({
           Section: /*@__PURE__*/ S.suspend((): S.Schema<EvaluationFormSection> =>
-            __S(15626, __c488, 10),
+            __S(16554, __c517, 10),
           ).annotate({ identifier: "EvaluationFormSection" }),
         }),
-        /*@__PURE__*/ S.Struct({ Question: __S(15654, __c489, 6) }),
+        /*@__PURE__*/ S.Struct({ Question: __S(16582, __c518, 6) }),
       ]);
     case 8:
       return S.Array(
-        /*@__PURE__*/ S.suspend(() => __S(15655, __c489, 7)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(16583, __c518, 7)).annotate({
           identifier: "EvaluationFormItem",
         }),
       );
@@ -41098,19 +42815,19 @@ function __c489(j: number): any {
         S.Struct({
           Mode: S.String,
           Status: S.String,
-          ScoreThresholds: S.optional(__S(15617, __c488, 1)),
+          ScoreThresholds: S.optional(__S(16545, __c517, 1)),
         }),
       ).annotate({ identifier: "EvaluationFormScoringStrategy" });
     case 10:
-      return S.suspend(() => S.Struct({ Type: S.String, Value: __S(15072, __c471, 0) })).annotate({
+      return S.suspend(() => S.Struct({ Type: S.String, Value: __S(16000, __c500, 0) })).annotate({
         identifier: "EvaluationReviewNotificationRecipient",
       });
     case 11:
-      return S.Array(__S(15658, __c489, 10));
+      return S.Array(__S(16586, __c518, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          ReviewNotificationRecipients: __S(15659, __c489, 11),
+          ReviewNotificationRecipients: __S(16587, __c518, 11),
           EligibilityDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EvaluationReviewConfiguration" });
@@ -41127,7 +42844,7 @@ function __c489(j: number): any {
       });
   }
 }
-function __c490(j: number): any {
+function __c519(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41135,9 +42852,9 @@ function __c490(j: number): any {
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.String,
-          ExtractionConfiguration: __S(15713, __c491, 1),
-          Display: S.optional(__S(15714, __c491, 2)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          ExtractionConfiguration: __S(16641, __c520, 1),
+          Display: S.optional(__S(16642, __c520, 2)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/extraction-definitions/{InstanceId}" }),
@@ -41155,7 +42872,7 @@ function __c490(j: number): any {
       ).annotate({ identifier: "CreateExtractionDefinitionResponse" });
   }
 }
-function __c491(j: number): any {
+function __c520(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41163,7 +42880,7 @@ function __c491(j: number): any {
       ).annotate({ identifier: "ExtractionDefinitionNotFoundBehavior" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ PromptHint: S.String, NotFoundBehavior: S.optional(__S(15712, __c491, 0)) }),
+        S.Struct({ PromptHint: S.String, NotFoundBehavior: S.optional(__S(16640, __c520, 0)) }),
       ).annotate({ identifier: "ExtractionConfiguration" });
     case 2:
       return S.suspend(() => S.Struct({ Label: S.optional(S.String) })).annotate({
@@ -41171,7 +42888,7 @@ function __c491(j: number): any {
       });
   }
 }
-function __c492(j: number): any {
+function __c521(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41180,9 +42897,9 @@ function __c492(j: number): any {
           Name: S.String,
           Description: S.optional(S.String),
           TimeZone: S.String,
-          Config: __S(15777, __c493, 1),
-          ParentHoursOfOperationConfigs: S.optional(__S(11169, __c349, 1)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Config: __S(16705, __c522, 1),
+          ParentHoursOfOperationConfigs: S.optional(__S(11393, __c356, 1)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/hours-of-operations/{InstanceId}" }),
@@ -41203,21 +42920,21 @@ function __c492(j: number): any {
       ).annotate({ identifier: "CreateHoursOfOperationResponse" });
   }
 }
-function __c493(j: number): any {
+function __c522(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Day: S.String,
-          StartTime: __S(15808, __c494, 0),
-          EndTime: __S(15808, __c494, 0),
+          StartTime: __S(16736, __c523, 0),
+          EndTime: __S(16736, __c523, 0),
         }),
       ).annotate({ identifier: "HoursOfOperationConfig" });
     case 1:
-      return S.Array(__S(15776, __c493, 0));
+      return S.Array(__S(16704, __c522, 0));
   }
 }
-function __c494(j: number): any {
+function __c523(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Hours: S.Number, Minutes: S.Number })).annotate({
@@ -41225,7 +42942,7 @@ function __c494(j: number): any {
       });
   }
 }
-function __c495(j: number): any {
+function __c524(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41234,10 +42951,10 @@ function __c495(j: number): any {
           HoursOfOperationId: S.String.pipe(T.HttpLabel("HoursOfOperationId")),
           Name: S.String,
           Description: S.optional(S.String),
-          Config: __S(15873, __c496, 1),
+          Config: __S(16801, __c525, 1),
           EffectiveFrom: S.String,
           EffectiveTill: S.String,
-          RecurrenceConfig: S.optional(__S(15875, __c496, 3)),
+          RecurrenceConfig: S.optional(__S(16803, __c525, 3)),
           OverrideType: S.optional(S.String),
         }).pipe(
           T.all(
@@ -41259,41 +42976,35 @@ function __c495(j: number): any {
       ).annotate({ identifier: "CreateHoursOfOperationOverrideResponse" });
   }
 }
-function __c496(j: number): any {
+function __c525(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Day: S.optional(S.String),
-          StartTime: S.optional(__S(15808, __c494, 0)),
-          EndTime: S.optional(__S(15808, __c494, 0)),
+          StartTime: S.optional(__S(16736, __c523, 0)),
+          EndTime: S.optional(__S(16736, __c523, 0)),
         }),
       ).annotate({ identifier: "HoursOfOperationOverrideConfig" });
     case 1:
-      return S.Array(__S(15872, __c496, 0));
+      return S.Array(__S(16800, __c525, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Frequency: S.String,
           Interval: S.Number,
-          ByMonth: S.optional(__S(15904, __c497, 0)),
-          ByMonthDay: S.optional(__S(15904, __c497, 0)),
-          ByWeekdayOccurrence: S.optional(__S(15904, __c497, 0)),
+          ByMonth: S.optional(__S(15680, __c490, 0)),
+          ByMonthDay: S.optional(__S(15680, __c490, 0)),
+          ByWeekdayOccurrence: S.optional(__S(15680, __c490, 0)),
         }),
       ).annotate({ identifier: "RecurrencePattern" });
     case 3:
-      return S.suspend(() => S.Struct({ RecurrencePattern: __S(15874, __c496, 2) })).annotate({
+      return S.suspend(() => S.Struct({ RecurrencePattern: __S(16802, __c525, 2) })).annotate({
         identifier: "RecurrenceConfig",
       });
   }
 }
-function __c497(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
-function __c498(j: number): any {
+function __c526(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41304,12 +43015,12 @@ function __c498(j: number): any {
           DirectoryId: S.optional(S.String),
           InboundCallsEnabled: S.Boolean,
           OutboundCallsEnabled: S.Boolean,
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(T.all(T.Http({ method: "PUT", uri: "/instance" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateInstanceRequest" });
   }
 }
-function __c499(j: number): any {
+function __c527(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41320,7 +43031,7 @@ function __c499(j: number): any {
           SourceApplicationUrl: S.optional(S.String),
           SourceApplicationName: S.optional(S.String),
           SourceType: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/instance/{InstanceId}/integration-associations" }),
@@ -41341,20 +43052,20 @@ function __c499(j: number): any {
       ).annotate({ identifier: "CreateIntegrationAssociationResponse" });
   }
 }
-function __c500(j: number): any {
+function __c528(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.String,
-          MetricCalculation: __S(16039, __c501, 7),
+          MetricCalculation: __S(16935, __c529, 7),
           Unit: S.String,
           Status: S.optional(S.String),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Description: S.optional(S.String),
           PositiveTrendIndicator: S.optional(S.String),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/metrics/definitions/{InstanceId}" }),
@@ -41372,15 +43083,15 @@ function __c500(j: number): any {
       });
   }
 }
-function __c501(j: number): any {
+function __c529(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Comparison: S.String, Values: __S(15904, __c497, 0) }),
+        S.Struct({ Comparison: S.String, Values: __S(15680, __c490, 0) }),
       ).annotate({ identifier: "MetricFilterNumberCondition" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Comparison: S.String, Values: __S(13408, __c419, 0) }),
+        S.Struct({ Comparison: S.String, Values: __S(13632, __c426, 0) }),
       ).annotate({ identifier: "MetricFilterStringCondition" });
     case 2:
       return S.suspend(() => S.Struct({ Comparison: S.String })).annotate({
@@ -41391,41 +43102,41 @@ function __c501(j: number): any {
         S.Struct({
           MetricFilterKey: S.String,
           Negate: S.optional(S.Boolean),
-          NumberCondition: S.optional(__S(16032, __c501, 0)),
-          StringCondition: S.optional(__S(16033, __c501, 1)),
-          BooleanCondition: S.optional(__S(16034, __c501, 2)),
+          NumberCondition: S.optional(__S(16928, __c529, 0)),
+          StringCondition: S.optional(__S(16929, __c529, 1)),
+          BooleanCondition: S.optional(__S(16930, __c529, 2)),
         }),
       ).annotate({ identifier: "MetricFilter" });
     case 4:
-      return S.Array(__S(16035, __c501, 3));
+      return S.Array(__S(16931, __c529, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           Alias: S.String,
           MetricName: S.optional(S.String),
           MetricId: S.optional(S.String),
-          MetricFilters: S.optional(__S(16036, __c501, 4)),
+          MetricFilters: S.optional(__S(16932, __c529, 4)),
         }),
       ).annotate({ identifier: "CalculationComponent" });
     case 6:
-      return S.Array(__S(16037, __c501, 5));
+      return S.Array(__S(16933, __c529, 5));
     case 7:
       return S.suspend(() =>
-        S.Struct({ CalculationComponents: __S(16038, __c501, 6), Calculation: S.String }),
+        S.Struct({ CalculationComponents: __S(16934, __c529, 6), Calculation: S.String }),
       ).annotate({ identifier: "MetricCalculation" });
   }
 }
-function __c502(j: number): any {
+function __c530(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           ExpiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Recipients: __S(13408, __c419, 0),
+          Recipients: __S(13632, __c426, 0),
           Priority: S.optional(S.String),
-          Content: __S(16096, __c503, 0),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Content: __S(16992, __c531, 0),
+          Tags: S.optional(__S(15136, __c473, 0)),
           PredefinedNotificationId: S.optional(S.String),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -41445,20 +43156,20 @@ function __c502(j: number): any {
       ).annotate({ identifier: "CreateNotificationResponse" });
   }
 }
-function __c503(j: number): any {
+function __c531(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c504(j: number): any {
+function __c532(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ParticipantRole: S.optional(S.String),
           DisplayName: S.optional(S.String),
-          ParticipantCapabilities: S.optional(__S(16160, __c505, 0)),
+          ParticipantCapabilities: S.optional(__S(17056, __c533, 0)),
         }),
       ).annotate({ identifier: "ParticipantDetailsToAdd" });
     case 1:
@@ -41467,7 +43178,7 @@ function __c504(j: number): any {
           InstanceId: S.String,
           ContactId: S.String,
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          ParticipantDetails: __S(16128, __c504, 0),
+          ParticipantDetails: __S(17024, __c532, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/contact/create-participant" }),
@@ -41486,13 +43197,13 @@ function __c504(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ParticipantCredentials: S.optional(__S(16130, __c504, 2)),
+          ParticipantCredentials: S.optional(__S(17026, __c532, 2)),
           ParticipantId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateParticipantResponse" });
   }
 }
-function __c505(j: number): any {
+function __c533(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41500,7 +43211,7 @@ function __c505(j: number): any {
       ).annotate({ identifier: "ParticipantCapabilities" });
   }
 }
-function __c506(j: number): any {
+function __c534(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41530,16 +43241,16 @@ function __c506(j: number): any {
       });
   }
 }
-function __c507(j: number): any {
+function __c535(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.String,
-          Values: S.optional(__S(16256, __c508, 0)),
-          Purposes: S.optional(__S(13408, __c419, 0)),
-          AttributeConfiguration: S.optional(__S(16288, __c509, 0)),
+          Values: S.optional(__S(17152, __c536, 0)),
+          Purposes: S.optional(__S(13632, __c426, 0)),
+          AttributeConfiguration: S.optional(__S(17184, __c537, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/predefined-attributes/{InstanceId}" }),
@@ -41553,13 +43264,13 @@ function __c507(j: number): any {
       ).annotate({ identifier: "CreatePredefinedAttributeRequest" });
   }
 }
-function __c508(j: number): any {
+function __c536(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([/*@__PURE__*/ S.Struct({ StringList: __S(13408, __c419, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ StringList: __S(13632, __c426, 0) })]);
   }
 }
-function __c509(j: number): any {
+function __c537(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41567,7 +43278,7 @@ function __c509(j: number): any {
       ).annotate({ identifier: "InputPredefinedAttributeConfiguration" });
   }
 }
-function __c510(j: number): any {
+function __c538(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41576,7 +43287,7 @@ function __c510(j: number): any {
           Name: S.String,
           Description: S.optional(S.String),
           S3Uri: S.String,
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/prompts/{InstanceId}" }),
@@ -41590,7 +43301,7 @@ function __c510(j: number): any {
       ).annotate({ identifier: "CreatePromptRequest" });
   }
 }
-function __c511(j: number): any {
+function __c539(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41598,7 +43309,7 @@ function __c511(j: number): any {
       ).annotate({ identifier: "CreatePromptResponse" });
   }
 }
-function __c512(j: number): any {
+function __c540(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41616,7 +43327,7 @@ function __c512(j: number): any {
           PinpointAppArn: S.String,
           DeviceToken: S.String,
           DeviceType: S.String,
-          ContactConfiguration: __S(16384, __c512, 0),
+          ContactConfiguration: __S(17280, __c540, 0),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/push-notification/{InstanceId}/registrations" }),
@@ -41634,7 +43345,7 @@ function __c512(j: number): any {
       });
   }
 }
-function __c513(j: number): any {
+function __c541(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41642,13 +43353,13 @@ function __c513(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.String,
           Description: S.optional(S.String),
-          OutboundCallerConfig: S.optional(__S(16448, __c514, 0)),
-          OutboundEmailConfig: S.optional(__S(16480, __c515, 0)),
+          OutboundCallerConfig: S.optional(__S(17344, __c542, 0)),
+          OutboundEmailConfig: S.optional(__S(17376, __c543, 0)),
           HoursOfOperationId: S.String,
           MaxContacts: S.optional(S.Number),
-          QuickConnectIds: S.optional(__S(13408, __c419, 0)),
-          EmailAddressesConfig: S.optional(__S(13024, __c407, 0)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          QuickConnectIds: S.optional(__S(13632, __c426, 0)),
+          EmailAddressesConfig: S.optional(__S(13248, __c414, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/queues/{InstanceId}" }),
@@ -41666,7 +43377,7 @@ function __c513(j: number): any {
       ).annotate({ identifier: "CreateQueueResponse" });
   }
 }
-function __c514(j: number): any {
+function __c542(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41678,7 +43389,7 @@ function __c514(j: number): any {
       ).annotate({ identifier: "OutboundCallerConfig" });
   }
 }
-function __c515(j: number): any {
+function __c543(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ OutboundEmailAddressId: S.optional(S.String) })).annotate({
@@ -41686,7 +43397,7 @@ function __c515(j: number): any {
       });
   }
 }
-function __c516(j: number): any {
+function __c544(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41694,8 +43405,8 @@ function __c516(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.String,
           Description: S.optional(S.String),
-          QuickConnectConfig: __S(16548, __c517, 4),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          QuickConnectConfig: __S(17444, __c545, 4),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/quick-connects/{InstanceId}" }),
@@ -41713,7 +43424,7 @@ function __c516(j: number): any {
       ).annotate({ identifier: "CreateQuickConnectResponse" });
   }
 }
-function __c517(j: number): any {
+function __c545(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ UserId: S.String, ContactFlowId: S.String })).annotate({
@@ -41735,15 +43446,15 @@ function __c517(j: number): any {
       return S.suspend(() =>
         S.Struct({
           QuickConnectType: S.String,
-          UserConfig: S.optional(__S(16544, __c517, 0)),
-          QueueConfig: S.optional(__S(16545, __c517, 1)),
-          PhoneConfig: S.optional(__S(16546, __c517, 2)),
-          FlowConfig: S.optional(__S(16547, __c517, 3)),
+          UserConfig: S.optional(__S(17440, __c545, 0)),
+          QueueConfig: S.optional(__S(17441, __c545, 1)),
+          PhoneConfig: S.optional(__S(17442, __c545, 2)),
+          FlowConfig: S.optional(__S(17443, __c545, 3)),
         }),
       ).annotate({ identifier: "QuickConnectConfig" });
   }
 }
-function __c518(j: number): any {
+function __c546(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41752,10 +43463,10 @@ function __c518(j: number): any {
           Name: S.String,
           Description: S.String,
           DefaultOutboundQueueId: S.String,
-          QueueConfigs: S.optional(__S(13665, __c427, 1)),
-          ManualAssignmentQueueConfigs: S.optional(__S(13601, __c425, 1)),
-          MediaConcurrencies: __S(16613, __c519, 5),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          QueueConfigs: S.optional(__S(14081, __c440, 1)),
+          ManualAssignmentQueueConfigs: S.optional(__S(14017, __c438, 1)),
+          MediaConcurrencies: __S(17509, __c547, 5),
+          Tags: S.optional(__S(15136, __c473, 0)),
           AgentAvailabilityTimer: S.optional(S.String),
         }).pipe(
           T.all(
@@ -41777,7 +43488,7 @@ function __c518(j: number): any {
       ).annotate({ identifier: "CreateRoutingProfileResponse" });
   }
 }
-function __c519(j: number): any {
+function __c547(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ BehaviorType: S.String })).annotate({
@@ -41792,38 +43503,38 @@ function __c519(j: number): any {
         S.Struct({
           WorkloadType: S.String,
           Concurrency: S.Number,
-          CrossChannelWorkloadBehavior: S.optional(__S(16609, __c519, 1)),
+          CrossChannelWorkloadBehavior: S.optional(__S(17505, __c547, 1)),
         }),
       ).annotate({ identifier: "WorkloadTypeConcurrency" });
     case 3:
-      return S.Array(__S(16610, __c519, 2));
+      return S.Array(__S(17506, __c547, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           Channel: S.String,
           Concurrency: S.optional(S.Number),
-          CrossChannelBehavior: S.optional(__S(16608, __c519, 0)),
-          WorkloadTypeConcurrencies: S.optional(__S(16611, __c519, 3)),
+          CrossChannelBehavior: S.optional(__S(17504, __c547, 0)),
+          WorkloadTypeConcurrencies: S.optional(__S(17507, __c547, 3)),
         }),
       ).annotate({ identifier: "MediaConcurrency" });
     case 5:
-      return S.Array(__S(16612, __c519, 4));
+      return S.Array(__S(17508, __c547, 4));
   }
 }
-function __c520(j: number): any {
+function __c548(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           Name: S.String,
-          TriggerEventSource: __S(16672, __c521, 0),
+          TriggerEventSource: __S(17568, __c549, 0),
           Function: S.String,
-          Actions: __S(16754, __c523, 18),
+          Actions: __S(17650, __c551, 18),
           PublishStatus: S.String,
-          PreEvaluationFilters: S.optional(__S(16706, __c522, 2)),
+          PreEvaluationFilters: S.optional(__S(17602, __c550, 2)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/rules/{InstanceId}" }),
@@ -41841,7 +43552,7 @@ function __c520(j: number): any {
       });
   }
 }
-function __c521(j: number): any {
+function __c549(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41849,7 +43560,7 @@ function __c521(j: number): any {
       ).annotate({ identifier: "RuleTriggerEventSource" });
   }
 }
-function __c522(j: number): any {
+function __c550(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41862,14 +43573,14 @@ function __c522(j: number): any {
         }),
       ).annotate({ identifier: "PreEvaluationFilter" });
     case 1:
-      return S.Array(__S(16704, __c522, 0));
+      return S.Array(__S(17600, __c550, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ AndConditions: S.optional(__S(16705, __c522, 1)) }),
+        S.Struct({ AndConditions: S.optional(__S(17601, __c550, 1)) }),
       ).annotate({ identifier: "PreEvaluationFilters" });
   }
 }
-function __c523(j: number): any {
+function __c551(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41877,14 +43588,14 @@ function __c523(j: number): any {
           Name: S.String,
           Description: S.optional(S.String),
           ContactFlowId: S.String,
-          References: S.optional(__S(15105, __c472, 1)),
+          References: S.optional(__S(16033, __c501, 1)),
         }),
       ).annotate({ identifier: "TaskActionDefinition" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          UserTags: S.optional(__S(14464, __c452, 0)),
-          UserIds: S.optional(__S(13408, __c419, 0)),
+          UserTags: S.optional(__S(15136, __c473, 0)),
+          UserIds: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "NotificationRecipientType" });
     case 2:
@@ -41894,8 +43605,8 @@ function __c523(j: number): any {
           Subject: S.optional(S.String),
           Content: S.String,
           ContentType: S.String,
-          Recipient: __S(16737, __c523, 1),
-          Exclusion: S.optional(__S(16737, __c523, 1)),
+          Recipient: __S(17633, __c551, 1),
+          Exclusion: S.optional(__S(17633, __c551, 1)),
         }),
       ).annotate({ identifier: "SendNotificationActionDefinition" });
     case 3:
@@ -41908,28 +43619,28 @@ function __c523(j: number): any {
         }),
       ).annotate({ identifier: "FieldValueUnion" });
     case 4:
-      return S.suspend(() => S.Struct({ Id: S.String, Value: __S(16739, __c523, 3) })).annotate({
+      return S.suspend(() => S.Struct({ Id: S.String, Value: __S(17635, __c551, 3) })).annotate({
         identifier: "FieldValue",
       });
     case 5:
-      return S.Array(__S(16740, __c523, 4));
+      return S.Array(__S(17636, __c551, 4));
     case 6:
       return S.suspend(() =>
-        S.Struct({ Fields: __S(16741, __c523, 5), TemplateId: S.String }),
+        S.Struct({ Fields: __S(17637, __c551, 5), TemplateId: S.String }),
       ).annotate({ identifier: "CreateCaseActionDefinition" });
     case 7:
-      return S.suspend(() => S.Struct({ Fields: __S(16741, __c523, 5) })).annotate({
+      return S.suspend(() => S.Struct({ Fields: __S(17637, __c551, 5) })).annotate({
         identifier: "UpdateCaseActionDefinition",
       });
     case 8:
-      return S.Array(__S(16739, __c523, 3));
+      return S.Array(__S(17635, __c551, 3));
     case 9:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Type: S.String,
           FieldId: S.optional(S.String),
-          TargetFieldValues: S.optional(__S(16744, __c523, 8)),
+          TargetFieldValues: S.optional(__S(17640, __c551, 8)),
           TargetSlaMinutes: S.Number,
         }),
       ).annotate({ identifier: "CaseSlaConfiguration" });
@@ -41937,7 +43648,7 @@ function __c523(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SlaAssignmentType: S.String,
-          CaseSlaConfiguration: S.optional(__S(16745, __c523, 9)),
+          CaseSlaConfiguration: S.optional(__S(17641, __c551, 9)),
         }),
       ).annotate({ identifier: "AssignSlaActionDefinition" });
     case 11:
@@ -41945,14 +43656,14 @@ function __c523(j: number): any {
         S.Struct({
           ParticipantType: S.String,
           SelectionMode: S.String,
-          ParticipantIdentifiers: S.optional(__S(13408, __c419, 0)),
+          ParticipantIdentifiers: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "AutoEvaluationParticipantSelection" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           EvaluationFormId: S.String,
-          ParticipantSelection: S.optional(__S(16747, __c523, 11)),
+          ParticipantSelection: S.optional(__S(17643, __c551, 11)),
         }),
       ).annotate({ identifier: "SubmitAutoEvaluationActionDefinition" });
     case 13:
@@ -41960,17 +43671,17 @@ function __c523(j: number): any {
         identifier: "RulesExtractionDefinitionIdentifier",
       });
     case 14:
-      return S.Array(__S(16749, __c523, 13));
+      return S.Array(__S(17645, __c551, 13));
     case 15:
       return S.suspend(() =>
-        S.Struct({ RulesExtractionDefinitions: __S(16750, __c523, 14) }),
+        S.Struct({ RulesExtractionDefinitions: __S(17646, __c551, 14) }),
       ).annotate({ identifier: "ExtractInformationActionDefinition" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          Content: __S(16096, __c503, 0),
-          Recipient: __S(16737, __c523, 1),
-          Exclusion: S.optional(__S(16737, __c523, 1)),
+          Content: __S(16992, __c531, 0),
+          Recipient: __S(17633, __c551, 1),
+          Exclusion: S.optional(__S(17633, __c551, 1)),
           Priority: S.optional(S.String),
         }),
       ).annotate({ identifier: "SendInAppNotificationActionDefinition" });
@@ -41978,25 +43689,25 @@ function __c523(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ActionType: S.String,
-          TaskAction: S.optional(__S(16736, __c523, 0)),
-          EventBridgeAction: S.optional(__S(16768, __c524, 0)),
+          TaskAction: S.optional(__S(17632, __c551, 0)),
+          EventBridgeAction: S.optional(__S(17664, __c552, 0)),
           AssignContactCategoryAction: S.optional(__S(8512, __c266, 0)),
-          SendNotificationAction: S.optional(__S(16738, __c523, 2)),
-          CreateCaseAction: S.optional(__S(16742, __c523, 6)),
-          UpdateCaseAction: S.optional(__S(16743, __c523, 7)),
-          AssignSlaAction: S.optional(__S(16746, __c523, 10)),
+          SendNotificationAction: S.optional(__S(17634, __c551, 2)),
+          CreateCaseAction: S.optional(__S(17638, __c551, 6)),
+          UpdateCaseAction: S.optional(__S(17639, __c551, 7)),
+          AssignSlaAction: S.optional(__S(17642, __c551, 10)),
           EndAssociatedTasksAction: S.optional(__S(8512, __c266, 0)),
           EndAssociatedEmailsAction: S.optional(__S(8512, __c266, 0)),
-          SubmitAutoEvaluationAction: S.optional(__S(16748, __c523, 12)),
-          ExtractInformationAction: S.optional(__S(16751, __c523, 15)),
-          SendInAppNotificationAction: S.optional(__S(16752, __c523, 16)),
+          SubmitAutoEvaluationAction: S.optional(__S(17644, __c551, 12)),
+          ExtractInformationAction: S.optional(__S(17647, __c551, 15)),
+          SendInAppNotificationAction: S.optional(__S(17648, __c551, 16)),
         }),
       ).annotate({ identifier: "RuleAction" });
     case 18:
-      return S.Array(__S(16753, __c523, 17));
+      return S.Array(__S(17649, __c551, 17));
   }
 }
-function __c524(j: number): any {
+function __c552(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Name: S.String })).annotate({
@@ -42004,24 +43715,24 @@ function __c524(j: number): any {
       });
   }
 }
-function __c525(j: number): any {
+function __c553(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SecurityProfileName: S.String,
           Description: S.optional(S.String),
-          Permissions: S.optional(__S(13408, __c419, 0)),
+          Permissions: S.optional(__S(13632, __c426, 0)),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          Tags: S.optional(__S(14464, __c452, 0)),
-          AllowedAccessControlTags: S.optional(__S(14464, __c452, 0)),
-          TagRestrictedResources: S.optional(__S(13408, __c419, 0)),
-          Applications: S.optional(__S(16897, __c528, 1)),
-          HierarchyRestrictedResources: S.optional(__S(13408, __c419, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
+          AllowedAccessControlTags: S.optional(__S(15136, __c473, 0)),
+          TagRestrictedResources: S.optional(__S(13632, __c426, 0)),
+          Applications: S.optional(__S(17793, __c556, 1)),
+          HierarchyRestrictedResources: S.optional(__S(13632, __c426, 0)),
           AllowedAccessControlHierarchyGroupId: S.optional(S.String),
-          AllowedFlowModules: S.optional(__S(16929, __c529, 1)),
-          AllowedAIAgents: S.optional(__S(16865, __c527, 1)),
-          GranularAccessControlConfiguration: S.optional(__S(16836, __c526, 4)),
+          AllowedFlowModules: S.optional(__S(17825, __c557, 1)),
+          AllowedAIAgents: S.optional(__S(17761, __c555, 1)),
+          GranularAccessControlConfiguration: S.optional(__S(17732, __c554, 4)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/security-profiles/{InstanceId}" }),
@@ -42042,67 +43753,67 @@ function __c525(j: number): any {
       ).annotate({ identifier: "CreateSecurityProfileResponse" });
   }
 }
-function __c526(j: number): any {
+function __c554(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AccessType: S.optional(S.String),
           AttributeName: S.optional(S.String),
-          Values: S.optional(__S(13408, __c419, 0)),
+          Values: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "PrimaryAttributeValue" });
     case 1:
-      return S.Array(__S(16832, __c526, 0));
+      return S.Array(__S(17728, __c554, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ PrimaryAttributeValues: S.optional(__S(16833, __c526, 1)) }),
+        S.Struct({ PrimaryAttributeValues: S.optional(__S(17729, __c554, 1)) }),
       ).annotate({ identifier: "PrimaryAttributeAccessControlConfigurationItem" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ PrimaryAttributeAccessControlConfiguration: S.optional(__S(16834, __c526, 2)) }),
+        S.Struct({ PrimaryAttributeAccessControlConfiguration: S.optional(__S(17730, __c554, 2)) }),
       ).annotate({ identifier: "DataTableAccessControlConfiguration" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ DataTableAccessControlConfiguration: S.optional(__S(16835, __c526, 3)) }),
+        S.Struct({ DataTableAccessControlConfiguration: S.optional(__S(17731, __c554, 3)) }),
       ).annotate({ identifier: "GranularAccessControlConfiguration" });
   }
 }
-function __c527(j: number): any {
+function __c555(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Arn: S.optional(S.String), Type: S.optional(S.String) }),
       ).annotate({ identifier: "AIAgent" });
     case 1:
-      return S.Array(__S(16864, __c527, 0));
+      return S.Array(__S(17760, __c555, 0));
   }
 }
-function __c528(j: number): any {
+function __c556(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Namespace: S.optional(S.String),
-          ApplicationPermissions: S.optional(__S(13408, __c419, 0)),
+          ApplicationPermissions: S.optional(__S(13632, __c426, 0)),
           Type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Application" });
     case 1:
-      return S.Array(__S(16896, __c528, 0));
+      return S.Array(__S(17792, __c556, 0));
   }
 }
-function __c529(j: number): any {
+function __c557(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Type: S.optional(S.String), FlowModuleId: S.optional(S.String) }),
       ).annotate({ identifier: "FlowModule" });
     case 1:
-      return S.Array(__S(16928, __c529, 0));
+      return S.Array(__S(17824, __c557, 0));
   }
 }
-function __c530(j: number): any {
+function __c558(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42112,11 +43823,11 @@ function __c530(j: number): any {
           Description: S.optional(S.String),
           ContactFlowId: S.optional(S.String),
           SelfAssignFlowId: S.optional(S.String),
-          ContactHooks: S.optional(__S(16992, __c531, 0)),
-          Constraints: S.optional(__S(16996, __c531, 4)),
-          Defaults: S.optional(__S(16999, __c531, 7)),
+          ContactHooks: S.optional(__S(17888, __c559, 0)),
+          Constraints: S.optional(__S(17891, __c559, 3)),
+          Defaults: S.optional(__S(17894, __c559, 6)),
           Status: S.optional(S.String),
-          Fields: __S(17001, __c531, 9),
+          Fields: __S(17896, __c559, 8),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -42135,54 +43846,50 @@ function __c530(j: number): any {
       });
   }
 }
-function __c531(j: number): any {
+function __c559(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ WrapUpFlowId: S.optional(S.String) })).annotate({
         identifier: "TaskTemplateContactHooks",
       });
     case 1:
-      return S.suspend(() => S.Struct({ Name: S.optional(S.String) })).annotate({
-        identifier: "TaskTemplateFieldIdentifier",
-      });
-    case 2:
-      return S.suspend(() => S.Struct({ Id: S.optional(__S(16993, __c531, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ Id: S.optional(__S(15712, __c491, 0)) })).annotate({
         identifier: "RequiredFieldInfo",
       });
+    case 2:
+      return S.Array(__S(17889, __c559, 1));
     case 3:
-      return S.Array(__S(16994, __c531, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          RequiredFields: S.optional(__S(16995, __c531, 3)),
-          ReadOnlyFields: S.optional(__S(16995, __c531, 3)),
-          InvisibleFields: S.optional(__S(16995, __c531, 3)),
+          RequiredFields: S.optional(__S(17890, __c559, 2)),
+          ReadOnlyFields: S.optional(__S(17890, __c559, 2)),
+          InvisibleFields: S.optional(__S(17890, __c559, 2)),
         }),
       ).annotate({ identifier: "TaskTemplateConstraints" });
-    case 5:
+    case 4:
       return S.suspend(() =>
-        S.Struct({ Id: S.optional(__S(16993, __c531, 1)), DefaultValue: S.optional(S.String) }),
+        S.Struct({ Id: S.optional(__S(15712, __c491, 0)), DefaultValue: S.optional(S.String) }),
       ).annotate({ identifier: "TaskTemplateDefaultFieldValue" });
+    case 5:
+      return S.Array(__S(17892, __c559, 4));
     case 6:
-      return S.Array(__S(16997, __c531, 5));
+      return S.suspend(() =>
+        S.Struct({ DefaultFieldValues: S.optional(__S(17893, __c559, 5)) }),
+      ).annotate({ identifier: "TaskTemplateDefaults" });
     case 7:
       return S.suspend(() =>
-        S.Struct({ DefaultFieldValues: S.optional(__S(16998, __c531, 6)) }),
-      ).annotate({ identifier: "TaskTemplateDefaults" });
-    case 8:
-      return S.suspend(() =>
         S.Struct({
-          Id: __S(16993, __c531, 1),
+          Id: __S(15712, __c491, 0),
           Description: S.optional(S.String),
           Type: S.optional(S.String),
-          SingleSelectOptions: S.optional(__S(13408, __c419, 0)),
+          SingleSelectOptions: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "TaskTemplateField" });
-    case 9:
-      return S.Array(__S(17000, __c531, 8));
+    case 8:
+      return S.Array(__S(17895, __c559, 7));
   }
 }
-function __c532(j: number): any {
+function __c560(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42191,12 +43898,12 @@ function __c532(j: number): any {
           Name: S.String,
           Description: S.optional(S.String),
           Content: S.String,
-          EntryPoint: S.optional(__S(17058, __c533, 2)),
+          EntryPoint: S.optional(__S(17954, __c561, 2)),
           InitializationData: S.optional(S.String),
-          SyntheticCustomerConfiguration: S.optional(__S(17064, __c533, 8)),
+          SyntheticCustomerConfiguration: S.optional(__S(17960, __c561, 8)),
           Status: S.optional(S.String),
           TestCaseId: S.optional(S.String).pipe(T.HttpHeader("x-amz-resource-id")),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("http-date"))).pipe(
             T.HttpHeader("x-amz-last-modified-time"),
           ),
@@ -42218,7 +43925,7 @@ function __c532(j: number): any {
       ).annotate({ identifier: "CreateTestCaseResponse" });
   }
 }
-function __c533(j: number): any {
+function __c561(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42226,7 +43933,7 @@ function __c533(j: number): any {
           SourcePhoneNumber: S.optional(S.String),
           DestinationPhoneNumber: S.optional(S.String),
           FlowId: S.optional(S.String),
-          TranscriptionLanguageCodes: S.optional(__S(13408, __c419, 0)),
+          TranscriptionLanguageCodes: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "VoiceCallEntryPointParameters" });
     case 1:
@@ -42237,8 +43944,8 @@ function __c533(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.String),
-          VoiceCallEntryPointParameters: S.optional(__S(17056, __c533, 0)),
-          ChatEntryPointParameters: S.optional(__S(17057, __c533, 1)),
+          VoiceCallEntryPointParameters: S.optional(__S(17952, __c561, 0)),
+          ChatEntryPointParameters: S.optional(__S(17953, __c561, 1)),
         }),
       ).annotate({ identifier: "TestCaseEntryPoint" });
     case 3:
@@ -42263,7 +43970,7 @@ function __c533(j: number): any {
         S.Struct({ InputName: SensitiveString, InputValue: SensitiveString }),
       ).annotate({ identifier: "ScenarioKnownInput" });
     case 6:
-      return S.Array(__S(17061, __c533, 5));
+      return S.Array(__S(17957, __c561, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -42271,21 +43978,21 @@ function __c533(j: number): any {
           Goal: S.optional(S.String),
           ExpectedOutcome: S.optional(S.String),
           InitialQuery: S.optional(S.String),
-          StopConditions: S.optional(__S(17060, __c533, 4)),
-          KnownInputs: S.optional(__S(17062, __c533, 6)),
+          StopConditions: S.optional(__S(17956, __c561, 4)),
+          KnownInputs: S.optional(__S(17958, __c561, 6)),
         }),
       ).annotate({ identifier: "SyntheticCustomerScenario" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           Enabled: S.Boolean,
-          Persona: S.optional(__S(17059, __c533, 3)),
-          Scenario: S.optional(__S(17063, __c533, 7)),
+          Persona: S.optional(__S(17955, __c561, 3)),
+          Scenario: S.optional(__S(17959, __c561, 7)),
         }),
       ).annotate({ identifier: "SyntheticCustomerConfiguration" });
   }
 }
-function __c534(j: number): any {
+function __c562(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42294,7 +44001,7 @@ function __c534(j: number): any {
           Description: S.optional(S.String),
           InstanceId: S.String,
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/traffic-distribution-group" }),
@@ -42308,7 +44015,7 @@ function __c534(j: number): any {
       ).annotate({ identifier: "CreateTrafficDistributionGroupRequest" });
   }
 }
-function __c535(j: number): any {
+function __c563(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42316,7 +44023,7 @@ function __c535(j: number): any {
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           IntegrationAssociationId: S.String.pipe(T.HttpLabel("IntegrationAssociationId")),
           UseCaseType: S.String,
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -42337,26 +44044,26 @@ function __c535(j: number): any {
       ).annotate({ identifier: "CreateUseCaseResponse" });
   }
 }
-function __c536(j: number): any {
+function __c564(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Username: S.String,
           Password: S.optional(SensitiveString),
-          IdentityInfo: S.optional(__S(17248, __c539, 0)),
-          PhoneConfig: S.optional(__S(17216, __c538, 0)),
+          IdentityInfo: S.optional(__S(18144, __c567, 0)),
+          PhoneConfig: S.optional(__S(18112, __c566, 0)),
           DirectoryUserId: S.optional(S.String),
-          SecurityProfileIds: __S(13408, __c419, 0),
+          SecurityProfileIds: __S(13632, __c426, 0),
           RoutingProfileId: S.String,
           HierarchyGroupId: S.optional(S.String),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          AutoAcceptConfigs: S.optional(__S(17185, __c537, 1)),
-          AfterContactWorkConfigs: S.optional(__S(17188, __c537, 4)),
-          PhoneNumberConfigs: S.optional(__S(17190, __c537, 6)),
-          PersistentConnectionConfigs: S.optional(__S(17192, __c537, 8)),
-          VoiceEnhancementConfigs: S.optional(__S(17194, __c537, 10)),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          AutoAcceptConfigs: S.optional(__S(18081, __c565, 1)),
+          AfterContactWorkConfigs: S.optional(__S(18084, __c565, 4)),
+          PhoneNumberConfigs: S.optional(__S(18086, __c565, 6)),
+          PersistentConnectionConfigs: S.optional(__S(18088, __c565, 8)),
+          VoiceEnhancementConfigs: S.optional(__S(18090, __c565, 10)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/users/{InstanceId}" }),
@@ -42374,7 +44081,7 @@ function __c536(j: number): any {
       ).annotate({ identifier: "CreateUserResponse" });
   }
 }
-function __c537(j: number): any {
+function __c565(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42385,7 +44092,7 @@ function __c537(j: number): any {
         }),
       ).annotate({ identifier: "AutoAcceptConfig" });
     case 1:
-      return S.Array(__S(17184, __c537, 0));
+      return S.Array(__S(18080, __c565, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ AfterContactWorkTimeLimit: S.optional(S.Number) }),
@@ -42394,12 +44101,12 @@ function __c537(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Channel: S.String,
-          AfterContactWorkConfig: __S(17186, __c537, 2),
-          AgentFirstCallbackAfterContactWorkConfig: S.optional(__S(17186, __c537, 2)),
+          AfterContactWorkConfig: __S(18082, __c565, 2),
+          AgentFirstCallbackAfterContactWorkConfig: S.optional(__S(18082, __c565, 2)),
         }),
       ).annotate({ identifier: "AfterContactWorkConfigPerChannel" });
     case 4:
-      return S.Array(__S(17187, __c537, 3));
+      return S.Array(__S(18083, __c565, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -42409,22 +44116,22 @@ function __c537(j: number): any {
         }),
       ).annotate({ identifier: "PhoneNumberConfig" });
     case 6:
-      return S.Array(__S(17189, __c537, 5));
+      return S.Array(__S(18085, __c565, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({ Channel: S.String, PersistentConnection: S.Boolean }),
       ).annotate({ identifier: "PersistentConnectionConfig" });
     case 8:
-      return S.Array(__S(17191, __c537, 7));
+      return S.Array(__S(18087, __c565, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({ Channel: S.String, VoiceEnhancementMode: S.String }),
       ).annotate({ identifier: "VoiceEnhancementConfig" });
     case 10:
-      return S.Array(__S(17193, __c537, 9));
+      return S.Array(__S(18089, __c565, 9));
   }
 }
-function __c538(j: number): any {
+function __c566(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42438,7 +44145,7 @@ function __c538(j: number): any {
       ).annotate({ identifier: "UserPhoneConfig" });
   }
 }
-function __c539(j: number): any {
+function __c567(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42452,7 +44159,7 @@ function __c539(j: number): any {
       ).annotate({ identifier: "UserIdentityInfo" });
   }
 }
-function __c540(j: number): any {
+function __c568(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42460,7 +44167,7 @@ function __c540(j: number): any {
           Name: S.String,
           ParentGroupId: S.optional(S.String),
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          Tags: S.optional(__S(14464, __c452, 0)),
+          Tags: S.optional(__S(15136, __c473, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/user-hierarchy-groups/{InstanceId}" }),
@@ -42479,105 +44186,6 @@ function __c540(j: number): any {
           HierarchyGroupArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateUserHierarchyGroupResponse" });
-  }
-}
-function __c541(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          ClientToken: S.optional(S.String),
-          Status: S.String,
-          Content: __S(17344, __c542, 0),
-          Description: S.optional(S.String),
-          Name: SensitiveString,
-          Tags: S.optional(__S(14464, __c452, 0)),
-        }).pipe(
-          T.all(
-            T.Http({ method: "PUT", uri: "/views/{InstanceId}" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "CreateViewRequest" });
-  }
-}
-function __c542(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ Template: S.optional(S.String), Actions: S.optional(__S(17376, __c543, 0)) }),
-      ).annotate({ identifier: "ViewInputContent" });
-  }
-}
-function __c543(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(SensitiveString);
-  }
-}
-function __c544(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InputSchema: S.optional(SensitiveString),
-          Template: S.optional(S.String),
-          Actions: S.optional(__S(17376, __c543, 0)),
-        }),
-      ).annotate({ identifier: "ViewContent" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Id: S.optional(S.String),
-          Arn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
-          Status: S.optional(S.String),
-          Type: S.optional(S.String),
-          Description: S.optional(S.String),
-          Version: S.optional(S.Number),
-          VersionDescription: S.optional(S.String),
-          Content: S.optional(__S(17408, __c544, 0)),
-          Tags: S.optional(__S(14464, __c452, 0)),
-          CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          ViewContentSha256: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "View" });
-  }
-}
-function __c545(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ View: S.optional(__S(17409, __c544, 1)) })).annotate({
-        identifier: "CreateViewResponse",
-      });
-  }
-}
-function __c546(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
-          ViewId: S.String.pipe(T.HttpLabel("ViewId")),
-          VersionDescription: S.optional(S.String),
-          ViewContentSha256: S.optional(S.String),
-        }).pipe(
-          T.all(
-            T.Http({ method: "PUT", uri: "/views/{InstanceId}/{ViewId}/versions" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "CreateViewVersionRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

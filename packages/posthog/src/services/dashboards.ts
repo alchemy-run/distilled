@@ -67,7 +67,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -117,6 +117,8 @@ export interface DashboardTileGroup {
 export type CreateDashboardRequestGroupsMap = { [key: string]: DashboardTileGroup | undefined };
 /** Deprecated: use groups. Titles for tile groups, keyed by group_key. A write replaces all titles and keeps the other group settings. Send an empty object or null to clear titles. Do not send it with groups. */
 export type CreateDashboardRequestGroupTitlesMap = { [key: string]: string | undefined };
+/** * `claude_dashboard` - Claude dashboard */
+export type DashboardImportedFromEnum = "claude_dashboard";
 export interface CreateDashboardRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -149,6 +151,8 @@ export interface CreateDashboardRequest {
   use_template?: string | undefined;
   /** ID of an existing dashboard to duplicate. */
   use_dashboard?: number | null | undefined;
+  /** Where the dashboard being created was first built. Set `claude_dashboard` when you are recreating a dashboard the user built in Claude, for example after they chose to send a Claude dashboard to PostHog. Leave it out for any other dashboard. * `claude_dashboard` - Claude dashboard */
+  imported_from?: DashboardImportedFromEnum | (string & {}) | undefined;
   /** When deleting, also delete insights that are only on this dashboard. */
   delete_insights?: boolean | undefined;
   _create_in_folder?: string | undefined;
@@ -3913,6 +3917,7 @@ export interface HogQLMetadataResponse {
   table_names?: HogQLMetadataResponseTableNamesList | null | undefined;
   warnings?: HogQLMetadataResponseWarningsList | undefined;
 }
+export type Response3ModelsComputedLiveList = Array<string>;
 export type Response3ResultsList = Array<unknown>;
 export type Response3TimingsList = Array<QueryTiming>;
 export type Response3TypesList = Array<unknown>;
@@ -3941,6 +3946,8 @@ export interface Response3 {
   limit?: number | null | undefined;
   /** Query metadata output */
   metadata?: HogQLMetadataResponse | null | undefined;
+  /** The models this query read from the data modeling branch's SQL, computed live, in `models.` form. */
+  modelsComputedLive?: Response3ModelsComputedLiveList | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Rows skipped before the default row limit applied. */
@@ -6135,6 +6142,7 @@ export type HogQLQueryResponseColumnDescriptionsList = Array<string | null>;
 export type HogQLQueryResponseColumnFormatsList = Array<string | null>;
 export type HogQLQueryResponseColumnsList = Array<unknown>;
 export type HogQLQueryResponseExplainList = Array<string>;
+export type HogQLQueryResponseModelsComputedLiveList = Array<string>;
 export type HogQLQueryResponseResultsList = Array<unknown>;
 export type HogQLQueryResponseTimingsList = Array<QueryTiming>;
 export type HogQLQueryResponseTypesList = Array<unknown>;
@@ -6163,6 +6171,8 @@ export interface HogQLQueryResponse {
   limit?: number | null | undefined;
   /** Query metadata output */
   metadata?: HogQLMetadataResponse | null | undefined;
+  /** The models this query read from the data modeling branch's SQL, computed live, in `models.` form. */
+  modelsComputedLive?: HogQLQueryResponseModelsComputedLiveList | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Rows skipped before the default row limit applied. */
@@ -6206,6 +6216,8 @@ export interface HogQLQuery {
   kind?: string | undefined;
   /** Rows to return in place of the default row limit, capped at the maximum for the query's context. Ignored when the query sets its own LIMIT, uses UNION, or runs as raw SQL. */
   limit?: number | null | undefined;
+  /** The data modeling branch the query reads. Models the branch changes resolve to the branch's SQL, computed live. Only the SQL editor sets it. Insights, dashboards and endpoints read Production. */
+  modelBranchId?: string | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Client provided name of the query */
@@ -10232,6 +10244,8 @@ export interface UpdateDashboardRequest {
   use_template?: string | undefined;
   /** ID of an existing dashboard to duplicate. */
   use_dashboard?: number | null | undefined;
+  /** Where the dashboard being created was first built. Set `claude_dashboard` when you are recreating a dashboard the user built in Claude, for example after they chose to send a Claude dashboard to PostHog. Leave it out for any other dashboard. * `claude_dashboard` - Claude dashboard */
+  imported_from?: DashboardImportedFromEnum | (string & {}) | undefined;
   /** When deleting, also delete insights that are only on this dashboard. */
   delete_insights?: boolean | undefined;
   _create_in_folder?: string | undefined;
@@ -11526,6 +11540,7 @@ function __c20(j: number): any {
           group_titles: S.optional(S.NullOr(__S(401, __c25, 1))),
           use_template: S.optional(S.String),
           use_dashboard: S.optional(S.NullOr(S.Number)),
+          imported_from: S.optional(S.String),
           delete_insights: S.optional(S.Boolean),
           _create_in_folder: S.optional(S.String),
         }).pipe(
@@ -11558,6 +11573,7 @@ function __c21(j: number): any {
           group_titles: S.optional(S.NullOr(__S(401, __c25, 1))),
           use_template: S.optional(S.String),
           use_dashboard: S.optional(S.NullOr(S.Number)),
+          imported_from: S.optional(S.String),
           delete_insights: S.optional(S.Boolean),
           _create_in_folder: S.optional(S.String),
         }).pipe(

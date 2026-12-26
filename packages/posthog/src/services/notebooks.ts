@@ -92,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -1037,8 +1037,27 @@ export interface NotebookKernelStatusResponse {
 export interface GetNotebooksRecordingCommentRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** Session recording ID to find timestamped notebook comments for. */
+  recording_id: string;
 }
-export interface GetNotebooksRecordingCommentResponse {}
+export interface NotebookRecordingComment {
+  /** Stable hash of the notebook, comment text and playback time. */
+  id: string;
+  /** Playback time in the recording the comment points at. */
+  timeInRecording: number;
+  /** Text of the notebook paragraph that follows the timestamp. */
+  comment: string | null;
+  /** Short ID of the notebook holding the comment. */
+  notebookShortId: string;
+  /** Title of the notebook holding the comment. */
+  notebookTitle: string | null;
+}
+/** Timestamped comments on the recording. */
+export type NotebookRecordingCommentsResponseResultsList = Array<NotebookRecordingComment>;
+export interface NotebookRecordingCommentsResponse {
+  /** Timestamped comments on the recording. */
+  results: NotebookRecordingCommentsResponseResultsList;
+}
 export interface GetNotebooksRunRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -2371,12 +2390,12 @@ export type GetNotebooksRecordingCommentError = Forbidden | NotFound | PosthogOp
 /** The API for interacting with Notebooks. This feature is in early access and the API can have breaking changes without announcement. */
 export const getNotebooksRecordingComment: API.OperationMethod<
   GetNotebooksRecordingCommentRequest,
-  GetNotebooksRecordingCommentResponse,
+  NotebookRecordingCommentsResponse,
   GetNotebooksRecordingCommentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(232, __c29, 0) as any as S.Schema<GetNotebooksRecordingCommentRequest>,
-  output: __S(440, __c55, 0) as any as S.Schema<GetNotebooksRecordingCommentResponse>,
+  output: __S(235, __c29, 3) as any as S.Schema<NotebookRecordingCommentsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3545,6 +3564,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          recording_id: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3553,6 +3573,24 @@ function __c29(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetNotebooksRecordingCommentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          timeInRecording: S.Number,
+          comment: S.NullOr(S.String),
+          notebookShortId: S.String,
+          notebookTitle: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "NotebookRecordingComment" });
+    case 2:
+      return S.Array(__S(233, __c29, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(234, __c29, 2),
+        }),
+      ).annotate({ identifier: "NotebookRecordingCommentsResponse" });
   }
 }
 function __c30(j: number): any {

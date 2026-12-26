@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/x",
-  "version": "1.0.0-rc.24",
+  "version": "1.0.0-rc.25",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -114,6 +114,56 @@
       "distilled-lazy": "./lib/ads/services.lazy/*.js",
       "default": "./lib/ads/services/*.js"
     },
+    "./money": {
+      "types": "./lib/money/index.d.ts",
+      "bun": "./src/money/index.ts",
+      "worker": "./src/money/index.ts",
+      "distilled-lazy": "./lib/money/index.lazy.js",
+      "default": "./lib/money/index.js"
+    },
+    "./money/Credentials": {
+      "types": "./lib/money/credentials.d.ts",
+      "bun": "./src/money/credentials.ts",
+      "worker": "./src/money/credentials.ts",
+      "default": "./lib/money/credentials.js"
+    },
+    "./money/Errors": {
+      "types": "./lib/money/errors.d.ts",
+      "bun": "./src/money/errors.ts",
+      "worker": "./src/money/errors.ts",
+      "default": "./lib/money/errors.js"
+    },
+    "./money/Pagination": {
+      "types": "./lib/money/pagination.d.ts",
+      "bun": "./src/money/pagination.ts",
+      "worker": "./src/money/pagination.ts",
+      "default": "./lib/money/pagination.js"
+    },
+    "./money/Protocol": {
+      "types": "./lib/money/protocol.d.ts",
+      "bun": "./src/money/protocol.ts",
+      "worker": "./src/money/protocol.ts",
+      "default": "./lib/money/protocol.js"
+    },
+    "./money/Retry": {
+      "types": "./lib/money/retry.d.ts",
+      "bun": "./src/money/retry.ts",
+      "worker": "./src/money/retry.ts",
+      "default": "./lib/money/retry.js"
+    },
+    "./money/Traits": {
+      "types": "./lib/money/traits.d.ts",
+      "bun": "./src/money/traits.ts",
+      "worker": "./src/money/traits.ts",
+      "default": "./lib/money/traits.js"
+    },
+    "./money/*": {
+      "types": "./lib/money/services/*.d.ts",
+      "bun": "./src/money/services/*.ts",
+      "worker": "./src/money/services/*.ts",
+      "distilled-lazy": "./lib/money/services.lazy/*.js",
+      "default": "./lib/money/services/*.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
@@ -124,8 +174,8 @@
   },
   "scripts": {
     "build": "tsrs -b",
-    "convert": "node --conditions=bun scripts/convert.ts && node --conditions=bun scripts/ads/convert.ts",
-    "generate": "node --conditions=bun scripts/generate.ts && node --conditions=bun scripts/ads/generate.ts",
+    "convert": "node --conditions=bun scripts/convert.ts && node --conditions=bun scripts/ads/convert.ts && node --conditions=bun scripts/money/convert.ts",
+    "generate": "node --conditions=bun scripts/generate.ts && node --conditions=bun scripts/ads/generate.ts && node --conditions=bun scripts/money/generate.ts",
     "typecheck": "tsrs -p tsconfig.json",
     "specs:fetch": "git submodule update --force --init --depth=1 specs/spec-mirror-x",
     "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-x"
@@ -135,13 +185,14 @@
   },
   "devDependencies": {
     "@distilled.cloud/dev": "workspace:*",
-    "@types/node": "catalog:"
+    "@types/node": "catalog:",
+    "yaml": "catalog:"
   },
   "peerDependencies": {
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-22",
-    "specUpdatedAt": "2026-12-22"
+    "generatedAt": "2026-12-23",
+    "specUpdatedAt": "2026-12-23"
   }
 }

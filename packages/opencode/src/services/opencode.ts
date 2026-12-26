@@ -135,7 +135,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -1450,7 +1450,6 @@ export interface ConfigInfoEncodedExperimental {
   opencode_api?: boolean | undefined;
   compaction_jobs?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
-  litellm_gateways?: boolean | undefined;
   portkey?: boolean | undefined;
   bifrost?: boolean | undefined;
   browser_stream_tunnel?: boolean | undefined;

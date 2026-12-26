@@ -66,16 +66,42 @@ const rawUrl = (path: string) =>
     .map(encodeURIComponent)
     .join("/")}`;
 
+const MAX_ATTEMPTS = 5;
+
+class HttpError extends Error {
+  readonly status: number;
+  constructor(status: number, statusText: string) {
+    super(`${status} ${statusText}`);
+    this.status = status;
+  }
+}
+
+// raw.githubusercontent.com sometimes answers "503 Backend.max_conn reached".
+const isTransient = (e: unknown): boolean =>
+  !(e instanceof HttpError) || e.status === 408 || e.status === 429 || e.status >= 500;
+
+const fetchText = async (url: string): Promise<string> => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new HttpError(response.status, response.statusText);
+      return await response.text();
+    } catch (e) {
+      if (attempt >= MAX_ATTEMPTS || !isTransient(e)) {
+        throw new Error(`Failed to fetch ${url}: ${(e as Error).message}`, { cause: e });
+      }
+      console.log(`  attempt ${attempt} failed (${(e as Error).message}), retrying...`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
+};
+
 async function main() {
   for (const file of FILES) {
     const url = rawUrl(file.path);
     console.log(`Fetching ${url}...`);
 
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
-    }
-    const text = await response.text();
+    const text = await fetchText(url);
     if (!file.validate(text)) {
       throw new Error(`${url} is not the expected spec document`);
     }

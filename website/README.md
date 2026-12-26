@@ -59,7 +59,7 @@ checkout it was built from:
   monogram. The `distilled-sdk` skill documents both for new providers.
 - **Patch statistics** (`/shame`, the homepage facts) — fixes per 100 SDK
   operations, computed by `build/patch-stats.ts` from `packages/*/patches`
-  and `packages/*/src/services`.
+  and the operations in `packages/*/src/` (REST services and GraphQL roots).
 - **Benchmarks** (`/bench`, the homepage "import one operation" card) —
   `benches/runtime/results/latest.json` and
   `benches/bundle/results/latest.json`, written by

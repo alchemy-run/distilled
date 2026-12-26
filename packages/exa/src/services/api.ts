@@ -99,7 +99,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -2597,7 +2597,7 @@ export interface GetEventRequest {
   /** The id of the event */
   id: string;
 }
-export interface EventCase0 {
+export interface WebsetCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2608,10 +2608,10 @@ export interface EventCase0 {
   /** The type of event */
   type: string;
 }
-export type EventCase1 = EventCase0;
-export type EventCase2 = EventCase0;
-export type EventCase3 = EventCase0;
-export interface EventCase4 {
+export type WebsetDeletedEvent = WebsetCreatedEvent;
+export type WebsetIdleEvent = WebsetCreatedEvent;
+export type WebsetPausedEvent = WebsetCreatedEvent;
+export interface WebsetItemCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2622,8 +2622,8 @@ export interface EventCase4 {
   /** The type of event */
   type: string;
 }
-export type EventCase5 = EventCase4;
-export interface EventCase6 {
+export type WebsetItemEnrichedEvent = WebsetItemCreatedEvent;
+export interface WebsetSearchCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2634,10 +2634,10 @@ export interface EventCase6 {
   /** The type of event */
   type: string;
 }
-export type EventCase7 = EventCase6;
-export type EventCase8 = EventCase6;
-export type EventCase9 = EventCase6;
-export interface EventCase10 {
+export type WebsetSearchUpdatedEvent = WebsetSearchCreatedEvent;
+export type WebsetSearchCanceledEvent = WebsetSearchCreatedEvent;
+export type WebsetSearchCompletedEvent = WebsetSearchCreatedEvent;
+export interface ImportCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2648,8 +2648,8 @@ export interface EventCase10 {
   /** The type of event */
   type: string;
 }
-export type EventCase11 = EventCase10;
-export interface EventCase12 {
+export type ImportCompletedEvent = ImportCreatedEvent;
+export interface MonitorCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2660,9 +2660,9 @@ export interface EventCase12 {
   /** The type of event */
   type: string;
 }
-export type EventCase13 = EventCase12;
-export type EventCase14 = EventCase12;
-export interface EventCase15 {
+export type MonitorUpdatedEvent = MonitorCreatedEvent;
+export type MonitorDeletedEvent = MonitorCreatedEvent;
+export interface MonitorRunCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
@@ -2673,25 +2673,25 @@ export interface EventCase15 {
   /** The type of event */
   type: string;
 }
-export type EventCase16 = EventCase15;
+export type MonitorRunCompletedEvent = MonitorRunCreatedEvent;
 export type Event =
-  | EventCase0
-  | EventCase0
-  | EventCase0
-  | EventCase0
-  | EventCase4
-  | EventCase4
-  | EventCase6
-  | EventCase6
-  | EventCase6
-  | EventCase6
-  | EventCase10
-  | EventCase10
-  | EventCase12
-  | EventCase12
-  | EventCase12
-  | EventCase15
-  | EventCase15;
+  | WebsetCreatedEvent
+  | WebsetCreatedEvent
+  | WebsetCreatedEvent
+  | WebsetCreatedEvent
+  | WebsetItemCreatedEvent
+  | WebsetItemCreatedEvent
+  | WebsetSearchCreatedEvent
+  | WebsetSearchCreatedEvent
+  | WebsetSearchCreatedEvent
+  | WebsetSearchCreatedEvent
+  | ImportCreatedEvent
+  | ImportCreatedEvent
+  | MonitorCreatedEvent
+  | MonitorCreatedEvent
+  | MonitorCreatedEvent
+  | MonitorRunCreatedEvent
+  | MonitorRunCreatedEvent;
 export type GetEventResponse = Event;
 export interface GetImportRequest {
   /** The id of the Import */
@@ -3439,7 +3439,6 @@ export type SearchRequestType =
   | "fast"
   | "deep-reasoning"
   | (string & {});
-/** A data category to focus on. Other strings are accepted and used as category hints. `people` and `company` return higher-quality people profiles and company pages. `publication` returns scholarly publications such as research papers, preprints, and journal articles, with metadata like authors, venue, and citations. `company` and `people` do not support `startPublishedDate` or `endPublishedDate`, and `people` also does not support `excludeDomains`. Requests that set an unsupported filter return a 400 error. */
 export type SearchRequestCategory =
   | "company"
   | "publication"
@@ -3527,6 +3526,7 @@ export interface SearchRequest {
   additionalQueries?: SearchRequestAdditionalQueriesList | null | undefined;
   /** The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications. - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications. - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa's regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported. - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search. - `deep`: Conducts comprehensive multi-step research with synthesis. - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter. - `fast`: Legacy. Use `lite` instead. Runs a reduced-latency search for user-facing and interactive workflows. Unlike `lite`, it accepts every search parameter. - `deep-reasoning`: Legacy. Use `deep` instead. Runs `deep` with stronger reasoning at each step, for complex analysis and decision-making tasks. For agentic, multi-step research, use the Agent API. */
   type?: SearchRequestType | null | undefined;
+  /** Legacy. Use `query` instead. Focuses results on one kind of page. In new integrations, describe the kind of page you want in the query, such as "10-K filings" or "peer-reviewed papers". `company` and `people` do not support `startPublishedDate` or `endPublishedDate`, and `people` also does not support `excludeDomains`. Requests that set an unsupported filter return a 400 error. */
   category?: SearchRequestCategory | (string & {}) | null | undefined;
   userLocation?: SearchRequestUserLocation | null | undefined;
   compliance?: SearchRequestCompliance | (string & {}) | null | undefined;
@@ -4216,7 +4216,7 @@ export const createWebset: API.OperationMethod<
 }));
 
 export type CreateWebsetMonitorError = ExaOpError;
-/** Create a Monitor To run a recurring Exa search and send new results to your webhook, use the [Monitors API](https://exa.ai/docs/reference/monitors/create-a-monitor). This endpoint creates a Monitor that searches for new Items for a Webset on a `cron` schedule in the given `timezone`. */
+/** Create a Monitor To run a recurring Exa search as often as every hour and send new results to your webhook, use the [Monitors API](https://exa.ai/docs/reference/monitors/create-a-monitor). This endpoint creates a Monitor that searches for new Items for a Webset on a `cron` schedule in the given `timezone`, at most once per day. */
 export const createWebsetMonitor: API.OperationMethod<
   CreateWebsetMonitorRequest,
   Monitor,
@@ -4432,7 +4432,7 @@ export const getAgentRun: API.OperationMethod<
 }));
 
 export type GetContentsError = BadRequest | PaymentRequired | Forbidden | ExaOpError;
-/** Contents */
+/** Contents Extract text, highlights, summaries, and metadata from a list of URLs, including PDFs. Returns cached content when available and fetches uncached URLs live. */
 export const getContents: API.OperationMethod<
   GetContentsRequest,
   ContentsResponse,

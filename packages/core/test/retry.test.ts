@@ -316,6 +316,17 @@ describe("makeDefault schedule", () => {
     }
   });
 
+  test("does not retry 501 or 505, which no retry can fix", async () => {
+    for (const code of [501, 505]) {
+      Retry.defaultBudget.reset();
+      const http = scripted(() => status(code));
+      const result = await runVirtual(getThing({}), http.layer);
+      expect(result._tag).toBe("Failure");
+      expect(result.failure).toBeInstanceOf(UnknownTestError);
+      expect(http.attempts).toHaveLength(1);
+    }
+  });
+
   test("does not distinguish mutations from reads", async () => {
     const reads = scripted(failTimes(2, () => status(503)));
     const writes = scripted(failTimes(2, () => status(503)));
@@ -630,13 +641,6 @@ describe("bounded server hints (x-amz-retry-after, x-distilled-retry-after)", ()
     );
     await runVirtual(getThing({}), http.layer);
     expect(delays(http.times())).toEqual([3_000, 50]);
-  });
-});
-
-describe("readServerRetryHintCapMsFromEnv", () => {
-  test("returns the default cap when the variable is unset", () => {
-    expect(process.env.DISTILLED_SERVER_RETRY_HINT_CAP_MS).toBeUndefined();
-    expect(Retry.readServerRetryHintCapMsFromEnv()).toBe(Retry.DEFAULT_SERVER_RETRY_HINT_CAP_MS);
   });
 });
 

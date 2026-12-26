@@ -68,7 +68,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -475,7 +475,7 @@ export type CreateDrainResponseBodyCase0Source =
 export type CreateDrainResponseBodyCase0Status = "disabled" | "enabled" | "errored";
 export type CreateDrainResponseBodyCase0DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type CreateDrainResponseBodyCase0DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface CreateDrainResponseBodyCase0DeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -561,7 +561,7 @@ export interface CreateDrainResponseBodyCase0 {
   status?: CreateDrainResponseBodyCase0Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: CreateDrainResponseBodyCase0DeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -752,7 +752,7 @@ export type CreateDrainResponseBodyCase1Source =
 export type CreateDrainResponseBodyCase1Status = "disabled" | "enabled" | "errored";
 export type CreateDrainResponseBodyCase1DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type CreateDrainResponseBodyCase1DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface CreateDrainResponseBodyCase1DeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -855,7 +855,7 @@ export interface CreateDrainResponseBodyCase1 {
   status?: CreateDrainResponseBodyCase1Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: CreateDrainResponseBodyCase1DeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -1060,7 +1060,7 @@ export type GetDrainResponseSource = GetDrainResponseSourceCase0 | GetDrainRespo
 export type GetDrainResponseStatus = "disabled" | "enabled" | "errored";
 export type GetDrainResponseDeliveryStatsState = "failing" | "healthy" | "unknown";
 export type GetDrainResponseDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetDrainResponseDeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -1144,7 +1144,7 @@ export interface GetDrainResponse {
   status?: GetDrainResponseStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainResponseDeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -1351,7 +1351,7 @@ export type GetDrainsResponseDrainsCase0ItemSource =
 export type GetDrainsResponseDrainsCase0ItemStatus = "disabled" | "enabled" | "errored";
 export type GetDrainsResponseDrainsCase0ItemDeliveryStatsState = "failing" | "healthy" | "unknown";
 export type GetDrainsResponseDrainsCase0ItemDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetDrainsResponseDrainsCase0ItemDeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -1437,7 +1437,7 @@ export interface GetDrainsResponseDrainsCase0Item {
   status?: GetDrainsResponseDrainsCase0ItemStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainsResponseDrainsCase0ItemDeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -1633,7 +1633,7 @@ export type GetDrainsResponseDrainsCase1ItemSource =
 export type GetDrainsResponseDrainsCase1ItemStatus = "disabled" | "enabled" | "errored";
 export type GetDrainsResponseDrainsCase1ItemDeliveryStatsState = "failing" | "healthy" | "unknown";
 export type GetDrainsResponseDrainsCase1ItemDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetDrainsResponseDrainsCase1ItemDeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -1736,7 +1736,7 @@ export interface GetDrainsResponseDrainsCase1Item {
   status?: GetDrainsResponseDrainsCase1ItemStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainsResponseDrainsCase1ItemDeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -2180,7 +2180,7 @@ export type UpdateDrainResponseBodyCase0Source =
 export type UpdateDrainResponseBodyCase0Status = "disabled" | "enabled" | "errored";
 export type UpdateDrainResponseBodyCase0DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type UpdateDrainResponseBodyCase0DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface UpdateDrainResponseBodyCase0DeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -2266,7 +2266,7 @@ export interface UpdateDrainResponseBodyCase0 {
   status?: UpdateDrainResponseBodyCase0Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: UpdateDrainResponseBodyCase0DeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -2457,7 +2457,7 @@ export type UpdateDrainResponseBodyCase1Source =
 export type UpdateDrainResponseBodyCase1Status = "disabled" | "enabled" | "errored";
 export type UpdateDrainResponseBodyCase1DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type UpdateDrainResponseBodyCase1DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface UpdateDrainResponseBodyCase1DeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -2560,7 +2560,7 @@ export interface UpdateDrainResponseBodyCase1 {
   status?: UpdateDrainResponseBodyCase1Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: UpdateDrainResponseBodyCase1DeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;

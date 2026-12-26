@@ -19342,6 +19342,7 @@ export type IpamPolicyResourceType =
   | "rnat"
   | "lambda-network-connector"
   | "igw-firewall"
+  | "nlb"
   | (string & {});
 export interface GetIpamPolicyAllocationRulesRequest {
   DryRun?: boolean | undefined;
@@ -51422,6 +51423,13 @@ export type RunInstancesError =
  *
  * - If any of the AMIs have a product code attached for which the user has not
  * subscribed, the request fails.
+ *
+ * - You can no longer launch an instance from an Amazon S3-backed AMI. The request
+ * fails with the `UnsupportedOperation` error and the following message:
+ * Amazon S3-backed AMI ami-id can no longer be used to launch instances.
+ * Use an Amazon EBS-backed AMI instead. Amazon EC2 returns the same error
+ * when you specify `DryRun`. This restriction applies whether you
+ * specify the AMI directly on the request or through a launch template.
  *
  * You can create a launch template,
  * which is a resource that contains the parameters to launch an instance. When you launch

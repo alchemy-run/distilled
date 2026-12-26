@@ -189,7 +189,7 @@ const run = Effect.fn(function* (req: CompatRequest) {
   const method = req.method ?? "";
   const call =
     method === "ServerStream"
-      ? serverStream.stream(input).pipe(
+      ? serverStream(input).pipe(
           req.cancel?.afterNumResponses !== undefined
             ? Stream.take(req.cancel.afterNumResponses)
             : (s) => s,

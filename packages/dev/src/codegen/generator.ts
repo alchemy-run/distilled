@@ -103,12 +103,11 @@ export const errorCategories = (
   if (typeof status === "number") {
     if (status === 401 || status === 403) add("AuthError");
     else if (status === 402) add("QuotaError");
+    else if (status === 404 || status === 410) add("NotFoundError");
     else if (
       status === 400 ||
-      status === 404 ||
       status === 405 ||
       status === 406 ||
-      status === 410 ||
       status === 413 ||
       status === 415 ||
       status === 422
@@ -900,6 +899,13 @@ export interface SdkSpec {
    * `KEY_DICTIONARY` const when {@link SdkSpec.rootKeyDictionary} is set.
    */
   readonly header?: (ctx: { readonly hasPaginated: boolean; readonly model: any }) => string;
+
+  /**
+   * Path from a generated module to the package's `src/`, for the default
+   * header's imports. Default `..` (`src/services/<name>.ts`); `../..` for
+   * modules in a subdirectory (`src/services/graph/<name>.ts`).
+   */
+  readonly srcPath?: string;
 
   /** Final pass over the assembled module (e.g. pruning unused imports). */
   readonly postProcess?: (code: string) => string;
@@ -1860,6 +1866,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         );
       }
       const streamLines: string[] = [];
+      let streamInputNames: string[] = [];
       if (streamWhen !== undefined) {
         if (shapes[streamWhen.items] === undefined) {
           throw new Error(
@@ -1878,6 +1885,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             return [member.tsName, value];
           }),
         );
+        streamInputNames = Object.keys(fixed);
         streamLines.push(
           `items: ${ref(streamWhen.items, indexOf.size)}`,
           `streamInput: ${JSON.stringify(fixed)}`,
@@ -1895,10 +1903,14 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         )
           ? ` & ${decl.callInput.type}`
           : "";
+      const inputType =
+        streamInputNames.length === 0
+          ? ctx.inputName
+          : `Omit<${ctx.inputName}, ${streamInputNames.map((n) => JSON.stringify(n)).join(" | ")}>`;
       const typeAnnotation =
         overrides?.typeAnnotation ??
         `API.${OPERATION_TYPE[kind]}<\n` +
-          `  ${ctx.inputName}${callInput},\n` +
+          `  ${inputType}${callInput},\n` +
           `  ${ctx.outputTsType},\n` +
           `  ${ctx.opName}Error,\n` +
           `  ${contextType}` +
@@ -2250,6 +2262,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       throw new Error("the default header needs operationDecl — or pass header");
     }
     const retryNs = decl.retry?.split(".")[0];
+    const srcPath = spec.srcPath ?? "..";
     // Imports the used pagination profiles pull in: their protocol consts
     // (from the protocol module) and strategy/injected-member names (from
     // the pagination module).
@@ -2285,7 +2298,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       `import * as S from "@distilled.cloud/core/schema-lite";\n` +
       `import * as API from "@distilled.cloud/core/api";\n` +
       (usesCategories ? `import * as C from "@distilled.cloud/core/category";\n` : "") +
-      `import * as T from "../traits.ts";\n` +
+      `import * as T from "${srcPath}/traits.ts";\n` +
       `import {\n` +
       (spec.operation || usedProtocols.has(decl.protocol) ? `  ${decl.protocol},\n` : "") +
       profileProtocols.map((p) => `  ${p},\n`).join("") +
@@ -2294,15 +2307,17 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         : "") +
       `  type ${decl.commonErrorType},\n` +
       `  type ${decl.contextType},\n` +
-      `} from "../protocol.ts";\n` +
+      `} from "${srcPath}/protocol.ts";\n` +
       (ctx.hasPaginated && pagImports.length
-        ? `import { ${pagImports.join(", ")} } from "../pagination.ts";\n`
+        ? `import { ${pagImports.join(", ")} } from "${srcPath}/pagination.ts";\n`
         : "") +
-      (errorImports.length ? `import { ${errorImports.join(", ")} } from "../errors.ts";\n` : "") +
+      (errorImports.length
+        ? `import { ${errorImports.join(", ")} } from "${srcPath}/errors.ts";\n`
+        : "") +
       (decl.callInput
         ? `import type { ${decl.callInput.type} } from "${decl.callInput.from}";\n`
         : "") +
-      (retryNs ? `import * as ${retryNs} from "../retry.ts";\n\n` : "\n") +
+      (retryNs ? `import * as ${retryNs} from "${srcPath}/retry.ts";\n\n` : "\n") +
       // Re-exported so inferred provider types downstream can always name them.
       `export type { ${decl.commonErrorType}, ${decl.contextType} };\n\n` +
       (spec.rootKeyDictionary

@@ -30,7 +30,7 @@
  *             the same way, with the HTTP status its code maps to.
  */
 
-import { InternalServerError } from "@distilled.cloud/core/errors";
+import { InternalServerError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
 import { GRPC_HTTP_STATUS, GRPC_STATUS_NAMES } from "@distilled.cloud/core/grpc-status";
 import type {
   DecodeArgs,
@@ -476,9 +476,9 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
         );
       }
 
-      // 3. Any other 5xx -> retryable server error, as in core's REST
+      // 3. Any other retryable 5xx -> retryable server error, as in core's REST
       //    protocol.
-      if (status >= 500) {
+      if (isRetryableServerStatus(status)) {
         return yield* Effect.fail(
           new InternalServerError({
             message,

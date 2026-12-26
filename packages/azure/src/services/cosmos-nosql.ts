@@ -56,7 +56,7 @@ export class CosmosNotFound
       message: S.String,
       headers: S.Unknown,
       body: /*@__PURE__*/ S.optional(S.Unknown),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {

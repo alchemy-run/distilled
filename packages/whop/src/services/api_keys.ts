@@ -93,7 +93,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -253,7 +253,10 @@ export type CreateApiKeyRequestApiVersionDate =
   | "2026-12-15"
   | "2026-12-16-1"
   | "2026-12-16-2"
-  | "2026-12-18";
+  | "2026-12-18"
+  | "2026-12-19"
+  | "2026-12-22"
+  | "2026-12-22-1";
 /** IPv4/IPv6 CIDR ranges allowed to use this key, for example `["203.0.113.0/24"]`. Empty or `null` allows any IP. */
 export type CreateApiKeyRequestIpAllowlistList = Array<string>;
 /** Permission actions covered by this statement, for example `company:basic:read`. */
@@ -455,7 +458,10 @@ export type ApiKeyApiVersionDate =
   | "2026-12-15"
   | "2026-12-16-1"
   | "2026-12-16-2"
-  | "2026-12-18";
+  | "2026-12-18"
+  | "2026-12-19"
+  | "2026-12-22"
+  | "2026-12-22-1";
 export interface ApiKeyGrantAction {
   /** The permission action's identifier, for example `company:basic:read`. */
   action: string;
@@ -739,7 +745,10 @@ export type UpdateApiKeyRequestApiVersionDate =
   | "2026-12-15"
   | "2026-12-16-1"
   | "2026-12-16-2"
-  | "2026-12-18";
+  | "2026-12-18"
+  | "2026-12-19"
+  | "2026-12-22"
+  | "2026-12-22-1";
 /** IPv4/IPv6 CIDR ranges allowed to use this key, for example `["203.0.113.0/24"]`. Empty or `null` allows any IP. */
 export type UpdateApiKeyRequestIpAllowlistList = Array<string>;
 /** Permission actions covered by this statement, for example `company:basic:read`. */

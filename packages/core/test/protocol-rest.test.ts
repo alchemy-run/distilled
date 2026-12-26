@@ -659,6 +659,42 @@ describe("restProtocol success decoding", () => {
     ).toBeNull();
   });
 
+  describe("an output with no members (the spec declares no body)", () => {
+    const bodylessOp = API.make(() => ({
+      input: ThingInput,
+      output: L.Struct({}),
+      errors: [],
+      serviceErrors: API_ERRORS as any,
+      protocol: DefaultProtocol,
+    }));
+
+    test.each([
+      [null, () => json(null)],
+      ["OK", () => new Response("OK", { status: 200 })],
+      [[1], () => json([1])],
+      [{}, () => new Response(null, { status: 200 })],
+    ])("strict validation passes the body %j through unchecked", async (expected, body) => {
+      expect(
+        await succeed(
+          bodylessOp({ id: "t1" }),
+          fakeClient(body),
+          creds(),
+          ResponseValidation.strict,
+        ),
+      ).toEqual(expected);
+    });
+
+    test("a 4xx still fails with its error", async () => {
+      const error = await failWith(
+        bodylessOp({ id: "t1" }),
+        fakeClient(() => json(null, 404)),
+        creds(),
+        ResponseValidation.strict,
+      );
+      expect(error).toBeInstanceOf(NotFound);
+    });
+  });
+
   test("an empty 200 body decodes to an empty string when the output is a string", async () => {
     const getText = API.make(() => ({
       input: S.Struct({ id: S.String.pipe(T.Label()) }).pipe(
@@ -1356,6 +1392,14 @@ describe("restProtocol status classes and fallbacks", () => {
     expect(error.retryAfter).toBeUndefined();
   });
 
+  test("501 and 505 go to the unknownError hook, since they are permanent", async () => {
+    for (const status of [501, 505]) {
+      const error = await failOn(() => json({ message: "not implemented" }, status));
+      expect(error).toBeInstanceOf(TestUnknownError);
+      expect((error.info as RestErrorInfo).status).toBe(status);
+    }
+  });
+
   test("undeclared 4xx statuses go to the unknownError hook with the wire details", async () => {
     const error = await failOn(() =>
       json({ code: "PAYMENT", message: "pay up" }, 402, { "x-id": "r1" }),
@@ -1599,34 +1643,37 @@ describe("restProtocol default Accept header", () => {
     expect(accept).toBe("text/event-stream");
   });
 
-  test("an operation that streams when its input asks takes JSON or events on a plain call", async () => {
+  test("an operation that streams when its input asks streams only through .stream", async () => {
     const op = API.makeStreamable(() => ({
-      input: GetInput,
+      input: S.Struct({
+        id: S.String.pipe(T.Label()),
+        stream: S.optional(S.Boolean.pipe(T.Query("stream"))),
+      }).pipe(T.Http({ method: "GET", uri: "/things/{id}" })),
       output: S.Struct({ n: S.Number }),
       errors: [],
       protocol: DefaultProtocol,
       framing: Sse.sse,
       items: Frame,
-      streamInput: {},
+      streamInput: { stream: true },
     })) as unknown as ((input: unknown) => Effect.Effect<unknown, any, any>) & {
       readonly stream: (input: unknown) => Stream.Stream<unknown, any, any>;
     };
-    const plain = await acceptOf((recorded) =>
-      succeed(
-        op({ id: "t1" }),
-        fakeClient(() => json({ n: 1 }), recorded),
-        creds(),
-      ),
+    const plain: Recorded = { requests: [] };
+    await succeed(
+      op({ id: "t1", stream: true }),
+      fakeClient(() => json({ n: 1 }), plain),
+      creds(),
     );
-    expect(plain).toBe("application/json, text/event-stream");
-    const streamed = await acceptOf((recorded) =>
-      succeed(
-        Stream.runCollect(op.stream({ id: "t1" })),
-        fakeClient(() => sse('data: {"n":1}\n\n'), recorded),
-        creds(),
-      ),
+    expect(plain.requests[0]!.headers.accept).toBe("application/json");
+    expect(plain.requests[0]!.url).toBe("https://api.test/things/t1");
+    const streamed: Recorded = { requests: [] };
+    await succeed(
+      Stream.runCollect(op.stream({ id: "t1" })),
+      fakeClient(() => sse('data: {"n":1}\n\n'), streamed),
+      creds(),
     );
-    expect(streamed).toBe("text/event-stream");
+    expect(streamed.requests[0]!.headers.accept).toBe("text/event-stream");
+    expect(streamed.requests[0]!.url).toBe("https://api.test/things/t1?stream=true");
   });
 
   test("a download asks for any media type, or the one the operation declares", async () => {

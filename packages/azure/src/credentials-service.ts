@@ -31,7 +31,7 @@ export const armScopeFor = (apiBaseUrl: string): string =>
   `${apiBaseUrl.replace(/\/+$/, "")}/.default`;
 
 const CredentialErrorFields = {
-  message: /*@__PURE__*/ Schema.String,
+  message: Schema.String,
   /** The Entra ID / identity endpoint error code, e.g. `invalid_client`. */
   code: /*@__PURE__*/ Schema.optional(Schema.String),
   /** HTTP status of the token endpoint, when it answered. */

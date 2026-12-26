@@ -3019,6 +3019,7 @@ export interface ListMembersResponse {
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListOrganizationsRequest {
+  /** The ID of the account whose organizations to list. */
   accountId: string;
 }
 /** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
@@ -3065,6 +3066,7 @@ export interface Organization {
   parent?: OrganizationParent | null | undefined;
   profile?: OrganizationsProfile | null | undefined;
 }
+/** Organizations containing the account, ordered from root to immediate parent. */
 export type ListOrganizationsResponseResult = Array<Organization>;
 export type ListOrganizationsResponse = ListOrganizationsResponseResult;
 export interface ListRolesRequest {

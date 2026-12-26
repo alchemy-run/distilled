@@ -236,3 +236,43 @@ describe("errorClassNames: pascal", () => {
     expect(() => convertKebab({ errorClassNames: undefined })).toThrow(/not a free shape name/);
   });
 });
+
+describe("x-retryable", () => {
+  const reasonBody = (reason: string, retryable?: boolean) => ({
+    type: "object",
+    ...(retryable === undefined ? {} : { "x-retryable": retryable }),
+    properties: { error: { type: "string" }, reason: { type: "string", enum: [reason] } },
+    required: ["error", "reason"],
+  });
+  const model = convertOpenApiToSmithy(
+    {
+      openapi: "3.1.0",
+      info: { title: "Apps", version: "1" },
+      paths: {
+        "/apps": {
+          get: {
+            operationId: "apps.list",
+            responses: {
+              "200": json({ type: "object", properties: { id: { type: "string" } } }),
+              "404": json(reasonBody("app-missing", false)),
+              "502": json({
+                oneOf: [reasonBody("agent-error", true), reasonBody("write-unknown")],
+              }),
+            },
+          },
+        },
+      },
+    },
+    { namespace: ns, serviceName: "Apps", errorDiscriminator: "reason", errorClassNames: "pascal" },
+  );
+  const retryable = (name: string) => model.shapes[`${ns}#${name}`].traits["smithy.api#retryable"];
+
+  test("marks the class of a variant whose schema carries x-retryable: true", () => {
+    expect(retryable("AgentError")).toEqual({});
+  });
+
+  test("leaves variants without the mark, or with x-retryable: false, unmarked", () => {
+    expect(retryable("WriteUnknown")).toBeUndefined();
+    expect(retryable("AppMissing")).toBeUndefined();
+  });
+});

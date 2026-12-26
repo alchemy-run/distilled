@@ -1523,7 +1523,7 @@ export type CreateRuleForAccountRequestBodySetConfigActionParametersSsl =
   | "full"
   | "strict"
   | "origin_pull";
-/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
 export type CreateRuleForAccountRequestActionParametersWebmcpPacks = Array<string>;
 /** The parameters configuring the rule's action. */
 export interface CreateRuleForAccountRequestBodySetConfigActionParameters {
@@ -1579,9 +1579,11 @@ export interface CreateRuleForAccountRequestBodySetConfigActionParameters {
   ssl?: CreateRuleForAccountRequestBodySetConfigActionParametersSsl | (string & {}) | undefined;
   /** Whether to enable Signed Exchanges (SXG). */
   sxg?: boolean | undefined;
+  /** Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself. */
+  webmcpDefaultPacks?: boolean | undefined;
   /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
   webmcpEnabled?: boolean | undefined;
-  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
   webmcpPacks?: CreateRuleForAccountRequestActionParametersWebmcpPacks | undefined;
 }
 export type CreateRuleForAccountRequestBodySetConfigPositionBefore =
@@ -2504,7 +2506,7 @@ export type ResponseRuleSetConfigRuleActionParametersSsl =
   | "full"
   | "strict"
   | "origin_pull";
-/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
 export type ResponseRuleSetConfigRuleActionParametersWebmcpPacks = Array<string>;
 /** The parameters configuring the rule's action. */
 export interface ResponseRuleSetConfigRuleActionParameters {
@@ -2554,9 +2556,11 @@ export interface ResponseRuleSetConfigRuleActionParameters {
   ssl?: ResponseRuleSetConfigRuleActionParametersSsl | null | undefined;
   /** Whether to enable Signed Exchanges (SXG). */
   sxg?: boolean | null | undefined;
+  /** Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself. */
+  webmcpDefaultPacks?: boolean | null | undefined;
   /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
   webmcpEnabled?: boolean | null | undefined;
-  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
   webmcpPacks?: ResponseRuleSetConfigRuleActionParametersWebmcpPacks | null | undefined;
 }
 export interface ResponseRuleSetConfigRule {
@@ -3389,7 +3393,7 @@ export type CreateRuleForZoneRequestBodySetConfigActionParametersSsl =
   | "full"
   | "strict"
   | "origin_pull";
-/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
 export type CreateRuleForZoneRequestSetConfigActionParametersWebmcpPacks = Array<string>;
 /** The parameters configuring the rule's action. */
 export interface CreateRuleForZoneRequestBodySetConfigActionParameters {
@@ -3442,9 +3446,11 @@ export interface CreateRuleForZoneRequestBodySetConfigActionParameters {
   ssl?: CreateRuleForZoneRequestBodySetConfigActionParametersSsl | (string & {}) | undefined;
   /** Whether to enable Signed Exchanges (SXG). */
   sxg?: boolean | undefined;
+  /** Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself. */
+  webmcpDefaultPacks?: boolean | undefined;
   /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
   webmcpEnabled?: boolean | undefined;
-  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
   webmcpPacks?: CreateRuleForZoneRequestSetConfigActionParametersWebmcpPacks | undefined;
 }
 export type CreateRuleForZoneRequestBodySetConfigPositionBefore =
@@ -4062,7 +4068,7 @@ export type SetConfigRuleInputActionParametersSsl =
   | "full"
   | "strict"
   | "origin_pull";
-/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
 export type SetConfigRuleInputActionParametersWebmcpPacks = Array<string>;
 /** The parameters configuring the rule's action. */
 export interface SetConfigRuleInputActionParameters {
@@ -4118,9 +4124,11 @@ export interface SetConfigRuleInputActionParameters {
   ssl?: SetConfigRuleInputActionParametersSsl | (string & {}) | undefined;
   /** Whether to enable Signed Exchanges (SXG). */
   sxg?: boolean | undefined;
+  /** Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself. */
+  webmcpDefaultPacks?: boolean | undefined;
   /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
   webmcpEnabled?: boolean | undefined;
-  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
   webmcpPacks?: SetConfigRuleInputActionParametersWebmcpPacks | undefined;
 }
 export interface SetConfigRuleInput {
@@ -5000,7 +5008,7 @@ export type EditRuleForAccountRequestBodySetConfigActionParametersSsl =
   | "full"
   | "strict"
   | "origin_pull";
-/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
 export type EditRuleForAccountRequestActionParametersWebmcpPacks = Array<string>;
 /** The parameters configuring the rule's action. */
 export interface EditRuleForAccountRequestBodySetConfigActionParameters {
@@ -5056,9 +5064,11 @@ export interface EditRuleForAccountRequestBodySetConfigActionParameters {
   ssl?: EditRuleForAccountRequestBodySetConfigActionParametersSsl | (string & {}) | undefined;
   /** Whether to enable Signed Exchanges (SXG). */
   sxg?: boolean | undefined;
+  /** Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself. */
+  webmcpDefaultPacks?: boolean | undefined;
   /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
   webmcpEnabled?: boolean | undefined;
-  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
   webmcpPacks?: EditRuleForAccountRequestActionParametersWebmcpPacks | undefined;
 }
 export type EditRuleForAccountRequestBodySetConfigPositionBefore =
@@ -5885,7 +5895,7 @@ export type EditRuleForZoneRequestBodySetConfigActionParametersSsl =
   | "full"
   | "strict"
   | "origin_pull";
-/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
 export type EditRuleForZoneRequestSetConfigActionParametersWebmcpPacks = Array<string>;
 /** The parameters configuring the rule's action. */
 export interface EditRuleForZoneRequestBodySetConfigActionParameters {
@@ -5944,9 +5954,11 @@ export interface EditRuleForZoneRequestBodySetConfigActionParameters {
   ssl?: EditRuleForZoneRequestBodySetConfigActionParametersSsl | (string & {}) | undefined;
   /** Whether to enable Signed Exchanges (SXG). */
   sxg?: boolean | undefined;
+  /** Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself. */
+  webmcpDefaultPacks?: boolean | undefined;
   /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
   webmcpEnabled?: boolean | undefined;
-  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
   webmcpPacks?: EditRuleForZoneRequestSetConfigActionParametersWebmcpPacks | undefined;
 }
 export type EditRuleForZoneRequestBodySetConfigPositionBefore =
@@ -9156,6 +9168,7 @@ function __c35(j: number): any {
           serverSideExcludes: S.optional(S.NullOr(S.Boolean).pipe(T.Body("server_side_excludes"))),
           ssl: S.optional(S.NullOr(S.String)),
           sxg: S.optional(S.NullOr(S.Boolean)),
+          webmcpDefaultPacks: S.optional(S.NullOr(S.Boolean).pipe(T.Body("webmcp_default_packs"))),
           webmcpEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("webmcp_enabled"))),
           webmcpPacks: S.optional(S.NullOr(__S(1060, __c33, 4)).pipe(T.Body("webmcp_packs"))),
         }),
@@ -9448,6 +9461,7 @@ function __c37(j: number): any {
           serverSideExcludes: S.optional(S.Boolean.pipe(T.Body("server_side_excludes"))),
           ssl: S.optional(S.String),
           sxg: S.optional(S.Boolean),
+          webmcpDefaultPacks: S.optional(S.Boolean.pipe(T.Body("webmcp_default_packs"))),
           webmcpEnabled: S.optional(S.Boolean.pipe(T.Body("webmcp_enabled"))),
           webmcpPacks: S.optional(__S(1060, __c33, 4).pipe(T.Body("webmcp_packs"))),
         }),

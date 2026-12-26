@@ -92,7 +92,7 @@ export class DnsRecordNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "dnszone.record.not_found" } }],
   )
 {
@@ -147,7 +147,7 @@ export class DnsZoneNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "dnsZone.not_found" } }],
   )
 {
@@ -202,7 +202,7 @@ export class LoadBalancerNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "loadbalancer.not_found" } }],
   )
 {
@@ -244,7 +244,7 @@ export class LoadBalancerOriginGroupNotFound
         ),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError, C.withNotFoundError),
+    ).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "origingroup.not_found" } }],
   )
 {
@@ -280,7 +280,7 @@ export class LoadBalancerOriginNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "origin.not_found" } }],
   )
 {
@@ -298,7 +298,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -336,7 +336,7 @@ export class PullZoneEdgeRuleNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "pullZone.edge_rule_not_found" } }],
   )
 {
@@ -407,7 +407,7 @@ export class PullZoneHostnameNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 400, body: { "/ErrorKey": "pullzone.hostname_not_found" } },
       { status: 404, body: { "/ErrorKey": "pullzone.hostname_not_found" } },
@@ -464,7 +464,7 @@ export class PullZoneNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "pullZone.not_found" } }],
   )
 {
@@ -500,7 +500,7 @@ export class ScopedApiKeyNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "scopedapikey.not_found" } }],
   )
 {
@@ -534,7 +534,7 @@ export class StorageZoneNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "storageZone.not_found" } }],
   )
 {
@@ -570,7 +570,7 @@ export class VideoLibraryNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "videoLibrary.not_found" } }],
   )
 {

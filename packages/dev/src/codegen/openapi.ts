@@ -2142,6 +2142,7 @@ const DEFAULT_SUCCESS_STATUSES = ["200", "201", "204"];
 interface TaggedError {
   readonly tag: string;
   readonly description: string | undefined;
+  readonly retryable: boolean;
 }
 
 /**
@@ -2174,7 +2175,12 @@ const taggedErrorsOf = (
           ? property.enum[0]
           : undefined;
     if (tag === undefined) untyped = true;
-    else tags.push({ tag, description: trimDescription(object?.description) });
+    else
+      tags.push({
+        tag,
+        description: trimDescription(object?.description),
+        retryable: object?.["x-retryable"] === true,
+      });
   }
   return { tags, untyped };
 };
@@ -2296,7 +2302,10 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
   const serviceName = uniqueName(ctx, options.serviceName);
 
   const usedErrors = new Map<string, number>(); // class name → first status
-  const usedTags = new Map<string, { statuses: number[]; description: string | undefined }>();
+  const usedTags = new Map<
+    string,
+    { statuses: number[]; description: string | undefined; retryable: boolean }
+  >();
   // A documented error-body schema → its shape (undefined: untyped), so a
   // schema repeated inline across operations becomes one shape.
   const errorBodyShapes = new Map<string, string | undefined>();
@@ -2715,9 +2724,9 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         if (defaultErrorStatuses.has(status)) continue;
         if (discriminator !== undefined) {
           const tagged = taggedOf(op.responses[status]);
-          for (const { tag, description } of tagged.tags) {
+          for (const { tag, description, retryable } of tagged.tags) {
             const id = tagIds.get(tag)!;
-            const used = usedTags.get(tag) ?? { statuses: [], description };
+            const used = usedTags.get(tag) ?? { statuses: [], description, retryable };
             if (!used.statuses.includes(Number(status))) used.statuses.push(Number(status));
             used.description ??= description;
             usedTags.set(tag, used);
@@ -2843,7 +2852,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
   // ---- Discriminated error shapes (one per used value) ----
   const tagPointer = discriminator === undefined ? "" : `/${jsonPointerToken(discriminator)}`;
-  for (const [tag, { statuses, description }] of usedTags) {
+  for (const [tag, { statuses, description, retryable }] of usedTags) {
     const status = statuses[0]!;
     ctx.shapes[tagIds.get(tag)!] = {
       type: "structure",
@@ -2851,6 +2860,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       traits: {
         "smithy.api#error": status < 500 ? "client" : "server",
         "smithy.api#httpError": status,
+        ...(retryable ? { "smithy.api#retryable": {} } : {}),
         ...(description ? { "smithy.api#documentation": description } : {}),
         [ERROR_MATCHERS_TRAIT]: statuses.map((s) => ({
           status: s,

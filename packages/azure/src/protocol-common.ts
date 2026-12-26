@@ -9,14 +9,20 @@
  */
 
 import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError, InternalServerError } from "@distilled.cloud/core/errors";
+import {
+  ConfigError,
+  InternalServerError,
+  isRetryableServerStatus,
+} from "@distilled.cloud/core/errors";
+import { RETRYABLE_HTTP_STATUSES } from "@distilled.cloud/core/errors";
 import type { DeclaredErrorClass } from "@distilled.cloud/core/protocol";
 import { matchTypedError } from "@distilled.cloud/core/protocol-http";
 import { declaredStatusClass } from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import type { Config } from "./credentials-service.ts";
 import { AZURE_ERROR_CODE_MAP, matchAzureErrorMessage, UnknownAzureError } from "./errors.ts";
+import { azureRetryAfter } from "./retry-after.ts";
 import type { HttpTrait } from "./traits.ts";
 
 /**
@@ -186,6 +192,8 @@ export const failResponse = ({
 }) =>
   Effect.gen(function* () {
     const body = nonJson ? text : json;
+    // Only classes that declare `retryAfter` keep it (the throttling ones).
+    const retryAfter = azureRetryAfter(headers);
 
     // 0. The operation's own typed errors (hand-written data-plane models
     //    such as Service Bus or Cosmos DB declare them with wire matchers
@@ -201,7 +209,15 @@ export const failResponse = ({
       ],
       { body, headers },
     );
-    if (typed !== undefined) return yield* Effect.fail(typed);
+    if (typed !== undefined) {
+      // Core fills a declared `retryAfter` from `Retry-After` only; Cosmos DB
+      // sends `x-ms-retry-after-ms`.
+      const fields = (typed.constructor as { fields?: Record<string, unknown> }).fields;
+      if (retryAfter !== undefined && fields !== undefined && Object.hasOwn(fields, "retryAfter")) {
+        (typed as { retryAfter?: Duration.Duration }).retryAfter = retryAfter;
+      }
+      return yield* Effect.fail(typed);
+    }
 
     // 1. Match by Azure error code first for richer typed errors.
     const AzureErrorClass = declaredClass(
@@ -214,6 +230,7 @@ export const failResponse = ({
           message: arm!.message,
           code: arm!.code,
           target: arm!.target,
+          retryAfter,
         }),
       );
     }
@@ -228,6 +245,7 @@ export const failResponse = ({
           message: detail.message ?? arm!.message,
           code: detail.code,
           target: arm!.target,
+          retryAfter,
         }),
       );
     }
@@ -241,17 +259,17 @@ export const failResponse = ({
           // Without an ARM error body, the response text is the only
           // explanation (a JSON body in another shape included).
           message: arm?.message ?? text.trim().slice(0, 1_000),
-          retryAfter: parseRetryAfterForStatus(status, headers),
+          retryAfter: RETRYABLE_HTTP_STATUSES.has(status) ? retryAfter : undefined,
         }),
       );
     }
 
-    // 3. Any other 5xx -> retryable server error.
-    if (status >= 500) {
+    // 3. Any other retryable 5xx -> retryable server error.
+    if (isRetryableServerStatus(status)) {
       return yield* Effect.fail(
         new InternalServerError({
           message: arm?.message ?? `HTTP ${status}`,
-          retryAfter: parseRetryAfterForStatus(status, headers),
+          retryAfter: RETRYABLE_HTTP_STATUSES.has(status) ? retryAfter : undefined,
         }),
       );
     }

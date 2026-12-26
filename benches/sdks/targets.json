@@ -1497,14 +1497,14 @@
       "primary": true
     }
   },
-  "microsoft-graph": {
+  "microsoft": {
     "MicrosoftGraphProtocol": {
-      "pkg": "microsoft-graph",
+      "pkg": "microsoft",
       "protocol": "MicrosoftGraphProtocol",
       "primary": true,
       "imports": {
         "Credentials": "pkg:credentials",
-        "Op": "pkg:services/chats"
+        "Op": "pkg:services/graph/chats"
       },
       "auth": "Credentials.CredentialsFromEnv",
       "call": "Op.listChat({})",

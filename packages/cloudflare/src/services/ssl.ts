@@ -901,6 +901,13 @@ export interface CreateKeylessCertificateResponse {
   /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
   tunnel?: KeylessTunnel | null | undefined;
 }
+/** Regional key-wrapping policy for the uploaded private key. For a custom Gateway inspection CA, this applies to the CA private key and does not set the account's Gateway traffic processing region. Requires `private_key` and a Data Localization Suite Regional Services entitlement. Not supported in FedRAMP High. Omit `geo_key_policy` for Earth (default). The policy cannot be changed after upload and is not returned in mTLS certificate responses. */
+export interface GeoKeyPolicy {
+  /** Region to restrict the private key to. Use a `region_key` returned by the [List Zero Trust regions endpoint](/api/resources/zero_trust/subresources/regions/methods/list/). */
+  region: string;
+  /** Use-case identifier for the key-wrapping policy. Use `gateway` for a Gateway inspection CA. */
+  useCase: string;
+}
 export interface CreateMtlsCertificateRequest {
   /** Identifier. */
   accountId: string;
@@ -908,9 +915,11 @@ export interface CreateMtlsCertificateRequest {
   ca: boolean;
   /** The uploaded root CA certificate. Responses return the certificates as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each certificate block ends with a newline, base64 lines are wrapped at 64 characters, text between blocks is dropped, and a chain may be reordered. Compare certificates by their decoded content rather than as strings. */
   certificates: string;
+  /** Regional key-wrapping policy for the uploaded private key. For a custom Gateway inspection CA, this applies to the CA private key and does not set the account's Gateway traffic processing region. Requires `private_key` and a Data Localization Suite Regional Services entitlement. Not supported in FedRAMP High. Omit `geo_key_policy` for Earth (default). The policy cannot be changed after upload and is not returned in mTLS certificate responses. */
+  geoKeyPolicy?: GeoKeyPolicy | undefined;
   /** Optional unique name for the certificate. Only used for human readability. */
   name?: string | undefined;
-  /** The private key for the certificate. This field is only needed for specific use cases such as using a custom certificate with Zero Trust's block page. */
+  /** The private key for the certificate. Required for leaf certificates (`ca: false`) and whenever `geo_key_policy` is provided. Also needed for specific use cases such as using a custom certificate with Zero Trust's block page. */
   privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** The type of the certificate, indicating how it was created and who manages it. */
@@ -2595,8 +2604,8 @@ export const createMtlsCertificate: API.OperationMethod<
   CreateMtlsCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateMtlsCertificateRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<CreateMtlsCertificateResponse>,
+  input: __S(105, __c13, 1) as any as S.Schema<CreateMtlsCertificateRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<CreateMtlsCertificateResponse>,
   errors: [CertificateAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4014,9 +4023,17 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          region: S.String,
+          useCase: S.String.pipe(T.Body("use_case")),
+        }),
+      ).annotate({ identifier: "GeoKeyPolicy" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           ca: S.Boolean,
           certificates: S.String,
+          geoKeyPolicy: S.optional(__S(104, __c13, 0).pipe(T.Body("geo_key_policy"))),
           name: S.optional(S.String),
           privateKey: S.optional(S.String.pipe(T.Body("private_key"), T.SensitiveValue({}))),
         })
@@ -4025,7 +4042,7 @@ function __c13(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateMtlsCertificateRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           ca: S.optional(S.NullOr(S.Boolean)),

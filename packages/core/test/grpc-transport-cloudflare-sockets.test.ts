@@ -186,7 +186,7 @@ describe("gRPC over cloudflare:sockets", () => {
   });
 
   test("streams messages split across chunks", async () => {
-    const result = await run(Stream.runCollect(count.stream({ count: 4 })));
+    const result = await run(Stream.runCollect(count({ count: 4 })));
     expect(result._tag).toBe("Success");
     expect(Array.from(result.success as Iterable<{ index: number }>).map((r) => r.index)).toEqual([
       1, 2, 3, 4,

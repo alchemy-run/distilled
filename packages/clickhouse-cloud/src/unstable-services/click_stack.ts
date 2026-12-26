@@ -2524,6 +2524,18 @@ export type ClickStackDataSourceFilterInputMinSelections = 1;
 export type ClickStackDataSourceFilterInputMaxSelections = 1;
 /** Kinds of sources offered. A field can reference the variable if it accepts at least one listed kind. A tile whose selected source is a kind it cannot use shows an error instead of running. */
 export type ClickStackDataSourceFilterInputAllowedSourceKindsList = Array<string>;
+/** How options are matched. */
+export type ClickStackDashboardFilterOptionsFilterType = "regex";
+/** What each option is compared on. `label` is the source or connection name. */
+export type ClickStackDashboardFilterOptionsFilterTarget = "label";
+export interface ClickStackDashboardFilterOptionsFilter {
+  /** How options are matched. */
+  type: ClickStackDashboardFilterOptionsFilterType | (string & {});
+  /** JavaScript regex. The dropdown only offers options whose target it matches (partial match, ignoring case; write it as `/regex/` to match case). It may reference other variables: `$env` inserts their values regex-escaped, `${env:csv}` inserts them raw, and `${src.name}` inserts the name a data source or connection variable selects. Variables must not depend on themselves through patterns or connectionId. */
+  pattern: string;
+  /** What each option is compared on. `label` is the source or connection name. */
+  target: ClickStackDashboardFilterOptionsFilterTarget | (string & {});
+}
 export interface ClickStackDataSourceFilterInput {
   /** Filter type discriminator. Must be "DATA_SOURCE". */
   type: ClickStackDataSourceFilterInputType;
@@ -2545,6 +2557,7 @@ export interface ClickStackDataSourceFilterInput {
   allowedSourceKinds: ClickStackDataSourceFilterInputAllowedSourceKindsList;
   /** Optional connection the offered sources are limited to: a connection ID, or `$name` of a CONNECTION filter on the dashboard. */
   connectionId?: string | undefined;
+  optionsFilter?: ClickStackDashboardFilterOptionsFilter | undefined;
 }
 /** Filter type discriminator. Must be "CONNECTION". */
 export type ClickStackConnectionFilterInputType = "CONNECTION";
@@ -2561,6 +2574,7 @@ export interface ClickStackConnectionFilterInput {
   variableName?: string | undefined;
   /** Blocks every tile on the dashboard until a value is selected. False (the default) blocks only the tiles that reference the variable. */
   isGlobalRequirement?: boolean | undefined;
+  optionsFilter?: ClickStackDashboardFilterOptionsFilter | undefined;
   /** Must be 1 if provided. The variable always requires a selection. */
   minSelections?: ClickStackConnectionFilterInputMinSelections | (number & {}) | undefined;
   /** Must be 1 if provided. The variable is always single-select. */
@@ -2692,6 +2706,27 @@ export type ClickStackSavedFilterValue =
 /** Optional default dashboard filter values to persist on the dashboard. */
 export type CreateClickStackDashboardRequestSavedFilterValuesList =
   Array<ClickStackSavedFilterValue>;
+/** Range kind. */
+export type ClickStackRelativeSavedDateRangeType = "relative";
+export interface ClickStackRelativeSavedDateRange {
+  /** Range kind. */
+  type: ClickStackRelativeSavedDateRangeType;
+  /** Duration in seconds. */
+  value: number;
+}
+/** Range kind. */
+export type ClickStackHistoricalSavedDateRangeType = "historical";
+/** [startMs, endMs] in epoch milliseconds, start before end. */
+export type ClickStackHistoricalSavedDateRangeValueList = Array<number>;
+export interface ClickStackHistoricalSavedDateRange {
+  /** Range kind. */
+  type: ClickStackHistoricalSavedDateRangeType;
+  /** [startMs, endMs] in epoch milliseconds, start before end. */
+  value: ClickStackHistoricalSavedDateRangeValueList;
+}
+export type ClickStackSavedDateRange =
+  | ClickStackRelativeSavedDateRange
+  | ClickStackHistoricalSavedDateRange;
 export interface ClickStackDashboardContainerTab {
   /** Unique identifier for the tab within its container. */
   id: string;
@@ -2739,6 +2774,7 @@ export interface CreateClickStackDashboardRequest {
     | undefined;
   /** Optional default dashboard filter values to persist on the dashboard. */
   savedFilterValues?: CreateClickStackDashboardRequestSavedFilterValuesList | undefined;
+  savedDateRange?: ClickStackSavedDateRange | null | undefined;
   /** Optional grouping containers. Each tile may join a container via tile.containerId, and a tab inside it via tile.tabId. */
   containers?: CreateClickStackDashboardRequestContainersList | undefined;
 }
@@ -2943,6 +2979,7 @@ export interface ClickStackDataSourceFilter {
   allowedSourceKinds: ClickStackDataSourceFilterAllowedSourceKindsList;
   /** Optional connection the offered sources are limited to: a connection ID, or `$name` of a CONNECTION filter on the dashboard. */
   connectionId?: string | undefined;
+  optionsFilter?: ClickStackDashboardFilterOptionsFilter | undefined;
   /** Unique dashboard filter key ID */
   id: string;
 }
@@ -2961,6 +2998,7 @@ export interface ClickStackConnectionFilter {
   variableName?: string | undefined;
   /** Blocks every tile on the dashboard until a value is selected. False (the default) blocks only the tiles that reference the variable. */
   isGlobalRequirement?: boolean | undefined;
+  optionsFilter?: ClickStackDashboardFilterOptionsFilter | undefined;
   /** Must be 1 if provided. The variable always requires a selection. */
   minSelections?: ClickStackConnectionFilterMinSelections | (number & {}) | undefined;
   /** Must be 1 if provided. The variable is always single-select. */
@@ -3070,6 +3108,7 @@ export interface ClickStackDashboardResponse {
   savedQueryLanguage?: ClickStackDashboardResponseSavedQueryLanguage | null | undefined;
   /** Optional default dashboard filter values restored when loading the dashboard. */
   savedFilterValues?: ClickStackDashboardResponseSavedFilterValuesList | undefined;
+  savedDateRange?: ClickStackSavedDateRange | null | undefined;
   /** Optional grouping containers. Each tile may join a container via tile.containerId, and a tab inside it via tile.tabId. */
   containers?: ClickStackDashboardResponseContainersList | undefined;
 }
@@ -4125,6 +4164,7 @@ export interface UpdateClickStackDashboardRequest {
     | undefined;
   /** Optional default dashboard filter values to persist on the dashboard. */
   savedFilterValues?: UpdateClickStackDashboardRequestSavedFilterValuesList | undefined;
+  savedDateRange?: ClickStackSavedDateRange | null | undefined;
   /** Optional grouping containers. Each tile may join a container via tile.containerId, and a tab inside it via tile.tabId. */
   containers?: UpdateClickStackDashboardRequestContainersList | undefined;
 }
@@ -4245,6 +4285,7 @@ export interface ValidateClickStackDashboardRequest {
     | undefined;
   /** Optional default dashboard filter values to persist on the dashboard. */
   savedFilterValues?: ValidateClickStackDashboardRequestSavedFilterValuesList | undefined;
+  savedDateRange?: ClickStackSavedDateRange | null | undefined;
   /** Optional grouping containers. Each tile may join a container via tile.containerId, and a tab inside it via tile.tabId. */
   containers?: ValidateClickStackDashboardRequestContainersList | undefined;
 }
@@ -5082,8 +5123,9 @@ function __c3(j: number): any {
           filters: S.optional(__S(297, __c9, 9)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(245, __c7, 21)),
-          containers: S.optional(__S(249, __c7, 25)),
+          savedFilterValues: S.optional(__S(246, __c7, 22)),
+          savedDateRange: S.optional(S.NullOr(__S(249, __c7, 25))),
+          containers: S.optional(__S(253, __c7, 29)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5207,6 +5249,7 @@ function __c5(j: number): any {
           isVariableEnabled: S.optional(S.Boolean),
           allowedSourceKinds: __S(32, __c1, 0),
           connectionId: S.optional(S.String),
+          optionsFilter: S.optional(__S(240, __c7, 16)),
           id: S.String,
         }),
       ).annotate({ identifier: "ClickStackDataSourceFilter" });
@@ -5217,6 +5260,7 @@ function __c5(j: number): any {
           name: S.String,
           variableName: S.optional(S.String),
           isGlobalRequirement: S.optional(S.Boolean),
+          optionsFilter: S.optional(__S(240, __c7, 16)),
           minSelections: S.optional(S.Number),
           maxSelections: S.optional(S.Number),
           isBroadcastEnabled: S.optional(S.Boolean),
@@ -5281,8 +5325,9 @@ function __c5(j: number): any {
           filters: S.optional(__S(171, __c5, 11)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(245, __c7, 21)),
-          containers: S.optional(__S(249, __c7, 25)),
+          savedFilterValues: S.optional(__S(246, __c7, 22)),
+          savedDateRange: S.optional(S.NullOr(__S(249, __c7, 25))),
+          containers: S.optional(__S(253, __c7, 29)),
         }),
       ).annotate({ identifier: "ClickStackDashboardResponse" });
   }
@@ -5740,12 +5785,20 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
+          pattern: S.String,
+          target: S.String,
+        }),
+      ).annotate({ identifier: "ClickStackDashboardFilterOptionsFilter" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
           name: S.String,
           values: __S(32, __c1, 0),
           all: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickStackVariableSavedFilterValue" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -5753,30 +5806,46 @@ function __c7(j: number): any {
           value: S.String,
         }),
       ).annotate({ identifier: "ClickStackAdhocFilterCondition" });
-    case 18:
-      return S.Array(__S(241, __c7, 17));
     case 19:
+      return S.Array(__S(242, __c7, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           name: S.String,
-          conditions: __S(242, __c7, 18),
+          conditions: __S(243, __c7, 19),
         }),
       ).annotate({ identifier: "ClickStackAdhocSavedFilterValue" });
-    case 20:
-      return S.Union([__S(128, __c4, 0), __S(240, __c7, 16), __S(243, __c7, 19)]);
     case 21:
-      return S.Array(__S(244, __c7, 20));
+      return S.Union([__S(128, __c4, 0), __S(241, __c7, 17), __S(244, __c7, 20)]);
     case 22:
+      return S.Array(__S(245, __c7, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "ClickStackRelativeSavedDateRange" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: __S(1704, __c53, 8),
+        }),
+      ).annotate({ identifier: "ClickStackHistoricalSavedDateRange" });
+    case 25:
+      return S.Union([__S(247, __c7, 23), __S(248, __c7, 24)]);
+    case 26:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "ClickStackDashboardContainerTab" });
-    case 23:
-      return S.Array(__S(246, __c7, 22));
-    case 24:
+    case 27:
+      return S.Array(__S(250, __c7, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5784,11 +5853,11 @@ function __c7(j: number): any {
           collapsed: S.Boolean,
           collapsible: S.optional(S.Boolean),
           bordered: S.optional(S.Boolean),
-          tabs: S.optional(__S(247, __c7, 23)),
+          tabs: S.optional(__S(251, __c7, 27)),
         }),
       ).annotate({ identifier: "ClickStackDashboardContainer" });
-    case 25:
-      return S.Array(__S(248, __c7, 24));
+    case 29:
+      return S.Array(__S(252, __c7, 28));
   }
 }
 function __c8(j: number): any {
@@ -5974,6 +6043,7 @@ function __c9(j: number): any {
           isVariableEnabled: S.optional(S.Boolean),
           allowedSourceKinds: __S(32, __c1, 0),
           connectionId: S.optional(S.String),
+          optionsFilter: S.optional(__S(240, __c7, 16)),
         }),
       ).annotate({ identifier: "ClickStackDataSourceFilterInput" });
     case 5:
@@ -5983,6 +6053,7 @@ function __c9(j: number): any {
           name: S.String,
           variableName: S.optional(S.String),
           isGlobalRequirement: S.optional(S.Boolean),
+          optionsFilter: S.optional(__S(240, __c7, 16)),
           minSelections: S.optional(S.Number),
           maxSelections: S.optional(S.Number),
           isBroadcastEnabled: S.optional(S.Boolean),
@@ -6966,8 +7037,9 @@ function __c43(j: number): any {
           filters: S.optional(__S(171, __c5, 11)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(245, __c7, 21)),
-          containers: S.optional(__S(249, __c7, 25)),
+          savedFilterValues: S.optional(__S(246, __c7, 22)),
+          savedDateRange: S.optional(S.NullOr(__S(249, __c7, 25))),
+          containers: S.optional(__S(253, __c7, 29)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -7083,8 +7155,9 @@ function __c48(j: number): any {
           filters: S.optional(__S(297, __c9, 9)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(245, __c7, 21)),
-          containers: S.optional(__S(249, __c7, 25)),
+          savedFilterValues: S.optional(__S(246, __c7, 22)),
+          savedDateRange: S.optional(S.NullOr(__S(249, __c7, 25))),
+          containers: S.optional(__S(253, __c7, 29)),
         }).pipe(
           T.Http({
             method: "POST",

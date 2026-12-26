@@ -37,7 +37,17 @@ const command = Command.make(
     const problems: string[] = [];
     let checked = 0;
     for (const pkg of (yield* fs.readDirectory(packages)).sort()) {
+      const subs: string[] = [];
       for (const sub of SERVICE_DIRS) {
+        const dir = path.join(packages, pkg, sub);
+        if (!(yield* fs.exists(dir))) continue;
+        subs.push(sub);
+        for (const name of (yield* fs.readDirectory(dir)).sort()) {
+          if ((yield* fs.stat(path.join(dir, name))).type === "Directory")
+            subs.push(`${sub}/${name}`);
+        }
+      }
+      for (const sub of subs) {
         const dir = path.join(packages, pkg, sub);
         const barrel = path.join(dir, "index.ts");
         // A directory with no barrel (s3's, the target of AWS's relocate)

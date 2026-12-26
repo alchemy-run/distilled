@@ -43,10 +43,11 @@ export class BadRequest
           /*@__PURE__*/ S.suspend(() => __S(50, __c3, 2)),
           /*@__PURE__*/ S.suspend(() => __S(82, __c5, 2)),
           /*@__PURE__*/ S.suspend(() => __S(98, __c6, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(64, __c4, 0)),
           /*@__PURE__*/ S.suspend(() => __S(98, __c6, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(66, __c4, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(66, __c4, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(66, __c4, 2)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(101, __c6, 5)),
           /*@__PURE__*/ S.suspend(() => __S(101, __c6, 5)),
@@ -62,16 +63,17 @@ export class BadRequest
   declare readonly message: string;
   declare readonly body?:
     | Error429Body
-    | Error400Body6
-    | Error400Body
-    | Error400Body9
-    | Error400Body10
-    | Error400Body3
-    | Error400Body2
-    | Error400Body4
-    | Error400Body5
     | Error400Body7
+    | Error400Body
+    | Error400Body10
+    | Error400Body2
+    | Error400Body11
+    | Error400Body4
+    | Error400Body3
+    | Error400Body5
+    | Error400Body6
     | Error400Body8
+    | Error400Body9
     | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -95,7 +97,7 @@ export class Conflict
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error429Body | Error400Body6 | string;
+  declare readonly body?: Error429Body | Error400Body7 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -107,12 +109,13 @@ export class Forbidden
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(64, __c4, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(66, __c4, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(66, __c4, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(66, __c4, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(66, __c4, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(66, __c4, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(66, __c4, 2)),
           S.String,
         ]),
       ),
@@ -125,6 +128,7 @@ export class Forbidden
   declare readonly message: string;
   declare readonly body?:
     | Error429Body
+    | Error400Body2
     | Error403Body
     | Error403Body2
     | Error403Body3
@@ -144,13 +148,13 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(50, __c3, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error400Body6 | string;
+  declare readonly body?: Error400Body7 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -162,11 +166,11 @@ export class UnprocessableEntity
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(82, __c5, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(2274, __c142, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(2277, __c142, 5)),
+          /*@__PURE__*/ S.suspend(() => __S(2290, __c143, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(2293, __c143, 5)),
           /*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(2280, __c142, 8)),
-          /*@__PURE__*/ S.suspend(() => __S(2280, __c142, 8)),
+          /*@__PURE__*/ S.suspend(() => __S(2296, __c143, 8)),
+          /*@__PURE__*/ S.suspend(() => __S(2296, __c143, 8)),
           S.String,
         ]),
       ),
@@ -3561,6 +3565,32 @@ export interface EndLiveNotificationRequest {
 export interface EndLiveNotificationResponse {
   /** The activity's instance ID. */
   instance_id?: string | undefined;
+}
+/** The OAuth 2.0 grant type. */
+export type ExchangeServiceAccountTokenRequestGrantType = "client_credentials";
+/** Set to `read_only` to get a session that only allows `GET` requests, without changing the token. A read-only token always gets a read-only session. */
+export type ExchangeServiceAccountTokenRequestScope = "read_only";
+export interface ExchangeServiceAccountTokenRequest {
+  /** Your service account token, which starts with `sa_live_`. Send it in the request body, not in the URL. */
+  client_secret: Redacted.Redacted<string>;
+  /** The OAuth 2.0 grant type. */
+  grant_type: ExchangeServiceAccountTokenRequestGrantType | (string & {});
+  /** Set to `read_only` to get a session that only allows `GET` requests, without changing the token. A read-only token always gets a read-only session. */
+  scope?: ExchangeServiceAccountTokenRequestScope | (string & {}) | undefined;
+}
+/** How you send the token. It's always `Bearer`. */
+export type ExchangeServiceAccountTokenResponseTokenType = "Bearer";
+/** The session's scope. The response includes it when the session is read-only, because you asked for `read_only` or because the token is read-only. */
+export type ExchangeServiceAccountTokenResponseScope = "read_only";
+export interface ExchangeServiceAccountTokenResponse {
+  /** The session token. Send it as `Authorization: Bearer <access_token>`. */
+  access_token: Redacted.Redacted<string>;
+  /** The number of seconds until the session token expires. If you get a token for a session that's already active, this is less than 3600. */
+  expires_in: number;
+  /** How you send the token. It's always `Bearer`. */
+  token_type: ExchangeServiceAccountTokenResponseTokenType;
+  /** The session's scope. The response includes it when the session is read-only, because you asked for `read_only` or because the token is read-only. */
+  scope?: ExchangeServiceAccountTokenResponseScope | undefined;
 }
 /** Recipient attributes you want to include as extra columns in your export. You can't include event or trigger properties. */
 export type ExportDeliveriesDataRequestBodyCase0AttributesList = Array<string>;
@@ -13113,7 +13143,7 @@ export interface StartLiveNotificationRequest {
   deep_link?: string | undefined;
   /** The device token identifying the device to start the activity on. */
   device_id?: string | undefined;
-  /** A unix timestamp (in seconds) for when the activity should expire. Must be no more than 6 hours in the future--values outside the range between now and that 6-hour maximum are rejected with a `400`. If you omit it (or pass `0`), the activity expires 6 hours after it starts. */
+  /** A unix timestamp (in seconds) for when the activity should expire. Must be no more than 8 hours in the future--values outside the range between now and that 8-hour maximum are rejected with a `400`. If you omit it (or pass `0`), the activity expires 8 hours after it starts. */
   expiration?: number | undefined;
   /** The device platform. */
   platform?: StartLiveNotificationRequestPlatform | (string & {}) | undefined;
@@ -13424,7 +13454,7 @@ export interface TransactionalMetricsResponse {
 export type TriggerBroadcastRequestBodyCase0DataMap = { [key: string]: unknown | undefined };
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase0RateLimitPeriod = "minute" | "hour" | "day";
-/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase0RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase0RateLimitPeriod | (string & {});
@@ -13439,7 +13469,7 @@ export interface TriggerBroadcastRequestBodyCase0 {
   data?: TriggerBroadcastRequestBodyCase0DataMap | undefined;
   /** The number of seconds after the send starts when Customer.io stops sending the API-triggered automation. If the send has no rate limit, omit this field or set it to `0` for no expiry. A rate-limited send always expires. If the send uses `rate_limit` or the automation's saved send rate and you omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
-  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase0RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
@@ -15768,7 +15798,7 @@ export type TriggerBroadcastRequestBodyCase1Filter =
   | TriggerBroadcastRequestBodyCase1FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase1RateLimitPeriod = "minute" | "hour" | "day";
-/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase1RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase1RateLimitPeriod | (string & {});
@@ -15787,7 +15817,7 @@ export interface TriggerBroadcastRequestBodyCase1 {
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase1Filter | undefined;
-  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase1RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
@@ -17241,7 +17271,7 @@ export type TriggerBroadcastRequestBodyCase2Filter =
   | TriggerBroadcastRequestBodyCase2FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase2RateLimitPeriod = "minute" | "hour" | "day";
-/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase2RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase2RateLimitPeriod | (string & {});
@@ -17264,7 +17294,7 @@ export interface TriggerBroadcastRequestBodyCase2 {
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase2Filter | undefined;
-  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase2RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
@@ -18718,7 +18748,7 @@ export type TriggerBroadcastRequestBodyCase3Filter =
   | TriggerBroadcastRequestBodyCase3FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase3RateLimitPeriod = "minute" | "hour" | "day";
-/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase3RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase3RateLimitPeriod | (string & {});
@@ -18741,7 +18771,7 @@ export interface TriggerBroadcastRequestBodyCase3 {
   phone_add_duplicates?: boolean | undefined;
   /** If false, a phone number that matches no profile causes the trigger to fail. If true, the API-triggered automation skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
   phone_ignore_missing?: boolean | undefined;
-  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase3RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
@@ -20195,7 +20225,7 @@ export type TriggerBroadcastRequestBodyCase4Filter =
   | TriggerBroadcastRequestBodyCase4FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase4RateLimitPeriod = "minute" | "hour" | "day";
-/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase4RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase4RateLimitPeriod | (string & {});
@@ -20216,7 +20246,7 @@ export interface TriggerBroadcastRequestBodyCase4 {
   filter?: TriggerBroadcastRequestBodyCase4Filter | undefined;
   /** If false, a missing customer ID causes the API-triggered automation to error and fail. If true, the automation will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
   id_ignore_missing?: boolean | undefined;
-  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase4RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
@@ -21705,7 +21735,7 @@ export type TriggerBroadcastRequestBodyCase5Filter =
   | TriggerBroadcastRequestBodyCase5FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase5RateLimitPeriod = "minute" | "hour" | "day";
-/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase5RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase5RateLimitPeriod | (string & {});
@@ -21734,7 +21764,7 @@ export interface TriggerBroadcastRequestBodyCase5 {
   phone_add_duplicates?: boolean | undefined;
   /** If false, a phone number that matches no profile causes the trigger to fail. If true, the API-triggered automation skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
   phone_ignore_missing?: boolean | undefined;
-  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase5RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
@@ -23186,7 +23216,7 @@ export type TriggerBroadcastRequestBodyCase6Filter =
   | TriggerBroadcastRequestBodyCase6FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase6RateLimitPeriod = "minute" | "hour" | "day";
-/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase6RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase6RateLimitPeriod | (string & {});
@@ -23215,7 +23245,7 @@ export interface TriggerBroadcastRequestBodyCase6 {
   phone_add_duplicates?: boolean | undefined;
   /** If false, a phone number that matches no profile causes the trigger to fail. If true, the API-triggered automation skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
   phone_ignore_missing?: boolean | undefined;
-  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase6RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
@@ -35362,7 +35392,7 @@ export interface Error400BodyErrorsItem2 {
 /** A list of errors that occurred while processing the request. */
 export type Error400BodyErrorsList2 = Array<Error400BodyErrorsItem2>;
 /** An error response containing one or more error details. */
-export interface Error400Body6 {
+export interface Error400Body7 {
   /** A list of errors that occurred while processing the request. */
   errors?: Error400BodyErrorsList2 | undefined;
 }
@@ -35383,16 +35413,23 @@ export interface Error400BodyErrorsItem5 {
 }
 /** Contains an array of error objects. */
 export type Error400BodyErrorsList5 = Array<Error400BodyErrorsItem5>;
-export interface Error400Body9 {
+export interface Error400Body10 {
   /** Contains an array of error objects. */
   errors?: Error400BodyErrorsList5 | undefined;
+}
+/** An error in the OAuth 2.0 format. */
+export interface Error400Body2 {
+  /** The error code. The responses below list the codes for each status. */
+  error?: string | undefined;
+  /** A description of the error. */
+  error_description?: string | undefined;
 }
 export interface Error400BodyErrorsItem6 {
   detail?: string | undefined;
   status?: string | undefined;
 }
 export type Error400BodyErrorsList6 = Array<Error400BodyErrorsItem6>;
-export interface Error400Body10 {
+export interface Error400Body11 {
   errors?: Error400BodyErrorsList6 | undefined;
 }
 /** Contains errors. */
@@ -35400,16 +35437,16 @@ export interface Error400BodyMeta2 {
   /** Describes the error that caused your request to fail. */
   error?: string | undefined;
 }
-export interface Error400Body3 {
+export interface Error400Body4 {
   /** Contains errors. */
   meta?: Error400BodyMeta2 | undefined;
 }
 /** Contains errors. */
 export type Error400BodyMeta = Error400BodyMeta2;
-export type Error400Body2 = Error400Body3;
+export type Error400Body3 = Error400Body4;
 /** Contains errors. */
 export type Error400BodyMeta3 = Error400BodyMeta2;
-export type Error400Body4 = Error400Body3;
+export type Error400Body5 = Error400Body4;
 /** Contains errors. */
 export type Error400BodyCase0Meta = Error400BodyMeta2;
 export interface Error400BodyCase0 {
@@ -35430,7 +35467,7 @@ export interface Error400BodyCase1 {
   /** An array of errors, where each object represents a different error. */
   errors: Error400BodyCase1ErrorsList;
 }
-export type Error400Body5 = Error400BodyCase0 | Error400BodyCase1;
+export type Error400Body6 = Error400BodyCase0 | Error400BodyCase1;
 /** The reason for failure. */
 export type Error400BodyErrorsItemDetail = "Invalid request format";
 /** The response code. */
@@ -35442,7 +35479,7 @@ export interface Error400BodyErrorsItem3 {
   status?: Error400BodyErrorsItemStatus | undefined;
 }
 export type Error400BodyErrorsList3 = Array<Error400BodyErrorsItem3>;
-export interface Error400Body7 {
+export interface Error400Body8 {
   errors?: Error400BodyErrorsList3 | undefined;
 }
 /** The reason for the response. */
@@ -35456,7 +35493,7 @@ export interface Error400BodyErrorsItem4 {
   status?: Error400BodyErrorsItemStatus2 | undefined;
 }
 export type Error400BodyErrorsList4 = Array<Error400BodyErrorsItem4>;
-export interface Error400Body8 {
+export interface Error400Body9 {
   errors?: Error400BodyErrorsList4 | undefined;
 }
 export type Error403BodyMeta = Error400BodyMeta2;
@@ -35557,8 +35594,8 @@ export const activateNewsletter: API.OperationMethod<
   ActivateNewsletterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c158, 0) as any as S.Schema<ActivateNewsletterRequest>,
-  output: __S(2560, __c160, 0) as any as S.Schema<ActivateNewsletterResponse>,
+  input: __S(2512, __c157, 0) as any as S.Schema<ActivateNewsletterRequest>,
+  output: __S(2544, __c159, 0) as any as S.Schema<ActivateNewsletterResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35575,8 +35612,8 @@ export const addCollection: API.OperationMethod<
   AddCollectionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<AddCollectionRequest>,
-  output: __S(2800, __c175, 0) as any as S.Schema<AddCollectionResponse>,
+  input: __S(2800, __c175, 0) as any as S.Schema<AddCollectionRequest>,
+  output: __S(2816, __c176, 0) as any as S.Schema<AddCollectionResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35611,8 +35648,8 @@ export const broadcastActionMetrics: API.OperationMethod<
   BroadcastActionMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c204, 0) as any as S.Schema<BroadcastActionMetricsRequest>,
-  output: __S(3265, __c204, 1) as any as S.Schema<BroadcastActionMetricsResponse>,
+  input: __S(3248, __c203, 0) as any as S.Schema<BroadcastActionMetricsRequest>,
+  output: __S(3249, __c203, 1) as any as S.Schema<BroadcastActionMetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35629,8 +35666,8 @@ export const broadcastActions: API.OperationMethod<
   BroadcastActionsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3568, __c223, 0) as any as S.Schema<BroadcastActionsRequest>,
-  output: __S(3570, __c223, 2) as any as S.Schema<BroadcastActionsResponse>,
+  input: __S(3584, __c224, 0) as any as S.Schema<BroadcastActionsRequest>,
+  output: __S(3586, __c224, 2) as any as S.Schema<BroadcastActionsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35665,7 +35702,7 @@ export const broadcastLinks: API.OperationMethod<
   BroadcastLinksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<BroadcastLinksRequest>,
+  input: __S(352, __c22, 0) as any as S.Schema<BroadcastLinksRequest>,
   output: __S(3045, __c190, 5) as any as S.Schema<BroadcastLinksResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
@@ -35791,7 +35828,7 @@ export const campaignLinkMetrics: API.OperationMethod<
   CampaignLinkMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<CampaignLinkMetricsRequest>,
+  input: __S(1728, __c108, 0) as any as S.Schema<CampaignLinkMetricsRequest>,
   output: __S(3045, __c190, 5) as any as S.Schema<CampaignLinkMetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
@@ -35809,8 +35846,8 @@ export const campaignMetrics: API.OperationMethod<
   CampaignMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<CampaignMetricsRequest>,
-  output: __S(1729, __c108, 1) as any as S.Schema<CampaignMetricsResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<CampaignMetricsRequest>,
+  output: __S(1745, __c109, 1) as any as S.Schema<CampaignMetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35827,7 +35864,7 @@ export const cancelBroadcastTrigger: API.OperationMethod<
   CancelBroadcastTriggerError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<CancelBroadcastTriggerRequest>,
+  input: __S(1760, __c110, 0) as any as S.Schema<CancelBroadcastTriggerRequest>,
   output: __S(1024, __c64, 0) as any as S.Schema<CancelBroadcastTriggerResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
@@ -35850,8 +35887,8 @@ export const cancelNewsletterTrigger: API.OperationMethod<
   CancelNewsletterTriggerError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<CancelNewsletterTriggerRequest>,
-  output: __S(1761, __c110, 1) as any as S.Schema<CancelNewsletterTriggerResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<CancelNewsletterTriggerRequest>,
+  output: __S(1777, __c111, 1) as any as S.Schema<CancelNewsletterTriggerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35872,8 +35909,8 @@ export const checkCollectionSource: API.OperationMethod<
   CheckCollectionSourceError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<CheckCollectionSourceRequest>,
-  output: __S(1777, __c111, 1) as any as S.Schema<CheckCollectionSourceResponse>,
+  input: __S(1792, __c112, 0) as any as S.Schema<CheckCollectionSourceRequest>,
+  output: __S(1793, __c112, 1) as any as S.Schema<CheckCollectionSourceResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35890,8 +35927,8 @@ export const createAsset: API.OperationMethod<
   CreateAssetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<CreateAssetRequest>,
-  output: __S(1808, __c113, 0) as any as S.Schema<CreateAssetResponse>,
+  input: __S(1808, __c113, 0) as any as S.Schema<CreateAssetRequest>,
+  output: __S(1824, __c114, 0) as any as S.Schema<CreateAssetResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35908,8 +35945,8 @@ export const createAssetFolder: API.OperationMethod<
   CreateAssetFolderError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<CreateAssetFolderRequest>,
-  output: __S(1856, __c116, 0) as any as S.Schema<CreateAssetFolderResponse>,
+  input: __S(1856, __c116, 0) as any as S.Schema<CreateAssetFolderRequest>,
+  output: __S(1872, __c117, 0) as any as S.Schema<CreateAssetFolderResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35926,8 +35963,8 @@ export const createCollectionSource: API.OperationMethod<
   CreateCollectionSourceError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<CreateCollectionSourceRequest>,
-  output: __S(1904, __c119, 0) as any as S.Schema<CreateCollectionSourceResponse>,
+  input: __S(1904, __c119, 0) as any as S.Schema<CreateCollectionSourceRequest>,
+  output: __S(1920, __c120, 0) as any as S.Schema<CreateCollectionSourceResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35944,8 +35981,8 @@ export const createManSegment: API.OperationMethod<
   CreateManSegmentError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<CreateManSegmentRequest>,
-  output: __S(1968, __c123, 0) as any as S.Schema<CreateManSegmentResponse>,
+  input: __S(1952, __c122, 0) as any as S.Schema<CreateManSegmentRequest>,
+  output: __S(1984, __c124, 0) as any as S.Schema<CreateManSegmentResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35962,8 +35999,8 @@ export const createNewsletter: API.OperationMethod<
   CreateNewsletterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<CreateNewsletterRequest>,
-  output: __S(2560, __c160, 0) as any as S.Schema<CreateNewsletterResponse>,
+  input: __S(2016, __c126, 0) as any as S.Schema<CreateNewsletterRequest>,
+  output: __S(2544, __c159, 0) as any as S.Schema<CreateNewsletterResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35984,8 +36021,8 @@ export const createNewsletterLanguageVariant: API.OperationMethod<
   CreateNewsletterLanguageVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<CreateNewsletterLanguageVariantRequest>,
-  output: __S(2560, __c160, 0) as any as S.Schema<CreateNewsletterLanguageVariantResponse>,
+  input: __S(2032, __c127, 0) as any as S.Schema<CreateNewsletterLanguageVariantRequest>,
+  output: __S(2544, __c159, 0) as any as S.Schema<CreateNewsletterLanguageVariantResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36002,8 +36039,8 @@ export const createNewsletterTestGroup: API.OperationMethod<
   CreateNewsletterTestGroupError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<CreateNewsletterTestGroupRequest>,
-  output: __S(2560, __c160, 0) as any as S.Schema<CreateNewsletterTestGroupResponse>,
+  input: __S(2048, __c128, 0) as any as S.Schema<CreateNewsletterTestGroupRequest>,
+  output: __S(2544, __c159, 0) as any as S.Schema<CreateNewsletterTestGroupResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36024,8 +36061,8 @@ export const createNewsletterTestLanguageVariant: API.OperationMethod<
   CreateNewsletterTestLanguageVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<CreateNewsletterTestLanguageVariantRequest>,
-  output: __S(2560, __c160, 0) as any as S.Schema<CreateNewsletterTestLanguageVariantResponse>,
+  input: __S(2064, __c129, 0) as any as S.Schema<CreateNewsletterTestLanguageVariantRequest>,
+  output: __S(2544, __c159, 0) as any as S.Schema<CreateNewsletterTestLanguageVariantResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36042,8 +36079,8 @@ export const createSnippet: API.OperationMethod<
   CreateSnippetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<CreateSnippetRequest>,
-  output: __S(2096, __c131, 0) as any as S.Schema<CreateSnippetResponse>,
+  input: __S(2080, __c130, 0) as any as S.Schema<CreateSnippetRequest>,
+  output: __S(2112, __c132, 0) as any as S.Schema<CreateSnippetResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36060,8 +36097,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(2129, __c133, 1) as any as S.Schema<CreateWebhookResponse>,
+  input: __S(2128, __c133, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(2145, __c134, 1) as any as S.Schema<CreateWebhookResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36078,8 +36115,8 @@ export const deleteAsset: API.OperationMethod<
   DeleteAssetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<DeleteAssetRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteAssetResponse>,
+  input: __S(2160, __c135, 0) as any as S.Schema<DeleteAssetRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteAssetResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36096,8 +36133,8 @@ export const deleteAssetFolder: API.OperationMethod<
   DeleteAssetFolderError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<DeleteAssetFolderRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteAssetFolderResponse>,
+  input: __S(2192, __c137, 0) as any as S.Schema<DeleteAssetFolderRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteAssetFolderResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36114,8 +36151,8 @@ export const deleteCollection: API.OperationMethod<
   DeleteCollectionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<DeleteCollectionRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteCollectionResponse>,
+  input: __S(2208, __c138, 0) as any as S.Schema<DeleteCollectionRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteCollectionResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36132,8 +36169,8 @@ export const deleteCollectionSource: API.OperationMethod<
   DeleteCollectionSourceError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<DeleteCollectionSourceRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteCollectionSourceResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<DeleteCollectionSourceRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteCollectionSourceResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36150,8 +36187,8 @@ export const deleteCollectionSync: API.OperationMethod<
   DeleteCollectionSyncError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<DeleteCollectionSyncRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteCollectionSyncResponse>,
+  input: __S(2240, __c140, 0) as any as S.Schema<DeleteCollectionSyncRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteCollectionSyncResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36168,8 +36205,8 @@ export const deleteManSegment: API.OperationMethod<
   DeleteManSegmentError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<DeleteManSegmentRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteManSegmentResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<DeleteManSegmentRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteManSegmentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36186,8 +36223,8 @@ export const deleteNewsletterLanguageVariant: API.OperationMethod<
   DeleteNewsletterLanguageVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<DeleteNewsletterLanguageVariantRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteNewsletterLanguageVariantResponse>,
+  input: __S(2272, __c142, 0) as any as S.Schema<DeleteNewsletterLanguageVariantRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteNewsletterLanguageVariantResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36204,8 +36241,8 @@ export const deleteNewsletters: API.OperationMethod<
   DeleteNewslettersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<DeleteNewslettersRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteNewslettersResponse>,
+  input: __S(2304, __c144, 0) as any as S.Schema<DeleteNewslettersRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteNewslettersResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36222,8 +36259,8 @@ export const deleteNewsletterTestLanguageVariant: API.OperationMethod<
   DeleteNewsletterTestLanguageVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<DeleteNewsletterTestLanguageVariantRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteNewsletterTestLanguageVariantResponse>,
+  input: __S(2320, __c145, 0) as any as S.Schema<DeleteNewsletterTestLanguageVariantRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteNewsletterTestLanguageVariantResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36240,8 +36277,8 @@ export const deleteSnippet: API.OperationMethod<
   DeleteSnippetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<DeleteSnippetRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteSnippetResponse>,
+  input: __S(2336, __c146, 0) as any as S.Schema<DeleteSnippetRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteSnippetResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36258,8 +36295,8 @@ export const deleteSuppression: API.OperationMethod<
   DeleteSuppressionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<DeleteSuppressionRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteSuppressionResponse>,
+  input: __S(2352, __c147, 0) as any as S.Schema<DeleteSuppressionRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteSuppressionResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36276,8 +36313,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(2368, __c148, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36294,8 +36331,8 @@ export const downloadExport: API.OperationMethod<
   DownloadExportError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<DownloadExportRequest>,
-  output: __S(2369, __c148, 1) as any as S.Schema<DownloadExportResponse>,
+  input: __S(2384, __c149, 0) as any as S.Schema<DownloadExportRequest>,
+  output: __S(2385, __c149, 1) as any as S.Schema<DownloadExportResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36312,14 +36349,32 @@ export const endLiveNotification: API.OperationMethod<
   EndLiveNotificationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<EndLiveNotificationRequest>,
-  output: __S(2402, __c150, 2) as any as S.Schema<EndLiveNotificationResponse>,
+  input: __S(2400, __c150, 0) as any as S.Schema<EndLiveNotificationRequest>,
+  output: __S(2418, __c151, 2) as any as S.Schema<EndLiveNotificationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EndLiveNotification",
+}));
+
+export type ExchangeServiceAccountTokenError = BadRequest | Forbidden | CustomerioOpError;
+/** Exchange a service account token for a session token Exchange your service account token (`sa_live_`) for a session token--a JSON Web Token (JWT) that lasts one hour. You'll use this session token as `Authorization: Bearer <access_token>` on your requests to `api.customer.io`, and set the `X-Workspace-Id` header to the workspace you want to work with. The endpoints that send transactional messages (`/v1/send/*`) are the exception: they take your `sa_live_` token directly, so you don't need a session token for these endpoints. Send your request to `https://us.fly.customer.io`, or to `https://eu.fly.customer.io` if your account is in our EU region. The exchange follows the [OAuth 2.0 client credentials grant](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4). Store the session token and reuse it until it's about to expire, then exchange your token again. This endpoint allows five exchanges in five minutes from one IP address; you should not exchange your token before each request. If you exchange a token again while its session has more than 10 minutes left, you get a token for the same session, with the same expiry. [Learn how to authenticate with a service account token](/integrations/api/authentication/#service-account-tokens). */
+export const exchangeServiceAccountToken: API.OperationMethod<
+  ExchangeServiceAccountTokenRequest,
+  ExchangeServiceAccountTokenResponse,
+  ExchangeServiceAccountTokenError,
+  CustomerioPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2432, __c152, 0) as any as S.Schema<ExchangeServiceAccountTokenRequest>,
+  output: __S(2433, __c152, 1) as any as S.Schema<ExchangeServiceAccountTokenResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: CustomerioServiceErrors,
+  protocol: CustomerioPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExchangeServiceAccountToken",
 }));
 
 export type ExportDeliveriesDataError = BadRequest | CustomerioOpError;
@@ -36330,8 +36385,8 @@ export const exportDeliveriesData: API.OperationMethod<
   ExportDeliveriesDataError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<ExportDeliveriesDataRequest>,
-  output: __S(2432, __c152, 0) as any as S.Schema<ExportDeliveriesDataResponse>,
+  input: __S(2448, __c153, 0) as any as S.Schema<ExportDeliveriesDataRequest>,
+  output: __S(2464, __c154, 0) as any as S.Schema<ExportDeliveriesDataResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36348,8 +36403,8 @@ export const exportPeopleData: API.OperationMethod<
   ExportPeopleDataError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c154, 0) as any as S.Schema<ExportPeopleDataRequest>,
-  output: __S(2432, __c152, 0) as any as S.Schema<ExportPeopleDataResponse>,
+  input: __S(2496, __c156, 0) as any as S.Schema<ExportPeopleDataRequest>,
+  output: __S(2464, __c154, 0) as any as S.Schema<ExportPeopleDataResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36359,15 +36414,15 @@ export const exportPeopleData: API.OperationMethod<
 }));
 
 export type GetAccountAuditLogError = Forbidden | NotFound | CustomerioOpError;
-/** Get an account audit log entry Returns one account audit log entry. For an update, the entry includes the fields that changed. This endpoint requires an [audit log key](/accounts/audit-logs/#get-audit-logs-through-the-api). */
+/** Get an account audit log entry Returns one account audit log entry. For an update, the entry includes the fields that changed. This endpoint takes a [service account token](/accounts/audit-logs/#read-audit-logs-with-a-service-account-token) with permission to edit the account, or an [audit log key](/accounts/audit-logs/#get-audit-logs-through-the-api). */
 export const getAccountAuditLog: API.OperationMethod<
   GetAccountAuditLogRequest,
   GetAccountAuditLogResponse,
   GetAccountAuditLogError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c155, 0) as any as S.Schema<GetAccountAuditLogRequest>,
-  output: __S(2496, __c156, 0) as any as S.Schema<GetAccountAuditLogResponse>,
+  input: __S(2592, __c162, 0) as any as S.Schema<GetAccountAuditLogRequest>,
+  output: __S(2608, __c163, 0) as any as S.Schema<GetAccountAuditLogResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36384,8 +36439,8 @@ export const getArchivedMessage: API.OperationMethod<
   GetArchivedMessageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c163, 0) as any as S.Schema<GetArchivedMessageRequest>,
-  output: __S(2610, __c163, 2) as any as S.Schema<GetArchivedMessageResponse>,
+  input: __S(2640, __c165, 0) as any as S.Schema<GetArchivedMessageRequest>,
+  output: __S(2642, __c165, 2) as any as S.Schema<GetArchivedMessageResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36402,8 +36457,8 @@ export const getAsset: API.OperationMethod<
   GetAssetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c164, 0) as any as S.Schema<GetAssetRequest>,
-  output: __S(1808, __c113, 0) as any as S.Schema<GetAssetResponse>,
+  input: __S(2656, __c166, 0) as any as S.Schema<GetAssetRequest>,
+  output: __S(1824, __c114, 0) as any as S.Schema<GetAssetResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36420,8 +36475,8 @@ export const getAssetFolder: API.OperationMethod<
   GetAssetFolderError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2640, __c165, 0) as any as S.Schema<GetAssetFolderRequest>,
-  output: __S(1856, __c116, 0) as any as S.Schema<GetAssetFolderResponse>,
+  input: __S(2672, __c167, 0) as any as S.Schema<GetAssetFolderRequest>,
+  output: __S(1872, __c117, 0) as any as S.Schema<GetAssetFolderResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36438,8 +36493,8 @@ export const getBroadcast: API.OperationMethod<
   GetBroadcastError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<GetBroadcastRequest>,
-  output: __S(2657, __c166, 1) as any as S.Schema<GetBroadcastResponse>,
+  input: __S(2688, __c168, 0) as any as S.Schema<GetBroadcastRequest>,
+  output: __S(2689, __c168, 1) as any as S.Schema<GetBroadcastResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36456,8 +36511,8 @@ export const getBroadcastAction: API.OperationMethod<
   GetBroadcastActionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c168, 0) as any as S.Schema<GetBroadcastActionRequest>,
-  output: __S(2689, __c168, 1) as any as S.Schema<GetBroadcastActionResponse>,
+  input: __S(2720, __c170, 0) as any as S.Schema<GetBroadcastActionRequest>,
+  output: __S(2721, __c170, 1) as any as S.Schema<GetBroadcastActionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36474,8 +36529,8 @@ export const getBroadcastActionLanguage: API.OperationMethod<
   GetBroadcastActionLanguageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c169, 0) as any as S.Schema<GetBroadcastActionLanguageRequest>,
-  output: __S(2705, __c169, 1) as any as S.Schema<GetBroadcastActionLanguageResponse>,
+  input: __S(2736, __c171, 0) as any as S.Schema<GetBroadcastActionLanguageRequest>,
+  output: __S(2737, __c171, 1) as any as S.Schema<GetBroadcastActionLanguageResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36492,8 +36547,8 @@ export const getCampaignAction: API.OperationMethod<
   GetCampaignActionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c170, 0) as any as S.Schema<GetCampaignActionRequest>,
-  output: __S(2721, __c170, 1) as any as S.Schema<GetCampaignActionResponse>,
+  input: __S(2752, __c172, 0) as any as S.Schema<GetCampaignActionRequest>,
+  output: __S(2753, __c172, 1) as any as S.Schema<GetCampaignActionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36510,8 +36565,8 @@ export const getCampaignActionTranslation: API.OperationMethod<
   GetCampaignActionTranslationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2736, __c171, 0) as any as S.Schema<GetCampaignActionTranslationRequest>,
-  output: __S(2737, __c171, 1) as any as S.Schema<GetCampaignActionTranslationResponse>,
+  input: __S(2768, __c173, 0) as any as S.Schema<GetCampaignActionTranslationRequest>,
+  output: __S(2769, __c173, 1) as any as S.Schema<GetCampaignActionTranslationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36528,7 +36583,7 @@ export const getCampaignMessages: API.OperationMethod<
   GetCampaignMessagesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<GetCampaignMessagesRequest>,
+  input: __S(2784, __c174, 0) as any as S.Schema<GetCampaignMessagesRequest>,
   output: __S(641, __c40, 1) as any as S.Schema<GetCampaignMessagesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
@@ -36546,8 +36601,8 @@ export const getCampaigns: API.OperationMethod<
   GetCampaignsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2768, __c173, 0) as any as S.Schema<GetCampaignsRequest>,
-  output: __S(2769, __c173, 1) as any as S.Schema<GetCampaignsResponse>,
+  input: __S(2848, __c178, 0) as any as S.Schema<GetCampaignsRequest>,
+  output: __S(2849, __c178, 1) as any as S.Schema<GetCampaignsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36564,8 +36619,8 @@ export const getChannels: API.OperationMethod<
   GetChannelsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2832, __c177, 0) as any as S.Schema<GetChannelsRequest>,
-  output: __S(2835, __c177, 3) as any as S.Schema<GetChannelsResponse>,
+  input: __S(2864, __c179, 0) as any as S.Schema<GetChannelsRequest>,
+  output: __S(2867, __c179, 3) as any as S.Schema<GetChannelsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36582,8 +36637,8 @@ export const getCioAllowlist: API.OperationMethod<
   GetCioAllowlistError,
   CustomerioPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<GetCioAllowlistRequest>,
-  output: __S(2849, __c178, 1) as any as S.Schema<GetCioAllowlistResponse>,
+  input: __S(2880, __c180, 0) as any as S.Schema<GetCioAllowlistRequest>,
+  output: __S(2881, __c180, 1) as any as S.Schema<GetCioAllowlistResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioPublicProtocol,
@@ -36600,8 +36655,8 @@ export const getCollection: API.OperationMethod<
   GetCollectionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2864, __c179, 0) as any as S.Schema<GetCollectionRequest>,
-  output: __S(2800, __c175, 0) as any as S.Schema<GetCollectionResponse>,
+  input: __S(2896, __c181, 0) as any as S.Schema<GetCollectionRequest>,
+  output: __S(2816, __c176, 0) as any as S.Schema<GetCollectionResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36618,8 +36673,8 @@ export const getCollectionContents: API.OperationMethod<
   GetCollectionContentsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c180, 0) as any as S.Schema<GetCollectionContentsRequest>,
-  output: __S(2881, __c180, 1) as any as S.Schema<GetCollectionContentsResponse>,
+  input: __S(2912, __c182, 0) as any as S.Schema<GetCollectionContentsRequest>,
+  output: __S(2913, __c182, 1) as any as S.Schema<GetCollectionContentsResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36636,8 +36691,8 @@ export const getCollections: API.OperationMethod<
   GetCollectionsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2896, __c181, 0) as any as S.Schema<GetCollectionsRequest>,
-  output: __S(2898, __c181, 2) as any as S.Schema<GetCollectionsResponse>,
+  input: __S(2928, __c183, 0) as any as S.Schema<GetCollectionsRequest>,
+  output: __S(2930, __c183, 2) as any as S.Schema<GetCollectionsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36654,8 +36709,8 @@ export const getCollectionSource: API.OperationMethod<
   GetCollectionSourceError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c182, 0) as any as S.Schema<GetCollectionSourceRequest>,
-  output: __S(1904, __c119, 0) as any as S.Schema<GetCollectionSourceResponse>,
+  input: __S(2944, __c184, 0) as any as S.Schema<GetCollectionSourceRequest>,
+  output: __S(1920, __c120, 0) as any as S.Schema<GetCollectionSourceResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36672,8 +36727,8 @@ export const getCollectionSync: API.OperationMethod<
   GetCollectionSyncError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2928, __c183, 0) as any as S.Schema<GetCollectionSyncRequest>,
-  output: __S(2947, __c184, 3) as any as S.Schema<GetCollectionSyncResponse>,
+  input: __S(2960, __c185, 0) as any as S.Schema<GetCollectionSyncRequest>,
+  output: __S(2979, __c186, 3) as any as S.Schema<GetCollectionSyncResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36690,8 +36745,8 @@ export const getCollectionSyncRejects: API.OperationMethod<
   GetCollectionSyncRejectsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2960, __c185, 0) as any as S.Schema<GetCollectionSyncRejectsRequest>,
-  output: __S(2963, __c185, 3) as any as S.Schema<GetCollectionSyncRejectsResponse>,
+  input: __S(2992, __c187, 0) as any as S.Schema<GetCollectionSyncRejectsRequest>,
+  output: __S(2995, __c187, 3) as any as S.Schema<GetCollectionSyncRejectsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36708,8 +36763,8 @@ export const getCollectionWrite: API.OperationMethod<
   GetCollectionWriteError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c186, 0) as any as S.Schema<GetCollectionWriteRequest>,
-  output: __S(2980, __c186, 4) as any as S.Schema<GetCollectionWriteResponse>,
+  input: __S(3008, __c188, 0) as any as S.Schema<GetCollectionWriteRequest>,
+  output: __S(3012, __c188, 4) as any as S.Schema<GetCollectionWriteResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36726,8 +36781,8 @@ export const getDomainSuppressionsByType: API.OperationMethod<
   GetDomainSuppressionsByTypeError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2992, __c187, 0) as any as S.Schema<GetDomainSuppressionsByTypeRequest>,
-  output: __S(2993, __c187, 1) as any as S.Schema<GetDomainSuppressionsByTypeResponse>,
+  input: __S(3056, __c191, 0) as any as S.Schema<GetDomainSuppressionsByTypeRequest>,
+  output: __S(3057, __c191, 1) as any as S.Schema<GetDomainSuppressionsByTypeResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36744,8 +36799,8 @@ export const getExport: API.OperationMethod<
   GetExportError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3056, __c191, 0) as any as S.Schema<GetExportRequest>,
-  output: __S(2432, __c152, 0) as any as S.Schema<GetExportResponse>,
+  input: __S(3088, __c193, 0) as any as S.Schema<GetExportRequest>,
+  output: __S(2464, __c154, 0) as any as S.Schema<GetExportResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36762,8 +36817,8 @@ export const getImport: API.OperationMethod<
   GetImportError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c192, 0) as any as S.Schema<GetImportRequest>,
-  output: __S(3074, __c192, 2) as any as S.Schema<GetImportResponse>,
+  input: __S(3104, __c194, 0) as any as S.Schema<GetImportRequest>,
+  output: __S(3106, __c194, 2) as any as S.Schema<GetImportResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36780,8 +36835,8 @@ export const getLiveNotification: API.OperationMethod<
   GetLiveNotificationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3088, __c193, 0) as any as S.Schema<GetLiveNotificationRequest>,
-  output: __S(3090, __c193, 2) as any as S.Schema<GetLiveNotificationResponse>,
+  input: __S(3120, __c195, 0) as any as S.Schema<GetLiveNotificationRequest>,
+  output: __S(3122, __c195, 2) as any as S.Schema<GetLiveNotificationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36798,8 +36853,8 @@ export const getMessage: API.OperationMethod<
   GetMessageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c194, 0) as any as S.Schema<GetMessageRequest>,
-  output: __S(3105, __c194, 1) as any as S.Schema<GetMessageResponse>,
+  input: __S(3136, __c196, 0) as any as S.Schema<GetMessageRequest>,
+  output: __S(3137, __c196, 1) as any as S.Schema<GetMessageResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36816,7 +36871,7 @@ export const getNewsletterLinks: API.OperationMethod<
   GetNewsletterLinksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3120, __c195, 0) as any as S.Schema<GetNewsletterLinksRequest>,
+  input: __S(3152, __c197, 0) as any as S.Schema<GetNewsletterLinksRequest>,
   output: __S(3045, __c190, 5) as any as S.Schema<GetNewsletterLinksResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
@@ -36834,8 +36889,8 @@ export const getNewsletterMetrics: API.OperationMethod<
   GetNewsletterMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c196, 0) as any as S.Schema<GetNewsletterMetricsRequest>,
-  output: __S(3153, __c197, 1) as any as S.Schema<GetNewsletterMetricsResponse>,
+  input: __S(3168, __c198, 0) as any as S.Schema<GetNewsletterMetricsRequest>,
+  output: __S(3185, __c199, 1) as any as S.Schema<GetNewsletterMetricsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36852,7 +36907,7 @@ export const getNewsletterMsgMeta: API.OperationMethod<
   GetNewsletterMsgMetaError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c198, 0) as any as S.Schema<GetNewsletterMsgMetaRequest>,
+  input: __S(3200, __c200, 0) as any as S.Schema<GetNewsletterMsgMetaRequest>,
   output: __S(641, __c40, 1) as any as S.Schema<GetNewsletterMsgMetaResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
@@ -36870,8 +36925,8 @@ export const getNewsletters: API.OperationMethod<
   GetNewslettersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3184, __c199, 0) as any as S.Schema<GetNewslettersRequest>,
-  output: __S(2560, __c160, 0) as any as S.Schema<GetNewslettersResponse>,
+  input: __S(3216, __c201, 0) as any as S.Schema<GetNewslettersRequest>,
+  output: __S(2544, __c159, 0) as any as S.Schema<GetNewslettersResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36888,8 +36943,8 @@ export const getNewsletterTestGroups: API.OperationMethod<
   GetNewsletterTestGroupsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c200, 0) as any as S.Schema<GetNewsletterTestGroupsRequest>,
-  output: __S(3203, __c200, 3) as any as S.Schema<GetNewsletterTestGroupsResponse>,
+  input: __S(3232, __c202, 0) as any as S.Schema<GetNewsletterTestGroupsRequest>,
+  output: __S(3235, __c202, 3) as any as S.Schema<GetNewsletterTestGroupsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36906,8 +36961,8 @@ export const getNewsletterVariant: API.OperationMethod<
   GetNewsletterVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3216, __c201, 0) as any as S.Schema<GetNewsletterVariantRequest>,
-  output: __S(3248, __c203, 0) as any as S.Schema<GetNewsletterVariantResponse>,
+  input: __S(3312, __c207, 0) as any as S.Schema<GetNewsletterVariantRequest>,
+  output: __S(3344, __c209, 0) as any as S.Schema<GetNewsletterVariantResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36924,8 +36979,8 @@ export const getNewsletterVariantTranslation: API.OperationMethod<
   GetNewsletterVariantTranslationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c208, 0) as any as S.Schema<GetNewsletterVariantTranslationRequest>,
-  output: __S(3248, __c203, 0) as any as S.Schema<GetNewsletterVariantTranslationResponse>,
+  input: __S(3360, __c210, 0) as any as S.Schema<GetNewsletterVariantTranslationRequest>,
+  output: __S(3344, __c209, 0) as any as S.Schema<GetNewsletterVariantTranslationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36942,8 +36997,8 @@ export const getNewsletterVariantTranslationTest: API.OperationMethod<
   GetNewsletterVariantTranslationTestError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3344, __c209, 0) as any as S.Schema<GetNewsletterVariantTranslationTestRequest>,
-  output: __S(3248, __c203, 0) as any as S.Schema<GetNewsletterVariantTranslationTestResponse>,
+  input: __S(3376, __c211, 0) as any as S.Schema<GetNewsletterVariantTranslationTestRequest>,
+  output: __S(3344, __c209, 0) as any as S.Schema<GetNewsletterVariantTranslationTestResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36960,8 +37015,8 @@ export const getObjectAttributes: API.OperationMethod<
   GetObjectAttributesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c210, 0) as any as S.Schema<GetObjectAttributesRequest>,
-  output: __S(3363, __c210, 3) as any as S.Schema<GetObjectAttributesResponse>,
+  input: __S(3392, __c212, 0) as any as S.Schema<GetObjectAttributesRequest>,
+  output: __S(3395, __c212, 3) as any as S.Schema<GetObjectAttributesResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36978,8 +37033,8 @@ export const getObjectRelationships: API.OperationMethod<
   GetObjectRelationshipsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c212, 0) as any as S.Schema<GetObjectRelationshipsRequest>,
-  output: __S(3396, __c212, 4) as any as S.Schema<GetObjectRelationshipsResponse>,
+  input: __S(3424, __c214, 0) as any as S.Schema<GetObjectRelationshipsRequest>,
+  output: __S(3428, __c214, 4) as any as S.Schema<GetObjectRelationshipsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36996,8 +37051,8 @@ export const getObjectsFilter: API.OperationMethod<
   GetObjectsFilterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3408, __c213, 0) as any as S.Schema<GetObjectsFilterRequest>,
-  output: __S(3410, __c213, 2) as any as S.Schema<GetObjectsFilterResponse>,
+  input: __S(3440, __c215, 0) as any as S.Schema<GetObjectsFilterRequest>,
+  output: __S(3442, __c215, 2) as any as S.Schema<GetObjectsFilterResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37014,8 +37069,8 @@ export const getObjectTypes: API.OperationMethod<
   GetObjectTypesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3440, __c215, 0) as any as S.Schema<GetObjectTypesRequest>,
-  output: __S(3443, __c215, 3) as any as S.Schema<GetObjectTypesResponse>,
+  input: __S(3472, __c217, 0) as any as S.Schema<GetObjectTypesRequest>,
+  output: __S(3475, __c217, 3) as any as S.Schema<GetObjectTypesResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37032,8 +37087,8 @@ export const getOptouts: API.OperationMethod<
   GetOptoutsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c216, 0) as any as S.Schema<GetOptoutsRequest>,
-  output: __S(3459, __c216, 3) as any as S.Schema<GetOptoutsResponse>,
+  input: __S(3488, __c218, 0) as any as S.Schema<GetOptoutsRequest>,
+  output: __S(3491, __c218, 3) as any as S.Schema<GetOptoutsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37050,8 +37105,8 @@ export const getPeopleById: API.OperationMethod<
   GetPeopleByIdError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c218, 0) as any as S.Schema<GetPeopleByIdRequest>,
-  output: __S(3490, __c218, 2) as any as S.Schema<GetPeopleByIdResponse>,
+  input: __S(3520, __c220, 0) as any as S.Schema<GetPeopleByIdRequest>,
+  output: __S(3522, __c220, 2) as any as S.Schema<GetPeopleByIdResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37068,8 +37123,8 @@ export const getPeopleEmail: API.OperationMethod<
   GetPeopleEmailError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c220, 0) as any as S.Schema<GetPeopleEmailRequest>,
-  output: __S(3521, __c220, 1) as any as S.Schema<GetPeopleEmailResponse>,
+  input: __S(3552, __c222, 0) as any as S.Schema<GetPeopleEmailRequest>,
+  output: __S(3553, __c222, 1) as any as S.Schema<GetPeopleEmailResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37086,8 +37141,8 @@ export const getPeopleFilter: API.OperationMethod<
   GetPeopleFilterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c222, 0) as any as S.Schema<GetPeopleFilterRequest>,
-  output: __S(3553, __c222, 1) as any as S.Schema<GetPeopleFilterResponse>,
+  input: __S(3600, __c225, 0) as any as S.Schema<GetPeopleFilterRequest>,
+  output: __S(3601, __c225, 1) as any as S.Schema<GetPeopleFilterResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37104,8 +37159,8 @@ export const getPersonActivities: API.OperationMethod<
   GetPersonActivitiesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c224, 0) as any as S.Schema<GetPersonActivitiesRequest>,
-  output: __S(3587, __c224, 3) as any as S.Schema<GetPersonActivitiesResponse>,
+  input: __S(3616, __c226, 0) as any as S.Schema<GetPersonActivitiesRequest>,
+  output: __S(3619, __c226, 3) as any as S.Schema<GetPersonActivitiesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37122,8 +37177,8 @@ export const getPersonAttributes: API.OperationMethod<
   GetPersonAttributesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3600, __c225, 0) as any as S.Schema<GetPersonAttributesRequest>,
-  output: __S(3510, __c219, 6) as any as S.Schema<GetPersonAttributesResponse>,
+  input: __S(3632, __c227, 0) as any as S.Schema<GetPersonAttributesRequest>,
+  output: __S(3542, __c221, 6) as any as S.Schema<GetPersonAttributesResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37140,8 +37195,8 @@ export const getPersonMessages: API.OperationMethod<
   GetPersonMessagesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c226, 0) as any as S.Schema<GetPersonMessagesRequest>,
-  output: __S(3620, __c226, 4) as any as S.Schema<GetPersonMessagesResponse>,
+  input: __S(3648, __c228, 0) as any as S.Schema<GetPersonMessagesRequest>,
+  output: __S(3652, __c228, 4) as any as S.Schema<GetPersonMessagesResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37158,8 +37213,8 @@ export const getPersonOptouts: API.OperationMethod<
   GetPersonOptoutsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3632, __c227, 0) as any as S.Schema<GetPersonOptoutsRequest>,
-  output: __S(3633, __c227, 1) as any as S.Schema<GetPersonOptoutsResponse>,
+  input: __S(3664, __c229, 0) as any as S.Schema<GetPersonOptoutsRequest>,
+  output: __S(3665, __c229, 1) as any as S.Schema<GetPersonOptoutsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37176,8 +37231,8 @@ export const getPersonRelationships: API.OperationMethod<
   GetPersonRelationshipsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c228, 0) as any as S.Schema<GetPersonRelationshipsRequest>,
-  output: __S(3651, __c228, 3) as any as S.Schema<GetPersonRelationshipsResponse>,
+  input: __S(3680, __c230, 0) as any as S.Schema<GetPersonRelationshipsRequest>,
+  output: __S(3683, __c230, 3) as any as S.Schema<GetPersonRelationshipsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37194,8 +37249,8 @@ export const getPersonSegments: API.OperationMethod<
   GetPersonSegmentsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3664, __c229, 0) as any as S.Schema<GetPersonSegmentsRequest>,
-  output: __S(3667, __c229, 3) as any as S.Schema<GetPersonSegmentsResponse>,
+  input: __S(3696, __c231, 0) as any as S.Schema<GetPersonSegmentsRequest>,
+  output: __S(3699, __c231, 3) as any as S.Schema<GetPersonSegmentsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37212,8 +37267,8 @@ export const getPersonSubscriptionPreferences: API.OperationMethod<
   GetPersonSubscriptionPreferencesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c230, 0) as any as S.Schema<GetPersonSubscriptionPreferencesRequest>,
-  output: __S(3685, __c230, 5) as any as S.Schema<GetPersonSubscriptionPreferencesResponse>,
+  input: __S(3712, __c232, 0) as any as S.Schema<GetPersonSubscriptionPreferencesRequest>,
+  output: __S(3717, __c232, 5) as any as S.Schema<GetPersonSubscriptionPreferencesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37230,8 +37285,8 @@ export const getSegment: API.OperationMethod<
   GetSegmentError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3696, __c231, 0) as any as S.Schema<GetSegmentRequest>,
-  output: __S(1968, __c123, 0) as any as S.Schema<GetSegmentResponse>,
+  input: __S(3728, __c233, 0) as any as S.Schema<GetSegmentRequest>,
+  output: __S(1984, __c124, 0) as any as S.Schema<GetSegmentResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37248,8 +37303,8 @@ export const getSegmentCount: API.OperationMethod<
   GetSegmentCountError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c232, 0) as any as S.Schema<GetSegmentCountRequest>,
-  output: __S(3713, __c232, 1) as any as S.Schema<GetSegmentCountResponse>,
+  input: __S(3744, __c234, 0) as any as S.Schema<GetSegmentCountRequest>,
+  output: __S(3745, __c234, 1) as any as S.Schema<GetSegmentCountResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37266,8 +37321,8 @@ export const getSegmentDependencies: API.OperationMethod<
   GetSegmentDependenciesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3728, __c233, 0) as any as S.Schema<GetSegmentDependenciesRequest>,
-  output: __S(3730, __c233, 2) as any as S.Schema<GetSegmentDependenciesResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetSegmentDependenciesRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<GetSegmentDependenciesResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37284,8 +37339,8 @@ export const getSegmentMembership: API.OperationMethod<
   GetSegmentMembershipError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetSegmentMembershipRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<GetSegmentMembershipResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetSegmentMembershipRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<GetSegmentMembershipResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37302,8 +37357,8 @@ export const getSender: API.OperationMethod<
   GetSenderError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetSenderRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<GetSenderResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetSenderRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<GetSenderResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37320,8 +37375,8 @@ export const getSenderUsage: API.OperationMethod<
   GetSenderUsageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<GetSenderUsageRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<GetSenderUsageResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetSenderUsageRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<GetSenderUsageResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37338,8 +37393,8 @@ export const getSubscriptionCenterToken: API.OperationMethod<
   GetSubscriptionCenterTokenError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetSubscriptionCenterTokenRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<GetSubscriptionCenterTokenResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetSubscriptionCenterTokenRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<GetSubscriptionCenterTokenResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37356,8 +37411,8 @@ export const getSuppression: API.OperationMethod<
   GetSuppressionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetSuppressionRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<GetSuppressionResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetSuppressionRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<GetSuppressionResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37374,8 +37429,8 @@ export const getSuppressionByType: API.OperationMethod<
   GetSuppressionByTypeError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetSuppressionByTypeRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<GetSuppressionByTypeResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetSuppressionByTypeRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<GetSuppressionByTypeResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37392,8 +37447,8 @@ export const getTopics: API.OperationMethod<
   GetTopicsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetTopicsRequest>,
-  output: __S(259, __c16, 3) as any as S.Schema<GetTopicsResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetTopicsRequest>,
+  output: __S(275, __c17, 3) as any as S.Schema<GetTopicsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37410,8 +37465,8 @@ export const getTransactional: API.OperationMethod<
   GetTransactionalError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetTransactionalRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<GetTransactionalResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetTransactionalRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<GetTransactionalResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37428,8 +37483,8 @@ export const getTransactionalTranslationById: API.OperationMethod<
   GetTransactionalTranslationByIdError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetTransactionalTranslationByIdRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<GetTransactionalTranslationByIdResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetTransactionalTranslationByIdRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<GetTransactionalTranslationByIdResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37446,8 +37501,8 @@ export const getTransactionalVariant: API.OperationMethod<
   GetTransactionalVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetTransactionalVariantRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<GetTransactionalVariantResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetTransactionalVariantRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<GetTransactionalVariantResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37464,7 +37519,7 @@ export const getVariantLinks: API.OperationMethod<
   GetVariantLinksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetVariantLinksRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetVariantLinksRequest>,
   output: __S(3045, __c190, 5) as any as S.Schema<GetVariantLinksResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
@@ -37482,8 +37537,8 @@ export const getVariantMetrics: API.OperationMethod<
   GetVariantMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetVariantMetricsRequest>,
-  output: __S(3153, __c197, 1) as any as S.Schema<GetVariantMetricsResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetVariantMetricsRequest>,
+  output: __S(3185, __c199, 1) as any as S.Schema<GetVariantMetricsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37500,8 +37555,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(2129, __c133, 1) as any as S.Schema<GetWebhookResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(2145, __c134, 1) as any as S.Schema<GetWebhookResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37511,15 +37566,15 @@ export const getWebhook: API.OperationMethod<
 }));
 
 export type GetWorkspaceAuditLogError = Forbidden | NotFound | CustomerioOpError;
-/** Get a workspace audit log entry Returns one audit log entry from the workspace your key belongs to. For an update, the entry includes the fields that changed. */
+/** Get a workspace audit log entry Returns one audit log entry from the workspace you set in the `X-Workspace-Id` header, or from the workspace your key belongs to. For an update, the entry includes the fields that changed. */
 export const getWorkspaceAuditLog: API.OperationMethod<
   GetWorkspaceAuditLogRequest,
   GetWorkspaceAuditLogResponse,
   GetWorkspaceAuditLogError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetWorkspaceAuditLogRequest>,
-  output: __S(2496, __c156, 0) as any as S.Schema<GetWorkspaceAuditLogResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetWorkspaceAuditLogRequest>,
+  output: __S(2608, __c163, 0) as any as S.Schema<GetWorkspaceAuditLogResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37536,8 +37591,8 @@ export const Import: API.OperationMethod<
   ImportError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<ImportRequest>,
-  output: __S(466, __c29, 2) as any as S.Schema<ImportResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<ImportRequest>,
+  output: __S(482, __c30, 2) as any as S.Schema<ImportResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37547,15 +37602,15 @@ export const Import: API.OperationMethod<
 }));
 
 export type ListAccountAuditLogsError = BadRequest | Forbidden | CustomerioOpError;
-/** List account audit logs Returns account-wide activity: sign-ins and failed sign-ins, team members, roles, API keys, and single sign-on (SSO) settings. This endpoint requires an [audit log key](/accounts/audit-logs/#get-audit-logs-through-the-api). It works only while the team member who created the key is an account admin. Other App API keys return a `403`. Entries include the IP address of each change and the email address of each team member named. Results cover the audit log history your plan includes. */
+/** List account audit logs Returns account-wide activity: sign-ins and failed sign-ins, team members, roles, API keys, and single sign-on (SSO) settings. This endpoint takes a [service account token](/accounts/audit-logs/#read-audit-logs-with-a-service-account-token) with permission to edit the account, like a user service account that an account admin created, or an [audit log key](/accounts/audit-logs/#get-audit-logs-through-the-api). An audit log key only works while the team member who created it is an account admin. A private key with App API access or a legacy App API key returns a `403`. Entries include the IP address of each change and the email address of each team member named. Results cover the audit log history your plan includes. */
 export const listAccountAuditLogs: API.OperationMethod<
   ListAccountAuditLogsRequest,
   ListAccountAuditLogsResponse,
   ListAccountAuditLogsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ListAccountAuditLogsRequest>,
-  output: __S(500, __c31, 4) as any as S.Schema<ListAccountAuditLogsResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<ListAccountAuditLogsRequest>,
+  output: __S(516, __c32, 4) as any as S.Schema<ListAccountAuditLogsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37572,8 +37627,8 @@ export const listActivities: API.OperationMethod<
   ListActivitiesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<ListActivitiesRequest>,
-  output: __S(515, __c32, 3) as any as S.Schema<ListActivitiesResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<ListActivitiesRequest>,
+  output: __S(531, __c33, 3) as any as S.Schema<ListActivitiesResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37590,8 +37645,8 @@ export const listAssetFolders: API.OperationMethod<
   ListAssetFoldersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<ListAssetFoldersRequest>,
-  output: __S(530, __c33, 2) as any as S.Schema<ListAssetFoldersResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<ListAssetFoldersRequest>,
+  output: __S(546, __c34, 2) as any as S.Schema<ListAssetFoldersResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37608,8 +37663,8 @@ export const listAssets: API.OperationMethod<
   ListAssetsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ListAssetsRequest>,
-  output: __S(562, __c35, 2) as any as S.Schema<ListAssetsResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<ListAssetsRequest>,
+  output: __S(578, __c36, 2) as any as S.Schema<ListAssetsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37626,8 +37681,8 @@ export const listBroadcasts: API.OperationMethod<
   ListBroadcastsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ListBroadcastsRequest>,
-  output: __S(578, __c36, 2) as any as S.Schema<ListBroadcastsResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<ListBroadcastsRequest>,
+  output: __S(658, __c41, 2) as any as S.Schema<ListBroadcastsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37644,8 +37699,8 @@ export const listBroadcastTriggers: API.OperationMethod<
   ListBroadcastTriggersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<ListBroadcastTriggersRequest>,
-  output: __S(658, __c41, 2) as any as S.Schema<ListBroadcastTriggersResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<ListBroadcastTriggersRequest>,
+  output: __S(674, __c42, 2) as any as S.Schema<ListBroadcastTriggersResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37662,8 +37717,8 @@ export const listCampaignActions: API.OperationMethod<
   ListCampaignActionsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<ListCampaignActionsRequest>,
-  output: __S(674, __c42, 2) as any as S.Schema<ListCampaignActionsResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<ListCampaignActionsRequest>,
+  output: __S(690, __c43, 2) as any as S.Schema<ListCampaignActionsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37680,8 +37735,8 @@ export const listCampaigns: API.OperationMethod<
   ListCampaignsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<ListCampaignsRequest>,
-  output: __S(690, __c43, 2) as any as S.Schema<ListCampaignsResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<ListCampaignsRequest>,
+  output: __S(706, __c44, 2) as any as S.Schema<ListCampaignsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37698,8 +37753,8 @@ export const listCollectionSources: API.OperationMethod<
   ListCollectionSourcesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<ListCollectionSourcesRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<ListCollectionSourcesResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<ListCollectionSourcesRequest>,
+  output: __S(722, __c45, 2) as any as S.Schema<ListCollectionSourcesResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37716,8 +37771,8 @@ export const listExports: API.OperationMethod<
   ListExportsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<ListExportsRequest>,
-  output: __S(722, __c45, 2) as any as S.Schema<ListExportsResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<ListExportsRequest>,
+  output: __S(738, __c46, 2) as any as S.Schema<ListExportsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37734,7 +37789,7 @@ export const listMessages: API.OperationMethod<
   ListMessagesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<ListMessagesRequest>,
+  input: __S(752, __c47, 0) as any as S.Schema<ListMessagesRequest>,
   output: __S(641, __c40, 1) as any as S.Schema<ListMessagesResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
@@ -37752,8 +37807,8 @@ export const listNewsletters: API.OperationMethod<
   ListNewslettersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<ListNewslettersRequest>,
-  output: __S(754, __c47, 2) as any as S.Schema<ListNewslettersResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<ListNewslettersRequest>,
+  output: __S(770, __c48, 2) as any as S.Schema<ListNewslettersResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37770,8 +37825,8 @@ export const listNewsletterVariants: API.OperationMethod<
   ListNewsletterVariantsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ListNewsletterVariantsRequest>,
-  output: __S(770, __c48, 2) as any as S.Schema<ListNewsletterVariantsResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ListNewsletterVariantsRequest>,
+  output: __S(786, __c49, 2) as any as S.Schema<ListNewsletterVariantsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37788,8 +37843,8 @@ export const listSegments: API.OperationMethod<
   ListSegmentsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ListSegmentsRequest>,
-  output: __S(786, __c49, 2) as any as S.Schema<ListSegmentsResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ListSegmentsRequest>,
+  output: __S(802, __c50, 2) as any as S.Schema<ListSegmentsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37806,8 +37861,8 @@ export const listSenders: API.OperationMethod<
   ListSendersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<ListSendersRequest>,
-  output: __S(802, __c50, 2) as any as S.Schema<ListSendersResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<ListSendersRequest>,
+  output: __S(850, __c53, 2) as any as S.Schema<ListSendersResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37824,8 +37879,8 @@ export const listSnippets: API.OperationMethod<
   ListSnippetsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ListSnippetsRequest>,
-  output: __S(850, __c53, 2) as any as S.Schema<ListSnippetsResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<ListSnippetsRequest>,
+  output: __S(866, __c54, 2) as any as S.Schema<ListSnippetsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37842,8 +37897,8 @@ export const listTransactional: API.OperationMethod<
   ListTransactionalError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ListTransactionalRequest>,
-  output: __S(866, __c54, 2) as any as S.Schema<ListTransactionalResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<ListTransactionalRequest>,
+  output: __S(882, __c55, 2) as any as S.Schema<ListTransactionalResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37860,8 +37915,8 @@ export const listTransactionalVariants: API.OperationMethod<
   ListTransactionalVariantsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ListTransactionalVariantsRequest>,
-  output: __S(881, __c55, 1) as any as S.Schema<ListTransactionalVariantsResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<ListTransactionalVariantsRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<ListTransactionalVariantsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37878,8 +37933,8 @@ export const listWebhooks: API.OperationMethod<
   ListWebhooksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ListWebhooksRequest>,
-  output: __S(898, __c56, 2) as any as S.Schema<ListWebhooksResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<ListWebhooksRequest>,
+  output: __S(914, __c57, 2) as any as S.Schema<ListWebhooksResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37889,15 +37944,15 @@ export const listWebhooks: API.OperationMethod<
 }));
 
 export type ListWorkspaceAuditLogsError = BadRequest | Forbidden | CustomerioOpError;
-/** List workspace audit logs Returns the activity in the workspace your key belongs to, like changes to automations, segments, and imports. To collect logs from several workspaces, use a key from each one. This endpoint works with a private key or an [audit log key](/accounts/audit-logs/#get-audit-logs-through-the-api). Entries include the IP address of each change and the email address of each team member named. Results cover the audit log history your plan includes. On large workspaces, filter by `object_type` and page with `cursor` rather than raising `limit`. */
+/** List workspace audit logs Returns the activity in one workspace, like changes to automations, segments, and imports. With a service account token, set the `X-Workspace-Id` header to the workspace you want. A key reads the workspace it belongs to, so to collect logs from several workspaces with keys, use a key from each one. This endpoint takes a [service account token](/accounts/audit-logs/#read-audit-logs-with-a-service-account-token) with the "Access billing & account info" permission, an [audit log key](/accounts/audit-logs/#get-audit-logs-through-the-api), or a private key with App API access. Entries include the IP address of each change and the email address of each team member named. Results cover the audit log history your plan includes. On large workspaces, filter by `object_type` and page with `cursor` rather than raising `limit`. */
 export const listWorkspaceAuditLogs: API.OperationMethod<
   ListWorkspaceAuditLogsRequest,
   ListWorkspaceAuditLogsResponse,
   ListWorkspaceAuditLogsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<ListWorkspaceAuditLogsRequest>,
-  output: __S(500, __c31, 4) as any as S.Schema<ListWorkspaceAuditLogsResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<ListWorkspaceAuditLogsRequest>,
+  output: __S(516, __c32, 4) as any as S.Schema<ListWorkspaceAuditLogsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37907,15 +37962,15 @@ export const listWorkspaceAuditLogs: API.OperationMethod<
 }));
 
 export type ListWorkspacesError = CustomerioOpError;
-/** List workspaces Customer.io returns the workspaces that your key can access. To see all workspaces and their usage, the person who created your key must still belong to your account. That person also needs permission to view the account, view billing, or create workspaces. Otherwise, Customer.io only returns the workspace that your key belongs to, and only includes its `id` and `name`. */
+/** List workspaces Customer.io returns the workspaces that your token or key can access. With a service account token, the list only includes the workspaces the token can act in, and only includes each workspace's `id` and `name` unless the token can also access billing and account info or create workspaces. With a private key or a legacy App API key, the person who created your key must still belong to your account to see all workspaces and their usage. That person also needs permission to view the account, view billing, or create workspaces. Otherwise, Customer.io only returns the workspace that your key belongs to, and only includes its `id` and `name`. */
 export const listWorkspaces: API.OperationMethod<
   ListWorkspacesRequest,
   ListWorkspacesResponse,
   ListWorkspacesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ListWorkspacesRequest>,
-  output: __S(931, __c58, 3) as any as S.Schema<ListWorkspacesResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<ListWorkspacesRequest>,
+  output: __S(947, __c59, 3) as any as S.Schema<ListWorkspacesResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37932,8 +37987,8 @@ export const pollCollectionSync: API.OperationMethod<
   PollCollectionSyncError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<PollCollectionSyncRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<PollCollectionSyncResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<PollCollectionSyncRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<PollCollectionSyncResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37950,8 +38005,8 @@ export const postSuppression: API.OperationMethod<
   PostSuppressionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<PostSuppressionRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<PostSuppressionResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<PostSuppressionRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<PostSuppressionResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37972,8 +38027,8 @@ export const putCollectionSync: API.OperationMethod<
   PutCollectionSyncError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<PutCollectionSyncRequest>,
-  output: __S(2947, __c184, 3) as any as S.Schema<PutCollectionSyncResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<PutCollectionSyncRequest>,
+  output: __S(2979, __c186, 3) as any as S.Schema<PutCollectionSyncResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37994,8 +38049,8 @@ export const scheduleNewsletter: API.OperationMethod<
   ScheduleNewsletterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<ScheduleNewsletterRequest>,
-  output: __S(2560, __c160, 0) as any as S.Schema<ScheduleNewsletterResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<ScheduleNewsletterRequest>,
+  output: __S(2544, __c159, 0) as any as S.Schema<ScheduleNewsletterResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38012,8 +38067,8 @@ export const sendEmail: API.OperationMethod<
   SendEmailError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1057, __c66, 1) as any as S.Schema<SendEmailRequest>,
-  output: __S(1072, __c67, 0) as any as S.Schema<SendEmailResponse>,
+  input: __S(1073, __c67, 1) as any as S.Schema<SendEmailRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<SendEmailResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38030,8 +38085,8 @@ export const sendInApp: API.OperationMethod<
   SendInAppError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<SendInAppRequest>,
-  output: __S(1072, __c67, 0) as any as S.Schema<SendInAppResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<SendInAppRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<SendInAppResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38048,8 +38103,8 @@ export const sendInboxMessage: API.OperationMethod<
   SendInboxMessageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<SendInboxMessageRequest>,
-  output: __S(1072, __c67, 0) as any as S.Schema<SendInboxMessageResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<SendInboxMessageRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<SendInboxMessageResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38066,8 +38121,8 @@ export const sendNewsletter: API.OperationMethod<
   SendNewsletterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<SendNewsletterRequest>,
-  output: __S(2560, __c160, 0) as any as S.Schema<SendNewsletterResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<SendNewsletterRequest>,
+  output: __S(2544, __c159, 0) as any as S.Schema<SendNewsletterResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38084,8 +38139,8 @@ export const sendPush: API.OperationMethod<
   SendPushError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1160, __c72, 8) as any as S.Schema<SendPushRequest>,
-  output: __S(1072, __c67, 0) as any as S.Schema<SendPushResponse>,
+  input: __S(1176, __c73, 8) as any as S.Schema<SendPushRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<SendPushResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38102,8 +38157,8 @@ export const sendSMS: API.OperationMethod<
   SendSMSError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<SendSMSRequest>,
-  output: __S(1072, __c67, 0) as any as S.Schema<SendSMSResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<SendSMSRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<SendSMSResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38120,8 +38175,8 @@ export const sendWebPush: API.OperationMethod<
   SendWebPushError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1186, __c74, 2) as any as S.Schema<SendWebPushRequest>,
-  output: __S(1072, __c67, 0) as any as S.Schema<SendWebPushResponse>,
+  input: __S(1202, __c75, 2) as any as S.Schema<SendWebPushRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<SendWebPushResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38138,8 +38193,8 @@ export const sendWhatsApp: API.OperationMethod<
   SendWhatsAppError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<SendWhatsAppRequest>,
-  output: __S(1072, __c67, 0) as any as S.Schema<SendWhatsAppResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<SendWhatsAppRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<SendWhatsAppResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38156,8 +38211,8 @@ export const startLiveNotification: API.OperationMethod<
   StartLiveNotificationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1217, __c76, 1) as any as S.Schema<StartLiveNotificationRequest>,
-  output: __S(2402, __c150, 2) as any as S.Schema<StartLiveNotificationResponse>,
+  input: __S(1233, __c77, 1) as any as S.Schema<StartLiveNotificationRequest>,
+  output: __S(2418, __c151, 2) as any as S.Schema<StartLiveNotificationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38174,8 +38229,8 @@ export const submitCollectionWrite: API.OperationMethod<
   SubmitCollectionWriteError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<SubmitCollectionWriteRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<SubmitCollectionWriteResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<SubmitCollectionWriteRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<SubmitCollectionWriteResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38192,7 +38247,7 @@ export const transactionalLinks: API.OperationMethod<
   TransactionalLinksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<TransactionalLinksRequest>,
+  input: __S(1280, __c80, 0) as any as S.Schema<TransactionalLinksRequest>,
   output: __S(3045, __c190, 5) as any as S.Schema<TransactionalLinksResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
@@ -38210,7 +38265,7 @@ export const transactionalMessages: API.OperationMethod<
   TransactionalMessagesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<TransactionalMessagesRequest>,
+  input: __S(1296, __c81, 0) as any as S.Schema<TransactionalMessagesRequest>,
   output: __S(641, __c40, 1) as any as S.Schema<TransactionalMessagesResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
@@ -38228,7 +38283,7 @@ export const transactionalMetrics: API.OperationMethod<
   TransactionalMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<TransactionalMetricsRequest>,
+  input: __S(1312, __c82, 0) as any as S.Schema<TransactionalMetricsRequest>,
   output: __S(832, __c52, 0) as any as S.Schema<TransactionalMetricsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
@@ -38246,8 +38301,8 @@ export const triggerBroadcast: API.OperationMethod<
   TriggerBroadcastError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<TriggerBroadcastRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<TriggerBroadcastResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<TriggerBroadcastRequest>,
+  output: __S(1344, __c84, 0) as any as S.Schema<TriggerBroadcastResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38269,8 +38324,8 @@ export const triggerNewsletter: API.OperationMethod<
   TriggerNewsletterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<TriggerNewsletterRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<TriggerNewsletterResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<TriggerNewsletterRequest>,
+  output: __S(1344, __c84, 0) as any as S.Schema<TriggerNewsletterResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38287,8 +38342,8 @@ export const updateAsset: API.OperationMethod<
   UpdateAssetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<UpdateAssetRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<UpdateAssetResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<UpdateAssetRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<UpdateAssetResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38305,8 +38360,8 @@ export const updateAssetFolder: API.OperationMethod<
   UpdateAssetFolderError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<UpdateAssetFolderRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<UpdateAssetFolderResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<UpdateAssetFolderRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<UpdateAssetFolderResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38323,8 +38378,8 @@ export const updateAttributeMetadata: API.OperationMethod<
   UpdateAttributeMetadataError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1394, __c87, 2) as any as S.Schema<UpdateAttributeMetadataRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<UpdateAttributeMetadataResponse>,
+  input: __S(1410, __c88, 2) as any as S.Schema<UpdateAttributeMetadataRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<UpdateAttributeMetadataResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38346,8 +38401,8 @@ export const updateBroadcastAction: API.OperationMethod<
   UpdateBroadcastActionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<UpdateBroadcastActionRequest>,
-  output: __S(1409, __c88, 1) as any as S.Schema<UpdateBroadcastActionResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<UpdateBroadcastActionRequest>,
+  output: __S(1425, __c89, 1) as any as S.Schema<UpdateBroadcastActionResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38364,8 +38419,8 @@ export const updateBroadcastActionLanguage: API.OperationMethod<
   UpdateBroadcastActionLanguageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<UpdateBroadcastActionLanguageRequest>,
-  output: __S(1425, __c89, 1) as any as S.Schema<UpdateBroadcastActionLanguageResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<UpdateBroadcastActionLanguageRequest>,
+  output: __S(1457, __c91, 1) as any as S.Schema<UpdateBroadcastActionLanguageResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38387,8 +38442,8 @@ export const updateCampaignAction: API.OperationMethod<
   UpdateCampaignActionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<UpdateCampaignActionRequest>,
-  output: __S(1457, __c91, 1) as any as S.Schema<UpdateCampaignActionResponse>,
+  input: __S(1472, __c92, 0) as any as S.Schema<UpdateCampaignActionRequest>,
+  output: __S(1473, __c92, 1) as any as S.Schema<UpdateCampaignActionResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38405,8 +38460,8 @@ export const updateCampaignActionTranslation: API.OperationMethod<
   UpdateCampaignActionTranslationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<UpdateCampaignActionTranslationRequest>,
-  output: __S(1473, __c92, 1) as any as S.Schema<UpdateCampaignActionTranslationResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<UpdateCampaignActionTranslationRequest>,
+  output: __S(1489, __c93, 1) as any as S.Schema<UpdateCampaignActionTranslationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38423,8 +38478,8 @@ export const updateCollection: API.OperationMethod<
   UpdateCollectionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<UpdateCollectionRequest>,
-  output: __S(2800, __c175, 0) as any as S.Schema<UpdateCollectionResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<UpdateCollectionRequest>,
+  output: __S(2816, __c176, 0) as any as S.Schema<UpdateCollectionResponse>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38441,8 +38496,8 @@ export const updateCollectionContents: API.OperationMethod<
   UpdateCollectionContentsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1505, __c94, 1) as any as S.Schema<UpdateCollectionContentsRequest>,
-  output: __S(2800, __c175, 0) as any as S.Schema<UpdateCollectionContentsResponse>,
+  input: __S(1521, __c95, 1) as any as S.Schema<UpdateCollectionContentsRequest>,
+  output: __S(2816, __c176, 0) as any as S.Schema<UpdateCollectionContentsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38459,8 +38514,8 @@ export const updateEventMetadata: API.OperationMethod<
   UpdateEventMetadataError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1521, __c95, 1) as any as S.Schema<UpdateEventMetadataRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<UpdateEventMetadataResponse>,
+  input: __S(1537, __c96, 1) as any as S.Schema<UpdateEventMetadataRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<UpdateEventMetadataResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38477,8 +38532,8 @@ export const updateLiveNotification: API.OperationMethod<
   UpdateLiveNotificationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<UpdateLiveNotificationRequest>,
-  output: __S(2402, __c150, 2) as any as S.Schema<UpdateLiveNotificationResponse>,
+  input: __S(1552, __c97, 0) as any as S.Schema<UpdateLiveNotificationRequest>,
+  output: __S(2418, __c151, 2) as any as S.Schema<UpdateLiveNotificationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38495,8 +38550,8 @@ export const updateNewsletterTestTranslation: API.OperationMethod<
   UpdateNewsletterTestTranslationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<UpdateNewsletterTestTranslationRequest>,
-  output: __S(3248, __c203, 0) as any as S.Schema<UpdateNewsletterTestTranslationResponse>,
+  input: __S(1568, __c98, 0) as any as S.Schema<UpdateNewsletterTestTranslationRequest>,
+  output: __S(3344, __c209, 0) as any as S.Schema<UpdateNewsletterTestTranslationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38518,8 +38573,8 @@ export const updateNewsletterVariant: API.OperationMethod<
   UpdateNewsletterVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<UpdateNewsletterVariantRequest>,
-  output: __S(3248, __c203, 0) as any as S.Schema<UpdateNewsletterVariantResponse>,
+  input: __S(1584, __c99, 0) as any as S.Schema<UpdateNewsletterVariantRequest>,
+  output: __S(3344, __c209, 0) as any as S.Schema<UpdateNewsletterVariantResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38536,8 +38591,8 @@ export const updateNewsletterVariantTranslation: API.OperationMethod<
   UpdateNewsletterVariantTranslationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<UpdateNewsletterVariantTranslationRequest>,
-  output: __S(3248, __c203, 0) as any as S.Schema<UpdateNewsletterVariantTranslationResponse>,
+  input: __S(1600, __c100, 0) as any as S.Schema<UpdateNewsletterVariantTranslationRequest>,
+  output: __S(3344, __c209, 0) as any as S.Schema<UpdateNewsletterVariantTranslationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38554,8 +38609,8 @@ export const updatePersonOptouts: API.OperationMethod<
   UpdatePersonOptoutsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1602, __c100, 2) as any as S.Schema<UpdatePersonOptoutsRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<UpdatePersonOptoutsResponse>,
+  input: __S(1634, __c102, 2) as any as S.Schema<UpdatePersonOptoutsRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<UpdatePersonOptoutsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38572,8 +38627,8 @@ export const updateSnippets: API.OperationMethod<
   UpdateSnippetsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<UpdateSnippetsRequest>,
-  output: __S(2096, __c131, 0) as any as S.Schema<UpdateSnippetsResponse>,
+  input: __S(1648, __c103, 0) as any as S.Schema<UpdateSnippetsRequest>,
+  output: __S(2112, __c132, 0) as any as S.Schema<UpdateSnippetsResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38595,8 +38650,8 @@ export const updateTransactional: API.OperationMethod<
   UpdateTransactionalError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<UpdateTransactionalRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<UpdateTransactionalResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<UpdateTransactionalRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<UpdateTransactionalResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38613,8 +38668,8 @@ export const updateTransactionalVariant: API.OperationMethod<
   UpdateTransactionalVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<UpdateTransactionalVariantRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<UpdateTransactionalVariantResponse>,
+  input: __S(1696, __c106, 0) as any as S.Schema<UpdateTransactionalVariantRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<UpdateTransactionalVariantResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38631,8 +38686,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(2129, __c133, 1) as any as S.Schema<UpdateWebhookResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(2145, __c134, 1) as any as S.Schema<UpdateWebhookResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38698,7 +38753,7 @@ function __c3(j: number): any {
         S.Struct({
           errors: S.optional(__S(49, __c3, 1)),
         }),
-      ).annotate({ identifier: "Error400Body6" });
+      ).annotate({ identifier: "Error400Body7" });
   }
 }
 function __c4(j: number): any {
@@ -38707,14 +38762,21 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.String),
+          error_description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Error400BodyMeta2" });
+      ).annotate({ identifier: "Error400Body2" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(64, __c4, 0)),
+          error: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Error400Body3" });
+      ).annotate({ identifier: "Error400BodyMeta2" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: S.optional(__S(65, __c4, 1)),
+        }),
+      ).annotate({ identifier: "Error400Body4" });
   }
 }
 function __c5(j: number): any {
@@ -38751,7 +38813,7 @@ function __c6(j: number): any {
         S.Struct({
           errors: S.optional(__S(97, __c6, 1)),
         }),
-      ).annotate({ identifier: "Error400Body9" });
+      ).annotate({ identifier: "Error400Body10" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -38766,7 +38828,7 @@ function __c6(j: number): any {
         S.Struct({
           errors: S.optional(__S(100, __c6, 4)),
         }),
-      ).annotate({ identifier: "Error400Body7" });
+      ).annotate({ identifier: "Error400Body8" });
   }
 }
 function __c7(j: number): any {
@@ -38789,13 +38851,38 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(2576, __c161, 0)),
+          errors: S.optional(__S(2560, __c160, 0)),
           next: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BroadcastErrorsResponse" });
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          segment_id: S.Number.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/segments/{segment_id}/used_by", code: 200 })),
+      ).annotate({ identifier: "GetSegmentDependenciesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          campaigns: S.optional(__S(2576, __c161, 0)),
+          draft_newsletters: S.optional(__S(2576, __c161, 0)),
+          segment_id: S.optional(S.Number),
+          sent_newsletters: S.optional(__S(2576, __c161, 0)),
+        }),
+      ).annotate({ identifier: "GetSegmentDependenciesResponseUsedBy" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          used_by: S.optional(__S(129, __c8, 1)),
+        }),
+      ).annotate({ identifier: "GetSegmentDependenciesResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38811,7 +38898,7 @@ function __c8(j: number): any {
       });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38822,12 +38909,12 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sender_identity: S.optional(__S(160, __c10, 0)),
+          sender_identity: S.optional(__S(176, __c11, 0)),
         }),
       ).annotate({ identifier: "GetSenderResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38845,7 +38932,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetSenderResponseSenderIdentity" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38858,14 +38945,14 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          campaigns: S.optional(__S(2592, __c162, 0)),
-          draft_newsletters: S.optional(__S(2592, __c162, 0)),
-          sent_newsletters: S.optional(__S(2592, __c162, 0)),
+          campaigns: S.optional(__S(2576, __c161, 0)),
+          draft_newsletters: S.optional(__S(2576, __c161, 0)),
+          sent_newsletters: S.optional(__S(2576, __c161, 0)),
         }),
       ).annotate({ identifier: "GetSenderUsageResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38884,7 +38971,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetSubscriptionCenterTokenResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38896,18 +38983,18 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetSuppressionRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           category: S.optional(S.String),
-          suppressions: S.optional(S.NullOr(__S(3009, __c188, 1))),
+          suppressions: S.optional(S.NullOr(__S(3073, __c192, 1))),
         }),
       ).annotate({ identifier: "GetSuppressionResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38922,7 +39009,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetSuppressionByTypeRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38939,16 +39026,16 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "GetTopicsResponseTopicsItem" });
     case 2:
-      return S.Array(__S(257, __c16, 1));
+      return S.Array(__S(273, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          topics: S.optional(__S(258, __c16, 2)),
+          topics: S.optional(__S(274, __c17, 2)),
         }),
       ).annotate({ identifier: "GetTopicsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38959,12 +39046,12 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(__S(288, __c18, 0)),
+          message: S.optional(__S(304, __c19, 0)),
         }),
       ).annotate({ identifier: "GetTransactionalResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38983,7 +39070,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetTransactionalResponseMessage" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39001,12 +39088,12 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(320, __c20, 0)),
+          content: S.optional(__S(336, __c21, 0)),
         }),
       ).annotate({ identifier: "GetTransactionalTranslationByIdResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39036,7 +39123,22 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetTransactionalTranslationByIdResponseContent" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_id: S.Number.pipe(T.Label()),
+          period: S.optional(S.String.pipe(T.Query())),
+          steps: S.optional(S.Number.pipe(T.Query())),
+          unique: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/broadcasts/{broadcast_id}/metrics/links", code: 200 }),
+        ),
+      ).annotate({ identifier: "BroadcastLinksRequest" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39053,38 +39155,23 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetTransactionalVariantRequest" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(320, __c20, 0));
+      return S.Array(__S(336, __c21, 0));
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(352, __c22, 0)),
+          content: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "GetTransactionalVariantResponse" });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          broadcast_id: S.Number.pipe(T.Label()),
-          period: S.optional(S.String.pipe(T.Query())),
-          steps: S.optional(S.Number.pipe(T.Query())),
-          unique: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/broadcasts/{broadcast_id}/metrics/links", code: 200 }),
-        ),
-      ).annotate({ identifier: "BroadcastLinksRequest" });
-  }
-}
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39104,7 +39191,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetVariantLinksRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39124,7 +39211,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetVariantMetricsRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39134,7 +39221,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39144,7 +39231,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetWorkspaceAuditLogRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39176,12 +39263,12 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          import: __S(465, __c29, 1),
+          import: __S(481, __c30, 1),
         }),
       ).annotate({ identifier: "ImportResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39202,10 +39289,10 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ListAccountAuditLogsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2517, __c157, 5));
+      return S.Array(__S(2629, __c164, 5));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -39215,21 +39302,21 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "ListAccountAuditLogsResponsePagination" });
     case 2:
-      return S.Array(__S(2518, __c157, 6));
+      return S.Array(__S(2630, __c164, 6));
     case 3:
-      return S.Array(__S(2519, __c157, 7));
+      return S.Array(__S(2631, __c164, 7));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(496, __c31, 0)),
-          pagination: S.optional(__S(497, __c31, 1)),
-          service_accounts: S.optional(S.NullOr(__S(498, __c31, 2))),
-          users: S.optional(__S(499, __c31, 3)),
+          data: S.optional(__S(512, __c32, 0)),
+          pagination: S.optional(__S(513, __c32, 1)),
+          service_accounts: S.optional(S.NullOr(__S(514, __c32, 2))),
+          users: S.optional(__S(515, __c32, 3)),
         }),
       ).annotate({ identifier: "ListAccountAuditLogsResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39259,17 +39346,17 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "ListActivitiesResponseActivitiesItem" });
     case 2:
-      return S.Array(__S(513, __c32, 1));
+      return S.Array(__S(529, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          activities: S.optional(__S(514, __c32, 2)),
+          activities: S.optional(__S(530, __c33, 2)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListActivitiesResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39281,17 +39368,17 @@ function __c33(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/assets/folders", code: 200 })),
       ).annotate({ identifier: "ListAssetFoldersRequest" });
     case 1:
-      return S.Array(__S(1872, __c117, 0));
+      return S.Array(__S(1888, __c118, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          folders: S.optional(__S(529, __c33, 1)),
-          meta: S.optional(__S(546, __c34, 2)),
+          folders: S.optional(__S(545, __c34, 1)),
+          meta: S.optional(__S(562, __c35, 2)),
         }),
       ).annotate({ identifier: "ListAssetFoldersResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39311,13 +39398,13 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          filters: S.optional(__S(544, __c34, 0)),
-          pagination: S.optional(__S(545, __c34, 1)),
+          filters: S.optional(__S(560, __c35, 0)),
+          pagination: S.optional(__S(561, __c35, 1)),
         }),
       ).annotate({ identifier: "ListAssetFoldersResponseMeta" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39329,30 +39416,14 @@ function __c35(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/assets", code: 200 })),
       ).annotate({ identifier: "ListAssetsRequest" });
     case 1:
-      return S.Array(__S(1824, __c114, 0));
+      return S.Array(__S(1840, __c115, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          assets: S.optional(__S(561, __c35, 1)),
-          meta: S.optional(__S(546, __c34, 2)),
+          assets: S.optional(__S(577, __c36, 1)),
+          meta: S.optional(__S(562, __c35, 2)),
         }),
       ).annotate({ identifier: "ListAssetsResponse" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/broadcasts", code: 200 })),
-      ).annotate({ identifier: "ListBroadcastsRequest" });
-    case 1:
-      return S.Array(__S(2674, __c167, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          broadcasts: S.optional(__S(577, __c36, 1)),
-        }),
-      ).annotate({ identifier: "ListBroadcastsResponse" });
   }
 }
 function __c37(j: number): any {
@@ -39463,6 +39534,22 @@ function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/broadcasts", code: 200 })),
+      ).annotate({ identifier: "ListBroadcastsRequest" });
+    case 1:
+      return S.Array(__S(2706, __c169, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          broadcasts: S.optional(__S(657, __c41, 1)),
+        }),
+      ).annotate({ identifier: "ListBroadcastsResponse" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           broadcast_id: S.Number.pipe(T.Label()),
         }).pipe(
@@ -39474,12 +39561,12 @@ function __c41(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          triggers: S.optional(__S(657, __c41, 1)),
+          triggers: S.optional(__S(673, __c42, 1)),
         }),
       ).annotate({ identifier: "ListBroadcastTriggersResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39493,13 +39580,13 @@ function __c42(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(673, __c42, 1)),
+          actions: S.optional(__S(689, __c43, 1)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCampaignActionsResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39510,44 +39597,44 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          campaigns: S.optional(__S(689, __c43, 1)),
+          campaigns: S.optional(__S(705, __c44, 1)),
         }),
       ).annotate({ identifier: "ListCampaignsResponse" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/collections/sources", code: 200 })),
-      ).annotate({ identifier: "ListCollectionSourcesRequest" });
-    case 1:
-      return S.Array(__S(1920, __c120, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sources: S.optional(__S(705, __c44, 1)),
-        }),
-      ).annotate({ identifier: "ListCollectionSourcesResponse" });
   }
 }
 function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/exports", code: 200 })),
-      ).annotate({ identifier: "ListExportsRequest" });
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/collections/sources", code: 200 })),
+      ).annotate({ identifier: "ListCollectionSourcesRequest" });
     case 1:
-      return S.Array(__S(2448, __c153, 0));
+      return S.Array(__S(1936, __c121, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          exports: S.optional(__S(721, __c45, 1)),
+          sources: S.optional(__S(721, __c45, 1)),
+        }),
+      ).annotate({ identifier: "ListCollectionSourcesResponse" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/exports", code: 200 })),
+      ).annotate({ identifier: "ListExportsRequest" });
+    case 1:
+      return S.Array(__S(2480, __c155, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          exports: S.optional(__S(737, __c46, 1)),
         }),
       ).annotate({ identifier: "ListExportsResponse" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39567,7 +39654,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ListMessagesRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39578,17 +39665,17 @@ function __c47(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/newsletters", code: 200 })),
       ).annotate({ identifier: "ListNewslettersRequest" });
     case 1:
-      return S.Array(__S(2544, __c159, 0));
+      return S.Array(__S(2528, __c158, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          newsletters: S.optional(__S(753, __c47, 1)),
+          newsletters: S.optional(__S(769, __c48, 1)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListNewslettersResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39599,51 +39686,29 @@ function __c48(j: number): any {
         ),
       ).annotate({ identifier: "ListNewsletterVariantsRequest" });
     case 1:
-      return S.Array(__S(3232, __c202, 0));
+      return S.Array(__S(3328, __c208, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          contents: S.optional(__S(769, __c48, 1)),
+          contents: S.optional(__S(785, __c49, 1)),
         }),
       ).annotate({ identifier: "ListNewsletterVariantsResponse" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/segments", code: 200 })),
-      ).annotate({ identifier: "ListSegmentsRequest" });
-    case 1:
-      return S.Array(__S(1984, __c124, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          segments: S.optional(__S(785, __c49, 1)),
-        }),
-      ).annotate({ identifier: "ListSegmentsResponse" });
   }
 }
 function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          start: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          hidden: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/sender_identities", code: 200 })),
-      ).annotate({ identifier: "ListSendersRequest" });
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/segments", code: 200 })),
+      ).annotate({ identifier: "ListSegmentsRequest" });
     case 1:
-      return S.Array(__S(160, __c10, 0));
+      return S.Array(__S(2000, __c125, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          next: S.optional(S.String),
-          sender_identities: S.optional(__S(801, __c50, 1)),
+          segments: S.optional(__S(801, __c50, 1)),
         }),
-      ).annotate({ identifier: "ListSendersResponse" });
+      ).annotate({ identifier: "ListSegmentsResponse" });
   }
 }
 function __c51(j: number): any {
@@ -39664,7 +39729,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metric: S.optional(__S(3280, __c205, 0)),
+          metric: S.optional(__S(3264, __c204, 0)),
         }),
       ).annotate({ identifier: "BroadcastMetricsResponse" });
   }
@@ -39673,35 +39738,57 @@ function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/snippets", code: 200 })),
-      ).annotate({ identifier: "ListSnippetsRequest" });
+        S.Struct({
+          start: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          hidden: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/sender_identities", code: 200 })),
+      ).annotate({ identifier: "ListSendersRequest" });
     case 1:
-      return S.Array(__S(2080, __c130, 0));
+      return S.Array(__S(176, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          snippets: S.optional(__S(849, __c53, 1)),
+          next: S.optional(S.String),
+          sender_identities: S.optional(__S(849, __c53, 1)),
         }),
-      ).annotate({ identifier: "ListSnippetsResponse" });
+      ).annotate({ identifier: "ListSendersResponse" });
   }
 }
 function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/transactional", code: 200 })),
-      ).annotate({ identifier: "ListTransactionalRequest" });
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/snippets", code: 200 })),
+      ).annotate({ identifier: "ListSnippetsRequest" });
     case 1:
-      return S.Array(__S(288, __c18, 0));
+      return S.Array(__S(2096, __c131, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(__S(865, __c54, 1)),
+          snippets: S.optional(__S(865, __c54, 1)),
+        }),
+      ).annotate({ identifier: "ListSnippetsResponse" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/transactional", code: 200 })),
+      ).annotate({ identifier: "ListTransactionalRequest" });
+    case 1:
+      return S.Array(__S(304, __c19, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          messages: S.optional(__S(881, __c55, 1)),
         }),
       ).annotate({ identifier: "ListTransactionalResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39718,28 +39805,28 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contents: S.optional(__S(352, __c22, 0)),
+          contents: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "ListTransactionalVariantsResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/reporting_webhooks", code: 200 })),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
-      return S.Array(__S(2129, __c133, 1));
+      return S.Array(__S(2145, __c134, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reporting_webhooks: S.optional(__S(897, __c56, 1)),
+          reporting_webhooks: S.optional(__S(913, __c57, 1)),
         }),
       ).annotate({ identifier: "ListWebhooksResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39762,7 +39849,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ListWorkspaceAuditLogsRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39781,16 +39868,16 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "ListWorkspacesResponseWorkspacesItem" });
     case 2:
-      return S.Array(__S(929, __c58, 1));
+      return S.Array(__S(945, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          workspaces: S.optional(__S(930, __c58, 2)),
+          workspaces: S.optional(__S(946, __c59, 2)),
         }),
       ).annotate({ identifier: "ListWorkspacesResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39802,7 +39889,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "PollCollectionSyncRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39823,7 +39910,7 @@ function __c60(j: number): any {
       });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39834,25 +39921,6 @@ function __c61(j: number): any {
           prefix: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/collections/{collection_id}/sync", code: 200 })),
       ).annotate({ identifier: "PutCollectionSyncRequest" });
-  }
-}
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          newsletter_id: S.Number.pipe(T.Label()),
-          scheduled_at: S.Number,
-          expires_after: S.optional(S.Number),
-          rate_limit_email_rate: S.optional(S.Number),
-          rate_limit_spread: S.optional(S.Boolean),
-          rate_limit_time_period: S.optional(S.Number),
-          timezone: S.optional(S.String),
-          tz_match_enabled: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/newsletters/{newsletter_id}/schedule", code: 200 }),
-        ),
-      ).annotate({ identifier: "ScheduleNewsletterRequest" });
   }
 }
 function __c63(j: number): any {
@@ -39913,6 +39981,25 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          newsletter_id: S.Number.pipe(T.Label()),
+          scheduled_at: S.Number,
+          expires_after: S.optional(S.Number),
+          rate_limit_email_rate: S.optional(S.Number),
+          rate_limit_spread: S.optional(S.Boolean),
+          rate_limit_time_period: S.optional(S.Number),
+          timezone: S.optional(S.String),
+          tz_match_enabled: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/newsletters/{newsletter_id}/schedule", code: 200 }),
+        ),
+      ).annotate({ identifier: "ScheduleNewsletterRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           _file_name_: S.optional(S.String.pipe(T.Body("<file-name>"))),
         }),
       ).annotate({ identifier: "SendEmailRequestAttachments" });
@@ -39920,7 +40007,7 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           to: S.String,
-          attachments: S.optional(__S(1056, __c66, 0)),
+          attachments: S.optional(__S(1072, __c67, 0)),
           auto_create: S.optional(S.Boolean),
           bcc: S.optional(S.String),
           body: S.optional(S.String),
@@ -39931,7 +40018,7 @@ function __c66(j: number): any {
           disable_message_retention: S.optional(S.Boolean),
           fake_bcc: S.optional(S.Boolean),
           from: S.optional(S.String),
-          headers: S.optional(__S(1088, __c68, 0)),
+          headers: S.optional(__S(1104, __c69, 0)),
           identifiers: S.optional(S.Unknown),
           language: S.optional(S.String),
           message_data: S.optional(__S(16, __c1, 0)),
@@ -39947,7 +40034,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "SendEmailRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39959,13 +40046,13 @@ function __c67(j: number): any {
       ).annotate({ identifier: "SendEmailResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39981,7 +40068,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "SendInAppRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39998,7 +40085,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SendInboxMessageRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40012,7 +40099,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "SendNewsletterRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40037,7 +40124,7 @@ function __c72(j: number): any {
         S.Struct({
           platform: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
-          attributes: S.optional(__S(1152, __c72, 0)),
+          attributes: S.optional(__S(1168, __c73, 0)),
           last_used: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SendPushRequestCustomDevice" });
@@ -40058,7 +40145,7 @@ function __c72(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          notification: S.optional(__S(1154, __c72, 2)),
+          notification: S.optional(__S(1170, __c73, 2)),
         }),
       ).annotate({ identifier: "SendPushRequestCustomPayloadAndroidMessageAndroid" });
     case 4:
@@ -40071,21 +40158,21 @@ function __c72(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          android: S.optional(__S(1155, __c72, 3)),
-          data: S.optional(__S(1088, __c68, 0)),
-          notification: S.optional(__S(1156, __c72, 4)),
+          android: S.optional(__S(1171, __c73, 3)),
+          data: S.optional(__S(1104, __c69, 0)),
+          notification: S.optional(__S(1172, __c73, 4)),
         }),
       ).annotate({ identifier: "SendPushRequestCustomPayloadAndroidMessage" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          message: __S(1157, __c72, 5),
+          message: __S(1173, __c73, 5),
         }),
       ).annotate({ identifier: "SendPushRequestCustomPayloadAndroid" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          android: S.optional(__S(1158, __c72, 6)),
+          android: S.optional(__S(1174, __c73, 6)),
           ios: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "SendPushRequestCustomPayload" });
@@ -40096,8 +40183,8 @@ function __c72(j: number): any {
           transactional_message_id: S.Unknown,
           auto_create: S.optional(S.Boolean),
           custom_data: S.optional(S.Unknown),
-          custom_device: S.optional(__S(1153, __c72, 1)),
-          custom_payload: S.optional(__S(1159, __c72, 7)),
+          custom_device: S.optional(__S(1169, __c73, 1)),
+          custom_payload: S.optional(__S(1175, __c73, 7)),
           disable_message_retention: S.optional(S.Boolean),
           image_url: S.optional(S.String),
           language: S.optional(S.String),
@@ -40115,7 +40202,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "SendPushRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40136,7 +40223,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "SendSMSRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40152,7 +40239,7 @@ function __c74(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(1184, __c74, 0),
+          attributes: __S(1200, __c75, 0),
           platform: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
           last_used: S.optional(S.Number),
@@ -40164,8 +40251,8 @@ function __c74(j: number): any {
           identifiers: S.Unknown,
           transactional_message_id: S.Unknown,
           auto_create: S.optional(S.Boolean),
-          custom_data: S.optional(S.NullOr(__S(1088, __c68, 0))),
-          custom_device: S.optional(__S(1185, __c74, 1)),
+          custom_data: S.optional(S.NullOr(__S(1104, __c69, 0))),
+          custom_device: S.optional(__S(1201, __c75, 1)),
           disable_message_retention: S.optional(S.Boolean),
           image_url: S.optional(S.String),
           language: S.optional(S.String),
@@ -40181,7 +40268,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "SendWebPushRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40201,7 +40288,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "SendWhatsAppRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40217,29 +40304,16 @@ function __c76(j: number): any {
         S.Struct({
           attributes: S.Unknown,
           content_state: S.Unknown,
-          identifiers: __S(1216, __c76, 0),
+          identifiers: __S(1232, __c77, 0),
           notification_type: S.String,
           app_identifier: S.optional(S.String),
           deep_link: S.optional(S.String),
           device_id: S.optional(S.String),
           expiration: S.optional(S.Number),
           platform: S.optional(S.String),
-          push_payload: S.optional(__S(2401, __c150, 1)),
+          push_payload: S.optional(__S(2417, __c151, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/start", code: 200 })),
       ).annotate({ identifier: "StartLiveNotificationRequest" });
-  }
-}
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          collection_id: S.Number.pipe(T.Label()),
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/collections/{collection_id}/writes", code: 200 }),
-        ),
-      ).annotate({ identifier: "SubmitCollectionWriteRequest" });
   }
 }
 function __c78(j: number): any {
@@ -40268,6 +40342,19 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          collection_id: S.Number.pipe(T.Label()),
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/collections/{collection_id}/writes", code: 200 }),
+        ),
+      ).annotate({ identifier: "SubmitCollectionWriteRequest" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           transactional_id: S.Number.pipe(T.Label()),
           period: S.optional(S.String.pipe(T.Query())),
           steps: S.optional(S.Number.pipe(T.Query())),
@@ -40282,7 +40369,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "TransactionalLinksRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40305,7 +40392,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "TransactionalMessagesRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40319,7 +40406,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "TransactionalMetricsRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40332,7 +40419,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "TriggerBroadcastRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40342,7 +40429,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CreateNewsletterRequestBodyCase0RecipientsSegment" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40355,7 +40442,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "TriggerNewsletterRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40367,7 +40454,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "UpdateAssetRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40379,7 +40466,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "UpdateAssetFolderRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40390,16 +40477,16 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAttributeMetadataRequestAttributesItem" });
     case 1:
-      return S.Array(__S(1392, __c87, 0));
+      return S.Array(__S(1408, __c88, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(1393, __c87, 1),
+          attributes: __S(1409, __c88, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/data_index/attributes", code: 200 })),
       ).annotate({ identifier: "UpdateAttributeMetadataRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40421,31 +40508,6 @@ function __c88(j: number): any {
           action: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "UpdateBroadcastActionResponse" });
-  }
-}
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          broadcast_id: S.Number.pipe(T.Label()),
-          action_id: S.Number.pipe(T.Label()),
-          language: S.optional(S.String.pipe(T.Label())),
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/broadcasts/{broadcast_id}/actions/{action_id}/language/{language}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateBroadcastActionLanguageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "UpdateBroadcastActionLanguageResponse" });
   }
 }
 function __c90(j: number): any {
@@ -40475,8 +40537,8 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end: S.optional(S.String),
-          language_variants: S.optional(__S(3313, __c207, 1)),
-          metric: S.optional(__S(3280, __c205, 0)),
+          language_variants: S.optional(__S(3297, __c206, 1)),
+          metric: S.optional(__S(3264, __c204, 0)),
           res: S.optional(S.String),
           start: S.optional(S.String),
         }),
@@ -40484,6 +40546,31 @@ function __c90(j: number): any {
   }
 }
 function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_id: S.Number.pipe(T.Label()),
+          action_id: S.Number.pipe(T.Label()),
+          language: S.optional(S.String.pipe(T.Label())),
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/broadcasts/{broadcast_id}/actions/{action_id}/language/{language}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateBroadcastActionLanguageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "UpdateBroadcastActionLanguageResponse" });
+  }
+}
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40507,7 +40594,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateCampaignActionResponse" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40532,7 +40619,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateCampaignActionTranslationResponse" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40543,7 +40630,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UpdateCollectionRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(16, __c1, 0));
@@ -40551,26 +40638,26 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collection_id: S.Number.pipe(T.Label()),
-          body: S.optional(__S(1504, __c94, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(1520, __c95, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({ method: "PUT", uri: "/v1/collections/{collection_id}/content", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateCollectionContentsRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1952, __c122, 0));
+      return S.Array(__S(1968, __c123, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          events: __S(1520, __c95, 0),
+          events: __S(1536, __c96, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/data_index/events", code: 200 })),
       ).annotate({ identifier: "UpdateEventMetadataRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40579,12 +40666,12 @@ function __c96(j: number): any {
           instance_id: S.String,
           attributes: S.optional(__S(16, __c1, 0)),
           deep_link: S.optional(S.String),
-          push_payload: S.optional(__S(2401, __c150, 1)),
+          push_payload: S.optional(__S(2417, __c151, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/update", code: 200 })),
       ).annotate({ identifier: "UpdateLiveNotificationRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40603,7 +40690,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "UpdateNewsletterTestTranslationRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40621,7 +40708,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "UpdateNewsletterVariantRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40637,28 +40724,6 @@ function __c99(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateNewsletterVariantTranslationRequest" });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.String,
-          optout: S.Boolean,
-          channel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdatePersonOptoutsRequestOptoutsItem" });
-    case 1:
-      return S.Array(__S(1600, __c100, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          customer_id: S.String.pipe(T.Label()),
-          id_type: S.optional(S.String.pipe(T.Query())),
-          optouts: __S(1601, __c100, 1),
-        }).pipe(T.Http({ method: "PUT", uri: "/v1/customers/{customer_id}/optouts", code: 200 })),
-      ).annotate({ identifier: "UpdatePersonOptoutsRequest" });
   }
 }
 function __c101(j: number): any {
@@ -40677,13 +40742,13 @@ function __c101(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          activated: S.optional(__S(2592, __c162, 0)),
-          converted: S.optional(__S(2592, __c162, 0)),
-          exited_early: S.optional(__S(2592, __c162, 0)),
-          finished: S.optional(__S(2592, __c162, 0)),
-          messaged: S.optional(__S(2592, __c162, 0)),
-          never_activated: S.optional(__S(2592, __c162, 0)),
-          started: S.optional(__S(2592, __c162, 0)),
+          activated: S.optional(__S(2576, __c161, 0)),
+          converted: S.optional(__S(2576, __c161, 0)),
+          exited_early: S.optional(__S(2576, __c161, 0)),
+          finished: S.optional(__S(2576, __c161, 0)),
+          messaged: S.optional(__S(2576, __c161, 0)),
+          never_activated: S.optional(__S(2576, __c161, 0)),
+          started: S.optional(__S(2576, __c161, 0)),
         }),
       ).annotate({ identifier: "CampaignJourneyMetricsResponseJourneyMetric" });
     case 2:
@@ -40699,13 +40764,35 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          from: S.String,
+          optout: S.Boolean,
+          channel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdatePersonOptoutsRequestOptoutsItem" });
+    case 1:
+      return S.Array(__S(1632, __c102, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          customer_id: S.String.pipe(T.Label()),
+          id_type: S.optional(S.String.pipe(T.Query())),
+          optouts: __S(1633, __c102, 1),
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/customers/{customer_id}/optouts", code: 200 })),
+      ).annotate({ identifier: "UpdatePersonOptoutsRequest" });
+  }
+}
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           value: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/v1/snippets", code: 200 })),
       ).annotate({ identifier: "UpdateSnippetsRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40715,7 +40802,7 @@ function __c103(j: number): any {
           body: S.optional(S.String),
           body_amp: S.optional(S.String),
           from_id: S.optional(S.Number),
-          headers: S.optional(__S(1665, __c104, 1)),
+          headers: S.optional(__S(1681, __c105, 1)),
           image_url: S.optional(S.String),
           preheader_text: S.optional(S.String),
           recipient: S.optional(S.String),
@@ -40731,7 +40818,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "UpdateTransactionalRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40741,10 +40828,10 @@ function __c104(j: number): any {
         }),
       ).annotate({ identifier: "UpdateBroadcastActionRequestBodyCase0HeadersItem" });
     case 1:
-      return S.Array(__S(1664, __c104, 0));
+      return S.Array(__S(1680, __c105, 0));
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40754,7 +40841,7 @@ function __c105(j: number): any {
           body: S.optional(S.String),
           body_amp: S.optional(S.String),
           from_id: S.optional(S.Number),
-          headers: S.optional(__S(1665, __c104, 1)),
+          headers: S.optional(__S(1681, __c105, 1)),
           image_url: S.optional(S.String),
           preheader_text: S.optional(S.String),
           recipient: S.optional(S.String),
@@ -40770,14 +40857,14 @@ function __c105(j: number): any {
       ).annotate({ identifier: "UpdateTransactionalVariantRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           webhook_id: S.Number.pipe(T.Label()),
           endpoint: S.String,
-          events: __S(2128, __c133, 0),
+          events: __S(2144, __c134, 0),
           name: S.String,
           disabled: S.optional(S.Boolean),
           full_resolution: S.optional(S.Boolean),
@@ -40786,7 +40873,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40801,7 +40888,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "CampaignLinkMetricsRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40821,14 +40908,14 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end: S.optional(S.String),
-          metric: S.optional(__S(3280, __c205, 0)),
+          metric: S.optional(__S(3264, __c204, 0)),
           res: S.optional(S.String),
           start: S.optional(S.String),
         }),
       ).annotate({ identifier: "CampaignMetricsResponse" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40845,7 +40932,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "CancelBroadcastTriggerRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40869,7 +40956,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "CancelNewsletterTriggerResponse" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40887,7 +40974,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "CheckCollectionSourceResponse" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40901,17 +40988,17 @@ function __c112(j: number): any {
       ).annotate({ identifier: "CreateAssetRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asset: S.optional(__S(1824, __c114, 0)),
+          asset: S.optional(__S(1840, __c115, 0)),
         }),
       ).annotate({ identifier: "CreateAssetResponse" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40927,7 +41014,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "CreateAssetResponseAsset" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40938,17 +41025,17 @@ function __c115(j: number): any {
       ).annotate({ identifier: "CreateAssetFolderRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          folder: S.optional(__S(1872, __c117, 0)),
+          folder: S.optional(__S(1888, __c118, 0)),
         }),
       ).annotate({ identifier: "CreateAssetFolderResponse" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40962,7 +41049,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "CreateAssetFolderResponseFolder" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40972,17 +41059,17 @@ function __c118(j: number): any {
       ).annotate({ identifier: "CreateCollectionSourceRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(1920, __c120, 0)),
+          source: S.optional(__S(1936, __c121, 0)),
         }),
       ).annotate({ identifier: "CreateCollectionSourceResponse" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40999,17 +41086,17 @@ function __c120(j: number): any {
       ).annotate({ identifier: "CreateCollectionSourceResponseSource" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          segment: __S(1952, __c122, 0),
+          segment: __S(1968, __c123, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/segments", code: 200 })),
       ).annotate({ identifier: "CreateManSegmentRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41020,17 +41107,17 @@ function __c122(j: number): any {
       ).annotate({ identifier: "CreateManSegmentRequestSegment" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          segment: S.optional(__S(1984, __c124, 0)),
+          segment: S.optional(__S(2000, __c125, 0)),
         }),
       ).annotate({ identifier: "CreateManSegmentResponse" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41043,14 +41130,14 @@ function __c124(j: number): any {
           name: S.optional(S.String),
           progress: S.optional(S.NullOr(S.Number)),
           state: S.optional(S.String),
-          tags: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          tags: S.optional(S.NullOr(__S(2560, __c160, 0))),
           type: S.optional(S.String),
           updated_at: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateManSegmentResponseSegment" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41060,7 +41147,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "CreateNewsletterRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41073,7 +41160,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "CreateNewsletterLanguageVariantRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41085,7 +41172,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "CreateNewsletterTestGroupRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41103,7 +41190,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "CreateNewsletterTestLanguageVariantRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41114,7 +41201,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "CreateSnippetRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41126,23 +41213,23 @@ function __c130(j: number): any {
       ).annotate({ identifier: "CreateSnippetResponseSnippet" });
   }
 }
-function __c131(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          snippet: S.optional(__S(2080, __c130, 0)),
-        }),
-      ).annotate({ identifier: "CreateSnippetResponse" });
-  }
-}
 function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          snippet: S.optional(__S(2096, __c131, 0)),
+        }),
+      ).annotate({ identifier: "CreateSnippetResponse" });
+  }
+}
+function __c133(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           endpoint: S.String,
-          events: __S(2128, __c133, 0),
+          events: __S(2144, __c134, 0),
           name: S.String,
           disabled: S.optional(S.Boolean),
           full_resolution: S.optional(S.Boolean),
@@ -41151,7 +41238,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -41159,7 +41246,7 @@ function __c133(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
-          events: __S(2128, __c133, 0),
+          events: __S(2144, __c134, 0),
           name: S.String,
           disabled: S.optional(S.Boolean),
           full_resolution: S.optional(S.Boolean),
@@ -41170,7 +41257,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "CreateWebhookResponse" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41180,13 +41267,13 @@ function __c134(j: number): any {
       ).annotate({ identifier: "DeleteAssetRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAssetResponse" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41196,7 +41283,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "DeleteAssetFolderRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41206,7 +41293,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "DeleteCollectionRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41218,7 +41305,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "DeleteCollectionSourceRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41230,7 +41317,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "DeleteCollectionSyncRequest" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41240,7 +41327,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "DeleteManSegmentRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41257,7 +41344,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "DeleteNewsletterLanguageVariantRequest" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41268,11 +41355,11 @@ function __c142(j: number): any {
         }),
       ).annotate({ identifier: "Error422BodyErrorsItem4" });
     case 1:
-      return S.Array(__S(2272, __c142, 0));
+      return S.Array(__S(2288, __c143, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(2273, __c142, 1)),
+          errors: S.optional(__S(2289, __c143, 1)),
         }),
       ).annotate({ identifier: "Error422Body4" });
     case 3:
@@ -41284,11 +41371,11 @@ function __c142(j: number): any {
         }),
       ).annotate({ identifier: "Error422BodyErrorsItem" });
     case 4:
-      return S.Array(__S(2275, __c142, 3));
+      return S.Array(__S(2291, __c143, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(2276, __c142, 4)),
+          errors: S.optional(__S(2292, __c143, 4)),
         }),
       ).annotate({ identifier: "Error422Body" });
     case 6:
@@ -41300,16 +41387,16 @@ function __c142(j: number): any {
         }),
       ).annotate({ identifier: "Error422BodyErrorsItem2" });
     case 7:
-      return S.Array(__S(2278, __c142, 6));
+      return S.Array(__S(2294, __c143, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(2279, __c142, 7)),
+          errors: S.optional(__S(2295, __c143, 7)),
         }),
       ).annotate({ identifier: "Error422Body2" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41319,7 +41406,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "DeleteNewslettersRequest" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41337,7 +41424,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "DeleteNewsletterTestLanguageVariantRequest" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41347,7 +41434,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "DeleteSnippetRequest" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41364,7 +41451,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "DeleteSuppressionRequest" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41376,7 +41463,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41392,7 +41479,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "DownloadExportResponse" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41401,12 +41488,12 @@ function __c149(j: number): any {
           attributes: S.optional(__S(16, __c1, 0)),
           content_state: S.optional(S.Unknown),
           deep_link: S.optional(S.String),
-          push_payload: S.optional(__S(2401, __c150, 1)),
+          push_payload: S.optional(__S(2417, __c151, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/end", code: 200 })),
       ).annotate({ identifier: "EndLiveNotificationRequest" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41419,7 +41506,7 @@ function __c150(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          alert: S.optional(__S(2400, __c150, 0)),
+          alert: S.optional(__S(2416, __c151, 0)),
         }),
       ).annotate({ identifier: "EndLiveNotificationRequestPushPayload" });
     case 2:
@@ -41430,7 +41517,28 @@ function __c150(j: number): any {
       ).annotate({ identifier: "EndLiveNotificationResponse" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+          grant_type: S.String,
+          scope: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/service_accounts/oauth/token", code: 200 })),
+      ).annotate({ identifier: "ExchangeServiceAccountTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          expires_in: S.Number,
+          token_type: S.String,
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExchangeServiceAccountTokenResponse" });
+  }
+}
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41440,17 +41548,17 @@ function __c151(j: number): any {
       ).annotate({ identifier: "ExportDeliveriesDataRequest" });
   }
 }
-function __c152(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          export: S.optional(__S(2448, __c153, 0)),
+          export: S.optional(__S(2480, __c155, 0)),
         }),
       ).annotate({ identifier: "ExportDeliveriesDataResponse" });
   }
 }
-function __c153(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41471,18 +41579,81 @@ function __c153(j: number): any {
       ).annotate({ identifier: "ExportDeliveriesDataResponseExport" });
   }
 }
-function __c154(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           filters: S.Unknown,
-          attributes: S.optional(__S(2576, __c161, 0)),
+          attributes: S.optional(__S(2560, __c160, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/exports/customers", code: 200 })),
       ).annotate({ identifier: "ExportPeopleDataRequest" });
   }
 }
-function __c155(j: number): any {
+function __c157(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          newsletter_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/newsletters/{newsletter_id}/activate", code: 200 }),
+        ),
+      ).annotate({ identifier: "ActivateNewsletterRequest" });
+  }
+}
+function __c158(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          content_ids: S.optional(__S(2576, __c161, 0)),
+          created: S.optional(S.Number),
+          deduplicate_id: S.optional(S.String),
+          expires_after: S.optional(S.Number),
+          id: S.optional(S.Number),
+          name: S.optional(S.String),
+          recipient_file_error: S.optional(S.String),
+          recipient_file_status: S.optional(S.String),
+          recipient_segment_ids: S.optional(__S(2576, __c161, 0)),
+          scheduled_at: S.optional(S.NullOr(S.Number)),
+          send_state: S.optional(S.String),
+          sent_at: S.optional(S.NullOr(S.Number)),
+          subscription_topic_id: S.optional(S.Number),
+          tags: S.optional(__S(2560, __c160, 0)),
+          timezone: S.optional(S.String),
+          trigger_activated_at: S.optional(S.NullOr(S.Number)),
+          trigger_mode: S.optional(S.String),
+          type: S.optional(S.String),
+          tz_match_enabled: S.optional(S.Boolean),
+          updated: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ActivateNewsletterResponseNewsletter" });
+  }
+}
+function __c159(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          newsletter: S.optional(__S(2528, __c158, 0)),
+        }),
+      ).annotate({ identifier: "ActivateNewsletterResponse" });
+  }
+}
+function __c160(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41492,22 +41663,22 @@ function __c155(j: number): any {
       ).annotate({ identifier: "GetAccountAuditLogRequest" });
   }
 }
-function __c156(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2517, __c157, 5)),
-          service_account: S.optional(__S(2518, __c157, 6)),
-          user: S.optional(__S(2519, __c157, 7)),
+          data: S.optional(__S(2629, __c164, 5)),
+          service_account: S.optional(__S(2630, __c164, 6)),
+          user: S.optional(__S(2631, __c164, 7)),
         }),
       ).annotate({ identifier: "GetAccountAuditLogResponse" });
   }
 }
-function __c157(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2515, __c157, 3)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2627, __c164, 3)));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -41521,7 +41692,7 @@ function __c157(j: number): any {
           meta: S.optional(S.Unknown),
           object_id: S.optional(S.String),
           object_type: S.optional(S.String),
-          related_logs: S.optional(S.NullOr(__S(2512, __c157, 0))),
+          related_logs: S.optional(S.NullOr(__S(2624, __c164, 0))),
           service_account_id: S.optional(S.NullOr(S.Number)),
           timestamp: S.optional(S.Number),
           user_id: S.optional(S.Number),
@@ -41529,7 +41700,7 @@ function __c157(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogEntryRelatedLogsItem" });
     case 2:
-      return S.Array(__S(2513, __c157, 1));
+      return S.Array(__S(2625, __c164, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -41543,7 +41714,7 @@ function __c157(j: number): any {
           meta: S.optional(S.Unknown),
           object_id: S.optional(S.String),
           object_type: S.optional(S.String),
-          related_logs: S.optional(S.NullOr(__S(2514, __c157, 2))),
+          related_logs: S.optional(S.NullOr(__S(2626, __c164, 2))),
           service_account_id: S.optional(S.NullOr(S.Number)),
           timestamp: S.optional(S.Number),
           user_id: S.optional(S.Number),
@@ -41551,7 +41722,7 @@ function __c157(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogEntry" });
     case 4:
-      return S.Array(__S(2515, __c157, 3));
+      return S.Array(__S(2627, __c164, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -41565,7 +41736,7 @@ function __c157(j: number): any {
           meta: S.optional(S.Unknown),
           object_id: S.optional(S.String),
           object_type: S.optional(S.String),
-          related_logs: S.optional(S.NullOr(__S(2516, __c157, 4))),
+          related_logs: S.optional(S.NullOr(__S(2628, __c164, 4))),
           service_account_id: S.optional(S.NullOr(S.Number)),
           timestamp: S.optional(S.Number),
           user_id: S.optional(S.Number),
@@ -41591,70 +41762,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "GetAccountAuditLogResponseUser" });
   }
 }
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          newsletter_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/newsletters/{newsletter_id}/activate", code: 200 }),
-        ),
-      ).annotate({ identifier: "ActivateNewsletterRequest" });
-  }
-}
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          content_ids: S.optional(__S(2592, __c162, 0)),
-          created: S.optional(S.Number),
-          deduplicate_id: S.optional(S.String),
-          expires_after: S.optional(S.Number),
-          id: S.optional(S.Number),
-          name: S.optional(S.String),
-          recipient_file_error: S.optional(S.String),
-          recipient_file_status: S.optional(S.String),
-          recipient_segment_ids: S.optional(__S(2592, __c162, 0)),
-          scheduled_at: S.optional(S.NullOr(S.Number)),
-          send_state: S.optional(S.String),
-          sent_at: S.optional(S.NullOr(S.Number)),
-          subscription_topic_id: S.optional(S.Number),
-          tags: S.optional(__S(2576, __c161, 0)),
-          timezone: S.optional(S.String),
-          trigger_activated_at: S.optional(S.NullOr(S.Number)),
-          trigger_mode: S.optional(S.String),
-          type: S.optional(S.String),
-          tz_match_enabled: S.optional(S.Boolean),
-          updated: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ActivateNewsletterResponseNewsletter" });
-  }
-}
-function __c160(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          newsletter: S.optional(__S(2544, __c159, 0)),
-        }),
-      ).annotate({ identifier: "ActivateNewsletterResponse" });
-  }
-}
-function __c161(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c162(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
-function __c163(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41686,12 +41794,12 @@ function __c163(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          archived_message: S.optional(__S(2609, __c163, 1)),
+          archived_message: S.optional(__S(2641, __c165, 1)),
         }),
       ).annotate({ identifier: "GetArchivedMessageResponse" });
   }
 }
-function __c164(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41701,7 +41809,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "GetAssetRequest" });
   }
 }
-function __c165(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41711,7 +41819,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "GetAssetFolderRequest" });
   }
 }
-function __c166(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41722,12 +41830,12 @@ function __c166(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          broadcast: S.optional(__S(2674, __c167, 2)),
+          broadcast: S.optional(__S(2706, __c169, 2)),
         }),
       ).annotate({ identifier: "GetBroadcastResponse" });
   }
 }
-function __c167(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41737,27 +41845,27 @@ function __c167(j: number): any {
         }),
       ).annotate({ identifier: "GetBroadcastResponseBroadcastActionsItem" });
     case 1:
-      return S.Array(__S(2672, __c167, 0));
+      return S.Array(__S(2704, __c169, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(2673, __c167, 1)),
+          actions: S.optional(__S(2705, __c169, 1)),
           active: S.optional(S.Boolean),
           created: S.optional(S.Number),
           deduplicate_id: S.optional(S.String),
           first_started: S.optional(S.Number),
           id: S.optional(S.Number),
-          msg_template_ids: S.optional(__S(2673, __c167, 1)),
+          msg_template_ids: S.optional(__S(2705, __c169, 1)),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          tags: S.optional(__S(2576, __c161, 0)),
+          tags: S.optional(__S(2560, __c160, 0)),
           type: S.optional(S.String),
           updated: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetBroadcastResponseBroadcast" });
   }
 }
-function __c168(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41780,7 +41888,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "GetBroadcastActionResponse" });
   }
 }
-function __c169(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41804,7 +41912,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "GetBroadcastActionLanguageResponse" });
   }
 }
-function __c170(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41827,7 +41935,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "GetCampaignActionResponse" });
   }
 }
-function __c171(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41851,7 +41959,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "GetCampaignActionTranslationResponse" });
   }
 }
-function __c172(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41869,7 +41977,45 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GetCampaignMessagesRequest" });
   }
 }
-function __c173(j: number): any {
+function __c175(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/collections", code: 200 })),
+      ).annotate({ identifier: "AddCollectionRequest" });
+  }
+}
+function __c176(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          collection: S.optional(__S(2832, __c177, 0)),
+        }),
+      ).annotate({ identifier: "AddCollectionResponse" });
+  }
+}
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bytes: S.optional(S.Number),
+          created_at: S.optional(S.Number),
+          delete_field: S.optional(S.String),
+          id: S.optional(S.Number),
+          key_field: S.optional(S.String),
+          name: S.optional(S.String),
+          rows: S.optional(S.Number),
+          schema: S.optional(__S(2560, __c160, 0)),
+          updated_at: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AddCollectionResponseCollection" });
+  }
+}
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41885,45 +42031,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "GetCampaignsResponse" });
   }
 }
-function __c174(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/collections", code: 200 })),
-      ).annotate({ identifier: "AddCollectionRequest" });
-  }
-}
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          collection: S.optional(__S(2816, __c176, 0)),
-        }),
-      ).annotate({ identifier: "AddCollectionResponse" });
-  }
-}
-function __c176(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bytes: S.optional(S.Number),
-          created_at: S.optional(S.Number),
-          delete_field: S.optional(S.String),
-          id: S.optional(S.Number),
-          key_field: S.optional(S.String),
-          name: S.optional(S.String),
-          rows: S.optional(S.Number),
-          schema: S.optional(__S(2576, __c161, 0)),
-          updated_at: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AddCollectionResponseCollection" });
-  }
-}
-function __c177(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41940,16 +42048,16 @@ function __c177(j: number): any {
         }),
       ).annotate({ identifier: "GetChannelsResponseChannelsItem" });
     case 2:
-      return S.Array(__S(2833, __c177, 1));
+      return S.Array(__S(2865, __c179, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          channels: S.optional(__S(2834, __c177, 2)),
+          channels: S.optional(__S(2866, __c179, 2)),
         }),
       ).annotate({ identifier: "GetChannelsResponse" });
   }
 }
-function __c178(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41958,12 +42066,12 @@ function __c178(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ip_addresses: S.optional(__S(2576, __c161, 0)),
+          ip_addresses: S.optional(__S(2560, __c160, 0)),
         }),
       ).annotate({ identifier: "GetCioAllowlistResponse" });
   }
 }
-function __c179(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41973,13 +42081,13 @@ function __c179(j: number): any {
       ).annotate({ identifier: "GetCollectionRequest" });
   }
 }
-function __c180(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           collection_id: S.Number.pipe(T.Label()),
-          keys: S.optional(__S(2576, __c161, 0).pipe(T.Query(), T.CommaDelimited())),
+          keys: S.optional(__S(2560, __c160, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -41992,23 +42100,23 @@ function __c180(j: number): any {
       });
   }
 }
-function __c181(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/collections", code: 200 })),
       ).annotate({ identifier: "GetCollectionsRequest" });
     case 1:
-      return S.Array(__S(2816, __c176, 0));
+      return S.Array(__S(2832, __c177, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          collections: S.optional(__S(2897, __c181, 1)),
+          collections: S.optional(__S(2929, __c183, 1)),
         }),
       ).annotate({ identifier: "GetCollectionsResponse" });
   }
 }
-function __c182(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42018,7 +42126,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "GetCollectionSourceRequest" });
   }
 }
-function __c183(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42028,7 +42136,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "GetCollectionSyncRequest" });
   }
 }
-function __c184(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42050,8 +42158,8 @@ function __c184(j: number): any {
         S.Struct({
           collection_id: S.optional(S.Number),
           created_at: S.optional(S.String),
-          last_error: S.optional(__S(2944, __c184, 0)),
-          last_file: S.optional(__S(2945, __c184, 1)),
+          last_error: S.optional(__S(2976, __c186, 0)),
+          last_file: S.optional(__S(2977, __c186, 1)),
           next_run_at: S.optional(S.String),
           poll_hours: S.optional(S.Number),
           prefix: S.optional(S.String),
@@ -42063,12 +42171,12 @@ function __c184(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sync: S.optional(__S(2946, __c184, 2)),
+          sync: S.optional(__S(2978, __c186, 2)),
         }),
       ).annotate({ identifier: "GetCollectionSyncResponse" });
   }
 }
-function __c185(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42092,17 +42200,17 @@ function __c185(j: number): any {
         }),
       ).annotate({ identifier: "GetCollectionSyncRejectsResponseRejectsItem" });
     case 2:
-      return S.Array(__S(2961, __c185, 1));
+      return S.Array(__S(2993, __c187, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           next_cursor: S.optional(S.String),
-          rejects: S.optional(__S(2962, __c185, 2)),
+          rejects: S.optional(__S(2994, __c187, 2)),
         }),
       ).annotate({ identifier: "GetCollectionSyncRejectsResponse" });
   }
 }
-function __c186(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42126,13 +42234,13 @@ function __c186(j: number): any {
         }),
       ).annotate({ identifier: "GetCollectionWriteResponseWriteItemsItem" });
     case 2:
-      return S.Array(__S(2977, __c186, 1));
+      return S.Array(__S(3009, __c188, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
           id: S.optional(S.String),
-          items: S.optional(__S(2978, __c186, 2)),
+          items: S.optional(__S(3010, __c188, 2)),
           message: S.optional(S.String),
           state: S.optional(S.String),
         }),
@@ -42140,52 +42248,9 @@ function __c186(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          write: S.optional(__S(2979, __c186, 3)),
+          write: S.optional(__S(3011, __c188, 3)),
         }),
       ).annotate({ identifier: "GetCollectionWriteResponse" });
-  }
-}
-function __c187(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domain_name: S.String.pipe(T.Label()),
-          suppression_type: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          start: S.optional(S.String.pipe(T.Query())),
-          email: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/esp/domains/{domain_name}/suppression/{suppression_type}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDomainSuppressionsByTypeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          category: S.optional(S.String),
-          next: S.optional(S.String),
-          suppressions: S.optional(__S(3009, __c188, 1)),
-        }),
-      ).annotate({ identifier: "GetDomainSuppressionsByTypeResponse" });
-  }
-}
-function __c188(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          created: S.optional(S.Number),
-          email: S.optional(S.String),
-          reason: S.optional(S.String),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetDomainSuppressionsByTypeResponseSuppressionsItem" });
-    case 1:
-      return S.Array(__S(3008, __c188, 0));
   }
 }
 function __c189(j: number): any {
@@ -42220,9 +42285,9 @@ function __c190(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clicked: S.optional(__S(2592, __c162, 0)),
-          human_clicked: S.optional(__S(2592, __c162, 0)),
-          machine_clicked: S.optional(__S(2592, __c162, 0)),
+          clicked: S.optional(__S(2576, __c161, 0)),
+          human_clicked: S.optional(__S(2576, __c161, 0)),
+          machine_clicked: S.optional(__S(2576, __c161, 0)),
         }),
       ).annotate({ identifier: "BroadcastActionLinksResponseLinksItemMetricSeries" });
     case 2:
@@ -42253,12 +42318,55 @@ function __c191(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          domain_name: S.String.pipe(T.Label()),
+          suppression_type: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          start: S.optional(S.String.pipe(T.Query())),
+          email: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/esp/domains/{domain_name}/suppression/{suppression_type}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDomainSuppressionsByTypeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.String),
+          next: S.optional(S.String),
+          suppressions: S.optional(__S(3073, __c192, 1)),
+        }),
+      ).annotate({ identifier: "GetDomainSuppressionsByTypeResponse" });
+  }
+}
+function __c192(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.optional(S.Number),
+          email: S.optional(S.String),
+          reason: S.optional(S.String),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetDomainSuppressionsByTypeResponseSuppressionsItem" });
+    case 1:
+      return S.Array(__S(3072, __c192, 0));
+  }
+}
+function __c193(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           export_id: S.Number.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/exports/{export_id}", code: 200 })),
       ).annotate({ identifier: "GetExportRequest" });
   }
 }
-function __c192(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42294,12 +42402,12 @@ function __c192(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          import: __S(3073, __c192, 1),
+          import: __S(3105, __c194, 1),
         }),
       ).annotate({ identifier: "GetImportResponse" });
   }
 }
-function __c193(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42324,7 +42432,7 @@ function __c193(j: number): any {
           expires_at: S.optional(S.NullOr(S.Number)),
           failure_reason: S.optional(S.NullOr(S.String)),
           instance_id: S.optional(S.String),
-          last_delivery: S.optional(S.NullOr(__S(3089, __c193, 1))),
+          last_delivery: S.optional(S.NullOr(__S(3121, __c195, 1))),
           notification_type: S.optional(S.String),
           platform: S.optional(S.String),
           started_at: S.optional(S.Number),
@@ -42333,7 +42441,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "GetLiveNotificationResponse" });
   }
 }
-function __c194(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42350,7 +42458,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "GetMessageResponse" });
   }
 }
-function __c195(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42369,7 +42477,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "GetNewsletterLinksRequest" });
   }
 }
-function __c196(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42384,24 +42492,24 @@ function __c196(j: number): any {
       ).annotate({ identifier: "GetNewsletterMetricsRequest" });
   }
 }
-function __c197(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          series: S.optional(__S(3296, __c206, 0)),
+          series: S.optional(__S(3280, __c205, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetNewsletterMetricsResponseMetric" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metric: S.optional(__S(3152, __c197, 0)),
+          metric: S.optional(__S(3184, __c199, 0)),
         }),
       ).annotate({ identifier: "GetNewsletterMetricsResponse" });
   }
 }
-function __c198(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42419,7 +42527,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "GetNewsletterMsgMetaRequest" });
   }
 }
-function __c199(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42429,7 +42537,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GetNewslettersRequest" });
   }
 }
-function __c200(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42442,7 +42550,7 @@ function __c200(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          content_ids: S.optional(__S(2576, __c161, 0)),
+          content_ids: S.optional(__S(2560, __c160, 0)),
           id: S.optional(S.Number),
           label: S.optional(S.String),
           name: S.optional(S.String),
@@ -42450,16 +42558,102 @@ function __c200(j: number): any {
         }),
       ).annotate({ identifier: "GetNewsletterTestGroupsResponseTestGroupsItem" });
     case 2:
-      return S.Array(__S(3201, __c200, 1));
+      return S.Array(__S(3233, __c202, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          test_groups: S.optional(__S(3202, __c200, 2)),
+          test_groups: S.optional(__S(3234, __c202, 2)),
         }),
       ).annotate({ identifier: "GetNewsletterTestGroupsResponse" });
   }
 }
-function __c201(j: number): any {
+function __c203(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_id: S.Number.pipe(T.Label()),
+          action_id: S.Number.pipe(T.Label()),
+          period: S.optional(S.String.pipe(T.Query())),
+          steps: S.optional(S.Number.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/broadcasts/{broadcast_id}/actions/{action_id}/metrics",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BroadcastActionMetricsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          language_variants: S.optional(__S(3297, __c206, 1)),
+          metric: S.optional(__S(3264, __c204, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastActionMetricsResponse" });
+  }
+}
+function __c204(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          series: S.optional(__S(3280, __c205, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastActionMetricsResponseMetric" });
+  }
+}
+function __c205(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attempted: S.optional(__S(2576, __c161, 0)),
+          bounced: S.optional(__S(2576, __c161, 0)),
+          clicked: S.optional(__S(2576, __c161, 0)),
+          converted: S.optional(__S(2576, __c161, 0)),
+          created: S.optional(__S(2576, __c161, 0)),
+          deferred: S.optional(__S(2576, __c161, 0)),
+          delivered: S.optional(__S(2576, __c161, 0)),
+          drafted: S.optional(__S(2576, __c161, 0)),
+          failed: S.optional(__S(2576, __c161, 0)),
+          human_clicked: S.optional(__S(2576, __c161, 0)),
+          human_opened: S.optional(__S(2576, __c161, 0)),
+          link_untracked: S.optional(__S(2576, __c161, 0)),
+          machine_clicked: S.optional(__S(2576, __c161, 0)),
+          open_untracked: S.optional(__S(2576, __c161, 0)),
+          opened: S.optional(__S(2576, __c161, 0)),
+          prefetch_opened: S.optional(__S(2576, __c161, 0)),
+          replied: S.optional(__S(2576, __c161, 0)),
+          sent: S.optional(__S(2576, __c161, 0)),
+          spammed: S.optional(__S(2576, __c161, 0)),
+          suppressed: S.optional(__S(2576, __c161, 0)),
+          topic_unsubscribed: S.optional(__S(2576, __c161, 0)),
+          tracking_consent_denied: S.optional(__S(2576, __c161, 0)),
+          tracking_consent_granted: S.optional(__S(2576, __c161, 0)),
+          undeliverable: S.optional(__S(2576, __c161, 0)),
+          unsubscribed: S.optional(__S(2576, __c161, 0)),
+          untracked: S.optional(__S(2576, __c161, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastActionMetricsResponseLanguageVariantsValueSeries" });
+  }
+}
+function __c206(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.Boolean),
+          language: S.optional(S.String),
+          series: S.optional(__S(3280, __c205, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastActionMetricsResponseLanguageVariantsValue" });
+    case 1:
+      return S.Record(S.String, __S(3296, __c206, 0));
+  }
+}
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42476,7 +42670,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "GetNewsletterVariantRequest" });
   }
 }
-function __c202(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42507,103 +42701,17 @@ function __c202(j: number): any {
       ).annotate({ identifier: "GetNewsletterVariantResponseContent" });
   }
 }
-function __c203(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(3232, __c202, 0)),
+          content: S.optional(__S(3328, __c208, 0)),
         }),
       ).annotate({ identifier: "GetNewsletterVariantResponse" });
   }
 }
-function __c204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          broadcast_id: S.Number.pipe(T.Label()),
-          action_id: S.Number.pipe(T.Label()),
-          period: S.optional(S.String.pipe(T.Query())),
-          steps: S.optional(S.Number.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/broadcasts/{broadcast_id}/actions/{action_id}/metrics",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BroadcastActionMetricsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          language_variants: S.optional(__S(3313, __c207, 1)),
-          metric: S.optional(__S(3280, __c205, 0)),
-        }),
-      ).annotate({ identifier: "BroadcastActionMetricsResponse" });
-  }
-}
-function __c205(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          series: S.optional(__S(3296, __c206, 0)),
-        }),
-      ).annotate({ identifier: "BroadcastActionMetricsResponseMetric" });
-  }
-}
-function __c206(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          attempted: S.optional(__S(2592, __c162, 0)),
-          bounced: S.optional(__S(2592, __c162, 0)),
-          clicked: S.optional(__S(2592, __c162, 0)),
-          converted: S.optional(__S(2592, __c162, 0)),
-          created: S.optional(__S(2592, __c162, 0)),
-          deferred: S.optional(__S(2592, __c162, 0)),
-          delivered: S.optional(__S(2592, __c162, 0)),
-          drafted: S.optional(__S(2592, __c162, 0)),
-          failed: S.optional(__S(2592, __c162, 0)),
-          human_clicked: S.optional(__S(2592, __c162, 0)),
-          human_opened: S.optional(__S(2592, __c162, 0)),
-          link_untracked: S.optional(__S(2592, __c162, 0)),
-          machine_clicked: S.optional(__S(2592, __c162, 0)),
-          open_untracked: S.optional(__S(2592, __c162, 0)),
-          opened: S.optional(__S(2592, __c162, 0)),
-          prefetch_opened: S.optional(__S(2592, __c162, 0)),
-          replied: S.optional(__S(2592, __c162, 0)),
-          sent: S.optional(__S(2592, __c162, 0)),
-          spammed: S.optional(__S(2592, __c162, 0)),
-          suppressed: S.optional(__S(2592, __c162, 0)),
-          topic_unsubscribed: S.optional(__S(2592, __c162, 0)),
-          tracking_consent_denied: S.optional(__S(2592, __c162, 0)),
-          tracking_consent_granted: S.optional(__S(2592, __c162, 0)),
-          undeliverable: S.optional(__S(2592, __c162, 0)),
-          unsubscribed: S.optional(__S(2592, __c162, 0)),
-          untracked: S.optional(__S(2592, __c162, 0)),
-        }),
-      ).annotate({ identifier: "BroadcastActionMetricsResponseLanguageVariantsValueSeries" });
-  }
-}
-function __c207(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          default: S.optional(S.Boolean),
-          language: S.optional(S.String),
-          series: S.optional(__S(3296, __c206, 0)),
-        }),
-      ).annotate({ identifier: "BroadcastActionMetricsResponseLanguageVariantsValue" });
-    case 1:
-      return S.Record(S.String, __S(3312, __c207, 0));
-  }
-}
-function __c208(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42620,7 +42728,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "GetNewsletterVariantTranslationRequest" });
   }
 }
-function __c209(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42638,7 +42746,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "GetNewsletterVariantTranslationTestRequest" });
   }
 }
-function __c210(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42666,26 +42774,26 @@ function __c210(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attributes: S.optional(__S(16, __c1, 0)),
-          identifiers: S.optional(__S(3361, __c210, 1)),
+          identifiers: S.optional(__S(3393, __c212, 1)),
           object_type_id: S.optional(S.String),
-          timestamps: S.optional(__S(3376, __c211, 0)),
+          timestamps: S.optional(__S(3408, __c213, 0)),
         }),
       ).annotate({ identifier: "GetObjectAttributesResponseObject" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          object: S.optional(__S(3362, __c210, 2)),
+          object: S.optional(__S(3394, __c212, 2)),
         }),
       ).annotate({ identifier: "GetObjectAttributesResponse" });
   }
 }
-function __c211(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c212(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42714,23 +42822,23 @@ function __c212(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          identifiers: S.optional(__S(3393, __c212, 1)),
+          identifiers: S.optional(__S(3425, __c214, 1)),
           object_type_disabled: S.optional(S.Boolean),
           object_type_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetObjectRelationshipsResponseCioRelationshipsItem" });
     case 3:
-      return S.Array(__S(3394, __c212, 2));
+      return S.Array(__S(3426, __c214, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cio_relationships: S.optional(__S(3395, __c212, 3)),
+          cio_relationships: S.optional(__S(3427, __c214, 3)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetObjectRelationshipsResponse" });
   }
 }
-function __c213(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42742,18 +42850,18 @@ function __c213(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/objects", code: 200 })),
       ).annotate({ identifier: "GetObjectsFilterRequest" });
     case 1:
-      return S.Array(__S(3424, __c214, 0));
+      return S.Array(__S(3456, __c216, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          identifiers: S.optional(__S(3409, __c213, 1)),
-          ids: S.optional(__S(2576, __c161, 0)),
+          identifiers: S.optional(__S(3441, __c215, 1)),
+          ids: S.optional(__S(2560, __c160, 0)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetObjectsFilterResponse" });
   }
 }
-function __c214(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42764,7 +42872,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "GetObjectsFilterResponseIdentifiersItem" });
   }
 }
-function __c215(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42783,16 +42891,16 @@ function __c215(j: number): any {
         }),
       ).annotate({ identifier: "GetObjectTypesResponseTypesItem" });
     case 2:
-      return S.Array(__S(3441, __c215, 1));
+      return S.Array(__S(3473, __c217, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          types: S.optional(__S(3442, __c215, 2)),
+          types: S.optional(__S(3474, __c217, 2)),
         }),
       ).annotate({ identifier: "GetObjectTypesResponse" });
   }
 }
-function __c216(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42807,21 +42915,21 @@ function __c216(j: number): any {
         S.Struct({
           cio_id: S.optional(S.String),
           customer_id: S.optional(S.String),
-          optouts: S.optional(__S(3473, __c217, 1)),
+          optouts: S.optional(__S(3505, __c219, 1)),
         }),
       ).annotate({ identifier: "GetOptoutsResponseOptoutsItem" });
     case 2:
-      return S.Array(__S(3457, __c216, 1));
+      return S.Array(__S(3489, __c218, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           next: S.optional(S.String),
-          optouts: S.optional(__S(3458, __c216, 2)),
+          optouts: S.optional(__S(3490, __c218, 2)),
         }),
       ).annotate({ identifier: "GetOptoutsResponse" });
   }
 }
-function __c217(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42831,29 +42939,29 @@ function __c217(j: number): any {
         }),
       ).annotate({ identifier: "GetOptoutsResponseOptoutsItemOptoutsItem" });
     case 1:
-      return S.Array(__S(3472, __c217, 0));
+      return S.Array(__S(3504, __c219, 0));
   }
 }
-function __c218(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id_type: S.optional(S.String.pipe(T.Query())),
-          ids: __S(2576, __c161, 0),
+          ids: __S(2560, __c160, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/customers/attributes", code: 200 })),
       ).annotate({ identifier: "GetPeopleByIdRequest" });
     case 1:
-      return S.Array(__S(3510, __c219, 6));
+      return S.Array(__S(3542, __c221, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customers: S.optional(__S(3489, __c218, 1)),
+          customers: S.optional(__S(3521, __c220, 1)),
         }),
       ).annotate({ identifier: "GetPeopleByIdResponse" });
   }
 }
-function __c219(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42892,13 +43000,13 @@ function __c219(j: number): any {
         S.Struct({
           id: S.String,
           platform: S.String,
-          attributes: S.optional(__S(3505, __c219, 1)),
+          attributes: S.optional(__S(3537, __c221, 1)),
           last_used: S.optional(S.Number),
           token_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPeopleByIdResponseCustomersItemCustomerDevicesItem" });
     case 3:
-      return S.Array(__S(3506, __c219, 2));
+      return S.Array(__S(3538, __c221, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -42915,23 +43023,23 @@ function __c219(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(3504, __c219, 0)),
-          devices: S.optional(__S(3507, __c219, 3)),
+          attributes: S.optional(__S(3536, __c221, 0)),
+          devices: S.optional(__S(3539, __c221, 3)),
           id: S.optional(S.String),
           identifiers: S.optional(__S(624, __c39, 0)),
-          timestamps: S.optional(__S(3508, __c219, 4)),
+          timestamps: S.optional(__S(3540, __c221, 4)),
           unsubscribed: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetPeopleByIdResponseCustomersItemCustomer" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          customer: S.optional(__S(3509, __c219, 5)),
+          customer: S.optional(__S(3541, __c221, 5)),
         }),
       ).annotate({ identifier: "GetPeopleByIdResponseCustomersItem" });
   }
 }
-function __c220(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42942,38 +43050,18 @@ function __c220(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(3536, __c221, 0)),
+          results: S.optional(__S(3568, __c223, 0)),
         }),
       ).annotate({ identifier: "GetPeopleEmailResponse" });
   }
 }
-function __c221(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(624, __c39, 0));
   }
 }
-function __c222(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          start: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          filter: S.Unknown,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/customers", code: 200 })),
-      ).annotate({ identifier: "GetPeopleFilterRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          identifiers: S.optional(__S(3536, __c221, 0)),
-          ids: S.optional(__S(2576, __c161, 0)),
-          next: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetPeopleFilterResponse" });
-  }
-}
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42986,12 +43074,32 @@ function __c223(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(3569, __c223, 1)),
+          actions: S.optional(__S(3585, __c224, 1)),
         }),
       ).annotate({ identifier: "BroadcastActionsResponse" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          start: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          filter: S.Unknown,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/customers", code: 200 })),
+      ).annotate({ identifier: "GetPeopleFilterRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          identifiers: S.optional(__S(3568, __c223, 0)),
+          ids: S.optional(__S(2560, __c160, 0)),
+          next: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetPeopleFilterResponse" });
+  }
+}
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43022,16 +43130,16 @@ function __c224(j: number): any {
         }),
       ).annotate({ identifier: "GetPersonActivitiesResponseActivitiesItem" });
     case 2:
-      return S.Array(__S(3585, __c224, 1));
+      return S.Array(__S(3617, __c226, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          activities: S.optional(__S(3586, __c224, 2)),
+          activities: S.optional(__S(3618, __c226, 2)),
         }),
       ).annotate({ identifier: "GetPersonActivitiesResponse" });
   }
 }
-function __c225(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43044,7 +43152,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "GetPersonAttributesRequest" });
   }
 }
-function __c226(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43077,7 +43185,7 @@ function __c226(j: number): any {
           failure_message: S.optional(S.NullOr(S.String)),
           forgotten: S.optional(S.Boolean),
           id: S.optional(S.String),
-          metrics: S.optional(__S(3617, __c226, 1)),
+          metrics: S.optional(__S(3649, __c228, 1)),
           msg_template_id: S.optional(S.String),
           newsletter_id: S.optional(S.NullOr(S.Number)),
           recipient: S.optional(S.String),
@@ -43086,16 +43194,16 @@ function __c226(j: number): any {
         }),
       ).annotate({ identifier: "GetPersonMessagesResponseMessagesItem" });
     case 3:
-      return S.Array(__S(3618, __c226, 2));
+      return S.Array(__S(3650, __c228, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(__S(3619, __c226, 3)),
+          messages: S.optional(__S(3651, __c228, 3)),
         }),
       ).annotate({ identifier: "GetPersonMessagesResponse" });
   }
 }
-function __c227(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43107,12 +43215,12 @@ function __c227(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          optouts: S.optional(__S(3473, __c217, 1)),
+          optouts: S.optional(__S(3505, __c219, 1)),
         }),
       ).annotate({ identifier: "GetPersonOptoutsResponse" });
   }
 }
-function __c228(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43129,23 +43237,23 @@ function __c228(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attributes: S.optional(__S(16, __c1, 0)),
-          identifiers: S.optional(__S(3424, __c214, 0)),
+          identifiers: S.optional(__S(3456, __c216, 0)),
           object_type_id: S.optional(S.Number),
-          timestamps: S.optional(__S(3376, __c211, 0)),
+          timestamps: S.optional(__S(3408, __c213, 0)),
         }),
       ).annotate({ identifier: "GetPersonRelationshipsResponseCioRelationshipsItem" });
     case 2:
-      return S.Array(__S(3649, __c228, 1));
+      return S.Array(__S(3681, __c230, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cio_relationships: S.optional(__S(3650, __c228, 2)),
+          cio_relationships: S.optional(__S(3682, __c230, 2)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPersonRelationshipsResponse" });
   }
 }
-function __c229(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43163,16 +43271,16 @@ function __c229(j: number): any {
         }),
       ).annotate({ identifier: "GetPersonSegmentsResponseSegmentsItem" });
     case 2:
-      return S.Array(__S(3665, __c229, 1));
+      return S.Array(__S(3697, __c231, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          segments: S.optional(__S(3666, __c229, 2)),
+          segments: S.optional(__S(3698, __c231, 2)),
         }),
       ).annotate({ identifier: "GetPersonSegmentsResponse" });
   }
 }
-function __c230(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43205,26 +43313,26 @@ function __c230(j: number): any {
         }),
       ).annotate({ identifier: "GetPersonSubscriptionPreferencesResponseCustomerTopicsItem" });
     case 3:
-      return S.Array(__S(3682, __c230, 2));
+      return S.Array(__S(3714, __c232, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          header: S.optional(__S(3681, __c230, 1)),
+          header: S.optional(__S(3713, __c232, 1)),
           id: S.optional(S.NullOr(S.String)),
           identifiers: S.optional(__S(624, __c39, 0)),
-          topics: S.optional(__S(3683, __c230, 3)),
+          topics: S.optional(__S(3715, __c232, 3)),
           unsubscribed: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetPersonSubscriptionPreferencesResponseCustomer" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          customer: S.optional(__S(3684, __c230, 4)),
+          customer: S.optional(__S(3716, __c232, 4)),
         }),
       ).annotate({ identifier: "GetPersonSubscriptionPreferencesResponse" });
   }
 }
-function __c231(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43234,7 +43342,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "GetSegmentRequest" });
   }
 }
-function __c232(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43251,31 +43359,6 @@ function __c232(j: number): any {
           segment_id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetSegmentCountResponse" });
-  }
-}
-function __c233(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          segment_id: S.Number.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/segments/{segment_id}/used_by", code: 200 })),
-      ).annotate({ identifier: "GetSegmentDependenciesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          campaigns: S.optional(__S(2592, __c162, 0)),
-          draft_newsletters: S.optional(__S(2592, __c162, 0)),
-          segment_id: S.optional(S.Number),
-          sent_newsletters: S.optional(__S(2592, __c162, 0)),
-        }),
-      ).annotate({ identifier: "GetSegmentDependenciesResponseUsedBy" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          used_by: S.optional(__S(3729, __c233, 1)),
-        }),
-      ).annotate({ identifier: "GetSegmentDependenciesResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

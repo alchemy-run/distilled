@@ -160,7 +160,7 @@ export class LogStreamDoesntExist
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/code": "LogStreamDoesntExist" } }],
   )
 {
@@ -265,7 +265,7 @@ export class UsageLimitNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/code": "UsageLimitNotFound" } }],
   )
 {
@@ -619,6 +619,7 @@ export interface GetBackupRequest {
   id: string;
 }
 export type BackupCase0State = "requested";
+/** Backup is queued and can be canceled. */
 export interface BackupCase0 {
   id: string;
   sourceDeploymentName: string;
@@ -628,6 +629,7 @@ export interface BackupCase0 {
   state: BackupCase0State;
 }
 export type BackupCase1State = "inProgress";
+/** Convex is creating the backup, which can be canceled. */
 export interface BackupCase1 {
   id: string;
   sourceDeploymentName: string;
@@ -639,6 +641,7 @@ export interface BackupCase1 {
   state: BackupCase1State;
 }
 export type BackupCase2State = "complete";
+/** Backup is ready to download or restore until `expirationTime`. */
 export interface BackupCase2 {
   id: string;
   sourceDeploymentName: string;
@@ -652,6 +655,7 @@ export interface BackupCase2 {
   state: BackupCase2State;
 }
 export type BackupCase3State = "failed";
+/** Backup failed and stays visible for 30 days after `failedTime`. */
 export interface BackupCase3 {
   id: string;
   sourceDeploymentName: string;
@@ -662,6 +666,7 @@ export interface BackupCase3 {
   state: BackupCase3State;
 }
 export type BackupCase4State = "canceled";
+/** Backup was canceled and stays visible for 30 days after `canceledTime`. */
 export interface BackupCase4 {
   id: string;
   sourceDeploymentName: string;
@@ -1001,6 +1006,9 @@ export type DeploymentAuditLogEventResponseAction =
   | "change_system_stop_state"
   | "clear_tables"
   | "snapshot_import"
+  | "request_snapshot_import"
+  | "confirm_snapshot_import"
+  | "cancel_snapshot_import"
   | "delete_scheduled_jobs_table"
   | "delete_tables"
   | "delete_component"
@@ -1375,7 +1383,7 @@ export interface UploadImportPartRequest {
 }
 export interface UploadImportPartResponse {}
 export type CancelBackupError = ConvexOpError;
-/** Cancel a backup Requires `deployment:backups:delete`. */
+/** Cancel backup Requires `deployment:backups:delete`. */
 export const cancelBackup: API.OperationMethod<
   CancelBackupRequest,
   CancelBackupResponse,
@@ -1518,7 +1526,7 @@ export const createUsageLimit: API.OperationMethod<
 }));
 
 export type DeleteBackupError = ConvexOpError;
-/** Delete a completed backup Requires `deployment:backups:delete`. */
+/** Delete backup Only completed backups can be deleted. Requires `deployment:backups:delete`. */
 export const deleteBackup: API.OperationMethod<
   DeleteBackupRequest,
   DeleteBackupResponse,
@@ -1536,7 +1544,7 @@ export const deleteBackup: API.OperationMethod<
 }));
 
 export type DeleteBackupScheduleError = ConvexOpError;
-/** Disable the deployment's backup schedule Requires `deployment:backups:disablePeriodic`. */
+/** Disable backup schedule Requires `deployment:backups:disableSchedule`. */
 export const deleteBackupSchedule: API.OperationMethod<
   DeleteBackupScheduleRequest,
   DeleteBackupScheduleResponse,
@@ -1614,7 +1622,7 @@ export const deleteUsageLimit: API.OperationMethod<
 }));
 
 export type DownloadBackupError = ConvexOpError;
-/** Download a backup Streams the ZIP file for a completed, unexpired backup. Requires `deployment:backups:download`. */
+/** Download backup Streams the ZIP file for a completed, unexpired backup. Requires `deployment:backups:download`. */
 export const downloadBackup: API.OperationMethod<
   DownloadBackupRequest,
   DownloadBackupResponse,
@@ -1655,7 +1663,7 @@ export const getActiveSync: API.OperationMethod<
 }));
 
 export type GetBackupError = ConvexOpError;
-/** Get a backup Requires `deployment:backups:view`. */
+/** Get backup Requires `deployment:backups:view`. */
 export const getBackup: API.OperationMethod<
   GetBackupRequest,
   GetBackupResponse,
@@ -1673,7 +1681,7 @@ export const getBackup: API.OperationMethod<
 }));
 
 export type GetBackupScheduleError = ConvexOpError;
-/** Get the deployment's backup schedule Returns null when no schedule is configured. Requires `deployment:backups:view`. */
+/** Get backup schedule Returns null when no schedule is configured. Requires `deployment:backups:view`. */
 export const getBackupSchedule: API.OperationMethod<
   GetBackupScheduleRequest,
   GetBackupScheduleResponse,
@@ -1858,7 +1866,7 @@ export const listAuditLogEvents: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListBackupsError = ConvexOpError;
-/** List backups Backups are returned newest first. Completed backups are visible until they expire. Failed and canceled backups are visible for 30 days by default. Requires `deployment:backups:view`. */
+/** List backups Backups are returned newest first. Completed backups are visible until they expire. Failed and canceled backups are visible for 30 days. Requires `deployment:backups:view`. */
 export const listBackups: API.OperationMethod<
   ListBackupsRequest,
   ListBackupsResponse,
@@ -1982,7 +1990,7 @@ export const pauseDeployment: API.OperationMethod<
 }));
 
 export type RequestBackupError = ConvexOpError;
-/** Request a backup Requires `deployment:backups:create`. */
+/** Request backup Save `id` from the `requested` response and poll [Get backup](/deployment-api/get-backup) or [List backups](/deployment-api/list-backups). - `requested` -> `inProgress` when Convex starts creating the backup. - `requested` or `inProgress` -> `failed` if included file storage exceeds the export limit, or -> `canceled` via [Cancel backup](/deployment-api/cancel-backup). - `inProgress` -> `complete` when the ZIP is ready. [Download](/deployment-api/download-backup) or [restore](/deployment-api/restore-backup) before `expirationTime`, or [delete](/deployment-api/delete-backup) to expire it early. Get and List hide completed backups at `expirationTime` and failed or canceled backups 30 days after they end. [Scheduled backups](/deployment-api/set-backup-schedule) follow the same flow. Requires `deployment:backups:create`. */
 export const requestBackup: API.OperationMethod<
   RequestBackupRequest,
   RequestBackupResponse,
@@ -2000,7 +2008,7 @@ export const requestBackup: API.OperationMethod<
 }));
 
 export type RestoreBackupError = ConvexOpError;
-/** Start restoring a backup Creates an import that replaces all tables once confirmed through the import API. Requires the `deployment:backups:import` permission. */
+/** Restore backup Creates an import that replaces all tables once confirmed through the import API. Requires `deployment:backups:import` on each deployment involved. Restoring from another deployment's backup also requires `deployment:backups:download` on that deployment. */
 export const restoreBackup: API.OperationMethod<
   RestoreBackupRequest,
   RestoreBackupResponse,
@@ -2050,7 +2058,7 @@ export const rotateIntegrationWebhookSecret: API.OperationMethod<
 }));
 
 export type SetBackupScheduleError = ConvexOpError;
-/** Set the deployment's backup schedule Creates or replaces the deployment's single schedule. Requires `deployment:backups:configurePeriodic`. */
+/** Set backup schedule Creates or replaces the deployment's single schedule. Requires `deployment:backups:configureSchedule`. */
 export const setBackupSchedule: API.OperationMethod<
   SetBackupScheduleRequest,
   SetBackupScheduleResponse,

@@ -28,6 +28,21 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export interface AllocateGrouptoMemberRequest {
+  Module: string;
+  Operation: string;
+  ClusterId: string;
+  GroupId: number;
+  MemberName: string;
+  MemberUin: string;
+  MemberAppid: string;
+  AllocateGroupId: number;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface AllocateGrouptoMemberResponse {
+  RequestId?: string | undefined;
+}
 export interface SignCertCsr {
   CertMark: string;
   SignCsrContent: string;
@@ -120,6 +135,16 @@ export interface DownloadUserCertRequest {
 export interface DownloadUserCertResponse {
   CertName?: string | undefined;
   Cert?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface ExportCrossRegionLocalConfigFileRequest {
+  AppIdList: StringList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ExportCrossRegionLocalConfigFileResponse {
+  CrossRegionConfigFileName?: string | undefined;
+  CrossRegionConfigFile?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface GetBlockListRequest {
@@ -270,6 +295,31 @@ export interface GetTransactionDetailForUserResponse {
   ChannelName?: string | undefined;
   ContractName?: string | undefined;
   EndorserOrgList?: EndorserGroupList | undefined;
+  RequestId?: string | undefined;
+}
+export interface InviteConsortiumMemberJoinFabricChannelRequest {
+  ClusterId: string;
+  ChannelId: number;
+  ConsortiumMemberAppId: string;
+  LimitOrdererCount: number;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface InviteConsortiumMemberJoinFabricChannelResponse {
+  EventId?: number | undefined;
+  RequestId?: string | undefined;
+}
+export interface InviteExternalMemberJoinFabricChannelRequest {
+  ClusterId: string;
+  ChannelId: number;
+  ExternalBaaSId: number;
+  ExternalMemberAppId: string;
+  LimitOrdererCount: number;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface InviteExternalMemberJoinFabricChannelResponse {
+  EventId?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface PeerSet {
@@ -480,6 +530,23 @@ export interface SrvInvokeResponse {
   Data?: string | undefined;
   RequestId?: string | undefined;
 }
+export type AllocateGrouptoMemberError = TencentCloudOpError;
+export const allocateGrouptoMember: API.OperationMethod<
+  AllocateGrouptoMemberRequest,
+  AllocateGrouptoMemberResponse,
+  AllocateGrouptoMemberError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<AllocateGrouptoMemberRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<AllocateGrouptoMemberResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AllocateGrouptoMember",
+}));
+
 export type ApplyChainMakerBatchUserCertError = TencentCloudOpError;
 export const applyChainMakerBatchUserCert: API.OperationMethod<
   ApplyChainMakerBatchUserCertRequest,
@@ -487,8 +554,8 @@ export const applyChainMakerBatchUserCert: API.OperationMethod<
   ApplyChainMakerBatchUserCertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2, __c0, 2) as any as S.Schema<ApplyChainMakerBatchUserCertRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<ApplyChainMakerBatchUserCertResponse>,
+  input: __S(6, __c1, 2) as any as S.Schema<ApplyChainMakerBatchUserCertRequest>,
+  output: __S(7, __c1, 3) as any as S.Schema<ApplyChainMakerBatchUserCertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -504,8 +571,8 @@ export const applyUserCert: API.OperationMethod<
   ApplyUserCertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<ApplyUserCertRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<ApplyUserCertResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<ApplyUserCertRequest>,
+  output: __S(69, __c17, 1) as any as S.Schema<ApplyUserCertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -521,8 +588,8 @@ export const describeFabricBlock: API.OperationMethod<
   DescribeFabricBlockError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<DescribeFabricBlockRequest>,
-  output: __S(75, __c18, 3) as any as S.Schema<DescribeFabricBlockResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<DescribeFabricBlockRequest>,
+  output: __S(119, __c29, 3) as any as S.Schema<DescribeFabricBlockResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -538,8 +605,8 @@ export const describeFabricTransaction: API.OperationMethod<
   DescribeFabricTransactionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<DescribeFabricTransactionRequest>,
-  output: __S(97, __c24, 1) as any as S.Schema<DescribeFabricTransactionResponse>,
+  input: __S(120, __c30, 0) as any as S.Schema<DescribeFabricTransactionRequest>,
+  output: __S(121, __c30, 1) as any as S.Schema<DescribeFabricTransactionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -555,14 +622,31 @@ export const downloadUserCert: API.OperationMethod<
   DownloadUserCertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<DownloadUserCertRequest>,
-  output: __S(101, __c25, 1) as any as S.Schema<DownloadUserCertResponse>,
+  input: __S(124, __c31, 0) as any as S.Schema<DownloadUserCertRequest>,
+  output: __S(125, __c31, 1) as any as S.Schema<DownloadUserCertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DownloadUserCert",
+}));
+
+export type ExportCrossRegionLocalConfigFileError = TencentCloudOpError;
+export const exportCrossRegionLocalConfigFile: API.OperationMethod<
+  ExportCrossRegionLocalConfigFileRequest,
+  ExportCrossRegionLocalConfigFileResponse,
+  ExportCrossRegionLocalConfigFileError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c32, 0) as any as S.Schema<ExportCrossRegionLocalConfigFileRequest>,
+  output: __S(129, __c32, 1) as any as S.Schema<ExportCrossRegionLocalConfigFileResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExportCrossRegionLocalConfigFile",
 }));
 
 export type GetBlockListError = TencentCloudOpError;
@@ -572,8 +656,8 @@ export const getBlockList: API.OperationMethod<
   GetBlockListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<GetBlockListRequest>,
-  output: __S(107, __c26, 3) as any as S.Schema<GetBlockListResponse>,
+  input: __S(132, __c33, 0) as any as S.Schema<GetBlockListRequest>,
+  output: __S(135, __c33, 3) as any as S.Schema<GetBlockListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -589,8 +673,8 @@ export const getBlockTransactionListForUser: API.OperationMethod<
   GetBlockTransactionListForUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<GetBlockTransactionListForUserRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<GetBlockTransactionListForUserResponse>,
+  input: __S(136, __c34, 0) as any as S.Schema<GetBlockTransactionListForUserRequest>,
+  output: __S(142, __c35, 2) as any as S.Schema<GetBlockTransactionListForUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -606,8 +690,8 @@ export const getClusterSummary: API.OperationMethod<
   GetClusterSummaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<GetClusterSummaryRequest>,
-  output: __S(117, __c29, 1) as any as S.Schema<GetClusterSummaryResponse>,
+  input: __S(144, __c36, 0) as any as S.Schema<GetClusterSummaryRequest>,
+  output: __S(145, __c36, 1) as any as S.Schema<GetClusterSummaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -623,8 +707,8 @@ export const getInvokeTx: API.OperationMethod<
   GetInvokeTxError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<GetInvokeTxRequest>,
-  output: __S(121, __c30, 1) as any as S.Schema<GetInvokeTxResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<GetInvokeTxRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<GetInvokeTxResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -640,8 +724,8 @@ export const getLatestTransactionList: API.OperationMethod<
   GetLatestTransactionListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<GetLatestTransactionListRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<GetLatestTransactionListResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<GetLatestTransactionListRequest>,
+  output: __S(142, __c35, 2) as any as S.Schema<GetLatestTransactionListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -657,14 +741,48 @@ export const getTransactionDetailForUser: API.OperationMethod<
   GetTransactionDetailForUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetTransactionDetailForUserRequest>,
-  output: __S(15, __c3, 3) as any as S.Schema<GetTransactionDetailForUserResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetTransactionDetailForUserRequest>,
+  output: __S(23, __c5, 3) as any as S.Schema<GetTransactionDetailForUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTransactionDetailForUser",
+}));
+
+export type InviteConsortiumMemberJoinFabricChannelError = TencentCloudOpError;
+export const inviteConsortiumMemberJoinFabricChannel: API.OperationMethod<
+  InviteConsortiumMemberJoinFabricChannelRequest,
+  InviteConsortiumMemberJoinFabricChannelResponse,
+  InviteConsortiumMemberJoinFabricChannelError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c6, 0) as any as S.Schema<InviteConsortiumMemberJoinFabricChannelRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<InviteConsortiumMemberJoinFabricChannelResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "InviteConsortiumMemberJoinFabricChannel",
+}));
+
+export type InviteExternalMemberJoinFabricChannelError = TencentCloudOpError;
+export const inviteExternalMemberJoinFabricChannel: API.OperationMethod<
+  InviteExternalMemberJoinFabricChannelRequest,
+  InviteExternalMemberJoinFabricChannelResponse,
+  InviteExternalMemberJoinFabricChannelError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c8, 0) as any as S.Schema<InviteExternalMemberJoinFabricChannelRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<InviteExternalMemberJoinFabricChannelResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "InviteExternalMemberJoinFabricChannel",
 }));
 
 export type InvokeError = TencentCloudOpError;
@@ -674,8 +792,8 @@ export const invoke: API.OperationMethod<
   InvokeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<InvokeRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<InvokeResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<InvokeRequest>,
+  output: __S(37, __c9, 1) as any as S.Schema<InvokeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -691,8 +809,8 @@ export const invokeChainMakerContract: API.OperationMethod<
   InvokeChainMakerContractError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<InvokeChainMakerContractRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<InvokeChainMakerContractResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<InvokeChainMakerContractRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<InvokeChainMakerContractResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -708,8 +826,8 @@ export const invokeChainMakerDemoContract: API.OperationMethod<
   InvokeChainMakerDemoContractError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<InvokeChainMakerDemoContractRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<InvokeChainMakerDemoContractResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<InvokeChainMakerDemoContractRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<InvokeChainMakerDemoContractResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -725,8 +843,8 @@ export const invokeFabricChaincode: API.OperationMethod<
   InvokeFabricChaincodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<InvokeFabricChaincodeRequest>,
-  output: __S(40, __c10, 0) as any as S.Schema<InvokeFabricChaincodeResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<InvokeFabricChaincodeRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<InvokeFabricChaincodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -742,8 +860,8 @@ export const query: API.OperationMethod<
   QueryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<QueryRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<QueryResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<QueryRequest>,
+  output: __S(65, __c16, 1) as any as S.Schema<QueryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -759,8 +877,8 @@ export const queryChainMakerBlockTransaction: API.OperationMethod<
   QueryChainMakerBlockTransactionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<QueryChainMakerBlockTransactionRequest>,
-  output: __S(53, __c13, 1) as any as S.Schema<QueryChainMakerBlockTransactionResponse>,
+  input: __S(72, __c18, 0) as any as S.Schema<QueryChainMakerBlockTransactionRequest>,
+  output: __S(77, __c19, 1) as any as S.Schema<QueryChainMakerBlockTransactionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -776,8 +894,8 @@ export const queryChainMakerContract: API.OperationMethod<
   QueryChainMakerContractError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<QueryChainMakerContractRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<QueryChainMakerContractResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<QueryChainMakerContractRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<QueryChainMakerContractResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -793,8 +911,8 @@ export const queryChainMakerDemoBlockTransaction: API.OperationMethod<
   QueryChainMakerDemoBlockTransactionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<QueryChainMakerDemoBlockTransactionRequest>,
-  output: __S(53, __c13, 1) as any as S.Schema<QueryChainMakerDemoBlockTransactionResponse>,
+  input: __S(88, __c22, 0) as any as S.Schema<QueryChainMakerDemoBlockTransactionRequest>,
+  output: __S(77, __c19, 1) as any as S.Schema<QueryChainMakerDemoBlockTransactionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -810,8 +928,8 @@ export const queryChainMakerDemoContract: API.OperationMethod<
   QueryChainMakerDemoContractError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<QueryChainMakerDemoContractRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<QueryChainMakerDemoContractResponse>,
+  input: __S(92, __c23, 0) as any as S.Schema<QueryChainMakerDemoContractRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<QueryChainMakerDemoContractResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -827,8 +945,8 @@ export const queryChainMakerDemoTransaction: API.OperationMethod<
   QueryChainMakerDemoTransactionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<QueryChainMakerDemoTransactionRequest>,
-  output: __S(80, __c20, 0) as any as S.Schema<QueryChainMakerDemoTransactionResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<QueryChainMakerDemoTransactionRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<QueryChainMakerDemoTransactionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -844,8 +962,8 @@ export const queryChainMakerTransaction: API.OperationMethod<
   QueryChainMakerTransactionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<QueryChainMakerTransactionRequest>,
-  output: __S(80, __c20, 0) as any as S.Schema<QueryChainMakerTransactionResponse>,
+  input: __S(104, __c26, 0) as any as S.Schema<QueryChainMakerTransactionRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<QueryChainMakerTransactionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -861,8 +979,8 @@ export const queryFabricChaincode: API.OperationMethod<
   QueryFabricChaincodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<QueryFabricChaincodeRequest>,
-  output: __S(40, __c10, 0) as any as S.Schema<QueryFabricChaincodeResponse>,
+  input: __S(108, __c27, 0) as any as S.Schema<QueryFabricChaincodeRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<QueryFabricChaincodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -878,8 +996,8 @@ export const srvInvoke: API.OperationMethod<
   SrvInvokeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<SrvInvokeRequest>,
-  output: __S(93, __c23, 1) as any as S.Schema<SrvInvokeResponse>,
+  input: __S(112, __c28, 0) as any as S.Schema<SrvInvokeRequest>,
+  output: __S(113, __c28, 1) as any as S.Schema<SrvInvokeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -894,17 +1012,43 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Module: S.String,
+          Operation: S.String,
+          ClusterId: S.String,
+          GroupId: S.Number,
+          MemberName: S.String,
+          MemberUin: S.String,
+          MemberAppid: S.String,
+          AllocateGroupId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tbaas", version: "2018-04-16", action: "AllocateGrouptoMember" }),
+        ),
+      ).annotate({ identifier: "AllocateGrouptoMemberRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AllocateGrouptoMemberResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           CertMark: S.String,
           SignCsrContent: S.String,
         }),
       ).annotate({ identifier: "SignCertCsr" });
     case 1:
-      return S.Array(__S(0, __c0, 0));
+      return S.Array(__S(4, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          SignUserCsrList: __S(1, __c0, 1),
+          SignUserCsrList: __S(5, __c1, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -917,19 +1061,331 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SignUserCrtList: S.optional(__S(4, __c1, 0)),
+          SignUserCrtList: S.optional(__S(8, __c2, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApplyChainMakerBatchUserCertResponse" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Module: S.String,
+          Operation: S.String,
+          ClusterId: S.String,
+          ChannelName: S.String,
+          PeerName: S.String,
+          PeerGroup: S.String,
+          TxId: S.String,
+          GroupName: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "tbaas", version: "2018-04-16", action: "GetInvokeTx" })),
+      ).annotate({ identifier: "GetInvokeTxRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TxValidationCode: S.optional(S.Number),
+          TxValidationMsg: S.optional(S.String),
+          BlockId: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetInvokeTxResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Module: S.String,
+          Operation: S.String,
+          GroupId: S.Number,
+          ChannelId: S.Number,
+          LatestBlockNumber: S.Number,
+          GroupName: S.String,
+          ChannelName: S.String,
+          ClusterId: S.String,
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tbaas", version: "2018-04-16", action: "GetLatestTransactionList" }),
+        ),
+      ).annotate({ identifier: "GetLatestTransactionListRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Module: S.String,
+          Operation: S.String,
+          ClusterId: S.String,
+          GroupName: S.String,
+          ChannelName: S.String,
+          BlockId: S.Number,
+          TransactionId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tbaas",
+            version: "2018-04-16",
+            action: "GetTransactionDetailForUser",
+          }),
+        ),
+      ).annotate({ identifier: "GetTransactionDetailForUserRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          EndorserGroupName: S.optional(S.String),
+          EndorserPeerList: S.optional(__S(8, __c2, 0)),
+        }),
+      ).annotate({ identifier: "EndorserGroup" });
+    case 2:
+      return S.Array(__S(21, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TransactionId: S.optional(S.String),
+          TransactionHash: S.optional(S.String),
+          CreateOrgName: S.optional(S.String),
+          TransactionType: S.optional(S.String),
+          TransactionStatus: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          TransactionData: S.optional(S.String),
+          BlockId: S.optional(S.Number),
+          BlockHash: S.optional(S.String),
+          BlockHeight: S.optional(S.Number),
+          ChannelName: S.optional(S.String),
+          ContractName: S.optional(S.String),
+          EndorserOrgList: S.optional(__S(22, __c5, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetTransactionDetailForUserResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          ChannelId: S.Number,
+          ConsortiumMemberAppId: S.String,
+          LimitOrdererCount: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tbaas",
+            version: "2018-04-16",
+            action: "InviteConsortiumMemberJoinFabricChannel",
+          }),
+        ),
+      ).annotate({ identifier: "InviteConsortiumMemberJoinFabricChannelRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          EventId: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InviteConsortiumMemberJoinFabricChannelResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          ChannelId: S.Number,
+          ExternalBaaSId: S.Number,
+          ExternalMemberAppId: S.String,
+          LimitOrdererCount: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tbaas",
+            version: "2018-04-16",
+            action: "InviteExternalMemberJoinFabricChannel",
+          }),
+        ),
+      ).annotate({ identifier: "InviteExternalMemberJoinFabricChannelRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Module: S.String,
+          Operation: S.String,
+          ClusterId: S.String,
+          ChaincodeName: S.String,
+          ChannelName: S.String,
+          Peers: __S(41, __c10, 1),
+          FuncName: S.String,
+          GroupName: S.String,
+          Args: S.optional(__S(8, __c2, 0)),
+          AsyncFlag: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "tbaas", version: "2018-04-16", action: "Invoke" })),
+      ).annotate({ identifier: "InvokeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Events: S.optional(S.String),
+          TxId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InvokeResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PeerName: S.String,
+          OrgName: S.String,
+        }),
+      ).annotate({ identifier: "PeerSet" });
+    case 1:
+      return S.Array(__S(40, __c10, 0));
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          ChainId: S.String,
+          ContractName: S.String,
+          FuncName: S.String,
+          FuncParam: S.optional(S.String),
+          AsyncFlag: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tbaas", version: "2018-04-16", action: "InvokeChainMakerContract" }),
+        ),
+      ).annotate({ identifier: "InvokeChainMakerContractRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Code: S.optional(S.Number),
+          CodeMessage: S.optional(S.String),
+          TxId: S.optional(S.String),
+          GasUsed: S.optional(S.Number),
+          Message: S.optional(S.String),
+          Result: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChainMakerContractResult" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Result: S.optional(__S(48, __c12, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InvokeChainMakerContractResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          ChainId: S.String,
+          ContractName: S.String,
+          FuncName: S.String,
+          FuncParam: S.optional(S.String),
+          AsyncFlag: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tbaas",
+            version: "2018-04-16",
+            action: "InvokeChainMakerDemoContract",
+          }),
+        ),
+      ).annotate({ identifier: "InvokeChainMakerDemoContractRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          ChannelId: S.String,
+          ChaincodeName: S.String,
+          FuncName: S.String,
+          FuncParam: S.optional(__S(8, __c2, 0)),
+          WithAsyncResult: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tbaas", version: "2018-04-16", action: "InvokeFabricChaincode" }),
+        ),
+      ).annotate({ identifier: "InvokeFabricChaincodeRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TxId: S.optional(S.String),
+          TxStatus: S.optional(S.String),
+          TxResult: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InvokeFabricChaincodeResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Module: S.String,
+          Operation: S.String,
+          ClusterId: S.String,
+          ChaincodeName: S.String,
+          ChannelName: S.String,
+          Peers: __S(41, __c10, 1),
+          FuncName: S.String,
+          GroupName: S.String,
+          Args: S.optional(__S(8, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "tbaas", version: "2018-04-16", action: "Query" })),
+      ).annotate({ identifier: "QueryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(8, __c2, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryResponse" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -956,218 +1412,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ApplyUserCertResponse" });
   }
 }
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Module: S.String,
-          Operation: S.String,
-          ClusterId: S.String,
-          GroupName: S.String,
-          ChannelName: S.String,
-          BlockId: S.Number,
-          TransactionId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "tbaas",
-            version: "2018-04-16",
-            action: "GetTransactionDetailForUser",
-          }),
-        ),
-      ).annotate({ identifier: "GetTransactionDetailForUserRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          EndorserGroupName: S.optional(S.String),
-          EndorserPeerList: S.optional(__S(4, __c1, 0)),
-        }),
-      ).annotate({ identifier: "EndorserGroup" });
-    case 2:
-      return S.Array(__S(13, __c3, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TransactionId: S.optional(S.String),
-          TransactionHash: S.optional(S.String),
-          CreateOrgName: S.optional(S.String),
-          TransactionType: S.optional(S.String),
-          TransactionStatus: S.optional(S.String),
-          CreateTime: S.optional(S.String),
-          TransactionData: S.optional(S.String),
-          BlockId: S.optional(S.Number),
-          BlockHash: S.optional(S.String),
-          BlockHeight: S.optional(S.Number),
-          ChannelName: S.optional(S.String),
-          ContractName: S.optional(S.String),
-          EndorserOrgList: S.optional(__S(14, __c3, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetTransactionDetailForUserResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Module: S.String,
-          Operation: S.String,
-          ClusterId: S.String,
-          ChaincodeName: S.String,
-          ChannelName: S.String,
-          Peers: __S(21, __c5, 1),
-          FuncName: S.String,
-          GroupName: S.String,
-          Args: S.optional(__S(4, __c1, 0)),
-          AsyncFlag: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "tbaas", version: "2018-04-16", action: "Invoke" })),
-      ).annotate({ identifier: "InvokeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Events: S.optional(S.String),
-          TxId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InvokeResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          PeerName: S.String,
-          OrgName: S.String,
-        }),
-      ).annotate({ identifier: "PeerSet" });
-    case 1:
-      return S.Array(__S(20, __c5, 0));
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          ChainId: S.String,
-          ContractName: S.String,
-          FuncName: S.String,
-          FuncParam: S.optional(S.String),
-          AsyncFlag: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tbaas", version: "2018-04-16", action: "InvokeChainMakerContract" }),
-        ),
-      ).annotate({ identifier: "InvokeChainMakerContractRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Code: S.optional(S.Number),
-          CodeMessage: S.optional(S.String),
-          TxId: S.optional(S.String),
-          GasUsed: S.optional(S.Number),
-          Message: S.optional(S.String),
-          Result: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ChainMakerContractResult" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Result: S.optional(__S(28, __c7, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InvokeChainMakerContractResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          ChainId: S.String,
-          ContractName: S.String,
-          FuncName: S.String,
-          FuncParam: S.optional(S.String),
-          AsyncFlag: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "tbaas",
-            version: "2018-04-16",
-            action: "InvokeChainMakerDemoContract",
-          }),
-        ),
-      ).annotate({ identifier: "InvokeChainMakerDemoContractRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          ChannelId: S.String,
-          ChaincodeName: S.String,
-          FuncName: S.String,
-          FuncParam: S.optional(__S(4, __c1, 0)),
-          WithAsyncResult: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tbaas", version: "2018-04-16", action: "InvokeFabricChaincode" }),
-        ),
-      ).annotate({ identifier: "InvokeFabricChaincodeRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TxId: S.optional(S.String),
-          TxStatus: S.optional(S.String),
-          TxResult: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InvokeFabricChaincodeResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Module: S.String,
-          Operation: S.String,
-          ClusterId: S.String,
-          ChaincodeName: S.String,
-          ChannelName: S.String,
-          Peers: __S(21, __c5, 1),
-          FuncName: S.String,
-          GroupName: S.String,
-          Args: S.optional(__S(4, __c1, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "tbaas", version: "2018-04-16", action: "Query" })),
-      ).annotate({ identifier: "QueryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(4, __c1, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "QueryResponse" });
-  }
-}
-function __c12(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1186,14 +1431,14 @@ function __c12(j: number): any {
       ).annotate({ identifier: "QueryChainMakerBlockTransactionRequest" });
   }
 }
-function __c13(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(56, __c14, 0));
+      return S.Array(__S(80, __c20, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Result: S.optional(__S(52, __c13, 0)),
+          Result: S.optional(__S(76, __c19, 0)),
           BlockHeight: S.optional(S.Number),
           TxCount: S.optional(S.Number),
           BlockTimestamp: S.optional(S.Number),
@@ -1202,7 +1447,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "QueryChainMakerBlockTransactionResponse" });
   }
 }
-function __c14(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1219,7 +1464,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ChainMakerTransactionResult" });
   }
 }
-function __c15(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1236,7 +1481,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "QueryChainMakerContractRequest" });
   }
 }
-function __c16(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1255,7 +1500,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "QueryChainMakerDemoBlockTransactionRequest" });
   }
 }
-function __c17(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1276,7 +1521,95 @@ function __c17(j: number): any {
       ).annotate({ identifier: "QueryChainMakerDemoContractRequest" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          ChainId: S.String,
+          TxID: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tbaas",
+            version: "2018-04-16",
+            action: "QueryChainMakerDemoTransaction",
+          }),
+        ),
+      ).annotate({ identifier: "QueryChainMakerDemoTransactionRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Result: S.optional(__S(80, __c20, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryChainMakerDemoTransactionResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          ChainId: S.String,
+          TxID: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tbaas",
+            version: "2018-04-16",
+            action: "QueryChainMakerTransaction",
+          }),
+        ),
+      ).annotate({ identifier: "QueryChainMakerTransactionRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          ChannelId: S.String,
+          ChaincodeName: S.String,
+          FuncName: S.String,
+          FuncParam: S.optional(__S(8, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tbaas", version: "2018-04-16", action: "QueryFabricChaincode" }),
+        ),
+      ).annotate({ identifier: "QueryFabricChaincodeRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Service: S.String,
+          Method: S.String,
+          Param: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "tbaas", version: "2018-04-16", action: "SrvInvoke" })),
+      ).annotate({ identifier: "SrvInvokeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RetCode: S.optional(S.Number),
+          RetMsg: S.optional(S.String),
+          Data: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SrvInvokeResponse" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1301,7 +1634,7 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "Transaction" });
     case 2:
-      return S.Array(__S(73, __c18, 1));
+      return S.Array(__S(117, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1309,7 +1642,7 @@ function __c18(j: number): any {
           BlockHash: S.optional(S.String),
           PreBlockHash: S.optional(S.String),
           TxCount: S.optional(S.Number),
-          TransactionList: S.optional(__S(74, __c18, 2)),
+          TransactionList: S.optional(__S(118, __c29, 2)),
           CreateTimestamp: S.optional(S.String),
           ProposerOrg: S.optional(S.String),
           RequestId: S.optional(S.String),
@@ -1317,95 +1650,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DescribeFabricBlockResponse" });
   }
 }
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          ChainId: S.String,
-          TxID: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "tbaas",
-            version: "2018-04-16",
-            action: "QueryChainMakerDemoTransaction",
-          }),
-        ),
-      ).annotate({ identifier: "QueryChainMakerDemoTransactionRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Result: S.optional(__S(56, __c14, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "QueryChainMakerDemoTransactionResponse" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          ChainId: S.String,
-          TxID: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "tbaas",
-            version: "2018-04-16",
-            action: "QueryChainMakerTransaction",
-          }),
-        ),
-      ).annotate({ identifier: "QueryChainMakerTransactionRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          ChannelId: S.String,
-          ChaincodeName: S.String,
-          FuncName: S.String,
-          FuncParam: S.optional(__S(4, __c1, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tbaas", version: "2018-04-16", action: "QueryFabricChaincode" }),
-        ),
-      ).annotate({ identifier: "QueryFabricChaincodeRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Service: S.String,
-          Method: S.String,
-          Param: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "tbaas", version: "2018-04-16", action: "SrvInvoke" })),
-      ).annotate({ identifier: "SrvInvokeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          RetCode: S.optional(S.Number),
-          RetMsg: S.optional(S.String),
-          Data: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SrvInvokeResponse" });
-  }
-}
-function __c24(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1428,7 +1673,7 @@ function __c24(j: number): any {
           TxId: S.optional(S.String),
           TxHash: S.optional(S.String),
           TxStatus: S.optional(S.String),
-          JoinOrgList: S.optional(__S(4, __c1, 0)),
+          JoinOrgList: S.optional(__S(8, __c2, 0)),
           Sender: S.optional(S.String),
           CreateTime: S.optional(S.String),
           BlockHeight: S.optional(S.Number),
@@ -1439,7 +1684,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DescribeFabricTransactionResponse" });
   }
 }
-function __c25(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1463,7 +1708,32 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DownloadUserCertResponse" });
   }
 }
-function __c26(j: number): any {
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AppIdList: __S(8, __c2, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tbaas",
+            version: "2018-04-16",
+            action: "ExportCrossRegionLocalConfigFile",
+          }),
+        ),
+      ).annotate({ identifier: "ExportCrossRegionLocalConfigFileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CrossRegionConfigFileName: S.optional(S.String),
+          CrossRegionConfigFile: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExportCrossRegionLocalConfigFileResponse" });
+  }
+}
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1491,18 +1761,18 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "Block" });
     case 2:
-      return S.Array(__S(105, __c26, 1));
+      return S.Array(__S(133, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BlockList: S.optional(__S(106, __c26, 2)),
+          BlockList: S.optional(__S(134, __c33, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetBlockListResponse" });
   }
 }
-function __c27(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1526,7 +1796,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetBlockTransactionListForUserRequest" });
   }
 }
-function __c28(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1542,18 +1812,18 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "TransactionItem" });
     case 1:
-      return S.Array(__S(112, __c28, 0));
+      return S.Array(__S(140, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          TransactionList: S.optional(__S(113, __c28, 1)),
+          TransactionList: S.optional(__S(141, __c35, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetBlockTransactionListForUserResponse" });
   }
 }
-function __c29(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1587,55 +1857,6 @@ function __c29(j: number): any {
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetClusterSummaryResponse" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Module: S.String,
-          Operation: S.String,
-          ClusterId: S.String,
-          ChannelName: S.String,
-          PeerName: S.String,
-          PeerGroup: S.String,
-          TxId: S.String,
-          GroupName: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "tbaas", version: "2018-04-16", action: "GetInvokeTx" })),
-      ).annotate({ identifier: "GetInvokeTxRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TxValidationCode: S.optional(S.Number),
-          TxValidationMsg: S.optional(S.String),
-          BlockId: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetInvokeTxResponse" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Module: S.String,
-          Operation: S.String,
-          GroupId: S.Number,
-          ChannelId: S.Number,
-          LatestBlockNumber: S.Number,
-          GroupName: S.String,
-          ChannelName: S.String,
-          ClusterId: S.String,
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tbaas", version: "2018-04-16", action: "GetLatestTransactionList" }),
-        ),
-      ).annotate({ identifier: "GetLatestTransactionListRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

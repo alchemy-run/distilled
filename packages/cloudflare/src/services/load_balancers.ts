@@ -312,6 +312,14 @@ export type PatchPoolsNotificationEmail = "";
 export interface BulkEditPoolsRequest {
   /** Identifier. */
   accountId: string;
+  /** Page of pools to update, starting at 1. Defaults to 1. Ignored when a nonzero offset is provided. */
+  page?: number | undefined;
+  /** Maximum number of pools to update. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Takes precedence over limit. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Ignored when per_page is provided. */
+  limit?: number | undefined;
+  /** Number of pools to skip before applying changes. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero. A nonzero value takes precedence over page. */
+  offset?: number | undefined;
   /** The email address to send health status notifications to. This field is now deprecated in favor of Cloudflare Notifications for Load Balancing, so only resetting this field with an empty string `""` is accepted. */
   notificationEmail?: PatchPoolsNotificationEmail | (string & {}) | undefined;
 }
@@ -1863,6 +1871,14 @@ export interface ListAccountUsageResponse {
 export interface ListLoadBalancersForAccountRequest {
   /** Identifier. */
   accountId: string;
+  /** Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records. */
+  page?: number | undefined;
+  /** Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records. */
+  limit?: number | undefined;
+  /** Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records. */
+  offset?: number | undefined;
 }
 export interface LoadBalancer {
   /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
@@ -1911,9 +1927,21 @@ export interface LoadBalancer {
   zoneName?: string | null | undefined;
 }
 export type ListLoadBalancersForAccountResponseResult = Array<LoadBalancer>;
-export type ListLoadBalancersForAccountResponse = ListLoadBalancersForAccountResponseResult;
+export interface ListLoadBalancersForAccountResponse {
+  result: ListLoadBalancersForAccountResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface ListLoadBalancersForZoneRequest {
   zoneId: string;
+  /** Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records. */
+  page?: number | undefined;
+  /** Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records. */
+  limit?: number | undefined;
+  /** Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records. */
+  offset?: number | undefined;
 }
 export type ListLoadBalancersForZoneResponseResult = Array<LoadBalancer>;
 export interface ListLoadBalancersForZoneResponse {
@@ -1947,6 +1975,14 @@ export interface ListMonitorGroupReferencesResponse {
 export interface ListMonitorGroupsRequest {
   /** Identifier. */
   accountId: string;
+  /** Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records. */
+  page?: number | undefined;
+  /** Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records. */
+  limit?: number | undefined;
+  /** Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records. */
+  offset?: number | undefined;
 }
 /** List of monitors in this group */
 export type MonitorGroupMembers = Array<MonitorGroupMember>;
@@ -1990,6 +2026,14 @@ export interface ListMonitorReferencesResponse {
 export interface ListMonitorsRequest {
   /** Identifier. */
   accountId: string;
+  /** Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records. */
+  page?: number | undefined;
+  /** Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records. */
+  limit?: number | undefined;
+  /** Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records. */
+  offset?: number | undefined;
 }
 export interface LoadBalancingMonitor {
   /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
@@ -2056,6 +2100,14 @@ export interface ListPoolReferencesResponse {
 export interface ListPoolsRequest {
   /** Identifier. */
   accountId: string;
+  /** Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records. */
+  page?: number | undefined;
+  /** Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records. */
+  limit?: number | undefined;
+  /** Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records. */
+  offset?: number | undefined;
   /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitor?: string | undefined;
 }
@@ -2968,21 +3020,32 @@ export const listAccountUsage: API.OperationMethod<
 
 export type ListLoadBalancersForAccountError = CloudflareOpError;
 /** List Account Load Balancers List configured account-scoped load balancers. */
-export const listLoadBalancersForAccount: API.OperationMethod<
+export const listLoadBalancersForAccount: API.PaginatedOperationMethod<
   ListLoadBalancersForAccountRequest,
   ListLoadBalancersForAccountResponse,
   ListLoadBalancersForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<ListLoadBalancersForAccountRequest>,
-  output: __S(689, __c43, 1) as any as S.Schema<ListLoadBalancersForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListLoadBalancersForAccount",
-}));
+  CloudflareOpContext,
+  LoadBalancer
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(688, __c43, 0) as any as S.Schema<ListLoadBalancersForAccountRequest>,
+    output: __S(706, __c44, 2) as any as S.Schema<ListLoadBalancersForAccountResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListLoadBalancersForAccount",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListLoadBalancersForZoneError = CloudflareOpError;
 /** List Load Balancers List configured load balancers. */
@@ -2995,7 +3058,7 @@ export const listLoadBalancersForZone: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(720, __c45, 0) as any as S.Schema<ListLoadBalancersForZoneRequest>,
-    output: __S(721, __c45, 1) as any as S.Schema<ListLoadBalancersForZoneResponse>,
+    output: __S(706, __c44, 2) as any as S.Schema<ListLoadBalancersForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3290,6 +3353,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
           notificationEmail: S.optional(S.String.pipe(T.Body("notification_email"))),
         })
           .pipe(
@@ -4470,14 +4537,14 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/load_balancers", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLoadBalancersForAccountRequest" });
-    case 1:
-      return S.suspend(() =>
-        __S(705, __c44, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLoadBalancersForAccountResponse" });
   }
 }
 function __c44(j: number): any {
@@ -4517,6 +4584,13 @@ function __c44(j: number): any {
       ).annotate({ identifier: "LoadBalancer" });
     case 1:
       return S.Array(__S(704, __c44, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(705, __c44, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancersForAccountResponse" });
   }
 }
 function __c45(j: number): any {
@@ -4525,17 +4599,14 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/load_balancers", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLoadBalancersForZoneRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(705, __c44, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLoadBalancersForZoneResponse" });
   }
 }
 function __c46(j: number): any {
@@ -4585,6 +4656,10 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -4641,6 +4716,10 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -4711,6 +4790,10 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
           monitor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(

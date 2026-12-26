@@ -40,7 +40,7 @@ export class WorkspaceMemberNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 400, message: { includes: "is not in the Workspace" } }],
   )
 {
@@ -2518,9 +2518,7 @@ export interface WorkspaceRateLimitListResponse {
   /** Opaque cursor for the next page of results, or `null` when no entries remain beyond this response. */
   next_page: string | null;
 }
-/** Timestamp field to sort by. Defaults to `created_at`. Enrollments with the same timestamp are sorted by `id`. */
 export type ListAcademyEnrollmentsRequestOrderBy = "created_at" | "updated_at";
-/** Sort direction. Defaults to `desc`, newest first. */
 export type ListAcademyEnrollmentsRequestOrder = "asc" | "desc";
 export interface ListAcademyEnrollmentsRequest {
   /** Timestamp field to sort by. Defaults to `created_at`. Enrollments with the same timestamp are sorted by `id`. */
@@ -2594,9 +2592,7 @@ export interface AcademyEnrollmentListResponse {
   next_page: string | null;
 }
 export type ListApiKeysRequestStatus = "active" | "archived" | "expired" | "inactive";
-/** Filter by type of API key. Admin API keys are listed only if you ask for them. */
 export type ListApiKeysRequestKeyTypesList = Array<ApiKeyType | (string & {})>;
-/** Filter by the ID of the user or service account that the API key acts as. An empty value matches the API keys that act as neither. */
 export type ListApiKeysRequestPrincipalIdsList = Array<string>;
 export interface ListApiKeysRequest {
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */
@@ -2713,9 +2709,7 @@ export interface FederationRuleWorkspaceListResponse {
   next_page: string | null;
 }
 export type ListInvitesRequestStatusesItem = "accepted" | "expired" | "pending";
-/** Filter by Invite status. Repeatable; values are OR'ed together. Omit to return `pending`, `accepted`, and `expired` Invites alike. */
 export type ListInvitesRequestStatusesList = Array<ListInvitesRequestStatusesItem | (string & {})>;
-/** Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together. Accepted values depend on the organization type: Console and API organizations accept `user`, `developer`, `billing`, `admin`, and `claude_code_user`; Claude Enterprise organizations accept `user`, `owner`, `primary_owner`, `membership_admin`, and `managed`. */
 export type ListInvitesRequestRolesList = Array<string>;
 export interface ListInvitesRequest {
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */
@@ -3112,7 +3106,6 @@ export interface ListTelemetryDestinationWorkspacesResponse {
   /** Cursor for the next page. Null on the last page. */
   next_page: string | null;
 }
-/** Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together. Accepted values depend on the organization type: Console and API organizations accept `user`, `developer`, `billing`, `admin`, and `claude_code_user`; Claude Enterprise organizations accept `user`, `owner`, `primary_owner`, `membership_admin`, and `managed`. */
 export type ListUsersRequestRolesList = Array<string>;
 export interface ListUsersRequest {
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */
@@ -3160,9 +3153,7 @@ export interface ListResponseWorkspaceMemberSchema {
   /** Last ID in the `data` list. Can be used as the `after_id` for the next page. */
   last_id: string | null;
 }
-/** Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`. */
 export type ListWorkspacesRequestUserProfileIdsList = Array<string>;
-/** Only the Workspaces with these IDs, at most 100. `include_archived` and `include_default` still apply, and IDs of Workspaces the caller can't list are left out. */
 export type ListWorkspacesRequestIdsList = Array<string>;
 export interface ListWorkspacesRequest {
   /** Whether to include Workspaces that have been archived in the response */

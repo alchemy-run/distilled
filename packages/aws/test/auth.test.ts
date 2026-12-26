@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as HttpClient from "effect/http/HttpClient";
@@ -12,6 +13,21 @@ import * as PlatformError from "effect/PlatformError";
 import * as Redacted from "effect/Redacted";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { makeAuthService, ssoRoleCredentialsCacheName, ssoTokenCacheName } from "../src/auth.ts";
+
+// These tests change process.env between cases, and Effect's default
+// ConfigProvider reads it once, so each run gets a provider over the
+// environment as it is now.
+const withCurrentEnv = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  Effect.suspend(() =>
+    effect.pipe(
+      Effect.provideService(
+        ConfigProvider.ConfigProvider,
+        ConfigProvider.fromEnv({ env: { ...process.env } as Record<string, string> }),
+      ),
+    ),
+  );
+const runPromiseWithEnv = <A, E>(effect: Effect.Effect<A, E>) =>
+  Effect.runPromise(withCurrentEnv(effect));
 
 const sha1 = (input: string) => createHash("sha1").update(input).digest("hex");
 
@@ -117,7 +133,7 @@ const harness = (home: string) => {
   const layer = Layer.mergeAll(fs, http, Path.layer);
 
   const load = (profile: string) =>
-    Effect.runPromise(
+    runPromiseWithEnv(
       Effect.flatMap(makeAuthService(), (auth) => auth.loadProfileCredentials(profile)).pipe(
         Effect.provide(layer),
       ),
@@ -325,7 +341,7 @@ describe("SSO role credentials cache (#565)", () => {
     );
     const layer = Layer.mergeAll(fs, http, Path.layer);
     for (const profile of ["dev", "prod"]) {
-      await Effect.runPromise(
+      await runPromiseWithEnv(
         Effect.flatMap(makeAuthService(), (auth) => auth.loadProfileCredentials(profile)).pipe(
           Effect.provide(layer),
         ),
@@ -464,7 +480,7 @@ describe("SSO access token refresh (#886)", () => {
     );
 
     const run = () =>
-      Effect.runPromise(
+      runPromiseWithEnv(
         Effect.flatMap(makeAuthService(), (auth) => auth.loadProfileCredentials("dev")).pipe(
           Effect.provide(Layer.mergeAll(fs, http, Path.layer)),
           Effect.result,
@@ -694,7 +710,7 @@ describe("SSO hosts follow the partition of sso_region", () => {
         ),
       );
 
-      await Effect.runPromise(
+      await runPromiseWithEnv(
         Effect.flatMap(makeAuthService(), (auth) => auth.loadProfileCredentials("dev")).pipe(
           Effect.provide(Layer.mergeAll(fs, http, Path.layer)),
         ),
@@ -744,7 +760,7 @@ describe("AWS_CONFIG_FILE", () => {
   );
 
   const loadFailure = (profile: string) =>
-    Effect.runPromise(
+    runPromiseWithEnv(
       Effect.flatMap(makeAuthService(), (auth) => auth.loadProfile(profile)).pipe(
         Effect.provide(Layer.mergeAll(FileSystem.layerNoop({}), Path.layer, noHttp)),
         Effect.flip,

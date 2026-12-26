@@ -103,7 +103,7 @@ export class Gone
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 410 }],
   )
 {
@@ -126,7 +126,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -143,7 +143,7 @@ export class ProfileNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/code": "profile_not_found" } }],
   )
 {
@@ -161,7 +161,7 @@ export class SessionEnded
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 410, body: { "/error/code": "session_ended" } }],
   )
 {
@@ -2520,7 +2520,7 @@ export interface CreateSessionRequest {
   stealth?: CreateSessionRequestStealth | undefined;
   /** Deprecated. Use `stealth` instead; this stops working on 2027-03-09. Until then, a request that sets any of these fields keeps the browser it got before and `stealth` is ignored. `humanizeInteractions` is on unless set to false. */
   stealthConfig?: CreateSessionRequestStealthConfig | undefined;
-  /** Session timeout duration in milliseconds. Default is 300000 (5 minutes). On Launch and Scale, a value over the plan's maximum runs at the maximum; the response's `timeout` shows the value used. */
+  /** Session timeout duration in milliseconds. Default is 300000 (5 minutes). A value over the plan's maximum is rejected with `session_timeout_exceeded`. */
   timeout?: number | undefined;
   useProxy?: CreateSessionRequestUseProxy | undefined;
   /** Custom user agent string for the browser session */

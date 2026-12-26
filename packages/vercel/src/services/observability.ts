@@ -71,7 +71,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -228,7 +228,7 @@ export interface ListObservabilityMetricsRequest {
   teamId: string;
   /** Projects included in custom metric discovery. Repeat the parameter for up to 20 distinct projects (`projectId=prj_a&projectId=prj_b`). */
   projectId?: ListObservabilityMetricsRequestProjectIdList | undefined;
-  /** Case-insensitive substring of the metric ID, not its description. */
+  /** Case-insensitive substring matching metric IDs, plus descriptions for system metrics (custom metrics match by ID only). */
   search?: string | undefined;
   /** Start of the discovery window for custom metrics and attributes, not a limit on historical queries. Defaults to 24 hours ago. Accepts an RFC 3339 timestamp in the past 90 days with up to millisecond precision. Includes overlapping hourly windows. */
   activeSince?: string | undefined;
@@ -284,7 +284,7 @@ export interface QueryObservabilityMetricsRequestCalendarBucket {
 }
 /** Dimensions that split results into a row or series per distinct combination. Unsupported dimensions may be ignored per metric, leaving nulls or totals. */
 export type QueryObservabilityMetricsRequestGroupByList = Array<string>;
-/** Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values. */
+/** Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in `vercel.*.count` metrics, use `count`, not `sum` (`count` returns the total). For `*_count` and numeric measure metrics, `count` counts rows and `sum` sums values. */
 export type QueryObservabilityMetricsRequestMetricsValueCase0Aggregation =
   | "count"
   | "sum"
@@ -304,7 +304,7 @@ export type QueryObservabilityMetricsRequestMetricsValueCase0Normalize = "percen
 export interface QueryObservabilityMetricsRequestMetricsValueCase0 {
   /** Catalog ID of the metric to aggregate. */
   metric: string;
-  /** Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values. */
+  /** Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in `vercel.*.count` metrics, use `count`, not `sum` (`count` returns the total). For `*_count` and numeric measure metrics, `count` counts rows and `sum` sums values. */
   aggregation: QueryObservabilityMetricsRequestMetricsValueCase0Aggregation | (string & {});
   /** Converts a count or sum to a per-second rate. Incompatible with `normalize` and `calendarBucket`. */
   per?: QueryObservabilityMetricsRequestMetricsValueCase0Per | (string & {}) | undefined;
@@ -411,7 +411,7 @@ export interface QueryObservabilityMetricsRequestScope {
   /** IDs of the projects included in the query. Custom metrics default to all accessible projects. Some products require a project list, such as Speed Insights, which checks Plus access per project. */
   projectIds?: QueryObservabilityMetricsRequestScopeProjectIdsList | undefined;
 }
-/** Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. */
+/** Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. Without Observability Plus, function and middleware queries must start within the last 30 minutes. */
 export interface QueryObservabilityMetricsRequestTimeRange {
   /** Inclusive start, before `end`. RFC 3339 with at most millisecond precision. */
   start: string;
@@ -445,7 +445,7 @@ export interface QueryObservabilityMetricsRequest {
   seriesSelection?: QueryObservabilityMetricsRequestSeriesSelection | undefined;
   /** Team and optional projects whose data the query includes. */
   scope: QueryObservabilityMetricsRequestScope;
-  /** Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. */
+  /** Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. Without Observability Plus, function and middleware queries must start within the last 30 minutes. */
   timeRange: QueryObservabilityMetricsRequestTimeRange;
   /** Opaque `pagination.nextCursor` for the next page of a grouped, single-event summary. Only `rowLimit` may change between pages. */
   cursor?: string | undefined;
@@ -893,7 +893,7 @@ export type ListObservabilityMetricsError =
   | PaymentRequired
   | Forbidden
   | VercelOpError;
-/** List metrics Returns the system metrics available to a team and the custom metrics recently observed for its projects. Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately. Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity. */
+/** List metrics Returns the system metrics available to a team and the custom metrics recently observed for its projects. Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately. Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity. */
 export const listObservabilityMetrics: API.OperationMethod<
   ListObservabilityMetricsRequest,
   ListObservabilityMetricsResponse,
@@ -916,7 +916,7 @@ export type QueryObservabilityMetricsError =
   | Forbidden
   | UnprocessableEntity
   | VercelOpError;
-/** Query metrics Calculates one or more system or custom metrics over a time range for a team or selected projects. Queries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route. The response includes a summary for the full time range. Setting `bucketSeconds` or `calendarBucket` also returns a time series. Groups can be ranked by their values over the full range. When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute. See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions. */
+/** Query metrics Calculates one or more system or custom metrics over a time range for a team or selected projects. Queries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route. The response includes a summary for the full time range. Setting `bucketSeconds` or `calendarBucket` also returns a time series. Groups can be ranked by their values over the full range. When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute. See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions. Built-in dimension names are camelCase, such as `requestPath` and `httpStatus`. */
 export const queryObservabilityMetrics: API.OperationMethod<
   QueryObservabilityMetricsRequest,
   QueryObservabilityMetricsResponse,

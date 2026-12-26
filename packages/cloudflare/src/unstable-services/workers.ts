@@ -844,7 +844,7 @@ export interface BindingKindSecretKey {
   /** Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki". */
   keyBase64?: Redacted.Redacted<string> | undefined;
   /** Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk". */
-  keyJwk?: unknown | undefined;
+  keyJwk?: Redacted.Redacted<unknown> | undefined;
   /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
@@ -910,6 +910,127 @@ export interface BindingKindWorkerLoader {
   /** The kind of resource that the binding provides. */
   type: BindingKindWorkerLoaderType;
 }
+/** The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256. */
+export type BindingKindOidcTokenAlg = "ES256" | "RS256";
+/** The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo. */
+export type BindingKindOidcTokenTyp = "JWT" | "oauth-wag+jwt";
+/** The kind of resource that the binding provides. */
+export type BindingKindOidcTokenType = "oidc_token";
+/** Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method. */
+export interface BindingKindOidcToken {
+  /** The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256. */
+  alg?: BindingKindOidcTokenAlg | (string & {}) | null | undefined;
+  /** The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace. */
+  audience: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo. */
+  typ?: BindingKindOidcTokenTyp | (string & {}) | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindOidcTokenType;
+}
+/** The provider the binding exchanges credentials with. */
+export type BindingKindFederatedCredentialAwsProvider = "aws";
+/** The kind of resource that the binding provides. */
+export type FederatedCredentialType = "federated_credential";
+/** Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4. */
+export interface BindingKindFederatedCredentialAws {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: BindingKindFederatedCredentialAwsProvider;
+  /** The AWS region of the STS endpoint that the binding exchanges tokens with. */
+  region: string;
+  /** The IAM role to assume, in the `aws` partition. */
+  roleArn: string;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+}
+/** The provider the binding exchanges credentials with. */
+export type FederatedCredentialGcpProvider = "gcp";
+/** Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host. */
+export interface BindingKindFederatedCredentialGcpCloudRun {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: FederatedCredentialGcpProvider;
+  /** The email address of the service account whose ID token the service receives. */
+  serviceAccount: string;
+  /** The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL. */
+  targetUrl: string;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+  /** The resource name of the workload identity pool provider that trusts the Worker's issuer. */
+  workloadIdentityProvider: string;
+}
+/** Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs. */
+export type BindingKindFederatedCredentialGcp = unknown | BindingKindFederatedCredentialGcpCloudRun;
+/** The provider the binding exchanges credentials with. */
+export type BindingKindFederatedCredentialAnthropicProvider = "anthropic";
+/** Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token. */
+export interface BindingKindFederatedCredentialAnthropic {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** The federation rule to exchange tokens under, starting with `fdrl_`. */
+  federationRuleId: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The Anthropic organization's UUID, in lowercase. */
+  organizationId: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: BindingKindFederatedCredentialAnthropicProvider;
+  /** The service account the rule targets, starting with `svac_`. */
+  serviceAccountId?: string | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+  /** The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces. */
+  workspaceId?: string | null | undefined;
+}
+/** The provider the binding exchanges credentials with. */
+export type BindingKindFederatedCredentialOpenaiProvider = "openai";
+/** Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token. */
+export interface BindingKindFederatedCredentialOpenai {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** The OpenAI workload identity provider that trusts the Worker's issuer. */
+  identityProviderId: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: BindingKindFederatedCredentialOpenaiProvider;
+  /** The OpenAI service account to get credentials for. */
+  serviceAccountId: string;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+}
+/** The provider the binding exchanges credentials with. */
+export type BindingKindFederatedCredentialAzureProvider = "azure";
+/** Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token. */
+export interface BindingKindFederatedCredentialAzure {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** The application (client) ID of the app registration, a GUID. */
+  clientId: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: BindingKindFederatedCredentialAzureProvider;
+  /** The directory (tenant) ID of the Microsoft Entra tenant, a GUID. */
+  tenantId: string;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+}
+/** Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields. */
+export type BindingKindFederatedCredential =
+  | BindingKindFederatedCredentialAws
+  | BindingKindFederatedCredentialGcp
+  | BindingKindFederatedCredentialAnthropic
+  | BindingKindFederatedCredentialOpenai
+  | BindingKindFederatedCredentialAzure;
 /** A binding to allow the Worker to communicate with resources. */
 export type BindingItem =
   | BindingKindAi
@@ -950,7 +1071,9 @@ export type BindingItem =
   | BindingKindWasmModule
   | BindingKindVpcService
   | BindingKindVpcNetwork
-  | BindingKindWorkerLoader;
+  | BindingKindWorkerLoader
+  | BindingKindOidcToken
+  | BindingKindFederatedCredential;
 /** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
 export type WorkersBindings = Array<BindingItem>;
 /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
@@ -1291,7 +1414,9 @@ export type BindingItemOutput =
   | BindingKindWasmModule
   | BindingKindVpcService
   | BindingKindVpcNetwork
-  | BindingKindWorkerLoader;
+  | BindingKindWorkerLoader
+  | BindingKindOidcToken
+  | BindingKindFederatedCredential;
 /** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
 export type WorkersBindingsOutput = Array<BindingItemOutput>;
 /** CacheW configuration for a single `type: worker` entrypoint. When present it overrides the Worker's global `cache_options.enabled` for that entrypoint, so a Worker can turn caching on globally and opt one entrypoint out, or the reverse. */
@@ -2760,14 +2885,14 @@ function __c1(j: number): any {
       ).annotate({ identifier: "DurableObjectTransferredExport" });
     case 2:
       return S.Union([
-        __S(537, __c16, 25),
-        __S(538, __c16, 26),
+        __S(545, __c17, 1),
+        __S(546, __c17, 2),
         __S(32, __c1, 0),
         __S(33, __c1, 1),
-        __S(539, __c16, 27),
+        __S(547, __c17, 3),
       ]);
     case 3:
-      return S.Union([__S(536, __c16, 24), __S(34, __c1, 2)]);
+      return S.Union([__S(544, __c17, 0), __S(34, __c1, 2)]);
     case 4:
       return S.Record(S.String, __S(35, __c1, 3));
     case 5:
@@ -2779,18 +2904,18 @@ function __c1(j: number): any {
           annotations: S.optional(__S(416, __c13, 0)),
           assets: S.optional(__S(482, __c15, 2)),
           bindings: S.optional(__S(420, __c13, 4)),
-          cacheOptions: S.optional(__S(514, __c16, 2).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(__S(522, __c16, 10).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(__S(352, __c11, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(517, __c16, 5)),
-          env: S.optional(__S(519, __c16, 7)),
+          containers: S.optional(__S(525, __c16, 13)),
+          env: S.optional(__S(527, __c16, 15)),
           exports: S.optional(__S(36, __c1, 4)),
           limits: S.optional(__S(421, __c13, 5)),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
           migrations: S.optional(__S(430, __c13, 14)),
-          placement: S.optional(__S(530, __c16, 18)),
+          placement: S.optional(__S(538, __c16, 26)),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          modules: S.optional(__S(547, __c17, 3)),
+          modules: S.optional(__S(555, __c17, 11)),
         })
           .pipe(
             T.Http({
@@ -2868,28 +2993,28 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(531, __c16, 19))),
+          annotations: S.optional(S.NullOr(__S(539, __c16, 27))),
           assets: S.optional(S.NullOr(__S(482, __c15, 2))),
-          bindings: S.optional(S.NullOr(__S(534, __c16, 22))),
-          cacheOptions: S.optional(S.NullOr(__S(514, __c16, 2)).pipe(T.Body("cache_options"))),
+          bindings: S.optional(S.NullOr(__S(542, __c16, 30))),
+          cacheOptions: S.optional(S.NullOr(__S(522, __c16, 10)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
             S.NullOr(__S(352, __c11, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          containers: S.optional(S.NullOr(__S(517, __c16, 5))),
-          env: S.optional(S.NullOr(__S(519, __c16, 7))),
-          exports: S.optional(S.NullOr(__S(542, __c16, 30))),
-          limits: S.optional(S.NullOr(__S(543, __c16, 31))),
+          containers: S.optional(S.NullOr(__S(525, __c16, 13))),
+          env: S.optional(S.NullOr(__S(527, __c16, 15))),
+          exports: S.optional(S.NullOr(__S(550, __c17, 6))),
+          limits: S.optional(S.NullOr(__S(551, __c17, 7))),
           mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
-          migrations: S.optional(S.NullOr(__S(545, __c17, 1))),
-          placement: S.optional(S.NullOr(__S(530, __c16, 18))),
+          migrations: S.optional(S.NullOr(__S(553, __c17, 9))),
+          placement: S.optional(S.NullOr(__S(538, __c16, 26))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          modules: S.optional(S.NullOr(__S(547, __c17, 3))),
+          modules: S.optional(S.NullOr(__S(555, __c17, 11))),
           authorEmail: S.String.pipe(T.Body("author_email")),
           authorId: S.String.pipe(T.Body("author_id")),
           createdOn: S.String.pipe(T.Body("created_on")),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(558, __c17, 14)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(566, __c17, 22)).pipe(T.Body("exports_reconciliation")),
           ),
           id: S.String,
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
@@ -3156,16 +3281,16 @@ function __c12(j: number): any {
           annotations: S.optional(__S(416, __c13, 0)),
           assets: S.optional(__S(482, __c15, 2)),
           bindings: S.optional(__S(420, __c13, 4)),
-          cacheOptions: S.optional(__S(514, __c16, 2).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(__S(522, __c16, 10).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(__S(352, __c11, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(517, __c16, 5)),
-          env: S.optional(__S(519, __c16, 7)),
+          containers: S.optional(__S(525, __c16, 13)),
+          env: S.optional(__S(527, __c16, 15)),
           exports: S.optional(__S(386, __c12, 2).pipe(T.KeyDictionary({}))),
           limits: S.optional(__S(421, __c13, 5)),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
           migrations: S.optional(__S(430, __c13, 14)),
-          placement: S.optional(__S(530, __c16, 18)),
+          placement: S.optional(__S(538, __c16, 26)),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
         }),
       ).annotate({ identifier: "CreatePreviewDeploymentMetadata" });
@@ -3220,7 +3345,7 @@ function __c13(j: number): any {
           algorithm: S.Unknown,
           format: S.String,
           keyBase64: S.optional(S.String.pipe(T.Body("key_base64"), T.SensitiveValue({}))),
-          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
+          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"), T.SensitiveValue({}))),
           name: S.String,
           type: S.String,
           usages: __S(510, __c15, 30),
@@ -3267,6 +3392,8 @@ function __c13(j: number): any {
         __S(512, __c16, 0),
         __S(513, __c16, 1),
         __S(483, __c15, 3),
+        __S(514, __c16, 2),
+        __S(521, __c16, 9),
       ]);
     case 4:
       return S.Array(__S(419, __c13, 3));
@@ -3337,28 +3464,28 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(531, __c16, 19))),
+          annotations: S.optional(S.NullOr(__S(539, __c16, 27))),
           assets: S.optional(S.NullOr(__S(482, __c15, 2))),
-          bindings: S.optional(S.NullOr(__S(534, __c16, 22))),
-          cacheOptions: S.optional(S.NullOr(__S(514, __c16, 2)).pipe(T.Body("cache_options"))),
+          bindings: S.optional(S.NullOr(__S(542, __c16, 30))),
+          cacheOptions: S.optional(S.NullOr(__S(522, __c16, 10)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
             S.NullOr(__S(352, __c11, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          containers: S.optional(S.NullOr(__S(517, __c16, 5))),
-          env: S.optional(S.NullOr(__S(519, __c16, 7))),
-          exports: S.optional(S.NullOr(__S(542, __c16, 30))),
-          limits: S.optional(S.NullOr(__S(543, __c16, 31))),
+          containers: S.optional(S.NullOr(__S(525, __c16, 13))),
+          env: S.optional(S.NullOr(__S(527, __c16, 15))),
+          exports: S.optional(S.NullOr(__S(550, __c17, 6))),
+          limits: S.optional(S.NullOr(__S(551, __c17, 7))),
           mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
-          migrations: S.optional(S.NullOr(__S(545, __c17, 1))),
-          placement: S.optional(S.NullOr(__S(530, __c16, 18))),
+          migrations: S.optional(S.NullOr(__S(553, __c17, 9))),
+          placement: S.optional(S.NullOr(__S(538, __c16, 26))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          modules: S.optional(S.NullOr(__S(547, __c17, 3))),
+          modules: S.optional(S.NullOr(__S(555, __c17, 11))),
           authorEmail: S.String.pipe(T.Body("author_email")),
           authorId: S.String.pipe(T.Body("author_id")),
           createdOn: S.String.pipe(T.Body("created_on")),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(558, __c17, 14)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(566, __c17, 22)).pipe(T.Body("exports_reconciliation")),
           ),
           id: S.String,
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
@@ -3661,23 +3788,101 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          alg: S.optional(S.NullOr(S.String)),
+          audience: S.String,
+          name: S.String,
+          typ: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindOidcToken" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          provider: S.String,
+          region: S.String,
+          roleArn: S.String.pipe(T.Body("role_arn")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialAws" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          provider: S.String,
+          serviceAccount: S.String.pipe(T.Body("service_account")),
+          targetUrl: S.String.pipe(T.Body("target_url")),
+          type: S.String,
+          workloadIdentityProvider: S.String.pipe(T.Body("workload_identity_provider")),
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialGcpCloudRun" });
+    case 5:
+      return S.Union([S.Unknown, __S(516, __c16, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          federationRuleId: S.String.pipe(T.Body("federation_rule_id")),
+          name: S.String,
+          organizationId: S.String.pipe(T.Body("organization_id")),
+          provider: S.String,
+          serviceAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("service_account_id"))),
+          type: S.String,
+          workspaceId: S.optional(S.NullOr(S.String).pipe(T.Body("workspace_id"))),
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialAnthropic" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
+          name: S.String,
+          provider: S.String,
+          serviceAccountId: S.String.pipe(T.Body("service_account_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialOpenai" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          clientId: S.String.pipe(T.Body("client_id")),
+          name: S.String,
+          provider: S.String,
+          tenantId: S.String.pipe(T.Body("tenant_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialAzure" });
+    case 9:
+      return S.Union([
+        __S(515, __c16, 3),
+        __S(517, __c16, 5),
+        __S(518, __c16, 6),
+        __S(519, __c16, 7),
+        __S(520, __c16, 8),
+      ]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           crossVersionCache: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cross_version_cache"))),
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "CacheOptions" });
-    case 3:
+    case 11:
       return S.Record(S.String, S.String);
-    case 4:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
           name: S.optional(S.NullOr(S.String)),
-          images: S.optional(S.NullOr(__S(515, __c16, 3)).pipe(T.KeyDictionary({}))),
+          images: S.optional(S.NullOr(__S(523, __c16, 11)).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "ContainerItem" });
-    case 5:
-      return S.Array(__S(516, __c16, 4));
-    case 6:
+    case 13:
+      return S.Array(__S(524, __c16, 12));
+    case 14:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -3686,76 +3891,76 @@ function __c16(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "EnvBindingItem" });
-    case 7:
-      return S.Record(S.String, __S(518, __c16, 6));
-    case 8:
+    case 15:
+      return S.Record(S.String, __S(526, __c16, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusSmart" });
-    case 9:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           region: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusObject" });
-    case 10:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           hostname: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusObject2" });
-    case 11:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           host: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusObject3" });
-    case 12:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
           region: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusTargeted" });
-    case 13:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           hostname: S.String,
           mode: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusTargeted2" });
-    case 14:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           host: S.String,
           mode: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusTargeted3" });
-    case 15:
-      return S.Union([__S(521, __c16, 9), __S(522, __c16, 10), __S(523, __c16, 11)]);
-    case 16:
-      return S.Array(__S(527, __c16, 15));
-    case 17:
+    case 23:
+      return S.Union([__S(529, __c16, 17), __S(530, __c16, 18), __S(531, __c16, 19)]);
+    case 24:
+      return S.Array(__S(535, __c16, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          target: __S(528, __c16, 16),
+          target: __S(536, __c16, 24),
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusTargeted4" });
-    case 18:
+    case 26:
       return S.Union([
-        __S(520, __c16, 8),
-        __S(521, __c16, 9),
-        __S(522, __c16, 10),
-        __S(523, __c16, 11),
-        __S(524, __c16, 12),
-        __S(525, __c16, 13),
-        __S(526, __c16, 14),
+        __S(528, __c16, 16),
         __S(529, __c16, 17),
+        __S(530, __c16, 18),
+        __S(531, __c16, 19),
+        __S(532, __c16, 20),
+        __S(533, __c16, 21),
+        __S(534, __c16, 22),
+        __S(537, __c16, 25),
       ]);
-    case 19:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           workersCommitSha: S.optional(S.NullOr(S.String).pipe(T.Body("workers/commit_sha"))),
@@ -3776,7 +3981,7 @@ function __c16(j: number): any {
           workersTriggeredBy: S.optional(S.NullOr(S.String).pipe(T.Body("workers/triggered_by"))),
         }),
       ).annotate({ identifier: "CreatePreviewDeploymentResponseAnnotations" });
-    case 20:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           algorithm: S.Unknown,
@@ -3786,7 +3991,7 @@ function __c16(j: number): any {
           usages: __S(510, __c15, 30),
         }),
       ).annotate({ identifier: "BindingKindSecretKeyOutput" });
-    case 21:
+    case 29:
       return S.Union([
         __S(483, __c15, 3),
         __S(484, __c15, 4),
@@ -3821,30 +4026,36 @@ function __c16(j: number): any {
         __S(483, __c15, 3),
         __S(508, __c15, 28),
         __S(509, __c15, 29),
-        __S(532, __c16, 20),
+        __S(540, __c16, 28),
         __S(511, __c15, 31),
         __S(488, __c15, 8),
         __S(512, __c16, 0),
         __S(513, __c16, 1),
         __S(483, __c15, 3),
+        __S(514, __c16, 2),
+        __S(521, __c16, 9),
       ]);
-    case 22:
-      return S.Array(__S(533, __c16, 21));
-    case 23:
+    case 30:
+      return S.Array(__S(541, __c16, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "EntrypointCacheOptions" });
-    case 24:
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          cache: S.optional(S.NullOr(__S(535, __c16, 23))),
+          cache: S.optional(S.NullOr(__S(543, __c16, 31))),
           state: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
       ).annotate({ identifier: "WorkerExport" });
-    case 25:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           container: S.optional(S.NullOr(S.String)),
@@ -3853,14 +4064,14 @@ function __c16(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "DurableObjectExport" });
-    case 26:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           state: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "DurableObjectDeletedExport" });
-    case 27:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           container: S.optional(S.NullOr(S.String)),
@@ -3870,34 +4081,30 @@ function __c16(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "DurableObjectExpectingTransferExport" });
-    case 28:
+    case 4:
       return S.Union([
-        __S(537, __c16, 25),
-        __S(538, __c16, 26),
-        __S(538, __c16, 26),
-        __S(538, __c16, 26),
-        __S(539, __c16, 27),
+        __S(545, __c17, 1),
+        __S(546, __c17, 2),
+        __S(546, __c17, 2),
+        __S(546, __c17, 2),
+        __S(547, __c17, 3),
       ]);
-    case 29:
-      return S.Union([__S(536, __c16, 24), __S(540, __c16, 28)]);
-    case 30:
-      return S.Record(S.String, __S(541, __c16, 29));
-    case 31:
+    case 5:
+      return S.Union([__S(544, __c17, 0), __S(548, __c17, 4)]);
+    case 6:
+      return S.Record(S.String, __S(549, __c17, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           cpuMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_ms"))),
           subrequests: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "CreatePreviewDeploymentResponseLimits" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
+    case 8:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "SingleStepMigrationsOutput" });
-    case 1:
-      return S.Union([__S(544, __c17, 0), __S(544, __c17, 0)]);
-    case 2:
+    case 9:
+      return S.Union([__S(552, __c17, 8), __S(552, __c17, 8)]);
+    case 10:
       return S.suspend(() =>
         S.Struct({
           contentBase64: S.String.pipe(T.Body("content_base64")),
@@ -3905,9 +4112,9 @@ function __c17(j: number): any {
           name: S.String,
         }),
       ).annotate({ identifier: "CreatePreviewDeploymentResponseModule" });
-    case 3:
-      return S.Array(__S(546, __c17, 2));
-    case 4:
+    case 11:
+      return S.Array(__S(554, __c17, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
@@ -3919,27 +4126,27 @@ function __c17(j: number): any {
           scenario: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationInfo" });
-    case 5:
-      return S.Array(__S(548, __c17, 4));
-    case 6:
+    case 13:
+      return S.Array(__S(556, __c17, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           from: S.String,
           to: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationRename" });
-    case 7:
-      return S.Array(__S(550, __c17, 6));
-    case 8:
+    case 15:
+      return S.Array(__S(558, __c17, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
           from: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationTransferPending" });
-    case 9:
-      return S.Array(__S(552, __c17, 8));
-    case 10:
+    case 17:
+      return S.Array(__S(560, __c17, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
@@ -3947,9 +4154,9 @@ function __c17(j: number): any {
           to: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationTransfer" });
-    case 11:
-      return S.Array(__S(554, __c17, 10));
-    case 12:
+    case 19:
+      return S.Array(__S(562, __c17, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
@@ -3958,20 +4165,20 @@ function __c17(j: number): any {
           scenario: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationWarning" });
-    case 13:
-      return S.Array(__S(556, __c17, 12));
-    case 14:
+    case 21:
+      return S.Array(__S(564, __c17, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           created: __S(352, __c11, 0),
           deleted: __S(352, __c11, 0),
-          info: __S(549, __c17, 5),
+          info: __S(557, __c17, 13),
           removableEntries: __S(352, __c11, 0).pipe(T.Body("removable_entries")),
-          renamed: __S(551, __c17, 7),
-          transferPending: __S(553, __c17, 9).pipe(T.Body("transfer_pending")),
-          transferred: __S(555, __c17, 11),
+          renamed: __S(559, __c17, 15),
+          transferPending: __S(561, __c17, 17).pipe(T.Body("transfer_pending")),
+          transferred: __S(563, __c17, 19),
           updated: __S(352, __c11, 0),
-          warnings: __S(557, __c17, 13),
+          warnings: __S(565, __c17, 21),
         }),
       ).annotate({ identifier: "ExportsReconciliationResult" });
   }

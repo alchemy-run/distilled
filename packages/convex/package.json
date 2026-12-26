@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/convex",
-  "version": "1.0.0-rc.24",
+  "version": "1.0.0-rc.25",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -112,7 +112,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-22",
-    "specUpdatedAt": "2026-12-22"
+    "generatedAt": "2026-12-23",
+    "specUpdatedAt": "2026-12-23"
   }
 }

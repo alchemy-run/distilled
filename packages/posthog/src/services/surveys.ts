@@ -66,7 +66,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -697,31 +697,33 @@ export interface CreateSurveyRequest {
   _create_in_folder?: string | undefined;
   form_content?: unknown | undefined;
 }
-export type MinimalFeatureFlagFiltersMap = { [key: string]: unknown | undefined };
+export type SurveyFlagFiltersMap = { [key: string]: unknown | undefined };
 /** * `server` - Server * `client` - Client * `all` - All */
 export type EvaluationRuntimeEnum = "server" | "client" | "all";
 /** Specifies where this feature flag should be evaluated * `server` - Server * `client` - Client * `all` - All */
-export type MinimalFeatureFlagEvaluationRuntime = EvaluationRuntimeEnum | BlankEnum;
+export type SurveyFlagEvaluationRuntime = EvaluationRuntimeEnum | BlankEnum;
 /** * `distinct_id` - User ID (default) * `device_id` - Device ID */
 export type BucketingIdentifierEnum = "distinct_id" | "device_id";
 /** Identifier used for bucketing users into rollout and variants * `distinct_id` - User ID (default) * `device_id` - Device ID */
-export type MinimalFeatureFlagBucketingIdentifier = BucketingIdentifierEnum | BlankEnum;
-export type MinimalFeatureFlagEvaluationContextsList = Array<string>;
-export interface MinimalFeatureFlag {
+export type SurveyFlagBucketingIdentifier = BucketingIdentifierEnum | BlankEnum;
+export type SurveyFlagEvaluationContextsList = Array<string>;
+export interface SurveyFlag {
   id?: number | undefined;
   team_id?: number | undefined;
   name?: string | undefined;
   key?: string | undefined;
-  filters?: MinimalFeatureFlagFiltersMap | undefined;
+  filters?: SurveyFlagFiltersMap | undefined;
   deleted?: boolean | undefined;
   active?: boolean | undefined;
   ensure_experience_continuity?: boolean | null | undefined;
   version?: number | null | undefined;
   /** Specifies where this feature flag should be evaluated * `server` - Server * `client` - Client * `all` - All */
-  evaluation_runtime?: MinimalFeatureFlagEvaluationRuntime | null | undefined;
+  evaluation_runtime?: SurveyFlagEvaluationRuntime | null | undefined;
   /** Identifier used for bucketing users into rollout and variants * `distinct_id` - User ID (default) * `device_id` - Device ID */
-  bucketing_identifier?: MinimalFeatureFlagBucketingIdentifier | null | undefined;
-  evaluation_contexts?: MinimalFeatureFlagEvaluationContextsList | undefined;
+  bucketing_identifier?: SurveyFlagBucketingIdentifier | null | undefined;
+  evaluation_contexts?: SurveyFlagEvaluationContextsList | undefined;
+  /** True when the caller may not read this flag, so `filters` shows no release conditions. */
+  filters_hidden: boolean;
 }
 /** * `human` - Human * `service_account` - Service account */
 export type UserTypeEnum = "human" | "service_account";
@@ -761,9 +763,9 @@ export interface SurveySerializerCreateUpdateOnlyOutput {
   description?: string | undefined;
   type?: SurveyTypeEnum | undefined;
   schedule?: string | null | undefined;
-  linked_flag?: MinimalFeatureFlag | undefined;
-  targeting_flag?: MinimalFeatureFlag | undefined;
-  internal_targeting_flag?: MinimalFeatureFlag | undefined;
+  linked_flag?: SurveyFlag | undefined;
+  targeting_flag?: SurveyFlag | undefined;
+  internal_targeting_flag?: SurveyFlag | undefined;
   /** The `array` of questions included in the survey. Each question must conform to one of the defined question types: Basic, Link, Rating, or Multiple Choice. Basic (open-ended question) - `id`: The question ID - `type`: `open` - `question`: The text of the question. - `description`: Optional description of the question. - `descriptionContentType`: Content type of the description (`html` or `text`). - `optional`: Whether the question is optional (`boolean`). - `buttonText`: Text displayed on the submit button. - `branching`: Branching logic for the question. See branching types below for details. Link (a question with a link) - `id`: The question ID - `type`: `link` - `question`: The text of the question. - `description`: Optional description of the question. - `descriptionContentType`: Content type of the description (`html` or `text`). - `optional`: Whether the question is optional (`boolean`). - `buttonText`: Text displayed on the submit button. - `link`: The URL associated with the question. - `branching`: Branching logic for the question. See branching types below for details. Rating (a question with a rating scale) - `id`: The question ID - `type`: `rating` - `question`: The text of the question. - `description`: Optional description of the question. - `descriptionContentType`: Content type of the description (`html` or `text`). - `optional`: Whether the question is optional (`boolean`). - `buttonText`: Text displayed on the submit button. - `display`: Display style of the rating (`number` or `emoji`). - `scale`: The scale of the rating (`number`). - `lowerBoundLabel`: Label for the lower bound of the scale. - `upperBoundLabel`: Label for the upper bound of the scale. - `isNpsQuestion`: Whether the question is an NPS rating. - `branching`: Branching logic for the question. See branching types below for details. Multiple choice - `id`: The question ID - `type`: `single_choice` or `multiple_choice` - `question`: The text of the question. - `description`: Optional description of the question. - `descriptionContentType`: Content type of the description (`html` or `text`). - `optional`: Whether the question is optional (`boolean`). - `buttonText`: Text displayed on the submit button. - `choices`: An array of choices for the question. - `shuffleOptions`: Whether to shuffle the order of the choices (`boolean`). - `hasOpenChoice`: Whether the question allows an open-ended response (`boolean`). - `branching`: Branching logic for the question. See branching types below for details. Branching logic can be one of the following types: Next question: Proceeds to the next question ```json { "type": "next_question" } ``` End: Ends the survey, optionally displaying a confirmation message. ```json { "type": "end" } ``` Response-based: Branches based on the response values. Available for the `rating` and `single_choice` question types. ```json { "type": "response_based", "responseValues": { "responseKey": "value" } } ``` Specific question: Proceeds to a specific question by index. ```json { "type": "specific_question", "index": 2 } ``` Translations: Each question can include inline translations. - `translations`: Object mapping language codes to translated fields. - Language codes: Canonical BCP-47-ish strings (e.g., "es", "es-MX", "zh-CN"). Aliases like "english" or "default" are rejected. The survey's `base_language` (default "en") declares the language of the untranslated text and cannot also appear as a translation key. - Translatable fields: `question`, `description`, `buttonText`, `choices`, `lowerBoundLabel`, `upperBoundLabel`, `link` Example with translations: ```json { "id": "uuid", "type": "rating", "question": "How satisfied are you?", "lowerBoundLabel": "Not satisfied", "upperBoundLabel": "Very satisfied", "translations": { "es": { "question": "¿Qué tan satisfecho estás?", "lowerBoundLabel": "No satisfecho", "upperBoundLabel": "Muy satisfecho" }, "fr": { "question": "Dans quelle mesure êtes-vous satisfait?" } } } ``` */
   questions?: unknown | undefined;
   conditions?: unknown | undefined;
@@ -884,11 +886,11 @@ export interface Survey {
   description?: string | undefined;
   type?: SurveyTypeEnum | undefined;
   schedule?: string | null | undefined;
-  linked_flag?: MinimalFeatureFlag | undefined;
+  linked_flag?: SurveyFlag | undefined;
   linked_flag_id?: number | null | undefined;
   linked_insight_id?: number | null | undefined;
-  targeting_flag?: MinimalFeatureFlag | undefined;
-  internal_targeting_flag?: MinimalFeatureFlag | undefined;
+  targeting_flag?: SurveyFlag | undefined;
+  internal_targeting_flag?: SurveyFlag | undefined;
   /** The `array` of questions included in the survey. Each question must conform to one of the defined question types: Basic, Link, Rating, or Multiple Choice. Basic (open-ended question) - `id`: The question ID - `type`: `open` - `question`: The text of the question. - `description`: Optional description of the question. - `descriptionContentType`: Content type of the description (`html` or `text`). - `optional`: Whether the question is optional (`boolean`). - `buttonText`: Text displayed on the submit button. - `branching`: Branching logic for the question. See branching types below for details. Link (a question with a link) - `id`: The question ID - `type`: `link` - `question`: The text of the question. - `description`: Optional description of the question. - `descriptionContentType`: Content type of the description (`html` or `text`). - `optional`: Whether the question is optional (`boolean`). - `buttonText`: Text displayed on the submit button. - `link`: The URL associated with the question. - `branching`: Branching logic for the question. See branching types below for details. Rating (a question with a rating scale) - `id`: The question ID - `type`: `rating` - `question`: The text of the question. - `description`: Optional description of the question. - `descriptionContentType`: Content type of the description (`html` or `text`). - `optional`: Whether the question is optional (`boolean`). - `buttonText`: Text displayed on the submit button. - `display`: Display style of the rating (`number` or `emoji`). - `scale`: The scale of the rating (`number`). - `lowerBoundLabel`: Label for the lower bound of the scale. - `upperBoundLabel`: Label for the upper bound of the scale. - `isNpsQuestion`: Whether the question is an NPS rating. - `branching`: Branching logic for the question. See branching types below for details. Multiple choice - `id`: The question ID - `type`: `single_choice` or `multiple_choice` - `question`: The text of the question. - `description`: Optional description of the question. - `descriptionContentType`: Content type of the description (`html` or `text`). - `optional`: Whether the question is optional (`boolean`). - `buttonText`: Text displayed on the submit button. - `choices`: An array of choices for the question. - `shuffleOptions`: Whether to shuffle the order of the choices (`boolean`). - `hasOpenChoice`: Whether the question allows an open-ended response (`boolean`). - `branching`: Branching logic for the question. See branching types below for details. Branching logic can be one of the following types: Next question: Proceeds to the next question ```json { "type": "next_question" } ``` End: Ends the survey, optionally displaying a confirmation message. ```json { "type": "end" } ``` Response-based: Branches based on the response values. Available for the `rating` and `single_choice` question types. ```json { "type": "response_based", "responseValues": { "responseKey": "value" } } ``` Specific question: Proceeds to a specific question by index. ```json { "type": "specific_question", "index": 2 } ``` Translations: Each question can include inline translations. - `translations`: Object mapping language codes to translated fields. - Language codes: Canonical BCP-47-ish strings (e.g., "es", "es-MX", "zh-CN"). Aliases like "english" or "default" are rejected. The survey's `base_language` (default "en") declares the language of the untranslated text and cannot also appear as a translation key. - Translatable fields: `question`, `description`, `buttonText`, `choices`, `lowerBoundLabel`, `upperBoundLabel`, `link` Example with translations: ```json { "id": "uuid", "type": "rating", "question": "How satisfied are you?", "lowerBoundLabel": "Not satisfied", "upperBoundLabel": "Very satisfied", "translations": { "es": { "question": "¿Qué tan satisfecho estás?", "lowerBoundLabel": "No satisfecho", "upperBoundLabel": "Muy satisfecho" }, "fr": { "question": "Dans quelle mesure êtes-vous satisfait?" } } } ``` */
   questions?: unknown | undefined;
   conditions?: SurveyConditionsMap | null | undefined;
@@ -1671,7 +1673,7 @@ export type CreateSurveysSummarizeResponseError =
   | Forbidden
   | NotFound
   | PosthogOpError;
-/** Summarize survey responses. When `question_index` or `question_id` is provided, returns a per-question theme summary using cached `survey.question_summaries` when fresh. When neither is provided, returns the survey-wide headline summary (delegates to summary_headline). Pass `force_refresh=true` in the body to bypass caches. */
+/** Summarize survey responses. When `question_index` or `question_id` is provided, returns a per-question theme summary using cached `survey.question_summaries` when fresh. When neither is provided, returns the survey-wide headline summary (delegates to summary_headline). Pass `force_refresh=true` in the body to bypass caches. A key or token needs `survey:write` to generate a summary; `survey:read` returns only a cached one. */
 export const createSurveysSummarizeResponse: API.OperationMethod<
   CreateSurveysSummarizeResponseRequest,
   CreateSurveysSummarizeResponseResponse,
@@ -2929,8 +2931,9 @@ function __c21(j: number): any {
           evaluation_runtime: S.optional(S.NullOr(S.Unknown)),
           bucketing_identifier: S.optional(S.NullOr(S.Unknown)),
           evaluation_contexts: S.optional(__S(320, __c20, 0)),
+          filters_hidden: S.Boolean,
         }),
-      ).annotate({ identifier: "MinimalFeatureFlag" });
+      ).annotate({ identifier: "SurveyFlag" });
     case 1:
       return S.suspend(() =>
         S.Struct({

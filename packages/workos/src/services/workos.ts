@@ -138,6 +138,7 @@ export class Forbidden
           /*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(5248, __c164, 0)),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(5216, __c163, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(64, __c2, 0)),
@@ -155,8 +156,9 @@ export class Forbidden
     | ErrorBody
     | ErrorBodyWithCode
     | InsufficientScopeErrorBodyWithRequiredScope
-    | PolicyDeniedErrorBody
     | Error403Body
+    | PolicyDeniedErrorBody
+    | Error403Body2
     | OAuthErrorBody
     | string;
   declare readonly headers?: { readonly [key: string]: string };
@@ -180,7 +182,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -2021,6 +2023,7 @@ export type ConnectedAccountConfigMap = { [key: string]: string | undefined };
 export type ConnectedAccountState = "connected" | "needs_reauthorization" | "disconnected";
 export type ConnectedAccountStateReason =
   | "establishing_member_membership_ended"
+  | "provider_endpoint_changed"
   | "client_rejected";
 export interface ConnectedAccountWarningsItem {
   code: string;
@@ -2060,7 +2063,7 @@ export interface ConnectedAccount {
   state?: ConnectedAccountState | undefined;
   /** The [User](/reference/authkit/user) whose authorization established this connection. `null` when the connection is developer-managed or its establisher is unknown, and when the establishing member lost access to the organization -- in which case `state_reason` is `establishing_member_membership_ended`. */
   established_by_user_id?: string | null | undefined;
-  /** Why WorkOS put the connection in its current `state`, or `null` when there is no WorkOS-recorded reason: - `establishing_member_membership_ended`: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials. - `client_rejected`: The authorization server of an MCP server refused the connection's OAuth client while refreshing it, for example because the client was deleted. The user must reconnect. Additional values may be added; treat an unrecognized value as an unknown reason. */
+  /** Why WorkOS put the connection in its current `state`, or `null` when there is no WorkOS-recorded reason: - `establishing_member_membership_ended`: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials. - `client_rejected`: The authorization server of an MCP server refused the connection's OAuth client while refreshing it, for example because the client was deleted. The user must reconnect. - `provider_endpoint_changed`: The custom provider changed its token or refresh endpoint. The account must reconnect. Additional values may be added; treat an unrecognized value as an unknown reason. */
   state_reason?: ConnectedAccountStateReason | null | undefined;
   /** The timestamp when the connection was created. */
   created_at?: string | undefined;
@@ -4424,6 +4427,7 @@ export type DataIntegrationsListResponseDataItemConnectedAccountState =
   | "disconnected";
 export type DataIntegrationsListResponseDataItemConnectedAccountStateReason =
   | "establishing_member_membership_ended"
+  | "provider_endpoint_changed"
   | "client_rejected";
 export type DataIntegrationsListResponseDataItemConnectedAccountWarningsItem =
   ConnectedAccountWarningsItem;
@@ -4461,7 +4465,7 @@ export interface DataIntegrationsListResponseDataItemConnectedAccount {
   state: DataIntegrationsListResponseDataItemConnectedAccountState;
   /** The [User](/reference/authkit/user) whose authorization established this connection. `null` when the connection is developer-managed or its establisher is unknown, and when the establishing member lost access to the organization -- in which case `state_reason` is `establishing_member_membership_ended`. */
   established_by_user_id?: string | null | undefined;
-  /** Why WorkOS put the connection in its current `state`, or `null` when there is no WorkOS-recorded reason: - `establishing_member_membership_ended`: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials. - `client_rejected`: The authorization server of an MCP server refused the connection's OAuth client while refreshing it, for example because the client was deleted. The user must reconnect. Additional values may be added; treat an unrecognized value as an unknown reason. */
+  /** Why WorkOS put the connection in its current `state`, or `null` when there is no WorkOS-recorded reason: - `establishing_member_membership_ended`: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials. - `client_rejected`: The authorization server of an MCP server refused the connection's OAuth client while refreshing it, for example because the client was deleted. The user must reconnect. - `provider_endpoint_changed`: The custom provider changed its token or refresh endpoint. The account must reconnect. Additional values may be added; treat an unrecognized value as an unknown reason. */
   state_reason?: DataIntegrationsListResponseDataItemConnectedAccountStateReason | null | undefined;
   /** The timestamp when the connection was created. */
   created_at: string;
@@ -4500,6 +4504,7 @@ export type DataIntegrationsListResponseDataItemConnectedAccountsItemState =
   | "disconnected";
 export type DataIntegrationsListResponseDataItemConnectedAccountsItemStateReason =
   | "establishing_member_membership_ended"
+  | "provider_endpoint_changed"
   | "client_rejected";
 export type DataIntegrationsListResponseDataItemConnectedAccountsItemWarningsItem =
   ConnectedAccountWarningsItem;
@@ -4537,7 +4542,7 @@ export interface DataIntegrationsListResponseDataItemConnectedAccountsItem {
   state: DataIntegrationsListResponseDataItemConnectedAccountsItemState;
   /** The [User](/reference/authkit/user) whose authorization established this connection. `null` when the connection is developer-managed or its establisher is unknown, and when the establishing member lost access to the organization -- in which case `state_reason` is `establishing_member_membership_ended`. */
   established_by_user_id?: string | null | undefined;
-  /** Why WorkOS put the connection in its current `state`, or `null` when there is no WorkOS-recorded reason: - `establishing_member_membership_ended`: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials. - `client_rejected`: The authorization server of an MCP server refused the connection's OAuth client while refreshing it, for example because the client was deleted. The user must reconnect. Additional values may be added; treat an unrecognized value as an unknown reason. */
+  /** Why WorkOS put the connection in its current `state`, or `null` when there is no WorkOS-recorded reason: - `establishing_member_membership_ended`: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials. - `client_rejected`: The authorization server of an MCP server refused the connection's OAuth client while refreshing it, for example because the client was deleted. The user must reconnect. - `provider_endpoint_changed`: The custom provider changed its token or refresh endpoint. The account must reconnect. Additional values may be added; treat an unrecognized value as an unknown reason. */
   state_reason?:
     | DataIntegrationsListResponseDataItemConnectedAccountsItemStateReason
     | null
@@ -6430,7 +6435,10 @@ export interface EventSchemaDataOrganizationDomain {
 }
 /** Whether this is the compatibility connection visible to undeclared clients or a standard connection for plural-aware clients. Historical events may omit this field. */
 export type EventSchemaDataConnectionRole = "compatibility" | "standard";
-export type EventSchemaDataStateReason = "establishing_member_membership_ended" | "client_rejected";
+export type EventSchemaDataStateReason =
+  | "establishing_member_membership_ended"
+  | "client_rejected"
+  | "provider_endpoint_changed";
 /** The type of resource being exported. */
 export type EventSchemaDataResourceType =
   | "users"
@@ -6755,7 +6763,7 @@ export interface EventSchemaData {
   api_key_last_4?: string | null | undefined;
   /** The ID of the User whose authorization established the connected account, or null when it is developer-managed, its establisher is unknown, or the establishing member left the organization. Historical events may omit this field. */
   established_by_user_id?: string | null | undefined;
-  /** Why WorkOS put the connected account in its current state, or null when there is no WorkOS-recorded reason. `establishing_member_membership_ended` means the member who established an organization-owned connection is no longer an active member. `client_rejected` means the authorization server of an MCP server refused the OAuth client of the connection while refreshing it. Additional values may be added. Historical events may omit this field. */
+  /** Why WorkOS put the connected account in its current state, or null when there is no WorkOS-recorded reason. `establishing_member_membership_ended` means the member who established an organization-owned connection is no longer an active member. `client_rejected` means the authorization server of an MCP server refused the OAuth client of the connection while refreshing it. `provider_endpoint_changed` means the custom provider changed its token or refresh endpoint and the account must reconnect. Additional values may be added. Historical events may omit this field. */
   state_reason?: EventSchemaDataStateReason | null | undefined;
   /** The ID of the Radar challenge. */
   radar_challenge_id?: string | undefined;
@@ -9389,7 +9397,7 @@ export interface UpdateDataIntegrationsManagementControllerDataIntegrationReques
   credentials?: DataIntegrationCredentialsDto | undefined;
   /** An API key to install or rotate for a tenant on an `api_key` integration. Upserts the tenant installation identified by `user_id` (and optional `organization_id`). */
   api_key?: ApiKeyInstallationDto | undefined;
-  /** Updates to a custom provider's OAuth definition. Only valid for custom-provider integrations. */
+  /** Updates to a custom provider's OAuth definition. Changing the token or refresh destination requires resubmitting developer-managed OAuth credentials. Both ownership types must reconnect, and organizations must resupply any credentials they manage. */
   custom_provider?: UpdateCustomProviderDefinitionDto | undefined;
 }
 /** The OAuth scopes to request for the Data Integration. Pass `null` to reset to the provider's configured scopes. */
@@ -9411,7 +9419,7 @@ export interface UpdateDataIntegrationsManagementControllerOrganizationDataInteg
   credentials?: DataIntegrationCredentialsDto | undefined;
   /** An API key to install or rotate for a tenant on an `api_key` integration. Upserts the tenant installation identified by `user_id` (and optional `organization_id`). */
   api_key?: ApiKeyInstallationDto | undefined;
-  /** Updates to a custom provider's OAuth definition. Only valid for custom-provider integrations. */
+  /** Updates to a custom provider's OAuth definition. Changing the token or refresh destination requires resubmitting developer-managed OAuth credentials. Both ownership types must reconnect, and organizations must resupply any credentials they manage. */
   custom_provider?: UpdateCustomProviderDefinitionDto | undefined;
 }
 /** Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections. */
@@ -11291,6 +11299,7 @@ export interface InsufficientScopeErrorBodyWithRequiredScope {
   /** The scope the API key needs for this request. Absent when no scope would allow it. */
   required_scope?: string | undefined;
 }
+export type Error403Body = ErrorBody | InsufficientScopeErrorBodyWithRequiredScope;
 export interface PolicyDeniedErrorBody {
   /** The error code identifying the type of error. */
   code: string;
@@ -11321,7 +11330,7 @@ export type RadarSmsChallengeErrorBody = ErrorBodyWithCode;
 export type RadarSmsSignInChallengeErrorBody = ErrorBodyWithCode;
 export type ApplicationConsentRequiredErrorBody = ErrorBodyWithCode;
 export type ActionDeniedErrorBody = ErrorBodyWithCode;
-export type Error403Body =
+export type Error403Body2 =
   | ErrorBodyWithCode
   | ErrorBodyWithCode
   | ErrorBodyWithCode
@@ -12642,6 +12651,7 @@ export const CreateOrganizationDomainsController: API.OperationMethod<
 
 export type CreateOrganizationsControllerError =
   | BadRequest
+  | Forbidden
   | Conflict
   | UnprocessableEntity
   | WorkosOpError;
@@ -12654,7 +12664,7 @@ export const CreateOrganizationsController: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11008, __c344, 0) as any as S.Schema<CreateOrganizationsControllerRequest>,
   output: __S(11041, __c345, 1) as any as S.Schema<Organization>,
-  errors: [BadRequest, Conflict, UnprocessableEntity],
+  errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
   retry: Retry.Retry,
@@ -17448,7 +17458,10 @@ export const UpdateJumpWireWebKeyController: API.OperationMethod<
   span: "UpdateJumpWireWebKeyController",
 }));
 
-export type UpdateJwtTemplatesControllerJwtTemplateError = UnprocessableEntity | WorkosOpError;
+export type UpdateJwtTemplatesControllerJwtTemplateError =
+  | Forbidden
+  | UnprocessableEntity
+  | WorkosOpError;
 /** Update JWT template Update the JWT template for the current environment. */
 export const UpdateJwtTemplatesControllerJwtTemplate: API.OperationMethod<
   UpdateJwtTemplatesControllerJwtTemplateRequest,
@@ -17458,7 +17471,7 @@ export const UpdateJwtTemplatesControllerJwtTemplate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8352, __c261, 0) as any as S.Schema<UpdateJwtTemplatesControllerJwtTemplateRequest>,
   output: __S(2112, __c66, 0) as any as S.Schema<JwtTemplate>,
-  errors: [UnprocessableEntity],
+  errors: [Forbidden, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
   retry: Retry.Retry,
@@ -18107,6 +18120,7 @@ export const WaitlistsControllerFind: API.OperationMethod<
 
 export type WidgetsPublicControllerIssueWidgetSessionTokenError =
   | BadRequest
+  | Forbidden
   | NotFound
   | UnprocessableEntity
   | WorkosOpError;
@@ -18123,7 +18137,7 @@ export const WidgetsPublicControllerIssueWidgetSessionToken: API.OperationMethod
     0,
   ) as any as S.Schema<WidgetsPublicControllerIssueWidgetSessionTokenRequest>,
   output: __S(9601, __c300, 1) as any as S.Schema<WidgetSessionTokenResponse>,
-  errors: [BadRequest, NotFound, UnprocessableEntity],
+  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
   retry: Retry.Retry,

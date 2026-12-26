@@ -222,6 +222,7 @@ export interface EndpointGetInfoResponseEndpointInfoSummary {
   modelPath: string;
   /** Model name to send in requests to the endpoint. */
   modelName: string;
+  activeDeploymentId: string;
 }
 export interface EndpointGetInfoResponseEndpointHandleMetadata {
   appId: string;
@@ -610,6 +611,7 @@ function __c4(j: number): any {
           volumeId: S.String,
           modelPath: S.String,
           modelName: S.String,
+          activeDeploymentId: S.String,
         }),
       ).annotate({ identifier: "EndpointGetInfoResponseEndpointInfoSummary" });
     case 2:

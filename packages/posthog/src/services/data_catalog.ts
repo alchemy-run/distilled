@@ -85,7 +85,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -1097,7 +1097,7 @@ export const createDataCatalogCertificationsDeprecate: API.OperationMethod<
 }));
 
 export type CreateDataCatalogJoinCandidateError = NotFound | PosthogOpError;
-/** Send joins taken from the project's code Stores joins that an agent took from the project's source code, for the tables of a warehouse source: a relation the database does not enforce, a column that stores another source's id, or the column the code passes to PostHog identify. Each candidate names its tables and columns the way the sources list them, so the tables do not need to have synced. After the tables sync, each candidate is probed, and the ones that pass become relationship proposals. The call stores nothing when any candidate names a table or column that its source does not have. */
+/** Send joins taken from the project's code Stores joins that an agent took from the project's source code, for the tables of a warehouse source: a relation the database does not enforce, a column that stores another source's id, or the column the code passes to PostHog identify. Each candidate names its tables and columns the way the sources list them, so the tables do not need to have synced. A few minutes later, each candidate is checked once against the synced data, and the ones that match become relationship proposals. The call stores nothing when any candidate names a table or column that its source does not have. */
 export const createDataCatalogJoinCandidate: API.OperationMethod<
   CreateDataCatalogJoinCandidateRequest,
   JoinCandidatesResponse,

@@ -129,7 +129,7 @@ export class CachedCIMDURLDoesNotExistException
     "CachedCIMDURLDoesNotExistException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CodeDeliveryFailureException
   extends /*@__PURE__*/ S.TaggedError<CodeDeliveryFailureException>()(
     "CodeDeliveryFailureException",
@@ -308,7 +308,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ScopeDoesNotExistException
   extends /*@__PURE__*/ S.TaggedError<ScopeDoesNotExistException>()(
     "ScopeDoesNotExistException",
@@ -416,7 +416,7 @@ export class UserNotFoundException
     "UserNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UserPoolAddOnNotEnabledException
   extends /*@__PURE__*/ S.TaggedError<UserPoolAddOnNotEnabledException>()(
     "UserPoolAddOnNotEnabledException",

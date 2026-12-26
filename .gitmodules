@@ -598,8 +598,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-twitch.git
 	ignore = dirty
 	shallow = true
-[submodule "packages/whatsapp/specs/spec-mirror-whatsapp"]
-	path = packages/whatsapp/specs/spec-mirror-whatsapp
+[submodule "packages/meta/specs/spec-mirror-whatsapp"]
+	path = packages/meta/specs/spec-mirror-whatsapp
 	url = https://github.com/distilled-mirror/spec-mirror-whatsapp.git
 	ignore = dirty
 	shallow = true
@@ -618,8 +618,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-unifi.git
 	ignore = dirty
 	shallow = true
-[submodule "packages/microsoft-graph/specs/spec-mirror-microsoft-graph"]
-	path = packages/microsoft-graph/specs/spec-mirror-microsoft-graph
+[submodule "packages/microsoft/specs/spec-mirror-microsoft-graph"]
+	path = packages/microsoft/specs/spec-mirror-microsoft-graph
 	url = https://github.com/distilled-mirror/spec-mirror-microsoft-graph.git
 	ignore = dirty
 	shallow = true
@@ -648,8 +648,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-x.git
 	ignore = dirty
 	shallow = true
-[submodule "packages/meta-business/specs/spec-mirror-meta-business"]
-	path = packages/meta-business/specs/spec-mirror-meta-business
+[submodule "packages/meta/specs/spec-mirror-meta-business"]
+	path = packages/meta/specs/spec-mirror-meta-business
 	url = https://github.com/distilled-mirror/spec-mirror-meta-business.git
 	ignore = dirty
 	shallow = true
@@ -663,8 +663,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-bluesky.git
 	ignore = dirty
 	shallow = true
-[submodule "packages/meta-threads/specs/spec-mirror-meta-threads"]
-	path = packages/meta-threads/specs/spec-mirror-meta-threads
+[submodule "packages/meta/specs/spec-mirror-meta-threads"]
+	path = packages/meta/specs/spec-mirror-meta-threads
 	url = https://github.com/distilled-mirror/spec-mirror-meta-threads.git
 	ignore = dirty
 	shallow = true

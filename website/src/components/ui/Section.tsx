@@ -18,19 +18,20 @@ export const Page = (props: {
 
 /** Eyebrow + heading + optional lede, capped to a comfortable measure. */
 export const SectionHead = (props: {
-  eyebrow?: string;
+  eyebrow?: JSX.Element;
   id: string;
   title: JSX.Element;
   children?: JSX.Element;
   class?: string;
 }) => {
-  // Resolved once: reading `props.children` twice would build the lede's
-  // elements twice and desync hydration keys.
+  // Resolved once: reading these props twice would build their elements
+  // twice and desync hydration keys.
+  const eyebrow = children(() => props.eyebrow);
   const lede = children(() => props.children);
   return (
     <div class={`max-w-measure ${props.class ?? "mb-10"}`}>
-      <Show when={props.eyebrow}>
-        <p class="eyebrow">{props.eyebrow}</p>
+      <Show when={eyebrow.toArray().length > 0}>
+        <p class="eyebrow">{eyebrow()}</p>
       </Show>
       <h2 id={props.id}>{props.title}</h2>
       <Show when={lede.toArray().length > 0}>

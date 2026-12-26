@@ -167,13 +167,13 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StreamEdgeConfigurationNotFoundException
   extends /*@__PURE__*/ S.TaggedError<StreamEdgeConfigurationNotFoundException>()(
     "StreamEdgeConfigurationNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StreamNotActive
   extends /*@__PURE__*/ S.TaggedError<StreamNotActive>()(
     "StreamNotActive",

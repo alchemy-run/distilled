@@ -28,8 +28,6 @@ const TELEMETRY = {
 export type CreateSharedArtifactRequestUsersList = Array<string>;
 /** Role UUIDs from this organization. Membership is checked on every view. */
 export type CreateSharedArtifactRequestRolesList = Array<string>;
-/** Preapproved regional user UUIDs supplied directly by external recipients. */
-export type CreateSharedArtifactRequestExternalUsersList = Array<string>;
 export interface CreateSharedArtifactRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -41,8 +39,6 @@ export interface CreateSharedArtifactRequest {
   roles?: CreateSharedArtifactRequestRolesList | undefined;
   /** Only set to the source organization UUID to include every current member. */
   everyone_in?: string | null | undefined;
-  /** Preapproved regional user UUIDs supplied directly by external recipients. */
-  external_users?: CreateSharedArtifactRequestExternalUsersList | undefined;
   /** Title visible to authorized readers. */
   title: string;
   /** Base64 ZIP up to 5 MiB with a root index.html and the CSS, JavaScript, image, font, audio and video files it uses. Any HTML, CSS and JavaScript works. Assets must be in the ZIP: the upload packages them into one page, and rejects URLs of other sites in src, href and CSS url(), and @import. Scripts can't make network requests. A rejection names what to change. */
@@ -52,8 +48,6 @@ export interface CreateSharedArtifactRequest {
 }
 /** Member user UUIDs in the audience this request set or proposed. */
 export type ReceiptUsersList = Array<string>;
-/** External user UUIDs in the audience this request set or proposed. */
-export type ReceiptExternalUsersList = Array<string>;
 /** Role UUIDs in the audience this request set or proposed. */
 export type ReceiptRolesList = Array<string>;
 /** * `pending` - Check pending * `done` - Check done * `incomplete` - Check incomplete * `failed` - Check failed */
@@ -67,8 +61,6 @@ export interface Receipt {
   expires_at: string;
   /** Member user UUIDs in the audience this request set or proposed. */
   users: ReceiptUsersList;
-  /** External user UUIDs in the audience this request set or proposed. */
-  external_users: ReceiptExternalUsersList;
   /** Role UUIDs in the audience this request set or proposed. */
   roles: ReceiptRolesList;
   /** Organization UUID if this audience is every member, otherwise null. */
@@ -99,8 +91,6 @@ export interface Replaced {
 export type CreateSharedArtifactsShareRequestUsersList = Array<string>;
 /** Role UUIDs from this organization. Membership is checked on every view. */
 export type CreateSharedArtifactsShareRequestRolesList = Array<string>;
-/** Preapproved regional user UUIDs supplied directly by external recipients. */
-export type CreateSharedArtifactsShareRequestExternalUsersList = Array<string>;
 export interface CreateSharedArtifactsShareRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -113,8 +103,6 @@ export interface CreateSharedArtifactsShareRequest {
   roles?: CreateSharedArtifactsShareRequestRolesList | undefined;
   /** Only set to the source organization UUID to include every current member. */
   everyone_in?: string | null | undefined;
-  /** Preapproved regional user UUIDs supplied directly by external recipients. */
-  external_users?: CreateSharedArtifactsShareRequestExternalUsersList | undefined;
 }
 export interface GetSharedArtifactRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -275,7 +263,6 @@ function __c0(j: number): any {
           users: S.optional(__S(4, __c1, 0)),
           roles: S.optional(__S(4, __c1, 0)),
           everyone_in: S.optional(S.NullOr(S.String)),
-          external_users: S.optional(__S(4, __c1, 0)),
           title: S.String,
           zip_base64: S.String,
           expires_at: S.String,
@@ -300,7 +287,6 @@ function __c1(j: number): any {
           url: S.String,
           expires_at: S.String,
           users: __S(4, __c1, 0),
-          external_users: __S(4, __c1, 0),
           roles: __S(4, __c1, 0),
           everyone_in: S.NullOr(S.String),
           pending_approval: S.Boolean,
@@ -347,7 +333,6 @@ function __c3(j: number): any {
           users: S.optional(__S(4, __c1, 0)),
           roles: S.optional(__S(4, __c1, 0)),
           everyone_in: S.optional(S.NullOr(S.String)),
-          external_users: S.optional(__S(4, __c1, 0)),
         }).pipe(
           T.Http({
             method: "POST",

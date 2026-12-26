@@ -391,7 +391,7 @@ export class CredentialReportExpiredException
       /*@__PURE__*/ T.AwsQueryError({ code: "ReportExpired", httpResponseCode: 410 }),
       /*@__PURE__*/ T.HttpError(410),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CredentialReportNotPresentException
   extends /*@__PURE__*/ S.TaggedError<CredentialReportNotPresentException>()(
     "CredentialReportNotPresentException",
@@ -400,7 +400,7 @@ export class CredentialReportNotPresentException
       /*@__PURE__*/ T.AwsQueryError({ code: "ReportNotPresent", httpResponseCode: 410 }),
       /*@__PURE__*/ T.HttpError(410),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CredentialReportNotReadyException
   extends /*@__PURE__*/ S.TaggedError<CredentialReportNotReadyException>()(
     "CredentialReportNotReadyException",
@@ -409,7 +409,7 @@ export class CredentialReportNotReadyException
       /*@__PURE__*/ T.AwsQueryError({ code: "ReportInProgress", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DeleteConflictException
   extends /*@__PURE__*/ S.TaggedError<DeleteConflictException>()(
     "DeleteConflictException",
@@ -466,7 +466,7 @@ export class FeatureDisabledException
       /*@__PURE__*/ T.AwsQueryError({ code: "FeatureDisabled", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class FeatureEnabledException
   extends /*@__PURE__*/ S.TaggedError<FeatureEnabledException>()(
     "FeatureEnabledException",
@@ -578,7 +578,7 @@ export class NoSuchEntityException
       /*@__PURE__*/ T.AwsQueryError({ code: "NoSuchEntity", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError, C.withNotFoundError) {}
+  ).pipe(C.withNotFoundError) {}
 export class OpenIdIdpCommunicationErrorException
   extends /*@__PURE__*/ S.TaggedError<OpenIdIdpCommunicationErrorException>()(
     "OpenIdIdpCommunicationErrorException",
@@ -690,7 +690,7 @@ export class ServiceNotSupportedException
       /*@__PURE__*/ T.AwsQueryError({ code: "NotSupportedService", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UnmodifiableEntityException
   extends /*@__PURE__*/ S.TaggedError<UnmodifiableEntityException>()(
     "UnmodifiableEntityException",

@@ -91,7 +91,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -324,7 +324,7 @@ export type CreateVisionRequestRequestSessionIdsList = Array<string>;
 /** * `summarize_recording` - Summarize recording */
 export type BuiltInScanKeyEnum = "summarize_recording";
 /** * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer */
-export type WritableScannerTypeEnum = "monitor" | "classifier" | "scorer" | "summarizer";
+export type ScannerTypeEnum = "monitor" | "classifier" | "scorer" | "summarizer";
 /** * `gemini-3.5-flash-lite` - Gemini 3.5 Flash Lite * `gemini-3-flash-preview` - Gemini 3 Flash * `gemini-3.8-flash` - Gemini 3.8 Flash */
 export type ScannerModelEnum =
   | "gemini-3.5-flash-lite"
@@ -337,7 +337,7 @@ export interface InlineScanConfig {
   /** What to look for in these sessions, in plain language. The same instruction a saved scanner carries. Required unless `built_in` is set. */
   prompt?: string | undefined;
   /** What the scan produces. Defaults to monitor, an open-ended observation against the prompt. Use `summarizer` for a summary in your own words; use `built_in: summarize_recording` for the Summarize button's summary. An inline scan is keyed by its whole config, so asking the same question again reuses its answers. * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer */
-  scanner_type?: WritableScannerTypeEnum | (string & {}) | undefined;
+  scanner_type?: ScannerTypeEnum | (string & {}) | undefined;
   /** Type-specific configuration beyond the prompt: `tags` for a classifier, `scale` for a scorer, optional `length` for a summarizer. Omit it for a monitor. `prompt` belongs in the `prompt` field and is rejected here. */
   scanner_config?: unknown | undefined;
   /** Model to scan with. Determines what each observation costs in credits. * `gemini-3.5-flash-lite` - Gemini 3.5 Flash Lite * `gemini-3-flash-preview` - Gemini 3 Flash * `gemini-3.8-flash` - Gemini 3.8 Flash */
@@ -424,7 +424,7 @@ export interface InactivePeriod {
   end_ms: number;
 }
 export type ExperimentOutputInactivePeriodsList = Array<InactivePeriod>;
-/** Persisted output: the summarizer's shape under its own discriminator, so search and the summary readers work unchanged. The session's variant is not model output; the workflow stores it beside `model_output` in `scanner_result`. */
+/** The summarizer's shape under its own discriminator, so search and the summary readers work unchanged. */
 export interface ExperimentOutput {
   /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
   confidence: number;
@@ -533,23 +533,6 @@ export interface ObservationRequest {
 export type CreateVisionScannerRequestTagsList = Array<string>;
 /** * `ai` - AI draft * `template` - Template * `scratch` - From scratch */
 export type ScannerCreationMethodEnum = "ai" | "template" | "scratch";
-export type LengthEnum = "short" | "medium" | "long";
-export type ExperimentScannerConfigVariantsList = Array<string>;
-/** `experiment`: summarizes how each watched variant of an experiment is experienced. */
-export interface ExperimentScannerConfig {
-  /** What the scanner looks for, in plain language. */
-  prompt: string;
-  /** How long each summary runs. */
-  length?: LengthEnum | (string & {}) | undefined;
-  /** The experiment the scanner watches. Omitted when you can't view the experiment. */
-  experiment_id?: number | null | undefined;
-  /** Variant keys to watch; null watches every variant. */
-  variants?: ExperimentScannerConfigVariantsList | null | undefined;
-  /** Sample each watched variant about evenly instead of in proportion to its rollout. */
-  balance_variants?: boolean | undefined;
-  /** Save disabled on a draft experiment and turn on when it launches. */
-  start_on_launch?: boolean | undefined;
-}
 export interface ScorerScale {
   /** Lowest score; must be below `max`. */
   min: number;
@@ -578,6 +561,7 @@ export interface ClassifierScannerConfig {
   /** Let the model add its own tags alongside the fixed categories. */
   allow_freeform_tags?: boolean | undefined;
 }
+export type LengthEnum = "short" | "medium" | "long";
 /** `summarizer`: a free-text summary of each session. */
 export interface SummarizerScannerConfig {
   /** What the scanner looks for, in plain language. */
@@ -593,7 +577,6 @@ export interface MonitorScannerConfig {
   allow_inconclusive?: boolean | undefined;
 }
 export type AnyScannerConfig =
-  | ExperimentScannerConfig
   | ScorerScannerConfig
   | ClassifierScannerConfig
   | SummarizerScannerConfig
@@ -631,7 +614,7 @@ export interface CreateVisionScannerRequest {
   /** Organizational tags for this scanner. Distinct from a classifier's categories in scanner_config. Tags cannot contain commas. */
   tags?: CreateVisionScannerRequestTagsList | undefined;
   /** What the scanner does: monitor, classifier, scorer, or summarizer. * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer */
-  scanner_type: WritableScannerTypeEnum | (string & {});
+  scanner_type: ScannerTypeEnum | (string & {});
   /** The goal an AI draft was built from, in the creator's own words, so the scanner keeps what it was meant to find. Set on create only and ignored on update. */
   goal?: string | null | undefined;
   /** How the creator built this scanner: from an AI draft, from a template, or from scratch. Reported to product analytics at creation and not stored on the scanner. Independent of any experiment the creator is in, since a person offered the AI flow can still fill the form by hand. Only the app can answer this, so a request from anywhere else reports the calling surface instead of whatever it sends here. Ignored on update. * `ai` - AI draft * `template` - Template * `scratch` - From scratch */
@@ -640,7 +623,7 @@ export interface CreateVisionScannerRequest {
   entry_point?: string | null | undefined;
   /** Set with `enabled: true` to turn on a scanner whose creator can no longer view recordings. The caller becomes the scanner's creator, and scheduled scans then run as the caller. Without it, that request fails with code `scanner_creator_lost_access`. */
   take_over_as_creator?: boolean | undefined;
-  /** Type-specific configuration, shaped by `scanner_type`. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`, and experiment scanners add `experiment_id`. */
+  /** Type-specific configuration, shaped by `scanner_type`. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`. */
   scanner_config: AnyScannerConfig;
   /** Persisted `RecordingsQuery` shape used to pick candidate sessions. `date_from`/`date_to` are stripped on save -- the schedule controls time, not the user. */
   query?: unknown | undefined;
@@ -708,10 +691,10 @@ export interface ReplayScannerOutput {
   /** Organizational tags for this scanner. Distinct from a classifier's categories in scanner_config. Tags cannot contain commas. */
   tags?: ReplayScannerOutputTagsList | undefined;
   /** What the scanner does: monitor, classifier, scorer, or summarizer. * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer */
-  scanner_type: WritableScannerTypeEnum;
+  scanner_type: ScannerTypeEnum;
   /** The goal an AI draft was built from, in the creator's own words, so the scanner keeps what it was meant to find. Set on create only and ignored on update. */
   goal?: string | null | undefined;
-  /** Type-specific configuration, shaped by `scanner_type`. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`, and experiment scanners add `experiment_id`. */
+  /** Type-specific configuration, shaped by `scanner_type`. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`. */
   scanner_config: AnyScannerConfig;
   /** The current prompt condensed by AI into the one question the scanner answers about a session. Falls back to the prompt's first line when no question matches the current prompt. */
   prompt_question: string;
@@ -893,7 +876,7 @@ export interface DraftScannerResponse {
   /** Drafted one-sentence description. */
   description: string;
   /** The scanner type the draft picked for the goal. * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer */
-  scanner_type: WritableScannerTypeEnum;
+  scanner_type: ScannerTypeEnum;
   /** Type-specific config for the drafted `scanner_type`; always includes `prompt`. */
   scanner_config: AnyScannerConfig;
   /** Why the draft picked this scanner type and configuration, addressed to the user. */
@@ -979,7 +962,7 @@ export interface CreateVisionScannersInlineScanRequest {
   /** What to look for in these sessions, in plain language. The same instruction a saved scanner carries. Required unless `built_in` is set. */
   prompt?: string | undefined;
   /** What the scan produces. Defaults to monitor, an open-ended observation against the prompt. Use `summarizer` for a summary in your own words; use `built_in: summarize_recording` for the Summarize button's summary. An inline scan is keyed by its whole config, so asking the same question again reuses its answers. * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer */
-  scanner_type?: WritableScannerTypeEnum | (string & {}) | undefined;
+  scanner_type?: ScannerTypeEnum | (string & {}) | undefined;
   /** Type-specific configuration beyond the prompt: `tags` for a classifier, `scale` for a scorer, optional `length` for a summarizer. Omit it for a monitor. `prompt` belongs in the `prompt` field and is rejected here. */
   scanner_config?: unknown | undefined;
   /** Model to scan with. Determines what each observation costs in credits. * `gemini-3.5-flash-lite` - Gemini 3.5 Flash Lite * `gemini-3-flash-preview` - Gemini 3 Flash * `gemini-3.8-flash` - Gemini 3.8 Flash */
@@ -1444,7 +1427,7 @@ export interface SignalScoutConfig {
   precheck_query: string | null;
   /** True turns off the pre-check, both `precheck_query` and the default the skill ships, so every scheduled run starts. False (the default) uses `precheck_query`, or the skill default when that is null. */
   precheck_disabled: boolean;
-  /** Whether the saved query needs an editor to save it again before scheduled checks can use it. */
+  /** Whether the saved query needs an editor to save it again. Until then, scheduled runs start without the query. */
   precheck_needs_author: boolean;
   /** The pre-check query the next scheduled run uses: `precheck_query`, or the default the scout's skill ships. Null when no pre-check runs. */
   effective_precheck_query: string | null;
@@ -1711,15 +1694,42 @@ export type ObservationErrorKindEnum =
   | "experiment_unresolved"
   | "no_ai_consent";
 /** * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer * `experiment` - Experiment */
-export type ScannerTypeEnum = "monitor" | "classifier" | "scorer" | "summarizer" | "experiment";
+export type RecordedScannerTypeEnum =
+  | "monitor"
+  | "classifier"
+  | "scorer"
+  | "summarizer"
+  | "experiment";
+export type ExperimentScannerConfigVariantsList = Array<string>;
+/** `experiment`: the retired type, as observations recorded before it was retired still hold it. */
+export interface ExperimentScannerConfig {
+  /** What the scanner looks for, in plain language. */
+  prompt: string;
+  /** How long each summary runs. */
+  length?: LengthEnum | undefined;
+  /** The experiment the scanner watched. Omitted when you can't view the experiment. */
+  experiment_id?: number | null | undefined;
+  /** Variant keys it watched; null watched every variant. */
+  variants?: ExperimentScannerConfigVariantsList | null | undefined;
+  /** Whether it sampled each watched variant about evenly instead of by rollout. */
+  balance_variants?: boolean | undefined;
+  /** Whether it was saved disabled on a draft experiment, to turn on at launch. */
+  start_on_launch?: boolean | undefined;
+}
+export type RecordedScannerConfig =
+  | ScorerScannerConfig
+  | ClassifierScannerConfig
+  | SummarizerScannerConfig
+  | MonitorScannerConfig
+  | ExperimentScannerConfig;
 /** Experiment scanners with balanced sampling: the 0..1 rate each watched variant was sampled at by the tick that dispatched this scan. Null otherwise, so even per-variant counts can be read against the rates that produced them. */
 export type ScannerSnapshotVariantSamplingRatesMap = { [key: string]: number | undefined };
 /** Mirrors `temporal.types.ScannerSnapshot` for OpenAPI generation. */
 export interface ScannerSnapshot {
   /** Scanner name at run time. */
   name: string;
-  /** Scanner type (monitor, classifier, scorer, summarizer, experiment) at run time. * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer * `experiment` - Experiment */
-  scanner_type: ScannerTypeEnum;
+  /** Scanner type at run time: monitor, classifier, scorer or summarizer, or the retired experiment type on older observations. * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer * `experiment` - Experiment */
+  scanner_type: RecordedScannerTypeEnum;
   /** The `ReplayScanner.scanner_version` value at the moment the workflow ran. */
   scanner_version: number;
   /** Concrete model that ran the observation; historical rows may carry since-retired model ids. */
@@ -1729,7 +1739,7 @@ export interface ScannerSnapshot {
   /** Whether the observation was run with Signal emission enabled. */
   emits_signals: boolean;
   /** Scanner-type-specific configuration at run time (prompt, tags, scale, etc.). */
-  scanner_config: AnyScannerConfig;
+  scanner_config: RecordedScannerConfig;
   /** Experiment scanners with balanced sampling: the 0..1 rate each watched variant was sampled at by the tick that dispatched this scan. Null otherwise, so even per-variant counts can be read against the rates that produced them. */
   variant_sampling_rates?: ScannerSnapshotVariantSamplingRatesMap | null | undefined;
 }
@@ -2149,7 +2159,7 @@ export interface ObservationVersionMarker {
   /** The prompt text this version ran with, taken from the observation run snapshots. */
   prompt: string;
   /** The full type-specific config this version ran with (prompt plus, depending on scanner type, allow_inconclusive, tags, scale, or length), taken from the observation run snapshots. */
-  scanner_config: AnyScannerConfig;
+  scanner_config: RecordedScannerConfig;
   /** The scanner type this version ran as. */
   scanner_type: string | null;
   /** The model this version ran on. */
@@ -3053,7 +3063,7 @@ export interface UpdateVisionScannersPartialRequest {
   /** Organizational tags for this scanner. Distinct from a classifier's categories in scanner_config. Tags cannot contain commas. */
   tags?: UpdateVisionScannersPartialRequestTagsList | undefined;
   /** What the scanner does: monitor, classifier, scorer, or summarizer. * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer */
-  scanner_type?: WritableScannerTypeEnum | (string & {}) | undefined;
+  scanner_type?: ScannerTypeEnum | (string & {}) | undefined;
   /** The goal an AI draft was built from, in the creator's own words, so the scanner keeps what it was meant to find. Set on create only and ignored on update. */
   goal?: string | null | undefined;
   /** How the creator built this scanner: from an AI draft, from a template, or from scratch. Reported to product analytics at creation and not stored on the scanner. Independent of any experiment the creator is in, since a person offered the AI flow can still fill the form by hand. Only the app can answer this, so a request from anywhere else reports the calling surface instead of whatever it sends here. Ignored on update. * `ai` - AI draft * `template` - Template * `scratch` - From scratch */
@@ -3062,7 +3072,7 @@ export interface UpdateVisionScannersPartialRequest {
   entry_point?: string | null | undefined;
   /** Set with `enabled: true` to turn on a scanner whose creator can no longer view recordings. The caller becomes the scanner's creator, and scheduled scans then run as the caller. Without it, that request fails with code `scanner_creator_lost_access`. */
   take_over_as_creator?: boolean | undefined;
-  /** Type-specific configuration, shaped by `scanner_type`. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`, and experiment scanners add `experiment_id`. */
+  /** Type-specific configuration, shaped by `scanner_type`. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`. */
   scanner_config?: AnyScannerConfig | undefined;
   /** Persisted `RecordingsQuery` shape used to pick candidate sessions. `date_from`/`date_to` are stripped on save -- the schedule controls time, not the user. */
   query?: unknown | undefined;
@@ -4573,7 +4583,7 @@ export const visionScannersDestroy: API.OperationMethod<
 }));
 
 export type VisionScannersDuplicateCreateError = PosthogOpError;
-/** Copy a scanner into a new disabled scanner named "<name> (copy)". Copies the stored model row rather than the serializer's read representation, so a query that no longer validates survives the copy; duplicating through the create endpoint would silently drop it. A scanner scoped to an experiment the caller cannot view is refused, not copied without its scope. A scope that names no variant is copied with the experiment's current variants named, and is refused when they cannot be read. A scanner of the retired experiment type is copied as a summarizer with the same prompt and an experiment scope, because the API no longer writes that type. Unlike create, no digest is provisioned: the copy starts disabled and unreviewed. */
+/** Copy a scanner into a new disabled scanner named "<name> (copy)". Copies the stored model row rather than the serializer's read representation, so a query that no longer validates survives the copy; duplicating through the create endpoint would silently drop it. A scanner scoped to an experiment the caller cannot view is refused, not copied without its scope. A scope that names no variant is copied with the experiment's current variants named, and is refused when they cannot be read. Unlike create, no digest is provisioned: the copy starts disabled and unreviewed. */
 export const visionScannersDuplicateCreate: API.OperationMethod<
   VisionScannersDuplicateCreateRequest,
   ReplayScannerOutput,

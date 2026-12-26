@@ -2823,7 +2823,7 @@ export class NoSuchAnnotation
     "NoSuchAnnotation",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchBucket
   extends /*@__PURE__*/ S.TaggedError<NoSuchBucket>()(
     "NoSuchBucket",
@@ -2832,7 +2832,7 @@ export class NoSuchBucket
       BucketName: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchBucketPolicy
   extends /*@__PURE__*/ S.TaggedError<NoSuchBucketPolicy>()("NoSuchBucketPolicy", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -2850,7 +2850,7 @@ export class NoSuchKey
     "NoSuchKey",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchLifecycleConfiguration
   extends /*@__PURE__*/ S.TaggedError<NoSuchLifecycleConfiguration>()(
     "NoSuchLifecycleConfiguration",
@@ -2861,7 +2861,7 @@ export class NoSuchPart
     "NoSuchPart",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchPublicAccessBlockConfiguration
   extends /*@__PURE__*/ S.TaggedError<NoSuchPublicAccessBlockConfiguration>()(
     "NoSuchPublicAccessBlockConfiguration",
@@ -2876,7 +2876,7 @@ export class NoSuchUpload
     "NoSuchUpload",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchVersion
   extends /*@__PURE__*/ S.TaggedError<NoSuchVersion>()("NoSuchVersion", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),

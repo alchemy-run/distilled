@@ -33,6 +33,8 @@ export type ResourceAccessLevelEnum = "none" | "viewer" | "editor" | "manager";
 export interface ResourceAccessLevels {
   /** The level for actions. * `none` - None * `viewer` - Viewer * `editor` - Editor * `manager` - Manager */
   action: ResourceAccessLevelEnum;
+  /** The level for batch exports. * `none` - None * `viewer` - Viewer * `editor` - Editor * `manager` - Manager */
+  batch_export: ResourceAccessLevelEnum;
   /** The level for boards. * `none` - None * `viewer` - Viewer * `editor` - Editor * `manager` - Manager */
   board: ResourceAccessLevelEnum;
   /** The level for canvases. * `none` - None * `viewer` - Viewer * `editor` - Editor * `manager` - Manager */
@@ -154,6 +156,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.String,
+          batch_export: S.String,
           board: S.String,
           canvas: S.String,
           customer_analytics: S.String,

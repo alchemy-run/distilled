@@ -493,7 +493,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -2492,7 +2492,7 @@ export interface ExecuteSandboxCommandRequest {
   timeoutSeconds?: number | undefined;
   /** Start the command in the background and return a process id immediately instead of waiting for it to finish. Output goes to a log file on the sandbox; poll the status endpoint for it. */
   detached?: boolean | undefined;
-  /** Stream the output as the command writes it: the response is newline-delimited JSON (application/x-ndjson), one CommandStreamFrame per line. Ignored with detached. `executeSandboxCommand.stream(input)` sends it for you and emits each frame; a plain call with it set fails to decode the stream. */
+  /** Stream the output as the command writes it: the response is newline-delimited JSON (application/x-ndjson), one CommandStreamFrame per line. Ignored with detached. Only `executeSandboxCommand.stream(input)` sends it, and emits each frame; the plain call's input leaves it out. */
   stream?: boolean | undefined;
 }
 export interface CommandResponse {
@@ -6617,7 +6617,7 @@ export type ExecuteSandboxCommandError =
   | BoatOpError;
 /** Execute a command in a sandbox Runs the command synchronously by default (timeout configurable via `timeoutSeconds`, 600s cap). With `detached: true` the command starts in the background and a process id is returned immediately; poll `/sandboxes/{sandboxId}/commands/{processId}` for status and logs. With `stream: true` the output arrives as the command writes it, as newline-delimited JSON (`application/x-ndjson`): `{"type":"started"}`, then `{"type":"stdout"|"stderr","data":"..."}` per chunk, and last `{"type":"exit",...}` (the synchronous result without stdout/stderr) or `{"type":"error","error":"...","message":"..."}`. Returns 400 invalid_timeout when `timeoutSeconds` is not an integer in 1-600. A command sent while the sandbox is still starting (right after a resume) waits up to 60s for it to be ready instead of failing; 409 boat_starting (retryable) is returned only if it is still not ready by then. A sandbox that is not starting (`error`, `stopped`) returns 409 sandbox_not_ready with `retryable: false` and its `state` at once: resume or recover it first. Command execution is never retried automatically: a 502 boat_direct_failed means the command may already be running on the sandbox. Every command and its output are kept 24 hours in the command history (`/sandboxes/{sandboxId}/command-history`), readable while the sandbox is stopped. */
 export const executeSandboxCommand: API.StreamableOperationMethod<
-  ExecuteSandboxCommandRequest,
+  Omit<ExecuteSandboxCommandRequest, "stream">,
   ExecuteSandboxCommandResponse,
   ExecuteSandboxCommandError,
   BoatOpContext,

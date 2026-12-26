@@ -92,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -102,11 +102,13 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface ChargeInvoiceRequest {
+/** How to cancel the invoice: `void`, `uncollectible`, or `close`. */
+export type CancelInvoiceRequestCancellationMode = "void" | "uncollectible" | "close";
+export interface CancelInvoiceRequest {
   /** The invoice's pay_ ID. */
   id: string;
-  /** The saved payment method to charge, prefixed `payt_`. It must belong to the invoice's customer and be chargeable without the customer present. Omit it to charge the invoice's own `payment_method_id`. */
-  payment_method_id?: string | null | undefined;
+  /** How to cancel the invoice: `void`, `uncollectible`, or `close`. */
+  cancellation_mode: CancelInvoiceRequestCancellationMode | (string & {});
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
@@ -230,6 +232,8 @@ export interface Invoice {
   account: AccountSummary;
   account_id: string;
   amount_due: Money;
+  /** Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. `null` when no override is set, and without the `member:basic:read` permission. */
+  bill_to_name: string | null;
   billing_address: PaymentAddress | null;
   buyer_fee_amount: Money;
   buyer_fee_percentage: number;
@@ -237,6 +241,10 @@ export interface Invoice {
   charge_at_subscription_start: boolean;
   /** A signed link that opens this invoice in a checkout session so the buyer can pay it. Pass it as `link` to `POST /checkout_sessions`. Present while the invoice is open. `null` in any other status, for an invoice billed to a business buyer, and for an invoice whose membership was canceled. Also `null` unless you have `payment:charge`, or `invoice:create` or `invoice:update` on an invoice with no `payment_method_id`. */
   checkout_link: string | null;
+  /** True when `POST /invoices/{id}/cancel` with `cancellation_mode` set to `close` can close this invoice. An open invoice qualifies when all its items are one-time, no payment on it is in progress, and it is not closed yet. */
+  closable: boolean;
+  /** When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its `status`. The customer can still pay it with its payment link. `null` for an invoice that was never closed. */
+  closed_at: string | null;
   created_at: string;
   customer_name: string | null;
   /** True when `DELETE /invoices/{id}` can delete this invoice. A draft qualifies unless it is scheduled or bills a subscription. A void invoice qualifies unless it collected money or still awaits a bank wire. */
@@ -270,7 +278,7 @@ export interface Invoice {
   /** The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit. */
   quote: InvoiceQuote | null;
   recipient_emails: InvoiceRecipientEmailsList;
-  /** Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. */
+  /** Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. A closed invoice gets no reminders. The invoice itself is still sent. */
   reminders_enabled: boolean;
   /** When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible. */
   scheduled_charge_at: string | null;
@@ -293,6 +301,14 @@ export interface Invoice {
   total: Money;
   totals_status: InvoiceTotalsStatus;
   updated_at: string;
+}
+export interface ChargeInvoiceRequest {
+  /** The invoice's pay_ ID. */
+  id: string;
+  /** The saved payment method to charge, prefixed `payt_`. It must belong to the invoice's customer and be chargeable without the customer present. Omit it to charge the invoice's own `payment_method_id`. */
+  payment_method_id?: string | null | undefined;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
 }
 /** Create a billing address linked to this member. */
 export interface CreateInvoiceRequestBillingAddress {
@@ -478,6 +494,8 @@ export type CreateInvoiceRequestRecipientEmailsList = Array<string>;
 export interface CreateInvoiceRequest {
   /** The issuing account. */
   account_id: string;
+  /** Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices. */
+  bill_to_name?: string | null | undefined;
   /** Create a billing address linked to this member. */
   billing_address?: CreateInvoiceRequestBillingAddress | null | undefined;
   /** The buyer's adjustable fee in percentage points, with at most two decimal places: `0` for none, or between 5 and 100. The account keeps it, and Whop waives its take rate on the invoice. */
@@ -689,12 +707,6 @@ export interface ListInvoiceSendsResponse {
   data: ListInvoiceSendsResponseDataList;
   page_info: ListInvoiceSendsResponsePageInfo;
 }
-export interface MarkInvoiceUncollectibleRequest {
-  /** The invoice's pay_ ID. */
-  id: string;
-  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
-  idempotency_key?: string | undefined;
-}
 /** How the subscription this invoice starts collects each renewal. `charge_automatically` charges the payment method that paid the invoice each period: the draft's `payment_method_id`, or the one the customer pays the invoice link with. `send_invoice` issues a numbered invoice each period, due on the renewal date and emailed with its payment link to the latest invoice's `recipient_emails`, so it needs at least one recipient and isn't available for invoices billed to a business. Defaults to `charge_automatically`. Only for a draft with a recurring item. A scheduled send applies it when it fires (see `scheduled_collection_method`). */
 export type SendInvoiceRequestCollectionMethod = "charge_automatically" | "send_invoice";
 /** The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit. */
@@ -758,6 +770,8 @@ export type UpdateInvoiceRequestRecipientEmailsList = Array<string>;
 export interface UpdateInvoiceRequest {
   /** The invoice's pay_ ID. */
   id: string;
+  /** Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices. */
+  bill_to_name?: string | null | undefined;
   /** Create a billing address linked to this member. */
   billing_address?: CreateInvoiceRequestBillingAddress | null | undefined;
   /** The buyer's adjustable fee in percentage points, with at most two decimal places: `0` for none, or between 5 and 100. The account keeps it, and Whop waives its take rate on the invoice. */
@@ -791,12 +805,6 @@ export interface UpdateInvoiceRequest {
   /** The IANA time zone for the dates on the invoice's email and PDF. Set it so the due date reads as the day you picked. When omitted, a new invoice uses the time zone Whop has for the user creating it, else UTC. Can be updated on drafts. */
   time_zone?: string | null | undefined;
 }
-export interface VoidInvoiceRequest {
-  /** The invoice's pay_ ID. */
-  id: string;
-  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
-  idempotency_key?: string | undefined;
-}
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
   code?: string | undefined;
@@ -808,16 +816,34 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
+export type CancelInvoiceError = BadRequest | Forbidden | Conflict | WhopOpError;
+/** Cancel Invoice Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged. */
+export const cancelInvoice: API.OperationMethod<
+  CancelInvoiceRequest,
+  Invoice,
+  CancelInvoiceError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<CancelInvoiceRequest>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelInvoice",
+}));
+
 export type ChargeInvoiceError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
-/** Charge Invoice Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress. */
+/** Charge Invoice Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment is in progress. */
 export const chargeInvoice: API.OperationMethod<
   ChargeInvoiceRequest,
   Invoice,
   ChargeInvoiceError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ChargeInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  input: __S(160, __c10, 0) as any as S.Schema<ChargeInvoiceRequest>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -835,7 +861,7 @@ export const createInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<CreateInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -889,7 +915,7 @@ export const getInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -906,8 +932,8 @@ export const issueInvoice: API.OperationMethod<
   IssueInvoiceError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<IssueInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  input: __S(16, __c1, 0) as any as S.Schema<IssueInvoiceRequest>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -926,8 +952,8 @@ export const listInvoices: API.PaginatedOperationMethod<
   Invoice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(16, __c1, 0) as any as S.Schema<ListInvoicesRequest>,
-    output: __S(19, __c1, 3) as any as S.Schema<ListInvoicesResponse>,
+    input: __S(32, __c2, 0) as any as S.Schema<ListInvoicesRequest>,
+    output: __S(35, __c2, 3) as any as S.Schema<ListInvoicesResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -956,8 +982,8 @@ export const listInvoiceSends: API.PaginatedOperationMethod<
   InvoiceSend
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c2, 0) as any as S.Schema<ListInvoiceSendsRequest>,
-    output: __S(40, __c2, 8) as any as S.Schema<ListInvoiceSendsResponse>,
+    input: __S(48, __c3, 0) as any as S.Schema<ListInvoiceSendsRequest>,
+    output: __S(56, __c3, 8) as any as S.Schema<ListInvoiceSendsResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -976,24 +1002,6 @@ export const listInvoiceSends: API.PaginatedOperationMethod<
   paginateRelay,
 ) as any;
 
-export type MarkInvoiceUncollectibleError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Mark Invoice Uncollectible Marks an open invoice as uncollectible. Its checkout link stops working. */
-export const markInvoiceUncollectible: API.OperationMethod<
-  MarkInvoiceUncollectibleRequest,
-  Invoice,
-  MarkInvoiceUncollectibleError,
-  WhopOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<MarkInvoiceUncollectibleRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
-  errors: [BadRequest, Forbidden, Conflict],
-  serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "MarkInvoiceUncollectible",
-}));
-
 export type SendInvoiceError = BadRequest | Forbidden | Conflict | WhopOpError;
 /** Send Invoice Issues a draft and emails it to its recipients, with reminders after the due date. A draft with no `payment_method_id` needs `invoice:update`, `invoice:create`, or `payment:charge`, and is never charged. A draft with a `payment_method_id` needs `payment:charge`: with a `charge_at`, or when its `due_at` is still ahead, it is emailed now and charged to that method at that time (see `scheduled_charge_at`); otherwise it is charged right away instead of emailed. Voiding the invoice, marking it uncollectible, or paying it first cancels the scheduled charge, and its recipients get the payment link if a charge fails. Sending an open invoice needs `payment:charge` and emails it again, up to three emails a day including the first send. With `send_at`, the draft is sent at that time instead, and cannot be edited, except its recipients, until it is sent or unscheduled. Each email, reminders included, is sent separately to the customer email shown on the invoice and to each address in `recipient_emails`, so recipients never see each other's addresses. With `send_as` set to `quote`, the draft is emailed as a quote with a link to view it, and it stays a draft. It can still be edited, it cannot be paid, and nothing is charged. A draft sent as a quote is not issued automatically on its `due_at`. The link stops working when the invoice is paid, void, or deleted. Send the quote again after an edit. A draft can be sent as a quote up to five times a day. A quote cannot use `send_at`, `charge_at`, or `collection_method`. */
 export const sendInvoice: API.OperationMethod<
@@ -1003,7 +1011,7 @@ export const sendInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(65, __c4, 1) as any as S.Schema<SendInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1021,7 +1029,7 @@ export const unscheduleInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<UnscheduleInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1031,7 +1039,7 @@ export const unscheduleInvoice: API.OperationMethod<
 }));
 
 export type UpdateInvoiceError = BadRequest | Forbidden | WhopOpError;
-/** Update Invoice Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`. */
+/** Update Invoice Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`. */
 export const updateInvoice: API.OperationMethod<
   UpdateInvoiceRequest,
   Invoice,
@@ -1039,31 +1047,13 @@ export const updateInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<UpdateInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateInvoice",
-}));
-
-export type VoidInvoiceError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Void Invoice Voids a draft or unpaid invoice. */
-export const voidInvoice: API.OperationMethod<
-  VoidInvoiceRequest,
-  Invoice,
-  VoidInvoiceError,
-  WhopOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<VoidInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
-  errors: [BadRequest, Forbidden, Conflict],
-  serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "VoidInvoice",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1090,6 +1080,21 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          charge_at: S.optional(S.NullOr(S.String)),
+          collection_method: S.optional(S.NullOr(S.String)),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/issue", code: 200 })),
+      ).annotate({ identifier: "IssueInvoiceRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           statuses: S.optional(__S(192, __c12, 0).pipe(T.Query())),
@@ -1111,7 +1116,7 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/invoices", code: 200 })),
       ).annotate({ identifier: "ListInvoicesRequest" });
     case 1:
-      return S.Array(__S(169, __c10, 9));
+      return S.Array(__S(153, __c9, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1126,13 +1131,13 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(17, __c1, 1),
-          page_info: __S(18, __c1, 2),
+          data: __S(33, __c2, 1),
+          page_info: __S(34, __c2, 2),
         }),
       ).annotate({ identifier: "ListInvoicesResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1151,7 +1156,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "UserBadge" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(49, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1161,25 +1166,25 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(34, __c2, 2),
+          badges: __S(50, __c3, 2),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(35, __c2, 3),
+          profile_picture: __S(51, __c3, 3),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          actor: S.NullOr(__S(36, __c2, 4)),
+          actor: S.NullOr(__S(52, __c3, 4)),
           kind: S.String,
           recipient_count: S.Number,
-          recipients: __S(144, __c9, 0),
+          recipients: __S(128, __c8, 0),
           sent_at: S.String,
         }),
       ).annotate({ identifier: "InvoiceSend" });
     case 6:
-      return S.Array(__S(37, __c2, 5));
+      return S.Array(__S(53, __c3, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -1192,23 +1197,10 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(38, __c2, 6),
-          page_info: __S(39, __c2, 7),
+          data: __S(54, __c3, 6),
+          page_info: __S(55, __c3, 7),
         }),
       ).annotate({ identifier: "ListInvoiceSendsResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/mark_uncollectible", code: 200 })),
-      ).annotate({ identifier: "MarkInvoiceUncollectibleRequest" });
   }
 }
 function __c4(j: number): any {
@@ -1256,6 +1248,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          bill_to_name: S.optional(S.NullOr(S.String)),
           billing_address: S.optional(S.NullOr(__S(208, __c13, 0))),
           buyer_fee_percentage: S.optional(S.Number),
           charge_at_subscription_start: S.optional(S.Boolean),
@@ -1265,10 +1258,10 @@ function __c6(j: number): any {
           mailing_address_id: S.optional(S.NullOr(S.String)),
           member_id: S.optional(S.NullOr(S.String)),
           memo: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(165, __c10, 5)),
+          metadata: S.optional(__S(149, __c9, 5)),
           payment_method_configuration: S.optional(S.NullOr(__S(210, __c13, 2))),
           payment_method_id: S.optional(S.NullOr(S.String)),
-          recipient_emails: S.optional(__S(144, __c9, 0)),
+          recipient_emails: S.optional(__S(128, __c8, 0)),
           reminders_enabled: S.optional(S.Boolean),
           subscription_starts_at: S.optional(S.NullOr(S.String)),
           time_zone: S.optional(S.NullOr(S.String)),
@@ -1282,34 +1275,21 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          cancellation_mode: S.String,
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/void", code: 200 })),
-      ).annotate({ identifier: "VoidInvoiceRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/cancel", code: 200 })),
+      ).annotate({ identifier: "CancelInvoiceRequest" });
   }
 }
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          payment_method_id: S.optional(S.NullOr(S.String)),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/charge", code: 200 })),
-      ).annotate({ identifier: "ChargeInvoiceRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1343,29 +1323,29 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.NullOr(S.String),
-          discount_amount: S.NullOr(__S(161, __c10, 1)),
+          discount_amount: S.NullOr(__S(145, __c9, 1)),
           id: S.NullOr(S.String),
-          initial_price: S.NullOr(__S(161, __c10, 1)),
-          item_discount_amount: __S(161, __c10, 1),
+          initial_price: S.NullOr(__S(145, __c9, 1)),
+          item_discount_amount: __S(145, __c9, 1),
           label: S.NullOr(S.String),
           product_id: S.NullOr(S.String),
           quantity: S.Number,
-          subtotal: S.NullOr(__S(161, __c10, 1)),
-          tax_amount: S.NullOr(__S(161, __c10, 1)),
+          subtotal: S.NullOr(__S(145, __c9, 1)),
+          tax_amount: S.NullOr(__S(145, __c9, 1)),
           trial_period_days: S.NullOr(S.Number),
-          unit_amount: S.NullOr(__S(161, __c10, 1)),
+          unit_amount: S.NullOr(__S(145, __c9, 1)),
           variant_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "InvoiceLineItem" });
     case 4:
-      return S.Array(__S(163, __c10, 3));
+      return S.Array(__S(147, __c9, 3));
     case 5:
       return S.Record(S.String, S.String);
     case 6:
       return S.suspend(() =>
         S.Struct({
-          disabled: __S(144, __c9, 0),
-          enabled: __S(144, __c9, 0),
+          disabled: __S(128, __c8, 0),
+          enabled: __S(128, __c8, 0),
           include_platform_defaults: S.Boolean,
         }),
       ).annotate({ identifier: "CheckoutSessionPaymentMethodConfiguration" });
@@ -1373,11 +1353,11 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accepted_at: S.NullOr(S.String),
-          amount_paid: __S(161, __c10, 1),
-          amount_remaining: __S(161, __c10, 1),
-          deposit_amount: S.NullOr(__S(161, __c10, 1)),
+          amount_paid: __S(145, __c9, 1),
+          amount_remaining: __S(145, __c9, 1),
+          deposit_amount: S.NullOr(__S(145, __c9, 1)),
           deposit_percentage: S.NullOr(S.Number),
-          invoice_ids: __S(144, __c9, 0),
+          invoice_ids: __S(128, __c8, 0),
           payment_url: S.NullOr(S.String),
           sent_at: S.String,
           signature_url: S.NullOr(S.String),
@@ -1395,54 +1375,71 @@ function __c10(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          account: __S(160, __c10, 0),
+          account: __S(144, __c9, 0),
           account_id: S.String,
-          amount_due: __S(161, __c10, 1),
-          billing_address: S.NullOr(__S(162, __c10, 2)),
-          buyer_fee_amount: __S(161, __c10, 1),
+          amount_due: __S(145, __c9, 1),
+          bill_to_name: S.NullOr(S.String),
+          billing_address: S.NullOr(__S(146, __c9, 2)),
+          buyer_fee_amount: __S(145, __c9, 1),
           buyer_fee_percentage: S.Number,
           charge_at_subscription_start: S.Boolean,
           checkout_link: S.NullOr(S.String),
+          closable: S.Boolean,
+          closed_at: S.NullOr(S.String),
           created_at: S.String,
           customer_name: S.NullOr(S.String),
           deletable: S.Boolean,
-          discount_amount: __S(161, __c10, 1),
+          discount_amount: __S(145, __c9, 1),
           due_at: S.NullOr(S.String),
           email_address: S.NullOr(S.String),
           id: S.String,
           invoice_prefix: S.NullOr(S.String),
           issued_at: S.NullOr(S.String),
-          line_items: __S(164, __c10, 4),
+          line_items: __S(148, __c9, 4),
           mailing_address_id: S.NullOr(S.String),
           member_id: S.NullOr(S.String),
           membership_id: S.NullOr(S.String),
           memo: S.NullOr(S.String),
-          metadata: __S(165, __c10, 5),
+          metadata: __S(149, __c9, 5),
           number: S.String,
           object: S.String,
           overdue: S.Boolean,
           paid_at: S.NullOr(S.String),
-          payment_method_configuration: S.NullOr(__S(166, __c10, 6)),
+          payment_method_configuration: S.NullOr(__S(150, __c9, 6)),
           payment_method_id: S.NullOr(S.String),
           pdf_download_url: S.NullOr(S.String),
-          quote: S.NullOr(__S(167, __c10, 7)),
-          recipient_emails: __S(144, __c9, 0),
+          quote: S.NullOr(__S(151, __c9, 7)),
+          recipient_emails: __S(128, __c8, 0),
           reminders_enabled: S.Boolean,
           scheduled_charge_at: S.NullOr(S.String),
           scheduled_collection_method: S.NullOr(S.String),
           scheduled_send_at: S.NullOr(S.String),
-          scheduled_send_error: S.NullOr(__S(168, __c10, 8)),
+          scheduled_send_error: S.NullOr(__S(152, __c9, 8)),
           sends_on_due_date: S.Boolean,
           status: S.String,
           subscription_starts_at: S.NullOr(S.String),
-          subtotal: __S(161, __c10, 1),
-          tax_amount: S.NullOr(__S(161, __c10, 1)),
+          subtotal: __S(145, __c9, 1),
+          tax_amount: S.NullOr(__S(145, __c9, 1)),
           time_zone: S.String,
-          total: __S(161, __c10, 1),
+          total: __S(145, __c9, 1),
           totals_status: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "Invoice" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          payment_method_id: S.optional(S.NullOr(S.String)),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/charge", code: 200 })),
+      ).annotate({ identifier: "ChargeInvoiceRequest" });
   }
 }
 function __c11(j: number): any {
@@ -1451,6 +1448,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.String,
+          bill_to_name: S.optional(S.NullOr(S.String)),
           billing_address: S.optional(S.NullOr(__S(208, __c13, 0))),
           buyer_fee_percentage: S.optional(S.Number),
           charge_at_subscription_start: S.optional(S.Boolean),
@@ -1462,10 +1460,10 @@ function __c11(j: number): any {
           mailing_address_id: S.optional(S.NullOr(S.String)),
           member_id: S.optional(S.NullOr(S.String)),
           memo: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(165, __c10, 5)),
+          metadata: S.optional(__S(149, __c9, 5)),
           payment_method_configuration: S.optional(S.NullOr(__S(210, __c13, 2))),
           payment_method_id: S.optional(S.NullOr(S.String)),
-          recipient_emails: S.optional(__S(144, __c9, 0)),
+          recipient_emails: S.optional(__S(128, __c8, 0)),
           reminders_enabled: S.optional(S.Boolean),
           subscription_starts_at: S.optional(S.NullOr(S.String)),
           time_zone: S.optional(S.NullOr(S.String)),
@@ -1555,21 +1553,6 @@ function __c16(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/invoices/{id}", code: 200 })),
       ).annotate({ identifier: "GetInvoiceRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          charge_at: S.optional(S.NullOr(S.String)),
-          collection_method: S.optional(S.NullOr(S.String)),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/issue", code: 200 })),
-      ).annotate({ identifier: "IssueInvoiceRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -81,10 +81,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
   | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type GetDeploymentRunRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetDeploymentRunRequest {
   /** Unique identifier of the deployment run. */
@@ -199,7 +199,6 @@ export interface BetaManagedAgentsDeploymentRun {
 }
 /** What triggered a deployment run. */
 export type BetaManagedAgentsTriggerType = "schedule" | "manual";
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListDeploymentRunsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListDeploymentRunsRequest {
   /** Maximum results per page. Default 20, maximum 1000. */

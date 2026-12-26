@@ -66,7 +66,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -288,8 +288,6 @@ export interface PostgresDestinationConfig {
   schema?: string | undefined;
   /** PostgreSQL table name to write exported rows into. */
   table_name?: string | undefined;
-  /** Legacy SSL option for direct credential configuration. Ignored when using a PostgreSQL integration. */
-  has_self_signed_cert?: boolean | undefined;
 }
 /** Request shape for creating or updating a PostgreSQL batch-export destination. */
 export interface PostgresDestinationRequest {

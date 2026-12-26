@@ -188,7 +188,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -960,7 +960,7 @@ export type BenefitSlackSharedChannelPropertiesTeamInviteesList = Array<string>;
 export interface BenefitSlackSharedChannelProperties {
   /** Polar Slack integration linked to this benefit. */
   slack_integration_id: string;
-  /** Template for the channel name. Supports placeholders: {customer_name}, {customer_email_local}, and {metadata.<key>} for any value stored in customer user metadata. */
+  /** The channel name template supports {customer_name}, {customer_email_local}, {customer_email_domain} (acme for admin@acme.com), and {metadata.<key>} for any value stored in customer user metadata. */
   channel_name_template: string;
   /** Create the channel as private (recommended). */
   private?: boolean | undefined;
@@ -5452,6 +5452,17 @@ export interface CustomerPortalOrdersGetRequest {
   /** The order ID. */
   id: string;
 }
+export type PaymentRecoveryOrderPaymentProcessorMetadataMap = { [key: string]: string | undefined };
+/** Unpaid order details available with a payment recovery token. */
+export interface PaymentRecoveryOrder {
+  type: string;
+  due_amount: number;
+  currency: string;
+  status: OrderStatus;
+  payment_processor_metadata: PaymentRecoveryOrderPaymentProcessorMetadataMap;
+}
+export type CustomerPortalOrdersGetResponseBody = CustomerOrder | PaymentRecoveryOrder;
+export type CustomerPortalOrdersGetResponse = CustomerPortalOrdersGetResponseBody;
 export interface CustomerPortalOrdersInvoiceRequest {
   /** The order ID. */
   id: string;
@@ -11761,6 +11772,14 @@ export type OrdersListRequestSubscriptionId = string | OrdersListRequestSubscrip
 export type OrdersListRequestStatusCase1List = Array<OrderStatus | (string & {})>;
 /** Filter by order status. */
 export type OrdersListRequestStatus = OrderStatus | OrdersListRequestStatusCase1List;
+export type OrdersListRequestBillingReasonCase1List = Array<OrderBillingReason | (string & {})>;
+/** Filter by billing reason. */
+export type OrdersListRequestBillingReason =
+  | OrderBillingReason
+  | OrdersListRequestBillingReasonCase1List;
+export type OrdersListRequestCustomFieldSlugCase1List = Array<string>;
+/** Only include orders with a value for one of these custom fields. */
+export type OrdersListRequestCustomFieldSlug = string | OrdersListRequestCustomFieldSlugCase1List;
 export type OrderSortProperty =
   | "created_at"
   | "-created_at"
@@ -11802,6 +11821,10 @@ export interface OrdersListRequest {
   subscription_id?: OrdersListRequestSubscriptionId | undefined;
   /** Filter by order status. */
   status?: OrdersListRequestStatus | undefined;
+  /** Filter by billing reason. */
+  billing_reason?: OrdersListRequestBillingReason | undefined;
+  /** Only include orders with a value for one of these custom fields. */
+  custom_field_slug?: OrdersListRequestCustomFieldSlug | undefined;
   /** Filter by customer name, email or external ID, invoice number, or an order, customer, subscription or checkout ID. */
   query?: string | undefined;
   /** Only include orders created after this date */
@@ -12279,7 +12302,6 @@ export interface OrganizationFeatureSettings {
   config_as_code_enabled?: boolean | undefined;
   /** If changes to this organization's products, benefits and meters create new versions, published as catalogs. Config as code implies it. */
   catalog_versioning_enabled?: boolean | undefined;
-  reducer_billing_enabled?: boolean | undefined;
   /** If this organization can use unique aggregation meters with reducer billing. */
   reducer_unique_meters_enabled?: boolean | undefined;
 }
@@ -13838,6 +13860,11 @@ export type ProductsListRequestVisibilityList = Array<ProductVisibility | (strin
 export type ProductsListRequestMeterIdCase1List = Array<string>;
 /** Filter products with a metered price on one of these meters. */
 export type ProductsListRequestMeterId = string | ProductsListRequestMeterIdCase1List;
+export type ProductsListRequestCustomFieldSlugCase1List = Array<string>;
+/** Filter products with one of these custom fields attached. */
+export type ProductsListRequestCustomFieldSlug =
+  | string
+  | ProductsListRequestCustomFieldSlugCase1List;
 export type ProductSortProperty =
   | "created_at"
   | "-created_at"
@@ -13871,6 +13898,8 @@ export interface ProductsListRequest {
   visibility?: ProductsListRequestVisibilityList | undefined;
   /** Filter products with a metered price on one of these meters. */
   meter_id?: ProductsListRequestMeterId | undefined;
+  /** Filter products with one of these custom fields attached. */
+  custom_field_slug?: ProductsListRequestCustomFieldSlug | undefined;
   /** Page number, defaults to 1. */
   page?: number | undefined;
   /** Size of a page, defaults to 10. Maximum is 100. */
@@ -15985,15 +16014,15 @@ export const customerPortalOrdersGenerateInvoice: API.OperationMethod<
 }));
 
 export type CustomerPortalOrdersGetError = NotFound | UnprocessableEntity | PolarOpError;
-/** Get Order Get an order by ID for the authenticated customer. */
+/** Get Order Get an order. Payment recovery tokens return only the amount, currency and payment status. */
 export const customerPortalOrdersGet: API.OperationMethod<
   CustomerPortalOrdersGetRequest,
-  CustomerOrder,
+  CustomerPortalOrdersGetResponse,
   CustomerPortalOrdersGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1840, __c230, 0) as any as S.Schema<CustomerPortalOrdersGetRequest>,
-  output: __S(1802, __c225, 2) as any as S.Schema<CustomerOrder>,
+  output: __S(1841, __c230, 1) as any as S.Schema<CustomerPortalOrdersGetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16055,7 +16084,7 @@ export type CustomerPortalOrdersPayError =
   | Conflict
   | UnprocessableEntity
   | PolarOpError;
-/** Pay Order Submit payment for an order for asynchronous settlement. */
+/** Pay Order Submit payment for asynchronous settlement. A payment recovery token accepts only a replacement shared_payment_token_id and returns the same limited fields as the recovery order lookup. */
 export const customerPortalOrdersPay: API.OperationMethod<
   CustomerPortalOrdersPayRequest,
   CustomerPortalOrdersPayResponse,
@@ -20940,6 +20969,8 @@ function __c83(j: number): any {
           checkout_id: S.optional(S.Unknown.pipe(T.Query())),
           subscription_id: S.optional(S.Unknown.pipe(T.Query())),
           status: S.optional(S.Unknown.pipe(T.Query())),
+          billing_reason: S.optional(S.Unknown.pipe(T.Query())),
+          custom_field_slug: S.optional(S.Unknown.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
@@ -21158,7 +21189,6 @@ function __c95(j: number): any {
           merchant_migration_enabled: S.optional(S.Boolean),
           config_as_code_enabled: S.optional(S.Boolean),
           catalog_versioning_enabled: S.optional(S.Boolean),
-          reducer_billing_enabled: S.optional(S.Boolean),
           reducer_unique_meters_enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OrganizationFeatureSettings" });
@@ -21770,6 +21800,7 @@ function __c127(j: number): any {
           benefit_id: S.optional(S.Unknown.pipe(T.Query())),
           visibility: S.optional(__S(32, __c4, 0).pipe(T.Query())),
           meter_id: S.optional(S.Unknown.pipe(T.Query())),
+          custom_field_slug: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
@@ -24067,6 +24098,10 @@ function __c230(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customer-portal/orders/{id}", code: 200 })),
       ).annotate({ identifier: "CustomerPortalOrdersGetRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "CustomerPortalOrdersGetResponse",
+      });
   }
 }
 function __c231(j: number): any {
