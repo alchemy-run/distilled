@@ -437,6 +437,8 @@ export type CreateCanvasPlacementDataRequestRuntimeFiltersItemValuesList = Array
 export interface CreateCanvasPlacementDataRequestRuntimeFiltersItem {
   column: string;
   datasetId?: number | undefined;
+  /** For a semantic view, the selection version the filter's column was picked under; a versioned view refuses a filter without its current one. */
+  semanticSelectionVersion?: string | undefined;
   semanticViewId?: number | undefined;
   timeRange?: string | undefined;
   values?: CreateCanvasPlacementDataRequestRuntimeFiltersItemValuesList | undefined;
@@ -448,8 +450,32 @@ export interface CreateCanvasPlacementDataRequest {
   placement_id: string;
   runtime_filters?: CreateCanvasPlacementDataRequestRuntimeFiltersList | undefined;
 }
+export type CreateCanvasPlacementDataResponseResultDatasetsItemColtypesMap = {
+  [key: string]: number | undefined;
+};
+export interface CreateCanvasPlacementDataResponseResultDatasetsItemFieldsValueCurrency {
+  /** ISO code, AUTO, or custom text; never inferred. */
+  symbol: string;
+  symbolPosition?: string | undefined;
+}
+export type CreateCanvasPlacementDataResponseResultDatasetsItemFieldsValueRole =
+  | "metric"
+  | "dimension";
+export interface CreateCanvasPlacementDataResponseResultDatasetsItemFieldsValue {
+  currency?: CreateCanvasPlacementDataResponseResultDatasetsItemFieldsValueCurrency | undefined;
+  d3format?: string | undefined;
+  role: CreateCanvasPlacementDataResponseResultDatasetsItemFieldsValueRole;
+  verbose_name?: string | undefined;
+}
+/** Display metadata for selected, unambiguous datasource fields. */
+export type CreateCanvasPlacementDataResponseResultDatasetsItemFieldsMap = {
+  [key: string]: CreateCanvasPlacementDataResponseResultDatasetsItemFieldsValue | undefined;
+};
 export type CreateCanvasPlacementDataResponseResultDatasetsItemInlineDataList = Array<unknown>;
 export interface CreateCanvasPlacementDataResponseResultDatasetsItem {
+  coltypes?: CreateCanvasPlacementDataResponseResultDatasetsItemColtypesMap | undefined;
+  /** Display metadata for selected, unambiguous datasource fields. */
+  fields?: CreateCanvasPlacementDataResponseResultDatasetsItemFieldsMap | undefined;
   inline_data?: CreateCanvasPlacementDataResponseResultDatasetsItemInlineDataList | undefined;
   language?: string | undefined;
   name?: string | undefined;
@@ -3263,7 +3289,7 @@ export interface ChartRangesChart {
 export type ChartRangesResponseSchemaChartsList = Array<ChartRangesChart>;
 export interface ChartRangesResponseSchema {
   charts?: ChartRangesResponseSchemaChartsList | undefined;
-  /** The server clock, naive ISO. */
+  /** The server clock, naive ISO. A chart on a dataset with a timezone is judged on that zone's clock instead. */
   now?: string | undefined;
   timezone?: string | undefined;
   /** Midnight of now, naive ISO. */
@@ -8834,6 +8860,8 @@ export interface PutChartRequest {
   params?: string | null | undefined;
   /** The query context represents the queries that need to run in order to generate the data the visualization, and in what format the data should be returned. */
   query_context?: string | null | undefined;
+  /** The chart's `changed_on` that the supplied query context was built from, as returned by `/api/v1/explore/` (no UTC offset). When given, the update is refused if the chart has changed since, so a query context prepared from older settings is not stored. */
+  query_context_basis_changed_on?: string | null | undefined;
   /** The query context generation represents whether the query_contextis user generated or not so that it does not update user modifiedstate. */
   query_context_generation?: boolean | null | undefined;
   /** The name of the chart. */
@@ -8891,6 +8919,8 @@ export interface ChartRestApiPutOutput {
   params?: string | null | undefined;
   /** The query context represents the queries that need to run in order to generate the data the visualization, and in what format the data should be returned. */
   query_context?: string | null | undefined;
+  /** The chart's `changed_on` that the supplied query context was built from, as returned by `/api/v1/explore/` (no UTC offset). When given, the update is refused if the chart has changed since, so a query context prepared from older settings is not stored. */
+  query_context_basis_changed_on?: string | null | undefined;
   /** The query context generation represents whether the query_contextis user generated or not so that it does not update user modifiedstate. */
   query_context_generation?: boolean | null | undefined;
   /** The name of the chart. */
@@ -12519,7 +12549,7 @@ export const createCanvasPlacementData: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3746, __c117, 2) as any as S.Schema<CreateCanvasPlacementDataRequest>,
-  output: __S(3750, __c117, 6) as any as S.Schema<CreateCanvasPlacementDataResponse>,
+  output: __S(3754, __c117, 10) as any as S.Schema<CreateCanvasPlacementDataResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -19634,7 +19664,7 @@ export type UpdateCanvasFromDashboardError =
   | NotFound
   | UnprocessableEntity
   | ApacheSupersetOpError;
-/** Create a canvas showing what a dashboard shows Copies the dashboard's layout, charts, native filters, cross-filter scopes and settings into a new canvas and leaves the dashboard as it is. The charts stay the same saved charts. Anything the canvas does not model is listed in `report` rather than blocking the conversion. */
+/** Create a canvas showing what a dashboard shows Copies the dashboard's layout, charts, native filters and settings into a new canvas and leaves the dashboard as it is. The charts stay the same saved charts. Anything the canvas does not model, such as cross-filtering, is listed in `report` rather than blocking the conversion. */
 export const updateCanvasFromDashboard: API.OperationMethod<
   UpdateCanvasFromDashboardRequest,
   UpdateCanvasFromDashboardResponse,
@@ -22339,6 +22369,7 @@ function __c117(j: number): any {
         S.Struct({
           column: S.String,
           datasetId: S.optional(S.Number),
+          semanticSelectionVersion: S.optional(S.String),
           semanticViewId: S.optional(S.Number),
           timeRange: S.optional(S.String),
           values: S.optional(__S(13664, __c427, 0)),
@@ -22361,8 +22392,32 @@ function __c117(j: number): any {
         ),
       ).annotate({ identifier: "CreateCanvasPlacementDataRequest" });
     case 3:
+      return S.Record(S.String, S.Number);
+    case 4:
       return S.suspend(() =>
         S.Struct({
+          symbol: S.String,
+          symbolPosition: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CreateCanvasPlacementDataResponseResultDatasetsItemFieldsValueCurrency",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(__S(3748, __c117, 4)),
+          d3format: S.optional(S.String),
+          role: S.String,
+          verbose_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateCanvasPlacementDataResponseResultDatasetsItemFieldsValue" });
+    case 6:
+      return S.Record(S.String, __S(3749, __c117, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          coltypes: S.optional(__S(3747, __c117, 3)),
+          fields: S.optional(__S(3750, __c117, 6)),
           inline_data: S.optional(__S(13664, __c427, 0)),
           language: S.optional(S.String),
           name: S.optional(S.String),
@@ -22370,18 +22425,18 @@ function __c117(j: number): any {
           row_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateCanvasPlacementDataResponseResultDatasetsItem" });
-    case 4:
-      return S.Array(__S(3747, __c117, 3));
-    case 5:
+    case 8:
+      return S.Array(__S(3751, __c117, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          datasets: S.optional(__S(3748, __c117, 4)),
+          datasets: S.optional(__S(3752, __c117, 8)),
         }),
       ).annotate({ identifier: "CreateCanvasPlacementDataResponseResult" });
-    case 6:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(3749, __c117, 5)),
+          result: S.optional(__S(3753, __c117, 9)),
         }),
       ).annotate({ identifier: "CreateCanvasPlacementDataResponse" });
   }
@@ -27001,6 +27056,7 @@ function __c324(j: number): any {
           normalization_changes: S.optional(S.NullOr(__S(10370, __c324, 2))),
           params: S.optional(S.NullOr(S.String)),
           query_context: S.optional(S.NullOr(S.String)),
+          query_context_basis_changed_on: S.optional(S.NullOr(S.String)),
           query_context_generation: S.optional(S.NullOr(S.Boolean)),
           slice_name: S.optional(S.NullOr(S.String)),
           tags: S.optional(__S(96, __c3, 0)),
@@ -27028,6 +27084,7 @@ function __c324(j: number): any {
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           params: S.optional(S.NullOr(S.String)),
           query_context: S.optional(S.NullOr(S.String)),
+          query_context_basis_changed_on: S.optional(S.NullOr(S.String)),
           query_context_generation: S.optional(S.NullOr(S.Boolean)),
           slice_name: S.optional(S.NullOr(S.String)),
           tags: S.optional(__S(96, __c3, 0)),
