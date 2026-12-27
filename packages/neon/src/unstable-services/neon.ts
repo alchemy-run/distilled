@@ -1909,6 +1909,8 @@ export interface UpdateProjectBranchRoleRequest {
   branch_id: string;
   /** The role name */
   role_name: string;
+  /** Reuse this key when retrying the same authentication switch. */
+  xNeonIdempotencyKey?: string | undefined;
   /** Properties of the role to update. Omitted attributes and membership_roles remain unchanged. Attributes can only be set without neon_superuser membership; send membership_roles: [] to remove that membership in the same request. */
   role: UpdateProjectBranchRoleRequestRole;
 }
@@ -5404,6 +5406,9 @@ function __c84(j: number): any {
           project_id: S.String.pipe(T.Label()),
           branch_id: S.String.pipe(T.Label()),
           role_name: S.String.pipe(T.Label()),
+          xNeonIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Neon-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           role: __S(1344, __c84, 0),
         }).pipe(
           T.Http({

@@ -8,6 +8,7 @@
 export {
   Body,
   Header,
+  IdempotencyToken,
   Query,
   CommaDelimited,
   QueryParams,

@@ -7056,6 +7056,8 @@ export interface CreateGPUBenchmarkDatasetRequest {
 export interface CreateGPUBenchmarkRunRequest {
   /** ID of the benchmark. */
   benchmark_id: string;
+  /** A request with the same key as an earlier one for this benchmark returns the outcome of that request instead of starting another. */
+  idempotencyKey?: string | undefined;
 }
 export interface CreateGPUBenchmarkRunResponse {}
 /** Concurrency levels, ascending and without repeats. */
@@ -7083,6 +7085,8 @@ export interface GpuBenchmarkSweepCreateData {
 export interface CreateGPUBenchmarkSweepRequest {
   /** ID of the benchmark. */
   benchmark_id: string;
+  /** A request with the same key as an earlier one for this benchmark returns the outcome of that request instead of starting another. */
+  idempotencyKey?: string | undefined;
   data: GpuBenchmarkSweepCreateData;
 }
 export interface CreateGPUBenchmarkSweepResponse {}
@@ -76570,6 +76574,9 @@ function __c1116(j: number): any {
       return S.suspend(() =>
         S.Struct({
           benchmark_id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v2/gpu/benchmarks/{benchmark_id}/runs", code: 200 }),
         ),
@@ -76626,6 +76633,9 @@ function __c1119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           benchmark_id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           data: __S(35809, __c1119, 1),
         }).pipe(
           T.Http({

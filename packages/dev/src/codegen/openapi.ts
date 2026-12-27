@@ -14,8 +14,10 @@
  *     is `"verbNoun"`
  *   • input `<Op>Request`: path params → `smithy.api#httpLabel` (+required),
  *     query params → `smithy.api#httpQuery`, header params →
- *     `smithy.api#httpHeader` when `headerParams` is on (dropped otherwise,
- *     as cookie params always are),
+ *     `smithy.api#httpHeader` when `headerParams` is on, and always for an
+ *     idempotency-key header (`Idempotency-Key`, `X-Idempotency-Key`, …) so
+ *     core fills it once per call (other headers are dropped, as cookie
+ *     params always are),
  *     body properties flattened alongside
  *     (labels win, then query, then headers, then body);
  *     non-object bodies become a sole `body` member with `smithy.api#httpPayload`
@@ -55,6 +57,7 @@ import {
   QUERY_PARAMS_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "./generator.ts";
+import { isIdempotencyKeyHeader } from "./idempotency.ts";
 import { ADDITIONAL_PROPERTIES_TRAIT, OPEN_ENUM_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
 import {
   isMechanicalOperationId,
@@ -421,7 +424,10 @@ export interface OpenApiConvertOptions {
    * declare ones the protocol already sends itself (Accept, Authorization,
    * an API-version pin). Providers whose headers are real per-call inputs
    * — Vercel's `x-Artifact-*` remote-cache metadata, `x-Vercel-Digest` —
-   * ask for them.
+   * ask for them. An idempotency-key header (`Idempotency-Key`,
+   * `X-Idempotency-Key`, `X-Neon-Idempotency-Key`) is always emitted even
+   * when this is off: core fills it once per call and reuses it on every
+   * retry, so a retried create stays idempotent.
    */
   readonly headerParams?: boolean;
   /**
@@ -2459,28 +2465,30 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         addMember(san, { target: conv.target, traits });
       }
 
-      // ---- Header params (opt-in) ----
-      if (options.headerParams) {
-        for (const p of params) {
-          if (p.in !== "header") continue;
-          const conv = convertSchema(ctx, p.schema, `${opName}Request${pascal(p.name)}`, 0, "in");
-          const traits: Record<string, any> = {
-            // The wire name rides on the trait, so the member is free to be
-            // a normal identifier.
-            "smithy.api#httpHeader": p.name,
-            ...(p.json ? { [JSON_HEADER_TRAIT]: {} } : {}),
-            ...(p.required ? { "smithy.api#required": {} } : {}),
-            ...(p.description ? { "smithy.api#documentation": p.description } : {}),
-          };
-          markIfSensitive(ctx, traits, {
-            name: p.name,
-            def: p.schema,
-            target: conv.target,
-            parent: `${opName}Request`,
-            where: "header",
-          });
-          addMember(headerMemberName(p.name), { target: conv.target, traits });
-        }
+      // ---- Header params ----
+      // `headerParams` opts in to every declared header; an idempotency key
+      // is always kept, because core fills it once per call and reuses it on
+      // every retry (`markIdempotencyKeyHeaders` marks it in finalizeConvert).
+      for (const p of params) {
+        if (p.in !== "header") continue;
+        if (!options.headerParams && !isIdempotencyKeyHeader(p.name)) continue;
+        const conv = convertSchema(ctx, p.schema, `${opName}Request${pascal(p.name)}`, 0, "in");
+        const traits: Record<string, any> = {
+          // The wire name rides on the trait, so the member is free to be
+          // a normal identifier.
+          "smithy.api#httpHeader": p.name,
+          ...(p.json ? { [JSON_HEADER_TRAIT]: {} } : {}),
+          ...(p.required ? { "smithy.api#required": {} } : {}),
+          ...(p.description ? { "smithy.api#documentation": p.description } : {}),
+        };
+        markIfSensitive(ctx, traits, {
+          name: p.name,
+          def: p.schema,
+          target: conv.target,
+          parent: `${opName}Request`,
+          where: "header",
+        });
+        addMember(headerMemberName(p.name), { target: conv.target, traits });
       }
 
       // ---- Request body (json > form-urlencoded > multipart) ----
